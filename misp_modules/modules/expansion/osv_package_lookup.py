@@ -8,17 +8,22 @@ from uuid import UUID
 import requests
 from pymisp import MISPEvent, MISPObject
 
-mispattributes = {"input": ["uri", "purl", "software-component"], "format": "misp_standard"}
+OBJECT_INPUTS = ("software-component", "package-url")
+mispattributes = {"input": ["uri", "purl", *OBJECT_INPUTS], "format": "misp_standard"}
 moduleinfo = {
     "version": "1",
     "author": "MISP Project",
     "name": "OSV Package Lookup",
     "description": "Look up a versioned Package URL and link OSV advisories to its source.",
     "module-type": ["expansion"],
-    "requirements": ["Access to https://api.osv.dev"],
+    "requirements": [
+        "Access to https://api.osv.dev",
+        "Standalone uri works with the standard attribute model. Native purl requires MISP support for that type.",
+        "Object input requires the corresponding software-component or package-url template installed in MISP.",
+    ],
     "references": ["https://google.github.io/osv.dev/post-v1-query/", "https://ossf.github.io/osv-schema/"],
     "features": "Queries the public OSV API using only the supplied Package URL. Follows paginated results.",
-    "input": "A versioned pkg: URI, purl attribute or software-component object with a purl relation.",
+    "input": "A versioned uri or purl attribute, or the purl relation of a software-component or package-url object.",
     "output": "Vulnerability objects with aliases and package-specific annotations for published version evidence.",
 }
 
@@ -34,14 +39,14 @@ def source_package(request):
         raise ValueError("Expected a MISP request object.")
     component = request.get("object")
     if component is not None:
-        if not isinstance(component, dict) or component.get("name") != "software-component":
-            raise ValueError("Expected a software-component object.")
+        if not isinstance(component, dict) or component.get("name") not in OBJECT_INPUTS:
+            raise ValueError("Expected a software-component or package-url object.")
         attributes = component.get("Attribute")
         if not isinstance(attributes, list):
-            raise ValueError("Expected software-component attributes.")
+            raise ValueError("Expected an object with attributes.")
         values = [a.get("value") for a in attributes if isinstance(a, dict) and a.get("object_relation") == "purl"]
         if len(values) != 1:
-            raise ValueError("The software-component must contain one purl relation.")
+            raise ValueError("The object must contain one purl relation.")
         source, value = component, values[0]
     else:
         source = request.get("attribute")

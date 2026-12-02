@@ -25,13 +25,13 @@ def attribute(value=PURL, kind="uri"):
     return {"attribute": {"type": kind, "value": value, "uuid": SOURCE}}
 
 
-def component():
+def component(name="software-component", kind="uri"):
     return {
         "object": {
-            "name": "software-component",
+            "name": name,
             "uuid": SOURCE,
             "Attribute": [
-                {"object_relation": "purl", "type": "uri", "value": PURL},
+                {"object_relation": "purl", "type": kind, "value": PURL},
             ],
         }
     }
@@ -49,7 +49,7 @@ def page(data):
     return response
 
 
-@pytest.mark.parametrize("source", [attribute(), attribute(kind="purl"), component()])
+@pytest.mark.parametrize("source", [attribute(), attribute(kind="purl"), component(), component("package-url", "purl")])
 def test_expansion_and_pagination(source, post):
     post.side_effect = [
         page({"vulns": [RECORD], "next_page_token": "next"}),
@@ -97,7 +97,7 @@ def test_invalid_input_never_queries_osv(source, post):
 
 def test_no_matches_and_discovery(post):
     assert module.handler() is False
-    assert set(module.introspection()["input"]) == {"uri", "purl", "software-component"}
+    assert set(module.introspection()["input"]) == {"uri", "purl", "software-component", "package-url"}
     assert module.version()["module-type"] == ["expansion"]
     post.return_value = page({})
     assert module.handler(json.dumps(attribute())) == {"results": {"Object": []}}
