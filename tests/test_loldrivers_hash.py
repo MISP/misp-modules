@@ -87,3 +87,16 @@ def test_discovery_and_invalid_requests(catalog, monkeypatch):
     assert "error" in lookup()
     monkeypatch.delenv("LOLDRIVERS_CATALOG_PATH")
     assert "error" in lookup()
+
+
+def test_context_only_record_and_sample_scopes(catalog):
+    (record,) = json.loads(catalog.read_text())
+    context_record = dict(record, Id=str(UUID(int=4)), DetectionScope="context-only", ContextReason="research")
+    record["KnownVulnerableSamples"] = [
+        {"SHA256": SHA256, "Filename": "fixed.sys", "DetectionScope": "context-only", "ContextReason": "fixed"},
+        {"SHA256": OTHER, "ResearchEvidence": {"DetectionScope": "context-only", "Filename": "observed.sys"}},
+    ]
+    catalog.write_text(json.dumps([record, context_record]))
+    assert lookup(SHA256) == {"results": {"Object": []}}
+    (match,) = lookup(OTHER)["results"]["Object"]
+    assert match["ObjectReference"][0]["referenced_uuid"] == SOURCE

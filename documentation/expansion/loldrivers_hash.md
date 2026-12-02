@@ -5,3 +5,5 @@ Download the [LOLDrivers JSON catalog](https://www.loldrivers.io/api/drivers.jso
 Run the expansion on a SHA-256 attribute or on a file object containing a SHA-256. Each exact match produces an annotation referencing the original attribute or file. The annotation contains the matched hash, the catalog record's driver names and classification, any published filenames for the matching sample, and a link to the driver record. An empty name list means the catalog supplied no name. A hash can appear in more than one catalog record.
 
 A miss returns an empty object list. Missing or unreadable catalogs return an error. Lookups run locally and the submitted hash stays on the module server.
+
+The index excludes records and individual samples that LOLDrivers marks with a top-level `DetectionScope` of `context-only`. A scope inside `ResearchEvidence` applies to that nested metadata.

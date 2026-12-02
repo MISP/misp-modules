@@ -60,12 +60,16 @@ def catalog_index(path, revision):
         raise ValueError("Expected a list of LOLDrivers records.")
     index = defaultdict(dict)
     for record in records:
+        if record.get("DetectionScope") == "context-only":
+            continue
         record_id = str(UUID(record["Id"]))
         category = record["Category"]
         samples = record["KnownVulnerableSamples"]
         if not isinstance(category, str) or not category.strip() or not isinstance(samples, list):
             raise ValueError("Invalid LOLDrivers record.")
         for sample in samples:
+            if sample.get("DetectionScope") == "context-only":
+                continue
             digest = sample.get("SHA256")
             if not digest:
                 continue  # Some catalog samples publish only other hash algorithms.
