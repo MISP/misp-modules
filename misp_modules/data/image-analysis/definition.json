@@ -1,0 +1,41 @@
+{
+  "attributes": {
+    "description": {
+      "description": "Visual description of the image.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "to_ids": false,
+      "ui-priority": 1
+    },
+    "engine": {
+      "description": "Service or tool that produced the result, for example Ollama or Tesseract.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "to_ids": false,
+      "ui-priority": 0
+    },
+    "model": {
+      "description": "Model name or version used for analysis, when available.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "to_ids": false,
+      "ui-priority": 0
+    },
+    "ocr-text": {
+      "description": "Visible text transcribed from the image. Preserve line breaks where possible.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "to_ids": false,
+      "ui-priority": 1
+    }
+  },
+  "description": "Analysis of an image, with a visual description, transcribed text, or both. Link to the source artifact with a derived-from reference.",
+  "meta-category": "misc",
+  "name": "image-analysis",
+  "requiredOneOf": [
+    "description",
+    "ocr-text"
+  ],
+  "uuid": "a5874436-a189-4723-903d-bc1e9203f7dc",
+  "version": 1
+}
