@@ -1,0 +1,60 @@
+{
+  "attributes": {
+    "content": {
+      "description": "Text of the ransom note.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1
+    },
+    "format": {
+      "description": "Format of the original note, when known.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 0
+    },
+    "last-updated": {
+      "description": "When the monitoring service last updated its record of the note.",
+      "disable_correlation": true,
+      "misp-attribute": "datetime",
+      "ui-priority": 0
+    },
+    "link": {
+      "description": "Link to the source record for the note.",
+      "misp-attribute": "link",
+      "ui-priority": 1
+    },
+    "ransomware-group": {
+      "description": "Ransomware group associated with the note by the source.",
+      "misp-attribute": "text",
+      "multiple": true,
+      "ui-priority": 1
+    },
+    "source": {
+      "description": "Monitoring service the note was obtained from.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 0
+    },
+    "source-id": {
+      "description": "Identifier of the note within the source service.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 0
+    },
+    "title": {
+      "description": "Title or original filename of the ransom note.",
+      "misp-attribute": "text",
+      "ui-priority": 1
+    }
+  },
+  "description": "A ransom note associated with an extortion incident or ransomware group.",
+  "meta-category": "misc",
+  "name": "ransom-note",
+  "requiredOneOf": [
+    "title",
+    "content",
+    "link"
+  ],
+  "uuid": "29d0de48-41eb-4588-b11d-0c730a281cc7",
+  "version": 1
+}
