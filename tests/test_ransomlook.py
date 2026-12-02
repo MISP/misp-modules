@@ -143,8 +143,10 @@ def test_group_lookup_links_mirrors_and_posts_to_group(api):
     assert _relations(group)["name"] == "example group"
     assert _relations(mirror)["url"] == "http://mirror.example"
     assert _relations(mirror)["text"] == "RansomLook reported this mirror down."
+    assert _relations(mirror)["last-seen"] == "2026-06-03T08:30:00+00:00"
     assert _relations(post)["ransomware-group"] == "example group"
     assert _relations(post)["date-published"] == "2026-05-30T08:00:00+00:00"
+    assert post["first_seen"] == "2026-05-31T12:00:00+00:00"
     assert _references(group) == {(_UUID, "related-to"), (mirror["uuid"], "uses")}
     assert _references(post) == {(_UUID, "related-to"), (group["uuid"], "attributed-to")}
 
@@ -178,10 +180,20 @@ def test_actor_uses_plural_endpoint_and_preserves_affiliations(api):
     [("btc", "bitcoin", "address", "BTC"), ("xmr", "monero", "address-xmr", "XMR")],
 )
 def test_typed_wallet_lookup(api, attribute_type, chain, relation, symbol):
-    api.return_value.json.return_value = {"address": "test-address", "tx_count": 0, "last_tx_time": "invalid"}
+    api.return_value.json.return_value = {
+        "address": "test-address",
+        "tx_count": 0,
+        "last_tx_time": "2026-06-03T08:30:00Z",
+        "updated_at": "invalid",
+    }
     (obj,) = ransomlook_wallet.handler(_request("test-address", attribute_type))["results"]["Object"]
     assert api.call_args.args[0].endswith(f"/crypto/addr/{chain}/test-address")
-    assert _relations(obj) == {relation: "test-address", "symbol": symbol, "total-transactions": "0"}
+    assert _relations(obj) == {
+        relation: "test-address",
+        "symbol": symbol,
+        "last-seen": "2026-06-03T08:30:00+00:00",
+        "total-transactions": "0",
+    }
 
 
 def test_wallet_lookup_supports_other_chains_for_groups(api):

@@ -151,11 +151,15 @@ def string_values(value):
 
 def date_value(value):
     value = text_value(value)
-    if value:
-        try:
-            datetime.fromisoformat(value)
-        except ValueError:
-            return None
+    if not value:
+        return None
+    # Express UTC as a numeric offset for Python 3.10 compatibility.
+    if value.endswith("Z"):
+        value = f"{value[:-1]}+00:00"
+    try:
+        datetime.fromisoformat(value)
+    except ValueError:
+        return None
     return value
 
 
