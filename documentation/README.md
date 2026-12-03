@@ -1682,7 +1682,7 @@ An expansion module to query IP2Location.io to gather more information on a give
 
 - **features**:
 >The module takes an IP address attribute as input and queries the IP2Location.io API.  
->Free plan user will get the basic geolocation informaiton, and different subsription plan will get more information on the IP address. 
+>Free plan user will get the basic geolocation information, and different subscription plan will get more information on the IP address. 
 > Refer to [pricing page](https://www.ip2location.io/pricing) for more information on data available for each plan. 
 >
 >More information on the responses content is available in the [documentation](https://www.ip2location.io/ip2location-documentation).
