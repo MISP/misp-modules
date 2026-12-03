@@ -16,7 +16,7 @@ moduleinfo = {
     "requirements": ["An IP2Location.io token"],
     "features": (
         "The module takes an IP address attribute as input and queries the IP2Location.io API.  \nFree plan user will"
-        " get the basic geolocation informaiton, and different subsription plan will get more information on the IP"
+        " get the basic geolocation information, and different subscription plan will get more information on the IP"
         " address. \n Refer to [pricing page](https://www.ip2location.io/pricing) for more information on data"
         " available for each plan. \n\nMore information on the responses content is available in the"
         " [documentation](https://www.ip2location.io/ip2location-documentation)."
@@ -58,7 +58,9 @@ def handler(q=False):
         return {"error": "Missing ip2locationio API key."}
 
     # Query ip2location.io
-    query = requests.get(f"https://api.ip2location.io/json?key={request['config']['key']}&ip={attribute['value']}")
+    query = requests.get(
+        "https://api.ip2location.io/", params={"key": request["config"]["key"], "ip": attribute["value"]}
+    )
     if query.status_code != 200:
         return {"error": f"Error while querying ip2location.io - {query.status_code}: {query.reason}"}
     iplio_result = query.json()
