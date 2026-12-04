@@ -9,6 +9,8 @@ import dnsdb2
 from publicsuffixlist import PublicSuffixList
 from pymisp import Distribution, MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
@@ -127,10 +129,10 @@ class FarsightDnsdbParser:
                         passivedns_object.add_attribute(**self._parse_attribute(comment, feature, item))
                         if feature == "rdata" and result.get("rrtype") == "SOA":
                             self._add_soa_email(passivedns_object, item, comment)
-                if result.get("time_first"):
-                    passivedns_object.first_seen = result["time_first"]
-                if result.get("time_last"):
-                    passivedns_object.last_seen = result["time_last"]
+                first, last = result.get("time_first"), result.get("time_last")
+                if not first and not last:
+                    first, last = result.get("zone_time_first"), result.get("zone_time_last")
+                set_observation_window(passivedns_object, first, last)
                 passivedns_object.add_reference(self.attribute["uuid"], "related-to")
                 self.misp_event.add_object(passivedns_object)
 

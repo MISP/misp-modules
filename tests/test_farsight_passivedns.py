@@ -115,6 +115,23 @@ def test_multiple_rdata_values_and_lookups_share_email_attributes():
         assert first_email["uuid"] in {r["referenced_uuid"] for r in obj["ObjectReference"]}
 
 
+@pytest.mark.parametrize(
+    "times, expected_first, expected_last",
+    [
+        (
+            {"zone_time_first": 1700000000, "zone_time_last": 1700001000},
+            "2023-11-14T22:13:20+00:00",
+            "2023-11-14T22:30:00+00:00",
+        ),
+        ({"time_first": 1700000000, "zone_time_last": 1700001000}, "2023-11-14T22:13:20+00:00", None),
+    ],
+)
+def test_native_observation_dates_prefer_sensor_times_then_zone(times, expected_first, expected_last):
+    (obj,) = parse({"rrset": [{**record(["192.0.2.1"], "A"), **times}]})["Object"]
+    assert obj.get("first_seen") == expected_first
+    assert obj.get("last_seen") == expected_last
+
+
 def test_non_soa_records_do_not_produce_emails():
     response = {"rrset": [record([soa("first.last.example.com.")], "TXT"), record(["192.0.2.1"], "A")]}
     result = parse(response)
