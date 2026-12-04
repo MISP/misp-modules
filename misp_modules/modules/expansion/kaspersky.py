@@ -7,6 +7,8 @@ from urllib.parse import quote, urlsplit
 import requests
 from pymisp import MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["md5", "sha1", "sha256", "ip-src", "ip-dst", "domain", "hostname", "url"],
@@ -261,6 +263,7 @@ def _expand(event, attribute, config):
                 obj.add_attribute("first-seen", value=row["FirstSeen"], to_ids=False)
             if row.get("LastSeen"):
                 obj.add_attribute("last-seen", value=row["LastSeen"], to_ids=False)
+            set_observation_window(obj, row.get("FirstSeen"), row.get("LastSeen"))
             obj.add_reference(attribute["uuid"], "related-to")
             event.add_object(obj)
     elif endpoint == "url":
