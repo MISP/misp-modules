@@ -11,6 +11,8 @@ from pymisp import MISPEvent, MISPObject
 from pyonyphe import Onyphe as SDKOnyphe
 from pyonyphe import OnypheError
 
+from misp_modules.lib.observation_times import set_observation_window
+
 misperrors = {"error": "Error"}
 
 mispattributes = {
@@ -407,6 +409,8 @@ class OnypheFullClient:
         service.add_attribute(
             "raw-json", value="onyphe-observation.json", data=base64.b64encode(raw.encode()).decode(), to_ids=False
         )
+        if seen := as_list(hit.get("seen_date")):
+            set_observation_window(service, last=seen[0])
         service = self.__add_object(service, raw)
         endpoint_hit = {
             "ip": ips,
@@ -463,7 +467,9 @@ class OnypheFullClient:
         if hit.get("country"):
             misp_object.add_attribute("country-code", as_list(hit["country"])[0])
         if hit.get("seen_date"):
-            misp_object.add_attribute("last-seen", as_list(hit["seen_date"])[0])
+            seen = as_list(hit["seen_date"])[0]
+            misp_object.add_attribute("last-seen", seen)
+            set_observation_window(misp_object, last=seen)
 
         signature = json.dumps(hit, sort_keys=True)
         misp_object = self.__add_object(misp_object, signature)
