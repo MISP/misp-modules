@@ -501,3 +501,37 @@ def test_real_loader_discovers_both_modules():
         if kind.name == "expansion"
     }
     assert {"plum_island.py", "plum_island_search.py"} <= discovered
+
+
+def test_latest_native_search_dates_only_cover_match_uids():
+    ip = "192.0.2.1"
+    result, _ = handle(
+        plum_island_search,
+        [
+            envelope(
+                search(
+                    {ip: ["first"]},
+                    cursor=CURSOR,
+                    timestamps={
+                        ip: {"first": {"first_seen": 1700000000, "last_seen": 1700001000}},
+                    },
+                )
+            ),
+            envelope(
+                search(
+                    {ip: ["second"]},
+                    timestamps={
+                        ip: {
+                            "second": {"first_seen": 1700001000, "last_seen": 1700002000},
+                            "unmatched": {"first_seen": 1600000000, "last_seen": 1800000000},
+                        },
+                    },
+                )
+            ),
+        ],
+        kind="domain",
+        value="example.org",
+    )
+    (pivot,) = [attr for attr in result["results"]["Attribute"] if attr["uuid"] != UUID]
+    assert pivot["first_seen"] == "2023-11-14T22:13:20+00:00"
+    assert pivot["last_seen"] == "2023-11-14T22:46:40+00:00"
