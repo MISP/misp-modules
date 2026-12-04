@@ -188,6 +188,8 @@ def test_typed_wallet_lookup(api, attribute_type, chain, relation, symbol):
     }
     (obj,) = ransomlook_wallet.handler(_request("test-address", attribute_type))["results"]["Object"]
     assert api.call_args.args[0].endswith(f"/crypto/addr/{chain}/test-address")
+    assert obj["last_seen"] == "2026-06-03T08:30:00+00:00"
+    assert "first_seen" not in obj
     assert _relations(obj) == {
         relation: "test-address",
         "symbol": symbol,

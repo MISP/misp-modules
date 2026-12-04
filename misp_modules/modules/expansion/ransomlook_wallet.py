@@ -1,5 +1,7 @@
 from itertools import islice
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import _ransomlook
 
 _ADDRESS_TYPES = {"btc": "bitcoin", "xmr": "monero"}
@@ -35,7 +37,9 @@ def _wallet(entry, chain, group=None):
     _ransomlook.add(obj, _CHAIN_TYPES.get(chain, "address-crypto"), address)
     _ransomlook.add(obj, "symbol", _SYMBOLS.get(chain, chain))
     _ransomlook.add(obj, "first-seen", _ransomlook.date_value(entry.get("created_at")))
-    _ransomlook.add(obj, "last-seen", _ransomlook.date_value(entry.get("last_tx_time")))
+    last_transaction = _ransomlook.date_value(entry.get("last_tx_time"))
+    _ransomlook.add(obj, "last-seen", last_transaction)
+    set_observation_window(obj, last=last_transaction)
     _ransomlook.add(obj, "last-updated", _ransomlook.date_value(entry.get("updated_at")))
     count = entry.get("tx_count")
     if type(count) is int and count >= 0:
