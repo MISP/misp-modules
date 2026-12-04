@@ -40,7 +40,17 @@ def test_handler_invalid_ip():
     assert "not a valid" in res["error"]
 
 
-def test_handler_successful_enrichment():
+def test_handler_successful_enrichment(monkeypatch):
+    def fetch(*args):
+        return {
+            "decoy_service": "RDP",
+            "dest_port": 3389,
+            "techniques": ["T1021.001"],
+            "first_seen": "2026-10-22T10:00:00Z",
+            "last_seen": "2026-10-22T10:15:00Z",
+        }
+
+    monkeypatch.setattr(dectrax, "_fetch_dectrax_ip_intel", fetch)
     payload = {
         "attribute": {
             "type": "ip-src",
@@ -70,6 +80,8 @@ def test_handler_successful_enrichment():
 
     obj = results["Object"][0]
     assert obj["name"] == "honeypot"
+    assert obj["first_seen"].isoformat() == "2026-10-22T10:00:00+00:00"
+    assert obj["last_seen"].isoformat() == "2026-10-22T10:15:00+00:00"
     obj_attrs = {a["object_relation"]: a["value"] for a in obj["Attribute"]}
     assert obj_attrs["ip"] == "198.51.100.55"
     assert "port" in obj_attrs
