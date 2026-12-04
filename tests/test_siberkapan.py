@@ -97,3 +97,15 @@ def test_introspection_and_version():
     info = siberkapan.version()
     assert "expansion" in info["module-type"]
     assert info["config"] == []
+
+
+@patch(TARGET)
+def test_misp_expansion_returns_a_dated_annotation(mock_get):
+    mock_get.return_value = _response(200, LISTED)
+    attribute = {"type": "ip-src", "value": "198.51.100.7", "uuid": "32876e4a-916d-4935-9e51-7b69a76718f8"}
+    result = _query({"attribute": attribute})
+    (obj,) = result["results"]["Object"]
+    assert obj["first_seen"] == "2026-07-01T17:55:11+00:00"
+    assert obj["last_seen"] == "2026-11-06T18:23:52+00:00"
+    assert obj["ObjectReference"][0]["referenced_uuid"] == attribute["uuid"]
+    assert "SiberKapan threat score" in obj["Attribute"][0]["value"]

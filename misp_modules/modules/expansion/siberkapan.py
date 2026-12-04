@@ -2,10 +2,15 @@ import json
 
 import requests
 
+from pymisp import MISPObject
+
+from misp_modules.lib.observation_times import set_observation_window
+
 misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["ip-src", "ip-dst", "ip-src|port", "ip-dst|port"],
     "output": ["text"],
+    "format": "misp_standard",
 }
 moduleinfo = {
     "version": "1.0",
@@ -49,6 +54,18 @@ def _format_asn(asn, org):
     return f"ASN: {asn} {org or ''}".strip()
 
 
+def _report(request, ip, lines, data):
+    source = request.get("attribute") or {}
+    if not source.get("uuid"):
+        return {"results": [{"types": ["text"], "values": lines}]}
+    obj = MISPObject("annotation", standalone=False)
+    obj.comment = f"SiberKapan lookup for {ip}"
+    obj.add_attribute("text", value="\n".join(lines), to_ids=False, disable_correlation=True)
+    obj.add_reference(source["uuid"], "describes")
+    set_observation_window(obj, data.get("first_seen"), data.get("last_seen"))
+    return {"results": {"Object": [json.loads(obj.to_json())]}}
+
+
 def handler(q=False):
     if q is False:
         return False
@@ -70,7 +87,7 @@ def handler(q=False):
         return misperrors
 
     if response.status_code == 404:
-        return {"results": [{"types": ["text"], "values": [f"{ip} is not listed in SiberKapan"]}]}
+        return _report(request, ip, [f"{ip} is not listed in SiberKapan"], {})
     if response.status_code != 200:
         misperrors["error"] = f"SiberKapan API returned HTTP {response.status_code}"
         return misperrors
@@ -96,7 +113,7 @@ def handler(q=False):
         lines.append(f"Country: {data.get('country_code')}")
     if data.get("siberkapan_url"):
         lines.append(f"Details: {data['siberkapan_url']}")
-    return {"results": [{"types": ["text"], "values": lines}]}
+    return _report(request, ip, lines, data)
 
 
 def introspection():
