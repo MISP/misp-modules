@@ -315,6 +315,8 @@ def test_onyphe_full_datascan_builds_ip_port_object():
     assert relation_values(service, "protocol") == ["https"]
     assert relation_values(service, "product") == ["nginx"]
     assert relation_values(service, "version") == ["1.24.0"]
+    assert service["last_seen"] == "2026-07-30T00:00:00+00:00"
+    assert ip_port["last_seen"] == service["last_seen"]
     assert relation_values(service, "organization") == ["Example Hosting"]
 
 
