@@ -28,6 +28,10 @@ import re
 
 import requests
 
+from pymisp import MISPObject
+
+from misp_modules.lib.observation_times import set_observation_window
+
 misperrors = {"error": "Error"}
 
 mispattributes = {
@@ -460,7 +464,19 @@ def handler(q=False):
         misperrors["error"] = f"SOCRadar API query failed: {str(e)}"
         return misperrors
 
-    # --- Return results ---
+    if attribute.get("uuid"):
+        obj = MISPObject("annotation", standalone=False)
+        obj.comment = "SOCRadar indicator enrichment"
+        summary = obj.add_attribute("text", value=enrichment_text, to_ids=False, disable_correlation=True)
+        for tag in tags:
+            summary.add_tag(tag)
+        obj.add_reference(attribute["uuid"], "describes")
+        if mode != "stix":
+            details = data.get("details", {})
+            set_observation_window(obj, details.get("first_seen_date"), details.get("last_seen_date"))
+        return {"results": {"Object": [json.loads(obj.to_json())]}}
+
+    # --- Return results to legacy callers ---
     result = {
         "types": ["text"],
         "values": [enrichment_text],
