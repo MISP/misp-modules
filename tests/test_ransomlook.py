@@ -144,6 +144,13 @@ def test_group_lookup_links_mirrors_and_posts_to_group(api):
     assert _relations(mirror)["url"] == "http://mirror.example"
     assert _relations(mirror)["text"] == "RansomLook reported this mirror down."
     assert _relations(mirror)["last-seen"] == "2026-06-03T08:30:00+00:00"
+    assert "last_seen" not in mirror
+
+    api.return_value.json.return_value[0]["locations"][1]["available"] = True
+    _, observed_mirror, _ = ransomlook_group.handler(_request("Example Group", "threat-actor", {"max_results": 1}))[
+        "results"
+    ]["Object"]
+    assert observed_mirror["last_seen"] == "2026-06-03T08:30:00+00:00"
     assert _relations(post)["ransomware-group"] == "example group"
     assert _relations(post)["date-published"] == "2026-05-30T08:00:00+00:00"
     assert post["first_seen"] == "2026-05-31T12:00:00+00:00"
