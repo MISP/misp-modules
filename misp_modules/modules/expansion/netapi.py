@@ -6,6 +6,8 @@ from urllib.parse import urlparse
 import requests
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
@@ -232,18 +234,21 @@ def handler(q=False):
     # the object correlates: every lookup would otherwise share "NetAPI", the list name and
     # the verdict word with every other one.
     reputation = MISPObject("reputation")
+    first_seen = _iso_datetime(check.get("first_seen"))
+    last_seen = _iso_datetime(check.get("last_seen"))
     fields = [
         ("classification", "text", _classification(query, check)),
         ("source", "text", "NetAPI"),
         ("list-name", "text", list_name),
-        ("first-seen", "datetime", _iso_datetime(check.get("first_seen"))),
-        ("last-seen", "datetime", _iso_datetime(check.get("last_seen"))),
+        ("first-seen", "datetime", first_seen),
+        ("last-seen", "datetime", last_seen),
         ("link", "link", lookup_url.format(check.get("matched_value") or query)),
         ("text", "text", text),
     ]
     for relation, attribute_type, value in fields:
         if value:
             reputation.add_attribute(relation, type=attribute_type, value=value, to_ids=False, disable_correlation=True)
+    set_observation_window(reputation, first_seen, last_seen)
     reputation.add_reference(input_attribute.uuid, "related-to")
     misp_event.add_object(reputation)
 
