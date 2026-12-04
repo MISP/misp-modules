@@ -65,6 +65,6 @@ def test_object_first_seen_survives_module_serialization(first_seen, machine_cou
         expected = datetime.fromisoformat(source["firstSeen"].replace("Z", "+00:00"))
         assert datetime.fromisoformat(obj["first_seen"]) == expected
         assert datetime.fromisoformat(values["first-seen"]) == expected
-        assert datetime.fromisoformat(values["last-seen"]) == datetime.fromisoformat(
-            source["lastSeen"].replace("Z", "+00:00")
-        )
+        expected_last = datetime.fromisoformat(source["lastSeen"].replace("Z", "+00:00"))
+        assert datetime.fromisoformat(values["last-seen"]) == expected_last
+        assert datetime.fromisoformat(obj["last_seen"]) == expected_last

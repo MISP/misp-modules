@@ -13,6 +13,8 @@ import sys
 import requests
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
@@ -143,7 +145,11 @@ class CytomicParser:
             if json_result_query_endpoint_fileinformation:
 
                 cytomic_object = MISPObject("cytomic-orion-file")
-                cytomic_object.first_seen = json_result_query_endpoint_fileinformation["firstSeen"]
+                set_observation_window(
+                    cytomic_object,
+                    json_result_query_endpoint_fileinformation.get("firstSeen"),
+                    json_result_query_endpoint_fileinformation.get("lastSeen"),
+                )
 
                 cytomic_object.add_attribute(
                     "fileName",
@@ -201,7 +207,7 @@ class CytomicParser:
                             if json_result_endpoint_machines_client:
 
                                 cytomic_machine_object = MISPObject("cytomic-orion-machine")
-                                cytomic_machine_object.first_seen = machine["firstSeen"]
+                                set_observation_window(cytomic_machine_object, machine.get("firstSeen"), machine.get("lastSeen"))
 
                                 clienttag = [{"name": json_result_endpoint_machines_client["clientName"]}]
 
