@@ -10,6 +10,8 @@ from pymisp import MISPEvent, MISPObject
 
 from misp_modules.lib import cortex_xsoar as xsoar
 
+from misp_modules.lib.observation_times import set_observation_window
+
 TYPE_MAP = {
     "domain": "Domain",
     "hostname": "Domain",
@@ -212,6 +214,9 @@ def handler(q=False):
         }
         obj = MISPObject("annotation")
         obj.comment = "Cortex XSOAR indicator lookup"
+        if not report["truncated"] and len(report["matches"]) == 1:
+            (match,) = report["matches"]
+            set_observation_window(obj, match.get("firstSeen"), match.get("lastSeen"))
         obj.add_attribute("text", value=json.dumps(report, sort_keys=True), to_ids=False, disable_correlation=True)
         obj.add_reference(source["uuid"], "describes")
         event = MISPEvent()
