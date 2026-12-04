@@ -82,6 +82,8 @@ def test_domain_hit_returns_phishing_object_and_search_link():
     assert values["ip"] == "64.29.17.195"
     assert values["target"] == "binance"
     assert values["submission-time"].startswith("2026-03-27T13:01:15")
+    assert objects[0]["first_seen"] == "2026-03-27T13:01:15.282767+00:00"
+    assert "last_seen" not in objects[0]
     assert values["internal-reference"] == "phishunt:f4255572-fb63-4810-baad-2051acebe7ca"
     # The detections are automated: nothing is flagged for IDS export and nothing is tagged.
     assert all(not a["to_ids"] for a in objects[0]["Attribute"] if a["object_relation"] in ("url", "hostname", "ip"))

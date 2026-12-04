@@ -40,6 +40,8 @@ from urllib.parse import quote, urlsplit
 import requests
 from pymisp import MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
@@ -224,6 +226,7 @@ def _new_phishing_object(row, uuid):
         obj.add_attribute("target", type="text", value=row["company"].strip(), disable_correlation=True)
     if _text(row, "first_seen"):
         obj.add_attribute("submission-time", type="datetime", value=row["first_seen"].strip())
+        set_observation_window(obj, first=row["first_seen"])
     if _text(row, "uuid"):
         obj.add_attribute(
             "internal-reference", type="text", value=f"phishunt:{row['uuid'].strip()}", disable_correlation=True
