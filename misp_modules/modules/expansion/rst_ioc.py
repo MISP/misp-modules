@@ -23,6 +23,8 @@ from ._rstcloud.client import (
     value_from_request,
 )
 
+from misp_modules.lib.observation_times import set_observation_window
+
 misperrors = {"error": "Error"}
 
 _INPUTS = [
@@ -335,6 +337,7 @@ def handler(q=False):
 
     obj, dedicated = new_enrichment_object("rst-ioc")
     obj.comment = "RST IoC Lookup"
+    set_observation_window(obj, data.get("fseen"), data.get("lseen"))
 
     if dedicated:
         tag_target = None

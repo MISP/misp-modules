@@ -35,6 +35,8 @@ def test_rst_ioc_hit_returns_rst_ioc_object_with_score_tag():
     payload = {
         "id": "rst-123",
         "ioc_type": "domain",
+        "fseen": "1700000000",
+        "lseen": 1700001000,
         "score": {"total": "82", "tags": "0.5", "frequency": "0.3"},
         "threat": ["akira_ransomware"],
         "fp": {"alarm": "false"},
@@ -43,6 +45,8 @@ def test_rst_ioc_hit_returns_rst_ioc_object_with_score_tag():
         result = rst_ioc.handler(_query(attribute))
     obj = result["results"]["Object"][0]
     assert obj["name"] in ("rst-ioc", "annotation")
+    assert obj["first_seen"] == "2023-11-14T22:13:20+00:00"
+    assert obj["last_seen"] == "2023-11-14T22:30:00+00:00"
     relations = {a.get("object_relation"): a for a in obj["Attribute"]}
     tag_target = relations.get("score-total") or relations.get("text") or obj["Attribute"][0]
     tag_names = [t["name"] for t in tag_target.get("Tag", [])]
