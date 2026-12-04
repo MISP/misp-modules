@@ -7,6 +7,8 @@ import requests
 from pymisp import Distribution, MISPEvent, MISPObject
 from requests.exceptions import ConnectTimeout, HTTPError, InvalidURL, ProxyError
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, standard_error_message
 
 ip_query_input_type = ["ip-src", "ip-dst"]
@@ -735,6 +737,11 @@ class HyasInsightParser:
 
         for result in flatten_json_response:
             hyas_object = misp_object(endpoint, attribute_value)
+            set_observation_window(
+                hyas_object,
+                result.get("first_seen") if "first_seen" in data_items else None,
+                result.get("last_seen") if "last_seen" in data_items else None,
+            )
             for data_item in result.keys():
                 if data_item in data_items:
                     data_item_text = data_items_friendly_names[data_item]
