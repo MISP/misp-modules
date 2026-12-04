@@ -8,6 +8,8 @@ from decimal import Decimal, InvalidOperation
 import requests
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
@@ -134,6 +136,7 @@ def _wallet(address, network, summary):
         wallet.add_attribute("first-seen", first)
     if last:
         wallet.add_attribute("last-seen", last)
+    set_observation_window(wallet, first, last)
     wallet.add_attribute("last-updated", datetime.now(timezone.utc))
     unconfirmed = _coin(summary.get("unconfirmed_balance") or "0")
     if unconfirmed:

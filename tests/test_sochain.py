@@ -135,6 +135,8 @@ def test_btc_attribute_gets_the_address_summary():
     assert ("total-transactions", "32014") in values
     relations = {r for r, _ in values}
     assert {"first-seen", "last-seen", "last-updated"} <= relations
+    assert wallet["first_seen"] == dict(values)["first-seen"]
+    assert wallet["last_seen"] == dict(values)["last-seen"]
     assert [(r["referenced_uuid"], r["relationship_type"]) for r in wallet["ObjectReference"]][0] == (
         UUID,
         "related-to",
