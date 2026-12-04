@@ -42,6 +42,8 @@ def test_qintel_qsentry_handles_result_without_tags():
     enriched = [obj for obj in result["results"]["Object"] if obj["name"] == "Qintel Threat Enrichment"][0]
     enriched_attr = [attr for attr in enriched["Attribute"] if attr["object_relation"] == "enriched-attr"][0]
     assert enriched_attr.get("Tag", []) == []
+    assert enriched["last_seen"] == "2024-01-01T00:00:00+00:00"
+    assert "first_seen" not in enriched
 
 
 def test_qintel_qsentry_hover_handles_result_without_tags():
