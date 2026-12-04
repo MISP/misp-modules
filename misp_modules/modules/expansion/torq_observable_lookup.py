@@ -10,6 +10,8 @@ from pymisp import MISPEvent, MISPObject
 
 from misp_modules.lib import torq
 
+from misp_modules.lib.observation_times import set_observation_window
+
 TYPE_MAP = {
     "domain": ("TYPE_ID_HOSTNAME", "hostname"),
     "hostname": ("TYPE_ID_HOSTNAME", "hostname"),
@@ -145,6 +147,9 @@ def handler(q=False):
         }
         obj = MISPObject("annotation")
         obj.comment = "Torq observable lookup"
+        if not report["truncated"] and len(report["matches"]) == 1:
+            (match,) = report["matches"]
+            set_observation_window(obj, match.get("first_seen"), match.get("last_seen"))
         obj.add_attribute("text", value=json.dumps(report, sort_keys=True), to_ids=False, disable_correlation=True)
         obj.add_reference(source["uuid"], "describes")
         event = MISPEvent()
