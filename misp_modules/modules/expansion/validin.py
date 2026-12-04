@@ -8,6 +8,8 @@ from urllib.parse import quote
 import requests
 from pymisp import MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import observation_datetime, set_observation_window
+
 # Logging configuration
 log = logging.getLogger("validin")
 log.setLevel(logging.INFO)
@@ -224,16 +226,12 @@ class ValidinDNSClient:
 
 
 def _add_time_attributes(dns_obj: MISPObject, record: Dict[str, Any]) -> None:
-    pairs = (("first_seen", "first-seen"), ("last_seen", "last-seen"))
-    for key, attr_name in pairs:
-        timestamp = record.get(key)
-        if not timestamp:
-            continue
-        dns_obj.add_attribute(
-            attr_name,
-            value=datetime.datetime.fromtimestamp(timestamp).isoformat(),
-            type="datetime",
-        )
+    first = observation_datetime(record.get("first_seen"))
+    last = observation_datetime(record.get("last_seen"))
+    for relation, observed in (("first-seen", first), ("last-seen", last)):
+        if observed is not None:
+            dns_obj.add_attribute(relation, value=observed, type="datetime")
+    set_observation_window(dns_obj, first, last)
 
 
 def _add_query_attribute(
