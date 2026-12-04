@@ -70,6 +70,8 @@ def test_domain_hit_returns_microblog_related_reg_ai_and_campaign():
     mb_values = {a["object_relation"]: a["value"] for a in microblogs[0]["Attribute"]}
     assert mb_values["username"] == "masaomi346"
     assert "creation-date" in mb_values
+    assert microblogs[0]["first_seen"] == "2026-09-05T23:09:02+00:00"
+    assert microblogs[0]["last_seen"] == "2026-09-05T23:09:02+00:00"
     hashtags = [a["value"] for a in microblogs[0]["Attribute"] if a["object_relation"] == "hashtag"]
     assert len(hashtags) == 2
 
@@ -143,6 +145,8 @@ def test_archive_only_hit_returns_one_microblog_without_username_and_no_error():
     values = {a["object_relation"]: a["value"] for a in microblogs[0]["Attribute"]}
     assert "i/web/status/1918437559014687218" in values["url"]
     assert "username" not in values
+    assert "first_seen" not in microblogs[0]
+    assert "last_seen" not in microblogs[0]
 
 
 def test_miss_returns_no_result_error():

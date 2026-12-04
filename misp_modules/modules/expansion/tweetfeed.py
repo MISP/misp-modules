@@ -38,6 +38,8 @@ import re
 import requests
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
@@ -129,11 +131,12 @@ def _add_records(misp_event, uuid, value, records):
                 f"TweetFeed: {record.get('count')} report(s) of {record.get('value')}, first seen"
                 f" {record.get('first_seen')}, last seen {record.get('last_seen')}"
             )
-            objs.append(
-                _new_microblog(
-                    uuid, tweet_url, _extract_username(tweet_url), record.get("tags") or [], creation_date, comment
-                )
+            obj = _new_microblog(
+                uuid, tweet_url, _extract_username(tweet_url), record.get("tags") or [], creation_date, comment
             )
+            if len(tweets) == 1 and record.get("count") == 1:
+                set_observation_window(obj, record.get("first_seen"), record.get("last_seen"))
+            objs.append(obj)
         if objs:
             record_objects.append((record, objs))
 
@@ -270,6 +273,8 @@ def _add_archive(misp_event, uuid, archive):
             obj.add_attribute("hashtag", type="text", value=tag)
         if record.get("first_seen"):
             obj.add_attribute("creation-date", type="datetime", value=record["first_seen"])
+        if record.get("count") == 1:
+            set_observation_window(obj, record.get("first_seen"), record.get("last_seen"))
         if uuid:
             obj.add_reference(uuid, "mentions")
         misp_event.add_object(obj)
