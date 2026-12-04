@@ -1,5 +1,7 @@
 from itertools import islice
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import _ransomlook
 
 mispattributes = {"input": list(_ransomlook.NAME_TYPES), "output": ["MISP objects"], "format": "misp_standard"}
@@ -20,7 +22,10 @@ def _mirror(url, location):
         status = "up" if available else "down"
         description = f"RansomLook reported this mirror {status}."
     obj = _ransomlook.url_object(url, description)
-    _ransomlook.add(obj, "last-seen", _ransomlook.date_value(location.get("lastscrape")))
+    last_scrape = _ransomlook.date_value(location.get("lastscrape"))
+    _ransomlook.add(obj, "last-seen", last_scrape)
+    if available is True:
+        set_observation_window(obj, last=last_scrape)
     return obj
 
 
