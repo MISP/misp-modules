@@ -93,6 +93,8 @@ def test_ip_v3_single_lookups(attribute_type, value, normalized):
     assert fields["protocol"]["value"] == "tcp"
     assert fields["first-seen"]["value"] == "2026-03-20T10:00:00+00:00"
     assert fields["last-seen"]["value"] == "2026-03-22T10:00:00+00:00"
+    assert service_objects[0]["first_seen"] == fields["first-seen"]["value"]
+    assert service_objects[0]["last_seen"] == fields["last-seen"]["value"]
     observations = _observations(objects, f"https://app.hunt.io/ip/{normalized}")
     assert observations["timestamp"] == data["row"]["timestamp"]
     assert observations["timeframe_days"] == 45
