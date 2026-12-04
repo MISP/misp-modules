@@ -1,12 +1,13 @@
 import json
 import re
-from datetime import datetime
 from ipaddress import ip_address
 from urllib.parse import quote
 
 import requests
 from pymisp import MISPEvent, MISPObject
 from pymisp.exceptions import PyMISPError
+
+from misp_modules.lib.observation_times import observation_datetime, set_observation_window
 
 from . import check_input_attribute
 
@@ -170,11 +171,8 @@ def _add_object(event, obj, source_uuid):
 
 
 def _add_date(obj, relation, value):
-    if isinstance(value, str):
-        try:
-            timestamp = datetime.fromisoformat(value)
-        except ValueError:
-            return
+    timestamp = observation_datetime(value)
+    if timestamp is not None:
         obj.add_attribute(relation, value=timestamp, to_ids=False, disable_correlation=True)
 
 
@@ -192,6 +190,7 @@ def _add_services(event, address, services, source_uuid):
             obj.add_attribute("protocol", value=protocol, to_ids=False, disable_correlation=True)
         _add_date(obj, "first-seen", service.get("service.first_seen"))
         _add_date(obj, "last-seen", service.get("service.last_seen"))
+        set_observation_window(obj, service.get("service.first_seen"), service.get("service.last_seen"))
         _add_object(event, obj, source_uuid)
 
 
@@ -283,6 +282,8 @@ def handler(q=False):
 
         annotation = MISPObject("annotation", strict=True)
         annotation.comment = "Hunt.io infrastructure observations"
+        if kind == "domain":
+            set_observation_window(annotation, observations.get("first_seen"), observations.get("last_seen"))
         annotation.add_attribute(
             "text",
             value=json.dumps(observations, indent=2, sort_keys=True),
