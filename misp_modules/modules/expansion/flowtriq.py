@@ -13,6 +13,10 @@ peak traffic rates, geographic origin, and threat intel matches.
 import json
 import requests
 
+from pymisp import MISPEvent, MISPObject
+
+from misp_modules.lib.observation_times import set_observation_window
+
 misperrors = {'error': 'Error'}
 mispattributes = {
     'input': ['ip-src', 'ip-dst'],
@@ -114,14 +118,25 @@ def handler(q=False):
         return misperrors
 
     if not data.get('found'):
-        return {'results': []}
+        return {"results": {} if attribute.get("uuid") else []}
 
-    # Build enrichment results
-    results = _build_results(ip, data, attribute)
-    return {'results': results}
+    # Keep the legacy result shape for direct requests without a source UUID.
+    if not attribute.get("uuid"):
+        return {"results": _build_results(ip, data)}
+
+    event = MISPEvent()
+    for row in _build_results(ip, data, event, attribute["uuid"]):
+        for value in row["values"]:
+            result = event.add_attribute(
+                row["types"][0], value, category=row["categories"][0], comment=row["comment"], to_ids=False
+            )
+            for tag in row.get("tags", []):
+                result.add_tag(tag)
+    payload = json.loads(event.to_json())
+    return {"results": {key: payload[key] for key in ("Attribute", "Object") if key in payload}}
 
 
-def _build_results(ip, data, attribute):
+def _build_results(ip, data, event=None, source_uuid=None):
     """Build MISP-standard enrichment results from Flowtriq API response."""
     results = []
 
@@ -203,12 +218,22 @@ def _build_results(ip, data, attribute):
         if tags:
             rep_lines.append(f'  Tags: {", ".join(tags)}')
 
-        results.append({
-            'types': ['text'],
-            'categories': ['External analysis'],
-            'values': ['\n'.join(rep_lines)],
-            'comment': 'Flowtriq reputation data',
-        })
+        if event is None:
+            results.append(
+                {
+                    "types": ["text"],
+                    "categories": ["External analysis"],
+                    "values": ["\n".join(rep_lines)],
+                    "comment": "Flowtriq reputation data",
+                }
+            )
+        else:
+            obj = MISPObject("annotation")
+            obj.comment = "Flowtriq reputation data"
+            obj.add_attribute("text", value="\n".join(rep_lines), to_ids=False, disable_correlation=True)
+            obj.add_reference(source_uuid, "describes")
+            set_observation_window(obj, reputation.get("first_seen"), reputation.get("last_seen"))
+            event.add_object(obj)
 
     # -- ASN attribute --
     if reputation and reputation.get('asn'):
