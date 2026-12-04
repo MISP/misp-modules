@@ -4,6 +4,8 @@ from collections import defaultdict
 import requests
 from pymisp import MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
@@ -76,6 +78,9 @@ class PassivesshParser:
             for host in self.passivesshresult["hosts"]:
                 passivessh_object.add_attribute("host", **{"type": "ip-dst", "value": host})
 
+        set_observation_window(
+            passivessh_object, self.passivesshresult.get("first_seen"), self.passivesshresult.get("last_seen")
+        )
         passivessh_object.add_reference(self.attribute["uuid"], "related-to")
         self.misp_event.add_object(passivessh_object)
 
