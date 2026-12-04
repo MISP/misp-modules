@@ -79,6 +79,15 @@ def test_documented_type_filter_normalization_source_preservation_and_intelligen
     assert len(api.calls) == 2
 
 
+def test_exact_observable_observation_window(api):
+    api.replies[PATH] = {"observables": [row(first_seen="2026-05-01T01:00:00+01:00", last_seen="2026-05-02T03:00:00Z")]}
+    result = module.handler(json.dumps(query()))
+    report(result)
+    (obj,) = result["results"]["Object"]
+    assert obj["first_seen"] == "2026-05-01T00:00:00+00:00"
+    assert obj["last_seen"] == "2026-05-02T03:00:00+00:00"
+
+
 def row(value="example.org", **updates):
     return {"id": 28, "type": {"id": "TYPE_ID_HOSTNAME"}, "value": {"hostname": value}, **updates}
 
