@@ -5,6 +5,8 @@ import json
 from pyipasnhistory import IPASNHistory
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
@@ -37,6 +39,7 @@ def parse_result(attribute, values):
     for last_seen, response in values["response"].items():
         asn = MISPObject("asn")
         asn.add_attribute("last-seen", **{"type": "datetime", "value": last_seen})
+        set_observation_window(asn, last=last_seen)
         for feature, attribute_fields in mapping.items():
             attribute_type, object_relation = attribute_fields
             asn.add_attribute(object_relation, **{"type": attribute_type, "value": response[feature]})
