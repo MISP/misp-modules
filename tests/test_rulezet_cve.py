@@ -98,6 +98,40 @@ def test_cve_lookup_returns_templated_rules_and_metadata(kind, template, ref):
     assert "Included 1 of those" in coverage["text"]
 
 
+@pytest.mark.parametrize(
+    ("created", "modified", "expected_first", "expected_last"),
+    [
+        ("2026-03-01 09:30", "2026-03-02 12:45", "2026-03-01T09:30:00+00:00", "2026-03-02T12:45:00+00:00"),
+        ("2026-03-01T09:30:15Z", "2026-03-02T12:45:30+02:00", "2026-03-01T09:30:15+00:00", "2026-03-02T10:45:30+00:00"),
+        (None, "2026-03-02 12:45", None, "2026-03-02T12:45:00+00:00"),
+        ("2026-03-01 09:30", "invalid date", "2026-03-01T09:30:00+00:00", None),
+        ("2026-03-01 09:30", "2026-02-28 09:30", "2026-03-01T09:30:00+00:00", None),
+        ("2026-03-01", None, None, None),
+    ],
+)
+def test_rule_observation_dates(created, modified, expected_first, expected_last):
+    row = _rule(creation_date=created, last_modif=modified)
+    with patch.object(rulezet_cve.requests, "get", return_value=_response(row)):
+        result = rulezet_cve.handler(_query())
+    rule, _ = _find_object(result, "sigma")
+    (content,) = (field for field in rule["Attribute"] if field["object_relation"] == "sigma")
+    for fields in (rule, content):
+        for key, expected in (("first_seen", expected_first), ("last_seen", expected_last)):
+            if expected is None:
+                assert key not in fields
+            else:
+                assert fields[key] == expected
+    (source,) = result["results"]["Attribute"]
+    assert "first_seen" not in source and "last_seen" not in source
+    _, metadata = _find_object(result, "rulezet-metadata")
+    if expected_first is not None:
+        assert metadata["creation-date"] == expected_first
+    if expected_last is not None:
+        assert metadata["last-modif"] == expected_last
+    if modified == "2026-02-28 09:30":
+        assert metadata["last-modif"] == "2026-02-28T09:30:00+00:00"
+
+
 def test_only_exact_unique_matching_rules_are_imported_and_capped():
     rows = (
         _rule(rule_id=1),

@@ -1,5 +1,6 @@
 import json
 import re
+from datetime import datetime, timezone
 from uuid import UUID, uuid5
 
 import requests
@@ -29,7 +30,7 @@ moduleconfig = {
     "formats": "Optional comma-separated selection of sigma, suricata, wazuh, and yara.",
 }
 moduleinfo = {
-    "version": "1",
+    "version": "2",
     "author": "Alexandre Dulaunoy",
     "name": "Rulezet CVE Rule Lookup",
     "description": "Find defensive Rulezet detection rules for a CVE and make them available to import into MISP.",
@@ -40,6 +41,7 @@ moduleinfo = {
     "features": (
         "Searches one CVE with the public Rulezet API. Imports matching Sigma, Suricata, Wazuh, and YARA rules"
         " as native MISP rule objects, linked to the CVE and accompanied by Rulezet metadata."
+        " Sets first_seen and last_seen from the rule's creation and modification dates on Rulezet."
     ),
     "references": [f"{BASE_URL}/api/", "https://github.com/rulezet/rulezet-core/issues/102"],
     "input": "A CVE in a vulnerability attribute.",
@@ -139,9 +141,14 @@ def _new_object(name, namespace, label):
     return obj
 
 
-def _add_attribute(obj, relation, value):
+def _add_attribute(obj, relation, value, **timestamps):
     obj.add_attribute(
-        relation, value=value, to_ids=False, disable_correlation=True, uuid=str(uuid5(UUID(obj.uuid), relation))
+        relation,
+        value=value,
+        to_ids=False,
+        disable_correlation=True,
+        uuid=str(uuid5(UUID(obj.uuid), relation)),
+        **timestamps,
     )
 
 
@@ -149,12 +156,35 @@ def _add_reference(obj, target, relationship):
     obj.add_reference(target, relationship, uuid=str(uuid5(UUID(obj.uuid), f"{relationship}:{target}")))
 
 
+def _rulezet_datetime(value):
+    if not isinstance(value, str) or len(value.strip()) < 16:
+        return None
+    value = value.strip()
+    if value.endswith("Z"):
+        value = value[:-1] + "+00:00"
+    try:
+        timestamp = datetime.fromisoformat(value)
+        # The CVE endpoint serializes its UTC timestamps without an offset.
+        if timestamp.tzinfo is None:
+            return timestamp.replace(tzinfo=timezone.utc)
+        return timestamp.astimezone(timezone.utc)
+    except (ValueError, OverflowError):
+        return None
+
+
 def _import_rule(event, source_uuid, cve, row, kind, identity):
     namespace = uuid5(source_uuid, f"rulezet:{identity}")
     template = "wazuh-rule" if kind == "wazuh" else kind
     rule = _new_object(template, namespace, "rule")
     link_relation, title_relation = RULE_TEMPLATES[kind]
-    _add_attribute(rule, template, row["to_string"])
+    created = _rulezet_datetime(row.get("creation_date"))
+    modified = _rulezet_datetime(row.get("last_modif"))
+    timestamps = {}
+    if created is not None:
+        rule.first_seen = timestamps["first_seen"] = created
+    if modified is not None and (created is None or modified >= created):
+        rule.last_seen = timestamps["last_seen"] = modified
+    _add_attribute(rule, template, row["to_string"], **timestamps)
     _add_attribute(rule, link_relation, f"{BASE_URL}/rule/detail_rule/{row['id']}")
     if title_relation:
         _add_attribute(rule, title_relation, row["title"])
@@ -166,6 +196,10 @@ def _import_rule(event, source_uuid, cve, row, kind, identity):
     _add_attribute(metadata, "title", row["title"])
     _add_attribute(metadata, "format", kind)
     _add_attribute(metadata, "cve-id", cve)
+    if created is not None:
+        _add_attribute(metadata, "creation-date", created)
+    if modified is not None:
+        _add_attribute(metadata, "last-modif", modified)
     for field in METADATA_FIELDS:
         value = row.get(field)
         if isinstance(value, str) and value.strip():
