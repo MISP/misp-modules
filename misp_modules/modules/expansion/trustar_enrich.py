@@ -7,6 +7,8 @@ import pymisp
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 from trustar import Indicator, TruStar
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, checking_error, standard_error_message
 
 misperrors = {"error": "Error"}
@@ -54,6 +56,13 @@ moduleinfo = {
 moduleconfig = ["user_api_key", "user_api_secret", "enclave_ids"]
 
 MAX_PAGE_SIZE = 100  # Max allowable page size returned from /1.3/indicators/summaries endpoint
+
+
+def _observation_time(value):
+    # The TruSTAR SDK accepts either Unix seconds or milliseconds for numeric dates.
+    if type(value) is int and value >= 10_000_000_000:
+        return value / 1000
+    return value
 
 
 class TruSTARParser:
@@ -181,6 +190,11 @@ class TruSTARParser:
             if enrichment_report:
                 # Create MISP trustar_report object and populate it with enrichment data
                 trustar_obj = MISPObject("trustar_report")
+                set_observation_window(
+                    trustar_obj,
+                    _observation_time(enrichment_report.get("firstSeen")),
+                    _observation_time(enrichment_report.get("lastSeen")),
+                )
                 trustar_obj.add_attribute(
                     indicator_type,
                     attribute_type=self.ENTITY_TYPE_MAPPINGS[indicator_type],
