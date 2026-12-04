@@ -4,6 +4,8 @@ import re
 import requests
 from pymisp import MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, checking_error, standard_error_message
 
 misperrors = {"error": "Error"}
@@ -101,6 +103,7 @@ def parse_response(response: dict):
 
     misp_event = MISPEvent()
     misp_object = MISPObject("stairwell")
+    set_observation_window(misp_object, first=response.get("stairwellFirstSeenTime"))
     for feature, attribute in attribute_mapping.items():
         if feature in response.keys() and response[feature]:
             if feature == "yaraRuleMatches":
