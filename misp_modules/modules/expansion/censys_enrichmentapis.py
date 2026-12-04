@@ -8,6 +8,8 @@ import requests
 from pymisp import MISPEvent, MISPObject
 from pymisp.exceptions import PyMISPError
 
+from misp_modules.lib.observation_times import set_observation_window
+
 
 class ModuleError(ValueError):
     """A diagnostic safe to show to the analyst."""
@@ -183,6 +185,7 @@ def _expand(event, attribute, value, config, limit):
         if kind in ("ip-src", "ip-dst"):
             for service in resource.get("services", [])[:limit]:
                 obj = _object(event, attribute, "network-connection")
+                set_observation_window(obj, last=service.get("scan_time"))
                 obj.add_attribute(kind, value=value, to_ids=False)
                 if service.get("port") is not None:
                     obj.add_attribute(

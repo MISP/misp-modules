@@ -87,14 +87,23 @@ def test_invalid_result_limit(raw):
 
 def test_host_uses_enrichment_endpoint_and_organization():
     data = {
-        "result": {"resource": {"ip": "192.0.2.1", "services": [{"port": 443, "transport_protocol": "TCP"}], "risk": 0}}
+        "result": {
+            "resource": {
+                "ip": "192.0.2.1",
+                "services": [{"port": 443, "transport_protocol": "TCP", "scan_time": "2026-05-01T03:04:05Z"}],
+                "risk": 0,
+            }
+        }
     }
     with patch.object(module.requests, "request", return_value=reply(data)) as request:
         result = module.handler(query(kind="ip-dst", value="192.0.2.1"))
     assert_source(result)
     assert request.call_args.args == ("GET", "https://api.platform.censys.io/v3/global/asset/enrichment/host/192.0.2.1")
     assert request.call_args.kwargs["params"] == {"organization_id": SECRET}
-    assert values(objects(result, "network-connection")[0], "dst-port") == ["443"]
+    (service,) = objects(result, "network-connection")
+    assert values(service, "dst-port") == ["443"]
+    assert service["last_seen"] == "2026-05-01T03:04:05+00:00"
+    assert "first_seen" not in service
 
 
 def test_domain_requests_two_web_properties_and_keeps_partial_results():
