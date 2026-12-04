@@ -207,6 +207,7 @@ from typing import Any, Callable, Dict, List, Optional, Set, Tuple, Union
 from urllib.parse import quote
 from urllib3.util.retry import Retry
 
+from misp_modules.lib.observation_times import observation_datetime
 
 # ============================================================
 # utils.py
@@ -1244,6 +1245,19 @@ def _deduplicate_object_attributes(results: Dict[str, Any]) -> Dict[str, Any]:
             deduped.append(attr)
 
         obj["Attribute"] = deduped
+        times = {"first-seen": [], "last-seen": []}
+        for attr in deduped:
+            relation = attr.get("object_relation")
+            if relation in times:
+                observed = observation_datetime(attr.get("value"))
+                if observed is not None:
+                    times[relation].append(observed)
+        first = min(times["first-seen"], default=None)
+        last = max(times["last-seen"], default=None)
+        if first is not None:
+            obj["first_seen"] = first.isoformat()
+        if last is not None and (first is None or last >= first):
+            obj["last_seen"] = last.isoformat()
 
     return results
 
