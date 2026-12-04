@@ -4,6 +4,8 @@ import logging
 from pymisp import MISPAttribute, MISPEvent, MISPObject, MISPTag
 from qintel_helper import search_qsentry
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, checking_error, standard_error_message
 
 logger = logging.getLogger("qintel_qsentry")
@@ -106,6 +108,7 @@ def _make_enriched_attr(event, result, orig_attr):
         }
     )
     enriched_object.add_attribute(**last_seen)
+    set_observation_window(enriched_object, last=result.get("last_seen"))
 
     event.add_attribute(**orig_attr)
     event.add_object(**enriched_object)
