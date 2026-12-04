@@ -6,6 +6,8 @@ from datetime import datetime
 import shodan
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
@@ -81,6 +83,7 @@ class ShodanParser:
                 ip_address_attributes.append(attribute)
         if ip_address_attributes:
             ip_address_object = MISPObject("ip-api-address")
+            set_observation_window(ip_address_object, last=query_results.get("last_update"))
             for attribute in ip_address_attributes:
                 ip_address_object.add_attribute(**attribute)
             ip_address_object.add_reference(self.attribute.uuid, "describes")
