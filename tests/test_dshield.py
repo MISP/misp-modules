@@ -160,6 +160,9 @@ def test_success_preserves_source_and_disables_ids_on_enrichment():
 def test_ip_observations_and_network_ownership():
     result, call = handle()
     summary = annotations(result)[0]
+    report = objects(result, "annotation")[0]
+    assert report["first_seen"] == "2026-01-01T00:00:00+00:00"
+    assert report["last_seen"] == "2026-10-01T00:00:00+00:00"
     assert summary["reported-packets"] == 42
     assert summary["unique-targets"] == 2
     assert summary["threatfeeds"]["testfeed"]["firstseen"] == "2026-01-01"

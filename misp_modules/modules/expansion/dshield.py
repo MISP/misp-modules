@@ -5,6 +5,8 @@ from urllib.parse import quote
 import requests
 from pymisp import MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 misperrors = {"error": "Error"}
 mispattributes = {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
 moduleconfig = ["user_agent"]
@@ -59,6 +61,7 @@ def _request(q):
 def _annotation(event, attribute, title, data):
     obj = MISPObject("annotation")
     obj.comment = title
+    set_observation_window(obj, data.get("mindate"), data.get("maxdate"))
     obj.add_attribute("text", value=json.dumps(data, sort_keys=True, indent=2), to_ids=False, disable_correlation=True)
     obj.add_reference(attribute["uuid"], "describes")
     event.add_object(obj)
