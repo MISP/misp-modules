@@ -117,6 +117,8 @@ def test_current_dns_becomes_passive_dns_objects_with_first_seen():
     assert ("origin", "SecurityTrails") in values
     # the date that used to be glued into a comment string
     assert ("time_first", "2019-01-01T00:00:00") in values
+    assert current["first_seen"] == "2019-01-01T00:00:00+00:00"
+    assert "last_seen" not in current
 
 
 def test_every_record_type_is_carried():
@@ -133,6 +135,8 @@ def test_history_records_carry_first_and_last_seen():
     values = _values(historical)
     assert ("time_first", "2014-01-01T00:00:00") in values
     assert ("time_last", "2017-12-31T00:00:00") in values
+    assert historical["first_seen"] == "2014-01-01T00:00:00+00:00"
+    assert historical["last_seen"] == "2017-12-31T00:00:00+00:00"
 
 
 def test_whois_becomes_a_whois_object():

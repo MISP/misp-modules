@@ -6,6 +6,8 @@ import time
 from dnstrails import APIError, DnsTrails
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, standard_error_message
 
 log = logging.getLogger("dnstrails")
@@ -92,6 +94,7 @@ class SecurityTrailsParser:
             misp_object.add_attribute("time_first", time_first)
         if time_last:
             misp_object.add_attribute("time_last", time_last)
+        set_observation_window(misp_object, time_first, time_last)
         self.add_object(misp_object)
 
     def add_whois(self, entry, domain, text=None):
