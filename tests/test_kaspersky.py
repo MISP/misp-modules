@@ -117,11 +117,19 @@ def test_hash_report_preserves_size_zero_and_zone():
 
 
 def test_domain_dns_resolutions():
-    data = {"LicenseInfo": {}, "Zone": "Grey", "DomainGeneralInfo": {}, "DomainDnsResolutions": [{"Ip": "1.1.1.1"}]}
+    data = {
+        "LicenseInfo": {},
+        "Zone": "Grey",
+        "DomainGeneralInfo": {},
+        "DomainDnsResolutions": [{"Ip": "1.1.1.1", "FirstSeen": "2024-01-02T03:04:05Z", "LastSeen": "2024-02-02"}],
+    }
     with patch.object(module.requests, "request", return_value=response(data)):
         result = module.handler(query(kind="domain", value="example.com"))
     assert_source(result)
-    assert values(objects(result, "domain-ip")[0])["ip"] == "1.1.1.1"
+    (obj,) = objects(result, "domain-ip")
+    assert values(obj)["ip"] == "1.1.1.1"
+    assert obj["first_seen"] == "2024-01-02T03:04:05+00:00"
+    assert obj["last_seen"] == "2024-02-02T00:00:00+00:00"
 
 
 def test_url_is_encoded_as_single_path_value():
