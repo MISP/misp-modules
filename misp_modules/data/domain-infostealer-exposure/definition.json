@@ -1,0 +1,83 @@
+{
+  "attributes": {
+    "compromised-employees": {
+      "description": "Number of compromised employees reported for the domain.",
+      "disable_correlation": true,
+      "misp-attribute": "counter",
+      "to_ids": false,
+      "ui-priority": 1
+    },
+    "compromised-users": {
+      "description": "Number of compromised end users reported for the domain.",
+      "disable_correlation": true,
+      "misp-attribute": "counter",
+      "to_ids": false,
+      "ui-priority": 1
+    },
+    "domain": {
+      "description": "Domain covered by the exposure statistics.",
+      "misp-attribute": "domain",
+      "to_ids": false,
+      "ui-priority": 1
+    },
+    "last-employee-compromised": {
+      "description": "Most recent employee compromise date reported by the provider.",
+      "disable_correlation": true,
+      "misp-attribute": "datetime",
+      "to_ids": false,
+      "ui-priority": 1
+    },
+    "last-employee-uploaded": {
+      "description": "Most recent date that employee exposure data was uploaded to the provider.",
+      "disable_correlation": true,
+      "misp-attribute": "datetime",
+      "to_ids": false,
+      "ui-priority": 0
+    },
+    "last-user-compromised": {
+      "description": "Most recent end-user compromise date reported by the provider.",
+      "disable_correlation": true,
+      "misp-attribute": "datetime",
+      "to_ids": false,
+      "ui-priority": 1
+    },
+    "last-user-uploaded": {
+      "description": "Most recent date that end-user exposure data was uploaded to the provider.",
+      "disable_correlation": true,
+      "misp-attribute": "datetime",
+      "to_ids": false,
+      "ui-priority": 0
+    },
+    "reference": {
+      "description": "Reference for the provider's domain statistics.",
+      "disable_correlation": true,
+      "misp-attribute": "link",
+      "to_ids": false,
+      "ui-priority": 0
+    },
+    "source": {
+      "description": "Provider reporting the exposure statistics.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "to_ids": false,
+      "ui-priority": 1
+    }
+  },
+  "description": "Aggregate infostealer exposure counts and dates for an organization domain.",
+  "meta-category": "misc",
+  "name": "domain-infostealer-exposure",
+  "required": [
+    "domain",
+    "source"
+  ],
+  "requiredOneOf": [
+    "compromised-employees",
+    "compromised-users",
+    "last-employee-compromised",
+    "last-employee-uploaded",
+    "last-user-compromised",
+    "last-user-uploaded"
+  ],
+  "uuid": "df7f19bc-a091-47a0-8d6c-cbda52155c21",
+  "version": 1
+}
