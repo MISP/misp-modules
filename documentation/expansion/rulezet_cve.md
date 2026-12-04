@@ -12,6 +12,11 @@ its Rulezet page. A linked `rulezet-metadata` object records the original
 rule UUID, format, and provider metadata, including attribution and license
 when supplied. Enrichment fields have `to_ids` disabled.
 
+On the rule object and its rule-content attribute, `first_seen` is the
+creation time on Rulezet and `last_seen` is the most recent modification
+time. Both are recorded in UTC. The metadata object also records the
+provider dates when available.
+
 The default limit is 10 unique rules. Set `max_rules` to an integer from
 1 to 50. Use `formats` to select comma-separated rule formats, such as
 `sigma,yara`. The coverage annotation records the number of records
