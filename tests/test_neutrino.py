@@ -162,6 +162,9 @@ def test_headers_form_body_and_detection_context():
     assert kwargs["data"] == {"ip": VALUE, "vpn-lookup": "false"}
     assert SECRET not in call.call_args.args[0]
     summary = annotations(result)[0]
+    report = objects(result, "annotation")[0]
+    assert report["first_seen"] == "2023-11-14T22:13:20+00:00"
+    assert report["last_seen"] == "2023-11-14T22:30:00+00:00"
     assert summary["is-proxy"] is True
     assert summary["is-tor"] is False
     assert "is-vpn" not in summary
