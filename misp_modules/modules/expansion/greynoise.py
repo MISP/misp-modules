@@ -5,6 +5,8 @@ import logging
 from greynoise.api import APIConfig, GreyNoise
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, standard_error_message
 
 logger = logging.getLogger("greynoise")
@@ -184,6 +186,8 @@ class GreyNoiseParser:
             if ip_address_attributes:
                 logger.debug("creating greynoise ip object")
                 gn_ip_object = MISPObject("greynoise-ip-details")
+                scanner = response.get("internet_scanner_intelligence", {})
+                set_observation_window(gn_ip_object, scanner.get("first_seen"), scanner.get("last_seen_timestamp"))
                 for attribute in ip_address_attributes:
                     logger.debug(f"adding attribute {attribute}")
                     gn_ip_object.add_attribute(**attribute)
@@ -239,6 +243,8 @@ class GreyNoiseParser:
             if ip_address_attributes:
                 logger.debug("creating greynoise ip object")
                 gn_ip_object = MISPObject("greynoise-ip")
+                scanner = response.get("internet_scanner_intelligence", {})
+                set_observation_window(gn_ip_object, scanner.get("first_seen"), scanner.get("last_seen_timestamp"))
                 for attribute in ip_address_attributes:
                     logger.debug(f"adding attribute {attribute}")
                     gn_ip_object.add_attribute(**attribute)
