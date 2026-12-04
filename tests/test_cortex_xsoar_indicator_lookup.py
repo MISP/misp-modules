@@ -131,6 +131,15 @@ def test_complete_empty_result_with_go_nulls_is_supported(api, rows):
     assert report(module.handler(json.dumps(query())))["status"] == "not_found"
 
 
+def test_exact_indicator_observation_window(api):
+    api.rows[0].update(firstSeen="2026-05-01T04:00:00+02:00", lastSeen="2026-05-02T03:00:00Z")
+    result = module.handler(json.dumps(query()))
+    report(result)
+    (obj,) = result["results"]["Object"]
+    assert obj["first_seen"] == "2026-05-01T02:00:00+00:00"
+    assert obj["last_seen"] == "2026-05-02T03:00:00+00:00"
+
+
 def test_expired_indicator_metadata_remains_visible_without_promoting_ids(api):
     api.rows[0]["expirationStatus"] = "expired"
     assert report(module.handler(json.dumps(query())))["matches"][0]["expirationStatus"] == "expired"
