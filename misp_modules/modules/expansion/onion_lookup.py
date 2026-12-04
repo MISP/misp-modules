@@ -3,6 +3,8 @@ import json
 import requests
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, standard_error_message
 
 mispattributes = {
@@ -38,6 +40,7 @@ def createObject(onion_details):
     onion_address = misp_object.add_attribute("address", onion_details["id"])
     misp_object.add_attribute("first-seen", onion_details["first_seen"])
     misp_object.add_attribute("last-seen", onion_details["last_seen"])
+    set_observation_window(misp_object, onion_details["first_seen"], onion_details["last_seen"])
     for lang in onion_details["languages"]:
         misp_object.add_attribute("language", lang)
     for title in onion_details["titles"]:
