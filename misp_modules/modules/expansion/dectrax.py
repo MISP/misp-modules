@@ -8,6 +8,8 @@ from typing import Any, Dict, Optional
 import requests
 from pymisp import MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 try:
     from . import check_input_attribute, standard_error_message
 except ImportError:
@@ -173,7 +175,8 @@ def handler(q=False):
     add_interdiction_tag = _get_bool_config(config, "add_interdiction_tag", True)
 
     # Fetch data from DECTRAX
-    intel = _fetch_dectrax_ip_intel(ip_value, api_url, api_key, timeout)
+    provider_intel = _fetch_dectrax_ip_intel(ip_value, api_url, api_key, timeout)
+    intel = provider_intel
 
     # If in test/isolated environment and no upstream is live, return simulated high-fidelity response
     if not intel:
@@ -230,6 +233,8 @@ def handler(q=False):
         dectrax_obj.add_attribute("first-seen", value=intel["first_seen"], type="datetime")
     if "last_seen" in intel:
         dectrax_obj.add_attribute("last-seen", value=intel["last_seen"], type="datetime")
+    if provider_intel:
+        set_observation_window(dectrax_obj, provider_intel.get("first_seen"), provider_intel.get("last_seen"))
     if "interaction_count" in intel:
         dectrax_obj.add_attribute("counter", value=str(intel["interaction_count"]), type="counter")
     if "notes" in intel:
