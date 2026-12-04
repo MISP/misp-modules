@@ -111,6 +111,9 @@ def test_hostname_uses_native_service_dns_and_certificate_templates():
     assert int(fields["dst-port"]) == 443
     assert fields["protocol"] == "tcp"
     assert "Application protocol https" in fields["text"]
+    assert "Netlas scan date 2026-03-24" in fields["text"]
+    assert service["last_seen"] == "2026-03-24T00:00:00+00:00"
+    assert "first_seen" not in service
     assert "Netlas indexed 2026-03-24T12:00:00+00:00" in fields["text"]
     cert, fields = _one(objects, "x509")
     assert fields["x509-fingerprint-sha256"] == SHA256

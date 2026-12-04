@@ -7,6 +7,8 @@ import requests
 from pymisp import MISPEvent, MISPObject
 from pymisp.exceptions import PyMISPError
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute
 
 API_URL = "https://app.netlas.io/api"
@@ -220,6 +222,7 @@ def _service(row):
             context.append(f"Netlas scan date {scan_date}")
         else:
             obj.add_attribute("last-seen", value=scanned, to_ids=False, disable_correlation=True)
+        set_observation_window(obj, last=scanned)
     indexed = _timestamp(row.get("@timestamp"))
     if indexed is not None:
         context.append(f"Netlas indexed {indexed.isoformat()}")
