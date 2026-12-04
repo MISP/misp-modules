@@ -1,3 +1,4 @@
+from misp_modules.lib.observation_times import observation_datetime, set_observation_window
 from misp_modules.lib.plum_island import COMMON_CONFIG, REFERENCE, PlumError, address, annotation, run, search_query
 
 mispattributes = {
@@ -36,10 +37,24 @@ moduleinfo = {
 }
 
 
+def _add_seen_times(attribute, uids, records):
+    starts = [getattr(attribute, "first_seen", None)]
+    ends = [getattr(attribute, "last_seen", None)]
+    for uid in uids:
+        record = records.get(uid)
+        if isinstance(record, dict):
+            starts.append(observation_datetime(record.get("first_seen")))
+            ends.append(observation_datetime(record.get("last_seen")))
+    first = min((value for value in starts if value is not None), default=None)
+    last = max((value for value in ends if value is not None), default=None)
+    if first is None or last is None or last >= first:
+        set_observation_window(attribute, first, last)
+
+
 def _expand(event, source, client, config):
     query = search_query(source)
     payload = {"query": query, "limit": client.limit, **client.dates}
-    found, cursors, complete = set(), set(), False
+    found, cursors, complete = {}, set(), False
     for _ in range(client.max_pages):
         page = client.call("search", payload)
         matches = page.get("results")
@@ -50,13 +65,18 @@ def _expand(event, source, client, config):
             or "next_cursor" not in page
         ):
             raise PlumError("Plum Island returned invalid search results.")
-        for ip, uids in matches.items():
-            ip = address(ip)
+        timestamps = page.get("timestamps")
+        for raw_ip, uids in matches.items():
+            ip = address(raw_ip)
             if not isinstance(uids, list) or not all(isinstance(uid, str) for uid in uids):
                 raise PlumError("Plum Island returned invalid matching UIDs.")
             if ip not in found:
-                event.add_attribute("ip-dst", ip, to_ids=False, comment="Historical Plum Island search match: " + query)
-                found.add(ip)
+                found[ip] = event.add_attribute(
+                    "ip-dst", ip, to_ids=False, comment="Historical Plum Island search match: " + query
+                )
+            records = timestamps.get(raw_ip) if isinstance(timestamps, dict) else None
+            if isinstance(records, dict):
+                _add_seen_times(found[ip], uids, records)
         # Signed cursors contain private server state and must not be exported into MISP.
         evidence = {
             key: page[key]
