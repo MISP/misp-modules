@@ -3762,6 +3762,7 @@ Enrich observables with the VirusTotal v3 public API
 
 - **config**:
 > - apikey
+> - event_limit
 > - proxy_host
 > - proxy_port
 > - proxy_username
