@@ -224,6 +224,15 @@ def test_objects_references_and_original_data():
     assert set(("ip-port", "asn", "geolocation", "x509", "vulnerability", "software")) <= set(names)
     custom = next(o for o in result["Object"] if o["name"] == "modat-service")
     attrs = {a["object_relation"]: a for a in custom["Attribute"]}
+    assert custom["first_seen"] == "2026-01-01T00:00:00+00:00"
+    assert custom["last_seen"] == "2026-10-01T08:15:42+00:00"
+    endpoint = next(
+        o
+        for o in result["Object"]
+        if o["name"] == "ip-port" and any(a["object_relation"] == "dst-port" for a in o["Attribute"])
+    )
+    assert endpoint["first_seen"] == custom["first_seen"]
+    assert endpoint["last_seen"] == custom["last_seen"]
     assert attrs["tls-is-self-signed"]["value"] is False
     assert str(attrs["banner-mmh3"]["value"]) == "0"
     raw = json.loads(base64.b64decode(attrs["raw-json"]["data"]))
@@ -290,6 +299,8 @@ def test_dns_history_and_https_root_target():
     https = next(o for o in observations if any(a["value"] == "HTTPS" for a in o["Attribute"]))
     assert next(a["value"] for a in https["Attribute"] if a["object_relation"] == "target") == "."
     domain_ip = next(o for o in objects if o["name"] == "domain-ip")
+    assert domain_ip["first_seen"] == "2025-01-01T00:00:00+00:00"
+    assert "last_seen" not in domain_ip
     assert not any(a["object_relation"] == "last-seen" for a in domain_ip["Attribute"])
     for obj in parser.event.objects:
         obj._validate()

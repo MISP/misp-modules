@@ -16,6 +16,8 @@ import requests
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 from pymisp.exceptions import InvalidMISPObject, PyMISPError
 
+from misp_modules.lib.observation_times import set_observation_window
+
 LOGGER = logging.getLogger("misp-modules.modat")
 
 BASE_URL = "https://api.magnify.modat.io"
@@ -488,6 +490,7 @@ class ModatParser:
         # Search responses use a singular port; host details cluster equivalent observations into ports.
         self.add(obj, "ports", data.get("port"))
         self.raw(obj, data)
+        set_observation_window(obj, data.get("discovered_at"), data.get("scanned_at"))
         service = self.put(obj, parent)
         ports = data.get("ports", [data["port"]] if "port" in data else [])
         for port in ports:
@@ -497,6 +500,7 @@ class ModatParser:
             self.add(endpoint, "protocol", data.get("transport"))
             self.add(endpoint, "first-seen", data.get("discovered_at"))
             self.add(endpoint, "last-seen", data.get("scanned_at"))
+            set_observation_window(endpoint, data.get("discovered_at"), data.get("scanned_at"))
             self.put(endpoint, service.uuid)
         tls = data.get("tls") or {}
         if tls:
@@ -618,6 +622,7 @@ class ModatParser:
                     self.add(domain_ip, "domain", fqdn)
                     self.add(domain_ip, "ip", record["ip"])
                     self.add(domain_ip, "first-seen", record.get("created_at"))
+                    set_observation_window(domain_ip, first=record.get("created_at"))
                     # deleted_at is lifecycle state, not the last observation time.
                     self.put(domain_ip, observation.uuid, "derived-from")
                 # Preserve original DNS target notation, including root '.' and trailing dots.
