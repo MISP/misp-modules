@@ -10,7 +10,14 @@ when available. Domain results can include DNS records, vendor tags, and
 registration metadata. The annotation records the status of each domain
 section when Hunt.io supplies it.
 
-The result is a non-IDS annotation attached to the original attribute. It
-includes a link to the Hunt.io profile, which may require sign-in.
+Results use the built-in MISP object templates:
+
+- `ip-port` for observed services, with the IP, port, protocol, and observation times when available.
+- `dns-record` for DNS answers, associated with the queried domain or hostname.
+- `whois` for registration details, associated with the registrable domain when Hunt.io identifies it.
+- `annotation` for provider context, coverage, and a link to the Hunt.io profile, which may require sign-in.
+
+Each object references the original attribute. New object attributes have
+`to_ids` disabled.
 
 [Hunt.io v3 API reference](https://a.hunt.io/) · [API key setup](https://hunt.io/support/api)
