@@ -104,6 +104,9 @@ def test_listed_domain_returns_the_listing_and_the_rank():
     assert reputation["list-name"] == "NetAPI compromised domains"
     assert reputation["first-seen"] == "2023-02-25T00:00:00+00:00"
     assert reputation["last-seen"] == "2026-10-26T01:05:27+00:00"
+    (obj,) = results["results"]["Object"]
+    assert obj["first_seen"] == reputation["first-seen"]
+    assert obj["last_seen"] == reputation["last-seen"]
     assert reputation["link"] == "https://netapi.com/lookup-domain/000359.xyz/"
 
     listing, rank = _texts(results)
