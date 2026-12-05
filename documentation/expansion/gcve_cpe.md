@@ -3,11 +3,13 @@
 Expand a MISP `cpe` attribute using the public [GCVE CPE Editor API](https://cpe.gcve.eu/api/docs).
 No API key is required.
 
-The module searches `GET /api/cpes` and imports only a record whose `cpe_uri`
-equals the input value (after trimming surrounding whitespace). The API search
-uses substrings and SQL LIKE wildcards, so unrelated search hits are ignored.
-CPE 2.3 formatted strings and CPE URI bindings are sent literally: this module
-does not translate between bindings or infer version applicability.
+By default the module searches `GET /api/cpes` and imports only a record whose
+`cpe_uri` equals the input value after trimming surrounding whitespace. The API
+search uses substrings and SQL LIKE wildcards, so unrelated search hits are
+ignored. An optional `apikey` issued by the GCVE CPE Editor selects the exact
+`POST /api/cpes/lookup` endpoint for CPE 2.3 formatted strings. The key is sent
+as a bearer token exclusively to `https://cpe.gcve.eu`. CPE URI bindings
+(`cpe:/…`) use public search. Both bindings are looked up literally.
 
 The output uses `misp_standard` format and contains:
 
@@ -31,13 +33,15 @@ An exhausted search with no exact match returns only the original attribute.
 | `api_url` | `https://cpe.gcve.eu` | Instance root, without `/api`; HTTP(S) and instance path prefixes are supported. |
 | `timeout` | `30` | Seconds per request; greater than zero and at most 120. |
 | `max_pages` | `5` | Maximum search pages, from 1 to 20; each request asks for 100 records. |
+| `apikey` | unset | Optional API key for exact CPE 2.3 lookup. Requires the default `api_url`. |
 
-Omitted, null or blank settings use defaults. If the search limit is reached
-before an exact match, the module returns an explicit error suggesting an increase
-to `max_pages`. HTTP errors (including 404 and 429), timeouts, invalid JSON and
-invalid response structures are reported as module errors. TLS verification is
-enabled and redirects are not followed. The service's top-level execution timeout
-can further limit the total duration across requests.
+Omitted, null or blank settings use defaults. `max_pages` limits public search
+only. Reaching the search limit before finding an exact match returns an error
+suggesting an increase to `max_pages`. HTTP errors (including a rejected API key
+or rate limit), timeouts, invalid JSON and invalid response structures return
+module errors. TLS verification is enabled and redirects are disabled. The
+service's top-level execution timeout can further limit the total duration across
+requests.
 
 Example request:
 
@@ -56,5 +60,6 @@ Example request:
 The module is discovered automatically by misp-modules. After restarting the
 service, enable `gcve_cpe` in MISP's enrichment settings.
 
-Run `pytest tests/test_gcve_cpe.py` for mocked API tests covering exact matching,
-pagination, applicability states, metadata preservation and failure responses.
+Run `pytest tests/test_gcve_cpe.py` for mocked API tests covering public search,
+authenticated exact lookup, pagination, applicability states, metadata preservation
+and failure responses.
