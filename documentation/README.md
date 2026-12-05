@@ -291,6 +291,8 @@ An expansion and hover module to find the CVEs that affect an industrial (ICS/OT
 >A CPE must name a product and its version, for example `cpe:2.3:o:moxa:eds-518a_firmware:3.5:*:*:*:*:*:*:*`. The module returns an annotation with the assessment, and a vulnerability object for each CVE that is confirmed or may apply to that version. The comment of each object gives the affected range with its source, the fix, and whether CISA lists the CVE as known exploited. CVEs that likely do not affect the version are left out. An assessment without CVEs never means that the product is secure, and a product that could not be identified is reported as not assessed.
 >
 >A vulnerability attribute must be a CVE id, and returns one vulnerability object.
+>
+>The first_seen and last_seen of every object are the observation time of the lookup: the time the BreachSpider API answered, from its Date header (UTC). They are not the publication or modification dates of the CVE, which are kept in the published and modified attributes.
 
 - **config**:
 >{'api_key': 'BreachSpider API key. Required. Get one at https://breachspider.com/developers', 'max_cves': 'Maximum number of CVEs returned for a CPE, most urgent first: 1 to 250 (default: 50).'}

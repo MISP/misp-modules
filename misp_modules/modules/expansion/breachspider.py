@@ -1,5 +1,7 @@
 import json
 import re
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 
 import requests
 from pymisp import MISPAttribute, MISPEvent, MISPObject
@@ -8,7 +10,7 @@ from . import check_input_attribute, standard_error_message
 
 mispattributes = {"input": ["cpe", "vulnerability"], "format": "misp_standard"}
 moduleinfo = {
-    "version": 1,
+    "version": 2,
     "author": "BreachSpider",
     "description": (
         "An expansion and hover module to find the CVEs that affect an industrial (ICS/OT) or IT product at its exact"
@@ -26,7 +28,10 @@ moduleinfo = {
         " comment of each object gives the affected range with its source, the fix, and whether CISA lists the CVE as"
         " known exploited. CVEs that likely do not affect the version are left out. An assessment without CVEs never"
         " means that the product is secure, and a product that could not be identified is reported as not assessed."
-        "\n\nA vulnerability attribute must be a CVE id, and returns one vulnerability object."
+        "\n\nA vulnerability attribute must be a CVE id, and returns one vulnerability object.\n\nThe first_seen and"
+        " last_seen of every object are the observation time of the lookup: the time the BreachSpider API answered,"
+        " from its Date header (UTC). They are not the publication or modification dates of the CVE, which are kept"
+        " in the published and modified attributes."
     ),
     "references": ["https://breachspider.com/developers", "https://breachspider.com/docs/"],
     "input": "A CPE attribute with a version, or a vulnerability attribute (CVE id).",
@@ -41,6 +46,17 @@ API_URL = "https://breachspider.com/api/v1"
 TIMEOUT = 30
 USER_AGENT = "misp-modules-breachspider/1"
 CVE_ID = re.compile(r"^CVE-\d{4}-\d{4,}$")
+
+
+def observed_at(response):
+    """When BreachSpider made this observation: the API's Date header, else the time the answer arrived (UTC)."""
+    try:
+        observed = parsedate_to_datetime(response.headers["Date"])
+        if observed.tzinfo is not None:
+            return observed.astimezone(timezone.utc)
+    except (KeyError, TypeError, ValueError, AttributeError):
+        pass
+    return datetime.now(timezone.utc).replace(microsecond=0)
 
 
 class BreachSpiderError(Exception):
@@ -63,7 +79,7 @@ def query(method, path, api_key, body=None):
         raise BreachSpiderError(f"BreachSpider API error {response.status_code}: {message}")
     if not isinstance(payload.get("data"), dict):
         raise BreachSpiderError("The BreachSpider API returned an unexpected response.")
-    return payload["data"]
+    return payload["data"], observed_at(response)
 
 
 def _dict(data, key):
@@ -152,17 +168,18 @@ def lookup_cve(value, api_key):
     cve_id = value.upper()
     if not CVE_ID.match(cve_id):
         raise BreachSpiderError(f"{value} is not a CVE id.")
-    cve = query("GET", f"/cves/{cve_id}", api_key)
+    cve, observed = query("GET", f"/cves/{cve_id}", api_key)
     if not cve.get("cve_id"):
         raise BreachSpiderError(f"BreachSpider has no record of {cve_id}.")
-    return [cve], None
+    return [cve], None, observed
 
 
 def lookup_cpe(value, api_key, max_cves):
     vendor, product, version = parse_cpe(value)
     asset = {"asset_id": "misp", "vendor": vendor, "product": product, "version": version}
     body = {"assets": [asset], "options": {"include_capec": False}}
-    results = _list(query("POST", "/assets/correlate-cves", api_key, body), "results")
+    data, observed = query("POST", "/assets/correlate-cves", api_key, body)
+    results = _list(data, "results")
     if not results or not isinstance(results[0], dict):
         raise BreachSpiderError("The BreachSpider API returned an unexpected response.")
     result = results[0]
@@ -180,7 +197,7 @@ def lookup_cpe(value, api_key, max_cves):
         text.append("This result needs review.")
     if len(cves) > max_cves or _dict(result, "cves_page").get("has_more"):
         text.append(f"Only the {min(len(cves), max_cves)} most urgent CVEs are included.")
-    return cves[:max_cves], " ".join(text)
+    return cves[:max_cves], " ".join(text), observed
 
 
 def handler(q=False):
@@ -206,9 +223,9 @@ def handler(q=False):
     value = str(attribute["value"]).strip()
     try:
         if attribute["type"] == "cpe":
-            cves, assessment = lookup_cpe(value, api_key, max_cves)
+            cves, assessment, observed = lookup_cpe(value, api_key, max_cves)
         else:
-            cves, assessment = lookup_cve(value, api_key)
+            cves, assessment, observed = lookup_cve(value, api_key)
     except BreachSpiderError as e:
         return {"error": str(e)}
 
@@ -221,10 +238,13 @@ def handler(q=False):
         annotation.add_attribute("text", assessment, disable_correlation=True)
         annotation.add_attribute("type", "Other", disable_correlation=True)
         annotation.add_reference(input_attribute.uuid, "annotates")
+        annotation.first_seen = annotation.last_seen = observed
         misp_event.add_object(annotation)
     relationship = "affects" if attribute["type"] == "cpe" else "related-to"
     for cve in cves:
-        misp_event.add_object(_vulnerability(cve, input_attribute.uuid, relationship))
+        vulnerability = _vulnerability(cve, input_attribute.uuid, relationship)
+        vulnerability.first_seen = vulnerability.last_seen = observed
+        misp_event.add_object(vulnerability)
     event = json.loads(misp_event.to_json())
     return {"results": {key: event[key] for key in ("Attribute", "Object") if event.get(key)}}
 

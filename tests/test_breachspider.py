@@ -42,11 +42,16 @@ def _device(cves, status="resolved", assessment="1 confirmed.", **extra):
     return {"data": {"results": [{"resolution": resolution, "assessment": assessment, "cves": cves, **extra}]}}
 
 
+DATE = "Sat, 05 Dec 2026 03:40:12 GMT"
+OBSERVED = "2026-12-05T03:40:12+00:00"
+
+
 class MockResponse:
-    def __init__(self, payload, status_code=200, reason="OK"):
+    def __init__(self, payload, status_code=200, reason="OK", headers=None):
         self.payload = payload
         self.status_code = status_code
         self.reason = reason
+        self.headers = {"Date": DATE} if headers is None else headers
 
     def json(self):
         if self.payload is None:
@@ -142,3 +147,28 @@ def test_errors():
     assert "Could not reach" in _run(requests.ConnectionError())[0]["error"]
     assert _run(None, api_key="")[0] == {"error": "A BreachSpider API key is required."}
     assert "max_cves" in _run(None, max_cves="many")[0]["error"]
+
+
+def _seen(result):
+    return {(obj["name"], obj.get("first_seen"), obj.get("last_seen")) for obj in result["results"]["Object"]}
+
+
+def test_observation_times_device():
+    result, _ = _run(MockResponse(_device([FINDING])))
+    assert _seen(result) == {("annotation", OBSERVED, OBSERVED), ("vulnerability", OBSERVED, OBSERVED)}
+
+
+def test_observation_times_vulnerability_are_not_publication_dates():
+    result, _ = _run(MockResponse({"data": CVE}), "CVE-2024-9137", "vulnerability")
+    assert _seen(result) == {("vulnerability", OBSERVED, OBSERVED)}
+    published = [a["value"] for o in result["results"]["Object"] for a in o["Attribute"] if a["object_relation"] == "published"]
+    assert published and OBSERVED not in published[0]
+
+
+def test_observation_time_without_date_header_is_utc_now():
+    from datetime import datetime, timezone
+
+    before = datetime.now(timezone.utc).replace(microsecond=0)
+    result, _ = _run(MockResponse({"data": CVE}, headers={}), "CVE-2024-9137", "vulnerability")
+    seen = datetime.fromisoformat(result["results"]["Object"][0]["first_seen"])
+    assert seen.tzinfo is not None and before <= seen <= datetime.now(timezone.utc)
