@@ -2,12 +2,13 @@
   "name": "Email Authentication",
   "module": "email_authentication",
   "module-type": ["expansion"],
-  "description": "Collect published SPF, DKIM and DMARC TXT records for a hostname or domain into email-authentication MISP objects.",
+  "description": "Collect published SPF, DKIM and DMARC TXT records for a hostname, domain or EML sender into email-authentication MISP objects.",
   "requirements": ["dnspython", "PyMISP", "DNS access to a recursive resolver"],
-  "input": ["hostname", "domain"],
+  "input": ["hostname", "domain", "attachment"],
   "output": "misp_standard: the original attribute and one email-authentication object per matching TXT resource record, linked to the original attribute by derived-from.",
   "features": [
     "Query SPF at the exact input name and DMARC at _dmarc.<input>. Query DKIM at <selector>._domainkey.<input> for each configured selector.",
+    "For an EML attachment up to 5 MiB, use the From domain of a single attached original message when present, or of the top-level message. Query only the domain and link results to the source attachment.",
     "Normalize names to lowercase IDNA, use absolute DNS queries, and disable resolver search paths. DNS CNAME resolution is handled by dnspython.",
     "Concatenate character-string chunks within each TXT resource record without inserting spaces. Separate TXT resource records remain separate objects, including multiple published SPF or DMARC records.",
     "Keep the original queried domain, query name, returned TXT owner, TTL and raw concatenated policy/key text. Record first_seen and last_seen as the UTC observation time of this lookup.",
@@ -53,7 +54,7 @@
   "installation": [
     "Install misp-modules with its minimal or all dependency extra; dnspython is already declared there. No new dependency or API key is needed.",
     "Install the bundled version-2 template on the MISP server as described above, restart misp-modules, and enable email_authentication in MISP Enrichment settings.",
-    "Expand a hostname or domain attribute. Configure known DKIM selectors when available."
+    "Expand a hostname, domain or EML attachment attribute. Configure known DKIM selectors when available."
   ],
   "example_request": {
     "module": "email_authentication",

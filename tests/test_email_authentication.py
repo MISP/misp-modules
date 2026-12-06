@@ -1,6 +1,8 @@
+import base64
 import json
 import socketserver
 import threading
+from email.message import EmailMessage
 from unittest.mock import MagicMock
 
 import dns.exception
@@ -277,7 +279,7 @@ def test_limits_and_bad_encoding_preserve_success(resolver, monkeypatch):
 def test_settings_and_metadata():
     assert module._settings({k: "" for k in module.moduleconfig}, "example.org") == module._settings({}, "example.org")
     assert module.handler() is False
-    assert module.introspection() == {"input": ["hostname", "domain"], "format": "misp_standard"}
+    assert module.introspection() == {"input": ["hostname", "domain", "attachment"], "format": "misp_standard"}
     assert module.version()["config"] == module.moduleconfig
     assert "config" not in module.moduleinfo
 
@@ -320,3 +322,31 @@ def test_real_dns_with_cname_and_split_txt(monkeypatch):
     assert _values(obj, "dkim-record") == ["v=DKIM1; p=ABC"]
     assert _values(obj, "dns-owner") == ["keys.provider.net"]
     assert [str(v) for v in _values(obj, "dns-ttl")] == ["123"]
+
+
+def test_eml_uses_the_attached_original_from_domain(resolver):
+    outer = EmailMessage()
+    outer["From"] = "Forwarder <forwarder@example.net>"
+    outer.set_content("Forwarded report.")
+    inner = EmailMessage()
+    inner["From"] = "Original sender <sender@example.org>"
+    inner.set_content("Original email.")
+    outer.add_attachment(inner)
+    encoded = base64.b64encode(outer.as_bytes()).decode()
+    _answers(resolver, {"example.org.": ('"v=spf1 -all"',), "_dmarc.example.org.": ('"v=DMARC1; p=reject"',)})
+    result = _run("message.eml", "attachment", data=encoded)
+    assert result["results"]["Attribute"][0]["data"] == encoded
+    for obj in _objects(result):
+        assert obj["first_seen"] == obj["last_seen"]
+        assert "EML From header" in obj["comment"]
+        assert _values(obj, "domain") == ["example.org"]
+        assert obj["ObjectReference"][0]["referenced_uuid"] == UUID
+    assert all(call.args[0].endswith("example.org.") for call in resolver.resolve.call_args_list)
+
+
+def test_eml_multiple_from_mailboxes_prevent_dns_queries(resolver):
+    message = b"From: person@example.org, person@example.net\r\n\r\nMessage body."
+    raw = base64.b64encode(message).decode()
+    result = _run("message.eml", "attachment", data=raw)
+    assert "exactly one From mailbox" in result["error"]
+    resolver.resolve.assert_not_called()

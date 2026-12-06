@@ -1,5 +1,6 @@
 """Collect published SPF, DMARC and selector-specific DKIM DNS records."""
 
+import base64
 import ipaddress
 import json
 import math
@@ -7,6 +8,8 @@ import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from email import policy
+from email.parser import BytesParser
 from functools import lru_cache
 from importlib import resources
 from uuid import UUID
@@ -18,17 +21,18 @@ from pymisp.exceptions import PyMISPError
 
 from . import check_input_attribute, standard_error_message
 
-mispattributes = {"input": ["hostname", "domain"], "format": "misp_standard"}
+mispattributes = {"input": ["hostname", "domain", "attachment"], "format": "misp_standard"}
 moduleinfo = {
     "version": "1.0",
     "author": "MISP",
-    "description": "Gather published SPF, DKIM and DMARC DNS records for a hostname or domain.",
+    "description": "Gather published SPF, DKIM and DMARC DNS records for a hostname, domain or EML sender.",
     "module-type": ["expansion"],
     "name": "Email Authentication",
     "logo": "",
     "requirements": ["dnspython", "PyMISP"],
     "features": (
         "Collect SPF TXT records at the exact input name, DMARC at _dmarc, and DKIM keys at configured selectors. "
+        "For an EML attachment, use its From domain or that of one unambiguous attached original message. "
         "Return one email-authentication object per record, retaining the query name, resolved owner, TTL and "
         "observation time. Uses a bundled version-2 extension of the object introduced in misp-objects PR #579. "
         "DNS records do not establish message authentication results. DKIM selector discovery is incomplete; "
@@ -40,13 +44,15 @@ moduleinfo = {
         "https://www.rfc-editor.org/rfc/rfc6376",
         "https://www.rfc-editor.org/rfc/rfc7489",
     ],
-    "input": "A hostname or domain MISP attribute with type, value and UUID.",
+    "input": "A hostname, domain or EML attachment attribute with type, value and UUID.",
     "output": "Linked email-authentication objects with published DNS records and to_ids=false.",
 }
 moduleconfig = ["nameserver", "dkim_selectors", "query_timeout", "max_time"]
 
 DEFAULT_SELECTORS = ("default", "google", "selector1", "selector2", "k1", "dkim", "s1", "s2")
 MAX_RECORDS_PER_QUERY = 20
+MAX_EML_BYTES = 5 * 1024 * 1024
+MAX_EML_PARTS = 500
 
 
 def _name(value):
@@ -62,6 +68,47 @@ def _name(value):
     except ValueError:
         return value
     raise ValueError("Expected a hostname or domain, not an IP address.")
+
+
+def _original_message(message):
+    nested = []
+    pending = [message]
+    for _ in range(MAX_EML_PARTS):
+        if not pending:
+            break
+        part = pending.pop()
+        payload = part.get_payload()
+        if not isinstance(payload, list):
+            continue
+        if part.get_content_type() in ("message/rfc822", "message/global"):
+            nested.extend(payload)
+        else:
+            pending.extend(payload)
+    if pending:
+        raise ValueError("The EML contains too many MIME parts.")
+    if len(nested) > 1:
+        raise ValueError("The EML contains more than one attached original message.")
+    return nested[0] if nested else message
+
+
+def _attachment_domain(attribute):
+    filename = attribute["value"]
+    data = attribute.get("data")
+    if not isinstance(filename, str) or not filename.lower().endswith(".eml") or not isinstance(data, str) or not data:
+        raise ValueError("An EML attachment with base64 data is required.")
+    if len(data) > 4 * ((MAX_EML_BYTES + 2) // 3):
+        raise ValueError("EML attachments are limited to 5 MiB.")
+    content = base64.b64decode(data, validate=True)
+    if len(content) > MAX_EML_BYTES:
+        raise ValueError("EML attachments are limited to 5 MiB.")
+    message = _original_message(BytesParser(policy=policy.default).parsebytes(content))
+    headers = message.get_all("From", [])
+    if len(headers) != 1 or headers[0].defects or len(headers[0].addresses) != 1:
+        raise ValueError("The EML must identify exactly one From mailbox.")
+    address = headers[0].addresses[0]
+    if not address.username or not address.domain:
+        raise ValueError("The EML must identify exactly one From mailbox.")
+    return _name(address.domain)
 
 
 def _seconds(config, key, default, minimum, maximum):
@@ -175,7 +222,8 @@ def handler(q=False):
         if attribute["type"] not in mispattributes["input"]:
             raise ValueError("Unsupported input attribute type.")
         UUID(attribute["uuid"])
-        domain = _name(attribute["value"])
+        from_attachment = attribute["type"] == "attachment"
+        domain = _attachment_domain(attribute) if from_attachment else _name(attribute["value"])
         config = request.get("config")
         selectors, nameserver, timeout, max_time = _settings({} if config is None else config, domain)
         source = MISPAttribute()
@@ -214,6 +262,8 @@ def handler(q=False):
                         obj.add_attribute("dkim-selector", selector, to_ids=False)
                     obj.first_seen = obj.last_seen = observed
                     obj.comment = "Published DNS record; message authentication has not been evaluated."
+                    if from_attachment:
+                        obj.comment += " The queried domain comes from the EML From header."
                     obj.add_reference(source.uuid, "derived-from")
                     objects.append(obj)
         if not objects:
@@ -232,7 +282,7 @@ def handler(q=False):
             event.add_object(obj)
         data = json.loads(event.to_json())
         return {"results": {key: data[key] for key in ("Attribute", "Object")}}
-    except (ValueError, TypeError, AttributeError, dns.exception.DNSException, PyMISPError) as error:
+    except (ValueError, TypeError, AttributeError, RecursionError, dns.exception.DNSException, PyMISPError) as error:
         return {"error": f"Email authentication lookup failed: {error}"}
 
 
