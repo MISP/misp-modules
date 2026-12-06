@@ -74,6 +74,10 @@ def _lookup(mode, kind, value, limit, config):
         path = f"/v1/{quote(value, safe='')}/{endpoint}/"
         params["limit"] = limit
 
+    return _request(path, params, config)
+
+
+def _request(path, params, config, *, max_response_bytes=None):
     key = config.get("api_key")
     if not isinstance(key, str) or not re.fullmatch(r"[!-~]{1,2048}", key):
         raise ReverseError("A valid DomainTools api_key is required.")
@@ -93,12 +97,24 @@ def _lookup(mode, kind, value, limit, config):
         headers=headers,
         timeout=(5, 20),
         allow_redirects=False,
+        stream=max_response_bytes is not None,
     )
-    if response.status_code != 200:
-        raise ReverseError(
-            f"DomainTools returned HTTP {response.status_code}. Check credentials and endpoint entitlement."
-        )
-    data = response.json()
+    try:
+        if response.status_code != 200:
+            raise ReverseError(
+                f"DomainTools returned HTTP {response.status_code}. Check credentials and endpoint entitlement."
+            )
+        if max_response_bytes is None:
+            data = response.json()
+        else:
+            body = bytearray()
+            for chunk in response.iter_content(chunk_size=65536):
+                if len(body) + len(chunk) > max_response_bytes:
+                    raise ReverseError("The DomainTools report exceeded the response size limit.")
+                body.extend(chunk)
+            data = json.loads(body)
+    finally:
+        response.close()
     if not isinstance(data, dict) or not isinstance(report := data.get("response"), dict):
         raise ReverseError("DomainTools returned an invalid response envelope.")
     return report
