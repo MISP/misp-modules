@@ -1,5 +1,7 @@
 import json
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+
+import pytest
 
 from misp_modules.modules.expansion import urlscan
 
@@ -142,3 +144,79 @@ def test_introspection_and_version():
     # the module used to declare text/link/hash and then emit an undeclared "AS"
     assert "output" not in urlscan.mispattributes
     assert urlscan.version()["name"] == "URLScan Lookup"
+
+
+SCAN_ID = "01a249dc-2f5a-732a-b2ec-1e57f93acfd4"
+SCAN_TIME = "2026-10-24T11:15:00Z"
+
+
+def _archive(attribute, rows, status=200, **config):
+    reply = Mock(status_code=status)
+    reply.json.return_value = {"results": rows}
+    request = json.dumps({"attribute": attribute, "config": {"mode": "search", **config}})
+    with patch.object(urlscan.requests, "get", return_value=reply) as get:
+        with patch.object(urlscan.urlscanAPI, "search_url") as submit:
+            result = urlscan.handler(request)
+    submit.assert_not_called()
+    return result, get
+
+
+def test_archive_search_returns_dated_objects_with_a_canonical_report_link():
+    row = {"task": {"uuid": SCAN_ID, "time": SCAN_TIME, "url": "https://circl.lu/team"}, "page": _RESULT["page"]}
+    result, get = _archive(_attribute("domain", "Circl.lu."), [row, row])
+    get.assert_called_once_with(
+        urlscan.SEARCH_URL,
+        params={"q": 'page.domain:"circl.lu"', "size": 10},
+        headers={"Accept": "application/json"},
+        timeout=(5, 25),
+        allow_redirects=False,
+    )
+    assert len(_objects(result, "annotation")) == 1
+    assert ("ref", f"https://urlscan.io/result/{SCAN_ID}/") in _values(_object(result, "annotation"))
+    assert ("url", "https://circl.lu/team") in _values(_object(result, "url"))
+    for obj in result["results"]["Object"]:
+        assert obj["first_seen"] == obj["last_seen"] == "2026-10-24T11:15:00+00:00"
+        assert all(not a["to_ids"] for a in obj["Attribute"])
+
+
+@pytest.mark.parametrize(
+    "kind,value,expected",
+    [
+        ("sha256", "A" * 64, "hash:" + "a" * 64),
+        ("ip-dst", "2001:0db8::1", 'ip:"2001:db8::1"'),
+        (
+            "url",
+            'https://example.org/a"b',
+            'task.url.keyword:"https://example.org/a\\"b" OR page.url.keyword:"https://example.org/a\\"b"',
+        ),
+    ],
+)
+def test_archive_filters_by_literal_attribute(kind, value, expected):
+    result, get = _archive(_attribute(kind, value), [], apikey="test", max_results="2")
+    assert result["results"]["Attribute"][0]["uuid"] == UUID
+    assert get.call_args.kwargs["params"] == {"q": expected, "size": 2}
+    assert get.call_args.kwargs["headers"]["API-Key"] == "test"
+
+
+def test_archive_dates_are_unset_when_provider_does_not_report_them():
+    row = {"task": {"uuid": SCAN_ID, "url": "https://circl.lu/team"}, "page": {"domain": "circl.lu"}}
+    result, _ = _archive(_attribute(), [row])
+    assert all("first_seen" not in obj and "last_seen" not in obj for obj in result["results"]["Object"])
+
+
+def test_legacy_scan_objects_use_the_same_provider_observation_time():
+    result = _run(_attribute(), result=dict(_RESULT, task=dict(_RESULT["task"], time=SCAN_TIME)))
+    assert all(
+        obj["first_seen"] == obj["last_seen"] == "2026-10-24T11:15:00+00:00" for obj in result["results"]["Object"]
+    )
+
+
+def test_bad_archive_parameters_stop_before_provider_request():
+    result, get = _archive(_attribute("sha256", "invalid"), [])
+    assert "SHA-256" in result["error"]
+    get.assert_not_called()
+
+
+def test_archive_request_does_not_disclose_response_body_on_http_error():
+    result, _ = _archive(_attribute(), [], status=429)
+    assert result == {"error": "Urlscan search returned HTTP 429."}
