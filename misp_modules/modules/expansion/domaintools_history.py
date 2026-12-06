@@ -1,5 +1,7 @@
+import hmac
 import json
 import re
+from datetime import datetime, timezone
 from ipaddress import ip_address
 
 import requests
@@ -14,7 +16,7 @@ API_URL = "https://api.domaintools.com/v1"
 WHOIS_DOC = "https://docs.domaintools.com/api/lookups/whois-history/"
 HOSTING_DOC = "https://docs.domaintools.com/api/lookups/hosting-history/"
 mispattributes = {"input": ["domain", "hostname"], "format": "misp_standard"}
-moduleconfig = ["api_key", "mode", "max_results"]
+moduleconfig = ["api_key", "username", "mode", "max_results"]
 moduleinfo = {
     "version": "1.0",
     "author": "MISP Project",
@@ -33,15 +35,24 @@ class HistoryError(ValueError):
     pass
 
 
-def _fetch(domain, mode, limit, key):
+def _fetch(domain, mode, limit, key, username):
     endpoint = "whois/history" if mode == "whois" else "hosting-history"
     params = {"format": "json"}
     if mode == "whois":
         params["limit"] = limit
+    path = f"/{domain}/{endpoint}/"
+    headers = {"Accept": "application/json"}
+    if username:
+        timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        message = f"{username}{timestamp}/v1{path}".encode()
+        signature = hmac.new(key.encode(), message, "sha256").hexdigest()
+        params.update(api_username=username, timestamp=timestamp, signature=signature)
+    else:
+        headers["X-Api-Key"] = key
     response = requests.get(
-        f"{API_URL}/{domain}/{endpoint}/",
+        f"{API_URL}{path}",
         params=params,
-        headers={"X-Api-Key": key, "Accept": "application/json"},
+        headers=headers,
         timeout=(5, 20),
         allow_redirects=False,
     )
@@ -146,6 +157,11 @@ def handler(q=False):
         key = config.get("api_key")
         if not isinstance(key, str) or not re.fullmatch(r"[!-~]{1,2048}", key):
             raise HistoryError("A DomainTools API key is required.")
+        username = config.get("username")
+        if username not in (None, "") and (
+            not isinstance(username, str) or not re.fullmatch(r"[!-~]{1,2048}", username)
+        ):
+            raise HistoryError("username must be a string without whitespace.")
         mode = config.get("mode") or "whois"
         if mode not in ("whois", "hosting"):
             raise HistoryError("mode must be whois or hosting.")
@@ -154,7 +170,7 @@ def handler(q=False):
             limit = 25
         if not re.fullmatch(r"[0-9]{1,3}", str(limit)) or not 1 <= int(limit) <= 100:
             raise HistoryError("max_results must be an integer from 1 to 100.")
-        data = _fetch(domain, mode, int(limit), key)
+        data = _fetch(domain, mode, int(limit), key, username)
         event = MISPEvent()
         event.add_attribute(**source)
         if mode == "whois":

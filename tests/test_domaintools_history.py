@@ -68,3 +68,14 @@ def test_invalid_mode_and_error():
         get.assert_not_called()
         get.side_effect = requests.Timeout("test-key")
         assert "test-key" not in dt.handler(query())["error"]
+
+
+def test_legacy_username_signs_request_without_sending_the_key():
+    import hmac
+
+    with patch.object(dt.requests, "get", return_value=response({"history": []})) as get:
+        assert dt.handler(query(username="fixture"))["results"]["Object"] == []
+    params = get.call_args.kwargs["params"]
+    assert params["api_username"] == "fixture" and "X-Api-Key" not in get.call_args.kwargs["headers"]
+    message = f"fixture{params['timestamp']}/v1/example.org/whois/history/".encode()
+    assert params["signature"] == hmac.new(b"test-key", message, "sha256").hexdigest()

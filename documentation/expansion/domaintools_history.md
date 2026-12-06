@@ -1,7 +1,8 @@
 # DomainTools History
 
 Use a DomainTools Enterprise API key entitled to the history endpoints.
-Set `api_key` and expand a domain or hostname. The default `whois` mode
+Set `api_key` and expand a domain or hostname. Set `username` to sign
+requests with HMAC-SHA256 for a legacy Enterprise account. The default `whois` mode
 reads the [WHOIS History API](https://docs.domaintools.com/api/lookups/whois-history/).
 The `hosting` mode reads
 [Hosting History](https://docs.domaintools.com/api/lookups/hosting-history/).
