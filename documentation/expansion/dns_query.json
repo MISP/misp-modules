@@ -99,7 +99,7 @@
   "installation": [
     "Install the module through the normal misp-modules package deployment; dnspython is already in the minimal/all dependency extras and PyMISP is a core dependency.",
     "Restart misp-modules and enable dns_query in MISP Enrichment plugin settings. No API key is required.",
-    "Import/update the dns-resource-record template in MISP from MISP/misp-objects. Until available upstream, the identical definition is bundled at misp_modules/data/dns-resource-record/definition.json; import it into the MISP object-template store with your normal administrator workflow.",
+    "Update the dns-resource-record template in MISP from MISP/misp-objects. The identical definition is bundled at misp_modules/data/dns-resource-record/definition.json.",
     "Expand an existing supported attribute using its original UUID. Both input and results use misp_standard format."
   ],
   "verification": {
