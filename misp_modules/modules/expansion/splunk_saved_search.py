@@ -19,6 +19,7 @@ DNS_TYPES = ("domain", "hostname")
 HASH_TYPES = {"md5": 32, "sha1": 40, "sha256": 64, "sha512": 128}
 RESULT_FIELDS = ("count", "event_id", "source", "sourcetype", "level")
 MAX_BODY = 4 * 1024 * 1024
+JOB_ID = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.:-]{0,255}")
 mispattributes = {"input": [*IP_TYPES, *DNS_TYPES, "url", *HASH_TYPES], "format": "misp_standard"}
 moduleconfig = ["max_rows", "max_results"]
 moduleinfo = {
@@ -109,13 +110,13 @@ def _connection():
     return f"{base}/servicesNS/{owner}/{app}", quote(name, safe=""), field, headers, auth
 
 
-def _get(url, headers, auth, params):
+def _get(url, headers, auth, params, timeout=(5, 15)):
     with requests.get(
         url,
         headers=headers,
         auth=auth,
         params={"output_mode": "json", **params},
-        timeout=(5, 15),
+        timeout=timeout,
         stream=True,
         allow_redirects=False,
     ) as response:
@@ -143,7 +144,7 @@ def _latest_job(history):
         if content.get("isDone") not in (True, "1") or content.get("isFailed") in (True, "1"):
             continue
         name = entry.get("name")
-        if isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.:-]{0,255}", name):
+        if isinstance(name, str) and JOB_ID.fullmatch(name):
             stamp = observation_datetime(entry.get("published")) or observation_datetime(content.get("start"))
             completed.append((stamp.timestamp() if stamp else 0, name))
     if not completed:
@@ -186,7 +187,7 @@ def _observe(event, source, kind, value, field, sid, rows, limit):
             break
 
 
-def handler(q=False):
+def _lookup(q, select_job):
     if q is False:
         return False
     try:
@@ -206,8 +207,7 @@ def handler(q=False):
         max_rows = _setting(config, "max_rows", 250, 1000)
         limit = _setting(config, "max_results", 25, 100)
         base, search, field, headers, auth = _connection()
-        history = _get(f"{base}/saved/searches/{search}/history", headers, auth, {"count": 20})
-        sid = _latest_job(history)
+        sid = select_job(base, search, headers, auth, config)
         data = _get(f"{base}/search/v2/jobs/{quote(sid, safe='')}/results", headers, auth, {"count": max_rows})
         rows = data.get("results")
         if not isinstance(rows, list) or data.get("preview") in (True, "true", "1"):
@@ -220,9 +220,18 @@ def handler(q=False):
     except SplunkError as exc:
         return {"error": str(exc)}
     except requests.RequestException:
-        return {"error": "Splunk read request failed."}
+        return {"error": "Splunk saved search request failed."}
     except (ValueError, KeyError, TypeError):
         return {"error": "Invalid Splunk saved search request or response."}
+
+
+def _archived_job(base, search, headers, auth, config):
+    history = _get(f"{base}/saved/searches/{search}/history", headers, auth, {"count": 20})
+    return _latest_job(history)
+
+
+def handler(q=False):
+    return _lookup(q, _archived_job)
 
 
 def introspection():
