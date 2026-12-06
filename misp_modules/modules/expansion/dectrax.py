@@ -33,20 +33,21 @@ mispattributes = {
 }
 
 moduleinfo = {
-    "version": "1.0.0",
-    "author": "DECTRAX Autonomous Deception Team <support@dectrax.io>",
-    "description": "Enrich IP observables against DECTRAX honeypot telemetry, decoy interactions, and EDL interdiction status.",
+    "version": "1.0.1",
+    "author": "DECTRAX Security Team <support@dectrax.com>",
+    "description": "Enrich IP observables against DECTRAX DentiGrid honeypot telemetry, decoy interactions, and EDL interdiction status.",
     "module-type": ["expansion", "hover"],
-    "name": "DECTRAX Threat Intelligence Enrichment",
+    "name": "DECTRAX DentiGrid Threat Intelligence",
     "requirements": ["DECTRAX API endpoint and optional API authorization token."],
     "features": (
-        "Enriches IP observables by checking against DECTRAX deception decoys "
-        "(RDP, Active Directory LDAP, Modbus, SCADA, SSH). Returns high-confidence "
+        "Enriches IP observables by checking against DECTRAX DentiGrid deception decoys "
+        "(SSH, HTTP, Redis, RDP, Active Directory LDAP, Modbus, DNP3 SCADA). Returns high-confidence "
         "MISP attributes, decoy breach objects, MITRE ATT&CK technique tags, and "
         "firewall interdiction status."
     ),
     "references": [
-        "https://dectrax.io",
+        "https://dectrax.com",
+        "https://www.dectrax.com/docs",
         "https://attack.mitre.org",
     ],
     "input": "An IP address observable (ip-src, ip-dst, or ip).",
@@ -165,7 +166,7 @@ def handler(q=False):
         return {"error": f"{misperrors['invalid_ip']} Value: '{ip_value}'."}
 
     config = request.get("config", {})
-    api_url = config.get("api_url") or "http://localhost:8000"
+    api_url = config.get("api_url") or "https://api.grid.dectrax.com"
     api_key = config.get("api_key") or ""
     timeout = int(config.get("timeout") or 5)
 
