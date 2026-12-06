@@ -73,6 +73,8 @@ def _wait_for_job(base, sid, headers, auth):
             "USER_CANCEL",
         ):
             raise SplunkError(f"Splunk job {sid} failed or was canceled.")
+        if content.get("isFinalized") in (True, "1", "true"):
+            raise SplunkError(f"Splunk job {sid} was finalized before completion.")
         if content.get("isDone") in (True, "1") or state == "DONE":
             return
         time.sleep(min(POLL_INTERVAL, max(0, deadline - time.monotonic())))

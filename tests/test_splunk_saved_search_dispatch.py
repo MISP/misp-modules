@@ -1,6 +1,8 @@
 import json
 from unittest.mock import Mock, patch
 
+import pytest
+
 from misp_modules.modules.expansion import splunk_saved_search as archive
 from misp_modules.modules.expansion import splunk_saved_search_dispatch as splunk
 
@@ -92,3 +94,25 @@ def test_dispatch_rejects_mismatched_metadata(monkeypatch):
     ):
         assert "did not identify the dispatched job" in splunk.handler(query())["error"]
     get.assert_called_once()
+
+
+@pytest.mark.parametrize("finalized", [True, "1", "true"])
+def test_dispatch_rejects_finalized_jobs_that_report_done(monkeypatch, finalized):
+    configure(monkeypatch)
+    monkeypatch.setenv("MISP_SPLUNK_SEARCH_ALLOW_DISPATCH", "1")
+    status = {
+        "entry": [
+            {
+                "name": "launch_id.123",
+                "content": {"dispatchState": "DONE", "isDone": True, "isFinalized": finalized},
+            }
+        ]
+    }
+    with (
+        patch.object(splunk, "_dispatch", return_value="launch_id.123"),
+        patch.object(splunk, "_get", return_value=status),
+        patch.object(archive, "_get") as results_get,
+    ):
+        result = splunk.handler(query())
+    assert result == {"error": "Splunk job launch_id.123 was finalized before completion."}
+    results_get.assert_not_called()
