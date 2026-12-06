@@ -4,7 +4,7 @@ Look up an IP address, a domain, a hostname or a URL in [SiberKapan](https://sib
 
 The module works as both a hover and an expansion module. It queries the public SiberKapan API, so no API key and no extra Python requirements are needed.
 
-Supported attribute types are `ip-src`, `ip-dst`, `ip-src|port`, `ip-dst|port`, `domain`, `hostname`, `domain|ip` and `url`. For the `|port` types only the IP part is used, and for `domain|ip` only the domain part is used. A URL is sent whole and SiberKapan looks up its host.
+Supported attribute types are `ip-src`, `ip-dst`, `ip-src|port`, `ip-dst|port`, `domain`, `hostname`, `domain|ip` and `url`. For the `|port` types only the IP part is used, and for `domain|ip` only the domain part is used. For a URL, the module extracts the hostname locally and sends only the hostname, never the path, query string or credentials of the URL.
 
 ## Output
 
@@ -40,8 +40,8 @@ When the attribute has a UUID, the observation window of the annotation spans th
 - Values that SiberKapan cannot parse as a domain, hostname or URL are returned as a module error.
 - Network errors and unexpected HTTP status codes are returned as module errors so they appear in the MISP interface.
 - Requests time out after 10 seconds.
-- The module sends the queried IP address, domain, hostname or URL to siberkapan.org, so `data-source` is set to `external`.
+- The module sends the queried IP address, domain or hostname (for a URL, only its hostname) to siberkapan.org, so `data-source` is set to `external`.
 
 ## Verification
 
-`tests/test_siberkapan.py` exercises the handler with mocked HTTP responses for a listed IP, an unlisted IP, the `ip-dst|port` input format, a listed hostname with exact and parent domain matches, an unlisted domain, the `url` and `domain|ip` input formats, an unparsable domain, a missing value and a network error. No real network calls are made.
+`tests/test_siberkapan.py` exercises the handler with mocked HTTP responses for a listed IP, an unlisted IP, the `ip-dst|port` input format, a listed hostname with exact and parent domain matches, an unlisted domain, the `url` and `domain|ip` input formats (only the hostname of a URL is sent), a URL without a hostname, an unparsable domain, a missing value and a network error. No real network calls are made.

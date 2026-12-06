@@ -139,24 +139,32 @@ def _lookup_ip(request, value):
     return _report(request, ip, lines, data.get("first_seen"), data.get("last_seen"))
 
 
+def _url_hostname(url):
+    # Only the hostname of a URL is sent, never its path, query string or credentials.
+    value = url.strip()
+    if "://" not in value:
+        value = "//" + value
+    try:
+        hostname = urlsplit(value).hostname
+    except ValueError:
+        return None
+    return hostname.rstrip(".").lower() if hostname else None
+
+
 def _domain_query(attr_type, value):
     value = value.strip()
-    if attr_type == "domain|ip" or ("|" in value and "://" not in value):
+    if attr_type == "url" or "://" in value:
+        return _url_hostname(value)
+    if attr_type == "domain|ip" or "|" in value:
         value = value.split("|")[0].strip()
     return value
 
 
-def _display_host(query):
-    if "://" in query:
-        try:
-            return urlsplit(query).hostname or query
-        except ValueError:
-            return query
-    return query
-
-
 def _lookup_domain(request, attr_type, value):
     query = _domain_query(attr_type, value)
+    if not query:
+        misperrors["error"] = f"Could not extract a hostname from {value}"
+        return misperrors
     response, error = _get(DOMAIN_API_URL, params={"q": query})
     if error:
         misperrors["error"] = error
@@ -171,7 +179,7 @@ def _lookup_domain(request, attr_type, value):
     data = response.json()
     matches = data.get("matches") or []
     if not data.get("listed") or not matches:
-        return _report(request, query, [f"{_display_host(query)} is not listed in SiberKapan"])
+        return _report(request, query, [f"{query} is not listed in SiberKapan"])
 
     lines = []
     for match in matches:

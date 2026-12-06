@@ -166,11 +166,11 @@ def test_listed_hostname(mock_get):
 
 
 @patch(TARGET)
-def test_url_is_sent_whole(mock_get):
+def test_url_sends_only_the_hostname(mock_get):
     mock_get.return_value = _response(200, DOMAIN_UNLISTED)
-    url = "https://login.bank-example-support.test/signin?x=1"
+    url = "https://user:secret@Login.Bank-Example-Support.test:8443/signin?token=abc#x"
     result = _query({"attribute": {"type": "url", "value": url}})
-    assert mock_get.call_args[1]["params"] == {"q": url}
+    assert mock_get.call_args[1]["params"] == {"q": "login.bank-example-support.test"}
     assert result["results"][0]["values"] == ["login.bank-example-support.test is not listed in SiberKapan"]
 
 
@@ -209,3 +209,10 @@ def test_domain_expansion_uses_widest_observation_window(mock_get):
     assert obj["first_seen"] == "2026-11-20T08:00:00+00:00"
     assert obj["last_seen"] == "2026-12-06T18:54:20+00:00"
     assert obj["ObjectReference"][0]["referenced_uuid"] == attribute["uuid"]
+
+
+@patch(TARGET)
+def test_url_without_hostname_returns_error(mock_get):
+    result = _query({"attribute": {"type": "url", "value": "https:///no-host"}})
+    assert "error" in result
+    mock_get.assert_not_called()
