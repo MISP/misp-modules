@@ -8,7 +8,8 @@
   "requirements": [
     "dnspython",
     "PyMISP",
-    "DNS access to a recursive resolver"
+    "DNS access to a recursive resolver",
+    "HTTPS access to dns.google and requests for optional Google DoH mode"
   ],
   "features": [
     "Query every data type known to the installed dnspython version explicitly; dnspython 2.8.0 enumerates 74 types. Common pivot-rich types are scheduled first. Results depend on resolver support and the time budget.",
@@ -56,6 +57,10 @@
     "errors": "Malformed requests, unsupported attributes, invalid values/configuration or no resource records return an error. Individual DNS failures preserve successful records with diagnostic comments."
   },
   "config": {
+    "resolver": {
+      "default": "system",
+      "description": "Set to google_doh to send DNS record discovery queries to Google Public DNS over HTTPS. nameserver applies to system mode."
+    },
     "nameserver": {
       "default": "System resolver",
       "description": "Optional recursive DNS server IP address (IPv4 or IPv6)."

@@ -14,10 +14,14 @@ from uuid import UUID
 
 import dns.exception
 import dns.flags
+import dns.message
 import dns.name
+import dns.nameserver
+import dns.query
 import dns.rdataclass
 import dns.rdatatype
 import dns.resolver
+import requests
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 from pymisp.exceptions import PyMISPError
 
@@ -48,19 +52,23 @@ moduleinfo = {
     "module-type": ["expansion"],
     "name": "DNS Record Enumeration",
     "logo": "",
-    "requirements": ["dnspython", "PyMISP"],
+    "requirements": ["dnspython", "requests", "PyMISP"],
     "features": (
-        "Query each dnspython-known DNS data type explicitly, including SOA, TXT, MX, NS, SRV, CAA and DNSSEC. "
-        "Return complete dns-resource-record objects with owner, type, class, TTL, RDATA and typed pivots. "
-        "Accept DNS names, URLs, email addresses and IPs (reverse DNS). Query common mail-policy TXT names and "
-        "optionally resolve discovered names to A/AAAA. Eight workers share a total time budget; failures retain "
-        "successful results. See documentation/expansion/dns_query.json for configuration and limitations."
+        "Query each dnspython-known DNS data type explicitly, including SOA, TXT, MX, NS, SRV, CAA and DNSSEC. Return"
+        " complete dns-resource-record objects with owner, type, class, TTL, RDATA and typed pivots. Accept DNS names,"
+        " URLs, email addresses and IPs (reverse DNS). Query common mail-policy TXT names and optionally resolve"
+        " discovered names to A/AAAA. Eight workers share a total time budget; failures retain successful results."
+        " Google Public DNS over HTTPS is available as an opt-in resolver. See documentation/expansion/dns_query.json."
     ),
-    "references": ["https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml"],
+    "references": [
+        "https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml",
+        "https://developers.google.com/speed/public-dns/docs/doh",
+    ],
     "input": "A supported MISP attribute containing type, value and UUID.",
     "output": "Linked dns-resource-record objects; newly generated attributes have to_ids=false.",
 }
 moduleconfig = {
+    "resolver": "system (default) or google_doh (Google Public DNS over HTTPS).",
     "nameserver": "Recursive DNS server IP address (IPv4 or IPv6). Leave empty to use the system resolver.",
     "record_types": (
         "Record types to query: all (default), or up to 128 comma-separated types, e.g. A,AAAA,SOA,TXT. "
@@ -91,6 +99,46 @@ EXCLUDED_TYPES = {0, 41, 249, 250, 251, 252, 253, 254, 255, 65535}
 DEFAULT_TYPES = tuple(t.name.replace("_", "-") for t in dns.rdatatype.RdataType if t.value not in EXCLUDED_TYPES)
 COMMON_TYPES = ("A", "AAAA", "CNAME", "SOA", "NS", "MX", "TXT", "SRV", "CAA", "HTTPS", "SVCB", "PTR")
 MAX_RECORDS = 1000
+GOOGLE_DOH_URL = "https://dns.google/dns-query"
+DNS_MESSAGE_TYPE = "application/dns-message"
+
+
+class GoogleDoHNameserver(dns.nameserver.DoHNameserver):
+    """Use the existing requests dependency for Google's RFC 8484 endpoint."""
+
+    def __init__(self):
+        super().__init__(GOOGLE_DOH_URL)
+
+    def query(
+        self, request, timeout, source, source_port, max_size=False, one_rr_per_rrset=False, ignore_trailing=False
+    ):
+        try:
+            with requests.post(
+                self.url,
+                data=request.to_wire(),
+                headers={"Content-Type": DNS_MESSAGE_TYPE, "Accept": DNS_MESSAGE_TYPE},
+                stream=True,
+                timeout=timeout,
+                allow_redirects=False,
+            ) as response:
+                if (
+                    response.status_code != 200
+                    or response.headers.get("Content-Type", "").split(";")[0] != DNS_MESSAGE_TYPE
+                ):
+                    raise dns.query.BadResponse("Google DoH returned an invalid HTTP response.")
+                wire = bytearray()
+                for chunk in response.iter_content(chunk_size=8192):
+                    wire.extend(chunk)
+                    if len(wire) > 65535:
+                        raise dns.query.BadResponse("Google DoH returned an oversized DNS message.")
+        except requests.Timeout as exc:
+            raise dns.exception.Timeout from exc
+        except requests.RequestException as exc:
+            raise dns.query.BadResponse("Google DoH request failed.") from exc
+        answer = dns.message.from_wire(bytes(wire), one_rr_per_rrset=one_rr_per_rrset, ignore_trailing=ignore_trailing)
+        if not request.is_response(answer):
+            raise dns.query.BadResponse("Google DoH response does not match the DNS question.")
+        return answer
 
 
 def _hostname(value):
@@ -340,11 +388,18 @@ def handler(q=False):
         if config is None:
             config = {}
         types, timeout, max_time, max_pivots, mail_policy = _settings(config)
-        resolver = dns.resolver.Resolver()
+        provider = config.get("resolver") or "system"
+        if provider not in ("system", "google_doh"):
+            raise ValueError("resolver must be system or google_doh.")
+        if provider == "google_doh" and config.get("nameserver"):
+            raise ValueError("nameserver applies only to the system resolver mode.")
+        resolver = dns.resolver.Resolver() if provider == "system" else dns.resolver.Resolver(configure=False)
         resolver.timeout = timeout
         resolver.lifetime = timeout
         resolver.use_edns(edns=0, ednsflags=dns.flags.DO, payload=1232)
-        if config.get("nameserver"):
+        if provider == "google_doh":
+            resolver.nameservers = [GoogleDoHNameserver()]
+        elif config.get("nameserver"):
             resolver.nameservers = [str(ipaddress.ip_address(config["nameserver"]))]
         deadline = time.monotonic() + max_time
         queries = [(name, kind) for kind in types]
@@ -404,6 +459,8 @@ def handler(q=False):
                             obj.add_attribute(relation, value, to_ids=False)
                             if relation == "domain":
                                 discovered.add(value)
+                        if provider == "google_doh":
+                            obj.comment = "Observed via Google Public DNS over HTTPS."
                         obj.first_seen = observed
                         obj.last_seen = observed
                         obj.add_reference(source.uuid, "derived-from")
@@ -425,7 +482,11 @@ def handler(q=False):
         if not objects:
             return {"error": f"No DNS records returned for {name} " + " ".join(dict.fromkeys(warnings))}
         if warnings:
-            next(iter(objects.values())).comment = "Partial enumeration: " + " ".join(dict.fromkeys(warnings))
+            first = next(iter(objects.values()))
+            context = getattr(first, "comment", "")
+            first.comment = " ".join(
+                filter(None, (context, "Partial enumeration: " + " ".join(dict.fromkeys(warnings))))
+            )
         for obj in objects.values():
             event.add_object(obj)
         data = json.loads(event.to_json())
