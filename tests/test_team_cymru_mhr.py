@@ -3,6 +3,7 @@ from unittest.mock import patch
 
 import dns.resolver
 import dns.rrset
+import pytest
 
 from misp_modules.modules.expansion import team_cymru_mhr as mhr
 
@@ -13,11 +14,19 @@ def query(kind="sha256", value="A" * 64):
     return json.dumps({"attribute": {"type": kind, "value": value, "uuid": UUID}})
 
 
-def test_lookup_splits_labels_and_preserves_provider_last_seen():
-    name = f"{'a' * 32}.{'a' * 32}.{mhr.DNS_ZONE}"
+@pytest.mark.parametrize(
+    ("kind", "digest", "labels"),
+    [
+        ("md5", "A" * 32, "a" * 32),
+        ("sha1", "A" * 32 + "B" * 8, "a" * 32 + "b" * 8),
+        ("sha256", "A" * 32 + "B" * 32, "a" * 32 + "." + "b" * 32),
+    ],
+)
+def test_lookup_uses_registry_dns_labels_and_preserves_provider_last_seen(kind, digest, labels):
+    name = f"{labels}.{mhr.DNS_ZONE}"
     response = dns.rrset.from_text(name, 100, "IN", "TXT", '"1700000000 " "45"')
     with patch.object(mhr.dns.resolver, "resolve", return_value=response) as resolve:
-        result = mhr.handler(query())["results"]
+        result = mhr.handler(query(kind, digest))["results"]
     resolve.assert_called_once_with(name, "TXT", search=False, lifetime=10)
     file, report = result["Object"]
     assert file["name"] == "file" and report["name"] == "annotation"

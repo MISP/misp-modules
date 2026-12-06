@@ -32,7 +32,7 @@ class RegistryError(ValueError):
 
 
 def _lookup(digest):
-    labels = ".".join(digest[offset : offset + 32] for offset in range(0, len(digest), 32))
+    labels = f"{digest[:32]}.{digest[32:]}" if len(digest) == HASH_LENGTHS["sha256"] else digest
     try:
         records = dns.resolver.resolve(f"{labels}.{DNS_ZONE}", "TXT", search=False, lifetime=10)
     except (dns.resolver.NXDOMAIN, dns.resolver.NoAnswer):
