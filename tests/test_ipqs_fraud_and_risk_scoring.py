@@ -1,3 +1,4 @@
+import base64
 import json
 from unittest.mock import Mock, patch
 
@@ -36,3 +37,16 @@ def test_ipqs_returns_the_object_of_a_lookup():
     with patch.object(requests.Session, "get", return_value=Mock(json=Mock(return_value=payload))):
         result = ipqs.handler(_query("ip-src", "8.8.8.8"))
     assert result["results"]["Object"][0]["Attribute"]
+
+
+def test_ipqs_submits_an_attachment_under_its_filename():
+    content = b"sample bytes"
+    sha256 = "a" * 64
+    query = json.loads(_query("attachment", "sample.bin"))
+    query["attribute"]["data"] = base64.b64encode(content).decode()
+    response = Mock(json=Mock(return_value={"success": True, "status": "cached", "file_hash": sha256}))
+    with patch.object(ipqs.requests, "post", return_value=response) as post:
+        result = ipqs.handler(json.dumps(query))
+    assert result == {"results": [{"types": "sha256", "values": sha256}]}
+    filename, stream = post.call_args.kwargs["files"]["file"]
+    assert (filename, stream.read()) == ("sample.bin", content)
