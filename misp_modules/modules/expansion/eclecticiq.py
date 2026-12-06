@@ -21,6 +21,7 @@ TYPES = {
     "email-src": "email",
     "email-dst": "email",
     "email-subject": "email-subject",
+    "regkey": "winregistry",
     "md5": "hash-md5",
     "sha1": "hash-sha1",
     "sha256": "hash-sha256",
@@ -162,7 +163,9 @@ def _expand(event, attribute, base, headers, limit, kind, value):
         )
         for entity in related[:limit]:
             entity_id = str(entity.get("id"))
-            if entity_id in used or not re.fullmatch(r"[0-9]{1,24}", entity_id):
+            if entity_id in used or not re.fullmatch(
+                r"(?:[0-9]{1,24}|[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})", entity_id
+            ):
                 continue
             data = entity["data"] if isinstance(entity.get("data"), dict) else {}
             meta = _meta(entity)
@@ -181,6 +184,8 @@ def _expand(event, attribute, base, headers, limit, kind, value):
             first, last = (
                 (data.get("first_seen"), data.get("last_seen")) if data.get("type") == "sighting" else (None, None)
             )
+            if data.get("type") == "eclecticiq-sighting":
+                first = last = data.get("timestamp")
             _add_annotation(event, report, "EclecticIQ related entity", context, first, last)
             used.add(entity_id)
             if len(used) >= limit:

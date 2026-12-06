@@ -28,7 +28,7 @@ def test_exact_lookup_filters_type_and_returns_entity_context(monkeypatch):
     ]
     entities = [
         {
-            "id": 30,
+            "id": "30b582d8-7a7e-4b6a-9f22-77656e72bb3b",
             "data": {"type": "indicator", "title": "Related"},
             "meta": {"estimated_threat_start_time": "2023-08-01T10:00:00Z"},
             "sources": ["https://example.net/not-a-credential-destination"],
@@ -64,3 +64,18 @@ def test_invalid_limits_and_values_do_not_send_requests(monkeypatch):
         assert "valid DNS name" in eclecticiq.handler(query("hostname", "path/example"))["error"]
         assert "Invalid SHA256" in eclecticiq.handler(query("sha256", "Z" * 64))["error"]
     get.assert_not_called()
+
+
+def test_native_sighting_entity_keeps_its_point_observation(monkeypatch):
+    monkeypatch.setenv("MISP_ECLECTICIQ_URL", BASE)
+    candidates = [{"id": 9, "type": "ipv6", "value": "2001:db8::1"}]
+    entities = [
+        {
+            "id": "30b582d8-7a7e-4b6a-9f22-77656e72bb3b",
+            "data": {"type": "eclecticiq-sighting", "timestamp": "2023-08-01T10:00:00Z"},
+        }
+    ]
+    with patch.object(eclecticiq.requests, "get", side_effect=[reply(candidates), reply(entities)]):
+        observed, sighting = eclecticiq.handler(query())["results"]["Object"]
+    assert sighting["first_seen"] == sighting["last_seen"] == "2023-08-01T10:00:00+00:00"
+    assert "first_seen" not in observed
