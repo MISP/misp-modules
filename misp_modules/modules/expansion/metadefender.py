@@ -196,13 +196,12 @@ def _reputation(event, attribute, url, headers):
     data = _request("GET", request_url, headers)
     if data is None:
         return
-    if data.get("success") is not True or not isinstance(data.get("lookup_results"), dict):
+    lookup_results = data.get("lookup_results")
+    if not isinstance(lookup_results, dict):
         raise MetaDefenderError("MetaDefender returned an invalid reputation report.")
     obj = MISPObject("annotation")
     obj.comment = "OPSWAT MetaDefender Cloud reputation"
-    obj.add_attribute(
-        "text", value=json.dumps(data["lookup_results"], sort_keys=True), to_ids=False, disable_correlation=True
-    )
+    obj.add_attribute("text", value=json.dumps(lookup_results, sort_keys=True), to_ids=False, disable_correlation=True)
     obj.add_attribute("ref", value=request_url, to_ids=False)
     obj.add_reference(attribute["uuid"], "describes")
     event.add_object(obj)

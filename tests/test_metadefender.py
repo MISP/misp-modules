@@ -2,6 +2,7 @@ import base64
 import json
 from unittest.mock import Mock, patch
 
+import pytest
 import requests
 
 from misp_modules.modules.expansion import metadefender
@@ -61,13 +62,41 @@ def test_core_uses_only_the_server_endpoint(monkeypatch):
     assert any(a["object_relation"] == "on-premise-sandbox" for a in obj["Attribute"])
 
 
-def test_cloud_reputation_retains_provider_sources():
-    result, send = run(
-        "url", "https://example.org/a?b=c", {"success": True, "lookup_results": {"detected_by": 0, "sources": []}}
-    )
+def test_cloud_v4_ip_reputation_retains_provider_sources():
+    lookups = {
+        "start_time": "2019-03-11T09:30:37.094Z",
+        "detected_by": 1,
+        "sources": [
+            {
+                "provider": "example.org",
+                "assessment": "Example documented verdict",
+                "detect_time": "2019-03-08T09:33:58.303966Z",
+                "update_time": "2019-03-08T09:33:58.560775",
+                "status": 3,
+            }
+        ],
+    }
+    result, send = run("ip-dst", "192.0.2.1", {"address": "192.0.2.1", "lookup_results": lookups})
+    assert send.call_args.args[1] == f"{metadefender.CLOUD}/ip/192.0.2.1"
+    (obj,) = result["results"]["Object"]
+    assert obj["name"] == "annotation"
+    assert obj["ObjectReference"][0]["referenced_uuid"] == UUID
+    attributes = {a["object_relation"]: a["value"] for a in obj["Attribute"]}
+    assert json.loads(attributes["text"]) == lookups
+
+
+def test_cloud_v4_url_reputation_encodes_the_url():
+    data = {"lookup_results": {"detected_by": 0, "sources": []}}
+    result, send = run("url", "https://example.org/a?b=c", data)
     assert send.call_args.args[1] == f"{metadefender.CLOUD}/url/https%3A%2F%2Fexample.org%2Fa%3Fb%3Dc"
     (obj,) = result["results"]["Object"]
     assert obj["name"] == "annotation" and "first_seen" not in obj
+
+
+@pytest.mark.parametrize("data", [{}, {"lookup_results": []}])
+def test_cloud_reputation_rejects_missing_or_malformed_lookup_results(data):
+    result, _ = run("ip-dst", "192.0.2.1", data)
+    assert result["error"] == "MetaDefender returned an invalid reputation report."
 
 
 def test_attachment_submission_is_explicit_and_returns_only_a_receipt():
