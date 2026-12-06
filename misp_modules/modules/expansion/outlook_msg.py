@@ -67,7 +67,7 @@ def handler(q=False):
         email = objects[0]
         if email["name"] != "email" or not any(a["object_relation"] == "msg" for a in email["Attribute"]):
             raise OutlookMsgError("The attachment is not a supported Outlook MSG message.")
-        carrier = MISPObject("email")
+        carrier = MISPObject("email", standalone=False)
         carrier.from_dict(**email)
         carrier.add_reference(attribute["uuid"], "derived-from")
         set_observation_window(carrier, attribute.get("first_seen"), attribute.get("last_seen"))
