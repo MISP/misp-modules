@@ -192,7 +192,16 @@ class TestModuleConfigEndpoint(AsyncHTTPTestCase):
         assert response.code == 200
         modules = {module["name"]: module for module in orjson.loads(response.body)}
         config = modules["dns_query"]["meta"]["config"]
-        assert set(config) == {"nameserver", "record_types", "query_timeout", "max_time", "max_pivots", "mail_policy"}
+        assert set(config) == {
+            "resolver",
+            "nameserver",
+            "record_types",
+            "query_timeout",
+            "max_time",
+            "max_pivots",
+            "mail_policy",
+        }
+        assert "google_doh" in config["resolver"]
         assert all(isinstance(description, str) and description.strip() for description in config.values())
         assert "seconds" in config["query_timeout"] and "seconds" in config["max_time"]
         assert modules["legacy"]["meta"]["config"] == ["apikey", "url"]
