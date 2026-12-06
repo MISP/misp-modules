@@ -8,7 +8,8 @@
   "requirements": [
     "dnspython",
     "PyMISP",
-    "DNS access to a recursive resolver"
+    "DNS access to a recursive resolver",
+    "HTTPS access to dns.google and requests for optional Google DoH mode"
   ],
   "features": [
     "Query every data type known to the installed dnspython version explicitly; dnspython 2.8.0 enumerates 74 types. Common pivot-rich types are scheduled first. Results depend on resolver support and the time budget.",
@@ -56,6 +57,10 @@
     "errors": "Malformed requests, unsupported attributes, invalid values/configuration or no resource records return an error. Individual DNS failures preserve successful records with diagnostic comments."
   },
   "config": {
+    "resolver": {
+      "default": "system",
+      "description": "Set to google_doh to send DNS record discovery queries to Google Public DNS over HTTPS. nameserver applies to system mode."
+    },
     "nameserver": {
       "default": "System resolver",
       "description": "Optional recursive DNS server IP address (IPv4 or IPv6)."
@@ -94,7 +99,7 @@
   "installation": [
     "Install the module through the normal misp-modules package deployment; dnspython is already in the minimal/all dependency extras and PyMISP is a core dependency.",
     "Restart misp-modules and enable dns_query in MISP Enrichment plugin settings. No API key is required.",
-    "Import/update the dns-resource-record template in MISP from MISP/misp-objects. Until available upstream, the identical definition is bundled at misp_modules/data/dns-resource-record/definition.json; import it into the MISP object-template store with your normal administrator workflow.",
+    "Update the dns-resource-record template in MISP from MISP/misp-objects. The identical definition is bundled at misp_modules/data/dns-resource-record/definition.json.",
     "Expand an existing supported attribute using its original UUID. Both input and results use misp_standard format."
   ],
   "verification": {

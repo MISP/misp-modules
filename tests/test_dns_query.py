@@ -422,3 +422,29 @@ def test_real_dns_wire_responses_over_local_udp(monkeypatch):
     assert all(_values(obj, "ttl") == ["123"] for obj in _objects(result))
     assert len(requests) == 3
     assert all(query.edns == 0 and query.ednsflags & dns_query.dns.flags.DO for query in requests)
+
+
+def test_google_doh_uses_wire_format_and_reuses_record_mapping(monkeypatch):
+    def post(url, *, data, headers, stream, timeout, allow_redirects):
+        assert url == "https://dns.google/dns-query"
+        assert headers == {k: "application/dns-message" for k in ("Content-Type", "Accept")}
+        assert stream and not allow_redirects and 0 < timeout <= 10
+        query = dns.message.from_wire(data)
+        assert query.question[0].name.to_text() == "example.org."
+        response = dns.message.make_response(query)
+        response.answer.append(dns.rrset.from_text("example.org.", 300, "IN", "A", "192.0.2.1"))
+        result = MagicMock(status_code=200, headers={"Content-Type": "application/dns-message"})
+        result.__enter__.return_value = result
+        result.iter_content.return_value = [response.to_wire()]
+        return result
+
+    monkeypatch.setattr(dns_query.requests, "post", post)
+    result = _run(config={"resolver": "google_doh", "record_types": "A", "mail_policy": False, "max_pivots": 0})
+    record = _objects(result)[0]
+    assert _values(record, "ip") == ["192.0.2.1"]
+    assert record["first_seen"] == record["last_seen"]
+    assert "Google Public DNS" in record["comment"]
+
+
+def test_google_doh_rejects_an_extra_nameserver():
+    assert "nameserver applies" in _run(config={"resolver": "google_doh", "nameserver": "192.0.2.1"})["error"]
