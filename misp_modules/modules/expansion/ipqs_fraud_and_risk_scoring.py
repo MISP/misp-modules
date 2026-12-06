@@ -1001,7 +1001,7 @@ def handler(q=False):
                     zipped_file = zf.namelist()[0]
                     data = zf.read(zipped_file, pwd=b"infected")
             elif "attachment" in attribute_type:
-                sample_filename = request["attachment"]
+                sample_filename = attribute_value
                 logger.info("Processing attachment: %s", sample_filename)
                 data = base64.b64decode(data)
             else:
