@@ -1,5 +1,6 @@
 import ipaddress
 import json
+import re
 
 import requests
 from pymisp import MISPAttribute, MISPEvent, MISPObject
@@ -8,7 +9,7 @@ from . import check_input_attribute, standard_error_message
 
 mispattributes = {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
 moduleinfo = {
-    "version": 2,
+    "version": 3,
     "author": "Christian Studer",
     "description": "An expansion module to query IPinfo for geolocation, ASN and contextual IP intelligence.",
     "module-type": ["expansion", "hover"],
@@ -25,23 +26,26 @@ moduleinfo = {
         "Privacy/anonymous flags, abuse contacts, company, carrier and other contextual fields returned by the"
         " selected plan are preserved in a JSON annotation referencing the input attribute. Explicit false flags"
         " are retained; absent fields do not imply a clean address. Hosted domains included in the response are"
-        " added to the domain-ip object. No additional API endpoints are queried."
+        " added to the domain-ip object. Select `hosted_domains` for the enterprise reverse-IP API with"
+        " zero-based `page` (default 0) and `limit` (default 100, maximum 1000). Each mode calls one endpoint."
     ),
     "references": [
         "https://ipinfo.io/developers",
         "https://ipinfo.io/developers/lite-api",
         "https://ipinfo.io/developers/core-api",
         "https://ipinfo.io/developers/plus-api",
+        "https://ipinfo.io/developers/hosted-domains",
     ],
     "input": "IP address attribute (ip-src or ip-dst).",
     "output": "geolocation, asn and domain-ip objects, plus a referenced annotation for contextual IPinfo data.",
 }
-moduleconfig = ["token", "api"]
+moduleconfig = ["token", "api", "page", "limit"]
 
 _API_URLS = {
     "legacy": "https://ipinfo.io/{ip}/json",
     "lite": "https://api.ipinfo.io/lite/{ip}",
     "lookup": "https://api.ipinfo.io/lookup/{ip}",
+    "hosted_domains": "https://ipinfo.io/domains/{ip}",
 }
 _GEOLOCATION_OBJECT_MAPPING = {
     "city": "city",
@@ -157,6 +161,9 @@ def _build_results(attribute, ip, data, api):
         context["geo"] = extra_geo
     if isinstance(domains, dict) and domains.get("total") is not None:
         context["hosted_domains_total"] = domains["total"]
+    if api == "hosted_domains":
+        context["hosted_domains_page"] = domains["page"]
+        context["hosted_domains_returned"] = len(domains["domains"])
     if context:
         annotation = MISPObject("annotation")
         annotation.add_attribute("type", "IPinfo context", to_ids=False, disable_correlation=True)
@@ -170,6 +177,41 @@ def _build_results(attribute, ip, data, api):
 
     event = json.loads(misp_event.to_json())
     return {"results": {key: event[key] for key in ("Attribute", "Object") if event.get(key)}}
+
+
+def _hosted_domains_options(config):
+    options = {}
+    for key, default, minimum, maximum in (("page", 0, 0, 999), ("limit", 100, 1, 1000)):
+        value = config.get(key)
+        if value is None or value == "":
+            value = default
+        if not re.fullmatch(r"[0-9]{1,4}", str(value)) or not minimum <= int(value) <= maximum:
+            raise ValueError(f"IPinfo Hosted Domains {key} must be an integer from {minimum} to {maximum}.")
+        options[key] = int(value)
+    return options
+
+
+def _hosted_domains_data(data, ip, options):
+    rows = data.get("domains")
+    if str(ipaddress.ip_address(data.get("ip", ""))) != ip or not isinstance(rows, list):
+        raise ValueError("Invalid IPinfo Hosted Domains response.")
+    page, limit = options["page"], options["limit"]
+    if data.get("page", page) != page:
+        raise ValueError("IPinfo returned a different Hosted Domains page.")
+    entries = []
+    for value in rows[:limit]:
+        if not isinstance(value, str):
+            raise ValueError("Invalid domain in IPinfo Hosted Domains response.")
+        name = value.strip().removesuffix(".").encode("idna").decode("ascii").lower()
+        if len(name) > 253 or not all(
+            re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", p) for p in name.split(".")
+        ):
+            raise ValueError("Invalid domain in IPinfo Hosted Domains response.")
+        entries.append(name)
+    total = data.get("total")
+    if type(total) is not int or total < 0:
+        raise ValueError("Invalid result count in IPinfo Hosted Domains response.")
+    return {"domains": {"domains": list(dict.fromkeys(entries)), "total": total, "page": page}}
 
 
 def handler(q=False):
@@ -188,17 +230,28 @@ def handler(q=False):
         return {"error": "Missing ipinfo token."}
     api = (request["config"].get("api") or "legacy").strip().lower()
     if api not in _API_URLS:
-        return {"error": "Invalid ipinfo api: choose legacy, lite or lookup."}
+        return {"error": "Invalid ipinfo api: choose legacy, lite, lookup or hosted_domains."}
     try:
-        ip = str(ipaddress.ip_address(attribute["value"].strip()))
-    except ValueError:
+        address = ipaddress.ip_address(attribute["value"].strip())
+        if getattr(address, "scope_id", None):
+            raise ValueError("Scoped IPv6 address")
+        ip = str(address)
+    except (ValueError, AttributeError):
         return {"error": "The attribute value must be a valid IPv4 or IPv6 address."}
 
+    extra_request_options = {}
+    if api == "hosted_domains":
+        try:
+            page_options = _hosted_domains_options(request["config"])
+        except ValueError as exc:
+            return {"error": str(exc)}
+        extra_request_options = {"params": page_options, "allow_redirects": False}
     try:
         response = requests.get(
             _API_URLS[api].format(ip=ip),
             headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
             timeout=10,
+            **extra_request_options,
         )
     except requests.RequestException:
         # Exception messages may contain request credentials; return a bounded message instead.
@@ -215,6 +268,11 @@ def handler(q=False):
         return {"error": "The IPinfo API returned an error; check your token and selected API."}
     if data.get("bogon"):
         return {"error": "The IP address is reserved for special use"}
+    if api == "hosted_domains":
+        try:
+            data = _hosted_domains_data(data, ip, page_options)
+        except (ValueError, TypeError):
+            return {"error": "The IPinfo Hosted Domains API returned an unexpected response."}
     return _build_results(attribute, ip, data, api)
 
 

@@ -229,6 +229,39 @@ def test_hosted_domains_without_hostname():
     assert _attributes(_objects(result)["domain-ip"]) == {"domain": ["example.org"], "ip": ["8.8.8.8"]}
 
 
+def test_hosted_domains_mode_uses_the_dedicated_paginated_endpoint():
+    result, get = _run(
+        {"ip": "8.8.8.8", "page": 2, "total": 17, "domains": ["EXAMPLE.COM.", "example.com", "example.net"]},
+        config={"api": "hosted_domains", "token": "sample-token", "page": "2", "limit": "2"},
+    )
+    get.assert_called_once_with(
+        "https://ipinfo.io/domains/8.8.8.8",
+        params={"page": 2, "limit": 2},
+        headers={"Authorization": "Bearer sample-token", "Accept": "application/json"},
+        timeout=10,
+        allow_redirects=False,
+    )
+    obj = _objects(result)["domain-ip"]
+    assert _attributes(obj) == {"domain": ["example.com"], "ip": ["8.8.8.8"]}
+    assert obj["ObjectReference"][0]["referenced_uuid"] == UUID
+    assert "first_seen" not in obj and "last_seen" not in obj
+    assert _context(result) == {"hosted_domains_page": 2, "hosted_domains_returned": 1, "hosted_domains_total": 17}
+
+
+@pytest.mark.parametrize("options", [{"page": -1}, {"page": True}, {"limit": "0"}, {"limit": "1001"}])
+def test_invalid_hosted_domains_options_prevent_request(options):
+    result, get = _run({}, config={"api": "hosted_domains", "token": "secret", **options})
+    get.assert_not_called()
+    assert "Hosted Domains" in result["error"]
+
+
+@pytest.mark.parametrize("payload", [{"ip": "192.0.2.1"}, {"page": 1}, {"domains": ["https://example.org"]}])
+def test_inconsistent_hosted_domain_responses_are_rejected(payload):
+    data = {"ip": "8.8.8.8", "total": 1, "domains": ["example.org"], **payload}
+    result, _ = _run(data, config={"api": "hosted_domains", "token": "secret"})
+    assert "unexpected response" in result["error"]
+
+
 def test_source_metadata_references_and_enrichment_detection():
     result, _ = _run(LEGACY)
     source = result["results"]["Attribute"][0]
@@ -312,4 +345,4 @@ def test_invalid_inputs_do_not_call_api(kwargs, error):
 def test_introspection():
     assert ipinfo.handler(False) is False
     assert ipinfo.introspection() == {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
-    assert ipinfo.version()["config"] == ["token", "api"]
+    assert ipinfo.version()["config"] == ["token", "api", "page", "limit"]
