@@ -40,7 +40,7 @@
     "version": 2,
     "source": "https://github.com/MISP/misp-objects/pull/579",
     "bundled_definition": "misp_modules/data/email-authentication/definition.json",
-    "description": "Proposed version-2 extension of the merged version-1 template. Retains every original relation and its meaning. Adds domain, dns-name, dns-owner, dns-ttl, dkim-selector, spf-record, dkim-record and dmarc-record. Adds the three record relations to requiredOneOf so both message observations and published DNS record observations validate. This extension is bundled locally; it has not been submitted to misp-objects.",
+    "description": "Proposed version-2 extension of the merged version-1 template. Retains every original relation and its meaning. Adds domain, dns-name, dns-owner, dns-ttl, dkim-selector, spf-record, dkim-record and dmarc-record. Adds the three record relations to requiredOneOf so both message observations and published DNS record observations validate. The matching upstream template update is proposed in https://github.com/MISP/misp-objects/pull/622.",
     "installation": "The module loads its bundled definition, so an older PyMISP object catalog works. Before importing results into MISP, install this definition as objects/email-authentication/definition.json in the MISP server's misp-objects checkout (usually app/files/misp-objects), then update object templates through MISP administration. Keep the same UUID and version 2. Coordinate this local change with future misp-objects updates."
   },
   "limitations": [
