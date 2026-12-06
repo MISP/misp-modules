@@ -82,3 +82,8 @@ def test_reverse_lookup_miss_keeps_source_attribute():
     assert result["results"]["Attribute"][0]["uuid"] == UUID
     assert result["results"]["Object"] == []
     client.fetch_cert.assert_not_called()
+
+
+def test_empty_config_keeps_the_existing_missing_authentication_message():
+    request = json.dumps({"attribute": {"type": "ip-src", "value": "192.0.2.1", "uuid": UUID}, "config": {}})
+    assert circl_passivessl.handler(request) == {"error": "CIRCL Passive SSL authentication is missing."}

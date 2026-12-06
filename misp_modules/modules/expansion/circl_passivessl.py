@@ -174,7 +174,7 @@ def handler(q=False):
         request = json.loads(q)
     except (ValueError, TypeError):
         return {"error": "Invalid CIRCL Passive SSL request."}
-    if not isinstance(request, dict) or not isinstance(request.get("config"), dict):
+    if not isinstance(request, dict) or not isinstance(request.get("config"), dict) or not request["config"]:
         return {"error": "CIRCL Passive SSL authentication is missing."}
     if not request["config"].get("username") or not request["config"].get("password"):
         return {"error": "CIRCL Passive SSL authentication is incomplete, please provide your username and password."}
