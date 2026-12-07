@@ -165,9 +165,9 @@ def test_nothing_known_but_the_location_and_network():
     assert set(_objects(result)) == {"geolocation", "asn"}
 
 
-@pytest.mark.parametrize("field", ["trial_expired", "cap_reached"])
-def test_keyed_flags_held_back_is_partial(field):
-    held = {**VPN, field: True, **{f"is_{flag}": None for flag in internetdata.KEYED_FLAGS}}
+def test_free_plan_answer_is_partial():
+    # A key on the free plan gets the basics a keyless answer has, with cap_reached false.
+    held = {**VPN, "cap_reached": False, **{f"is_{flag}": None for flag in internetdata.KEYED_FLAGS}}
     result, _ = _run(MockResponse(held))
 
     intelligence = _objects(result)["internetdata-ip"]

@@ -31,7 +31,7 @@ moduleinfo = {
         " each with its provider where one is known, its confidence and the date the address was last seen as such."
         " For an AS it returns an asn object with its name and country.\n\nThe `api_key` is optional. Without one"
         " the API answers the country, the network, the hostname, and the Tor, privacy relay and anycast flags."
-        " With a key on a paid plan, or on a free key's first lookups each day, it also answers the organization,"
+        " With a key on a paid plan it also answers the organization,"
         " the abuse contact, the VPN, hosting, CDN and residential, datacenter, mobile and public proxy flags with"
         " their providers, the mobile carrier, satellite, SSH, SMTP, web, DNS resolver and BitTorrent flags, and"
         " the city, region and coordinates. The key is sent in the Authorization header."
@@ -65,14 +65,12 @@ INTERNETDATA_TEMPLATE = {
         "contact."
     ),
 }
-# Without a key, once a free key's full answers for the day are used, or past the organization's overage cap,
-# these flags are left out, with the service flags, the organization and the abuse contact: that must not read as a
-# clean address.
+# Without a key, or with a key on the free plan, these flags are left out, with the service flags, the organization
+# and the abuse contact: that must not read as a clean address.
 KEYED_FLAGS = ("vpn", "hosting", "cdn", "resproxy", "dcproxy", "mobproxy", "pubproxy")
 PARTIAL_COMMENT = (
-    "Partial InternetData answer (no API key, a free key's full answers for the day are used, or the"
-    " organization's overage cap is reached): the VPN, hosting, CDN, proxy, mobile carrier, satellite and service"
-    " flags, the organization and the abuse contact are not included"
+    "Partial InternetData answer (no API key, or a key on the free plan): the VPN, hosting, CDN, proxy, mobile"
+    " carrier, satellite and service flags, the organization and the abuse contact are not included"
 )
 DETECTIONS = ("tor", "relay") + KEYED_FLAGS
 SERVICES = ("anycast", "carrier", "satellite", "ssh", "smtp", "web", "dns_resolver", "bittorrent")
