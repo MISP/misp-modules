@@ -1,6 +1,7 @@
 import json
 from unittest.mock import Mock, patch
 
+import pytest
 import requests
 
 from misp_modules.modules.expansion import microsoft_threat_intelligence as graph
@@ -18,17 +19,24 @@ def response(data, status=200):
     return Mock(status_code=status, json=Mock(return_value=data))
 
 
-def test_passive_dns_preserves_record_window_and_source_reference():
+@pytest.mark.parametrize(
+    ("kind", "config", "record_type", "answer"),
+    [
+        ("domain", {}, "A", "192.0.2.1"),
+        ("hostname", {"record_type": "cname"}, "CNAME", "target.example.org"),
+    ],
+)
+def test_passive_dns_filters_record_type_and_preserves_observations(kind, config, record_type, answer):
     row = {
         "parentHost": {"id": "example.org"},
-        "artifact": {"id": "192.0.2.1"},
-        "recordType": "A",
+        "artifact": {"id": answer},
+        "recordType": record_type,
         "firstSeenDateTime": "2023-08-01T04:05:06Z",
         "lastSeenDateTime": "2023-08-03T07:08:09Z",
         "collectedDateTime": "2023-08-04T00:00:00Z",
     }
     with patch.object(graph.requests, "request", return_value=response({"value": [row, row]})) as req:
-        (obj,) = graph.handler(query(max_results=1))["results"]["Object"]
+        (obj,) = graph.handler(query(kind, max_results=1, **config))["results"]["Object"]
     assert obj["name"] == "passive-dns" and obj["ObjectReference"][0]["referenced_uuid"] == UUID
     assert obj["first_seen"] == "2023-08-01T04:05:06+00:00"
     assert obj["last_seen"] == "2023-08-03T07:08:09+00:00"
@@ -36,18 +44,26 @@ def test_passive_dns_preserves_record_window_and_source_reference():
         "GET",
         f"{graph.API_URL}/example.org/passiveDns",
         headers={"Authorization": "Bearer test-key", "Accept": "application/json"},
-        params={"$top": 1},
+        params={"$top": 1, "$filter": f"recordType eq '{record_type}'"},
         timeout=(5, 20),
         allow_redirects=False,
     )
+
+
+@pytest.mark.parametrize("record_type", ["A,AAAA", 28])
+def test_passive_dns_rejects_invalid_record_type_before_request(record_type):
+    with patch.object(graph.requests, "request") as req:
+        assert "record_type" in graph.handler(query(record_type=record_type))["error"]
+    req.assert_not_called()
 
 
 def test_reverse_dns_normalizes_ipv6_and_makes_no_extra_queries():
     with patch.object(
         graph.requests, "request", return_value=response({"value": [], "@odata.nextLink": "https://example.net"})
     ) as req:
-        assert graph.handler(query("ip-src", "2001:0db8::1"))["results"]["Object"] == []
+        assert graph.handler(query("ip-src", "2001:0db8::1", record_type="A"))["results"]["Object"] == []
     assert req.call_args.args[1] == f"{graph.API_URL}/2001%3Adb8%3A%3A1/passiveDnsReverse"
+    assert req.call_args.kwargs["params"] == {"$top": 25}
     assert req.call_count == 1
 
 

@@ -27,7 +27,7 @@ COLLECTIONS = {
 DNS_MODES = {"passiveDns", "passiveDnsReverse"}
 IP_TYPES = ("ip-src", "ip-dst")
 mispattributes = {"input": [*IP_TYPES, "domain", "hostname"], "format": "misp_standard"}
-moduleconfig = ["token", "tenant_id", "client_id", "client_secret", "mode", "max_results"]
+moduleconfig = ["token", "tenant_id", "client_id", "client_secret", "mode", "max_results", "record_type"]
 moduleinfo = {
     "version": "1.0",
     "author": "MISP Project",
@@ -191,11 +191,19 @@ def handler(q=False):
             limit = 25
         if not re.fullmatch(r"[0-9]{1,3}", str(limit)) or not 1 <= int(limit) <= 100:
             raise GraphTIError("max_results must be an integer from 1 to 100.")
+        params = {"$top": int(limit)} if mode in DNS_MODES else {}
+        if mode == "passiveDns":
+            record_type = config.get("record_type")
+            if record_type in (None, ""):
+                record_type = "A"
+            if not isinstance(record_type, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9-]*", record_type):
+                raise GraphTIError("record_type must be a single DNS record type such as A, AAAA or CNAME.")
+            params["$filter"] = f"recordType eq '{record_type.upper()}'"
         payload = _request(
             "GET",
             f"{API_URL}/{quote(value, safe='')}/{mode}",
             headers={"Authorization": f"Bearer {_token(config)}", "Accept": "application/json"},
-            params={"$top": int(limit)} if mode in DNS_MODES else None,
+            params=params or None,
         )
         rows = payload.get("value") if mode in COLLECTIONS else [payload]
         if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
