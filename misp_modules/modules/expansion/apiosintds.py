@@ -4,6 +4,9 @@ import os
 import sys
 
 from apiosintDS import apiosintDS
+from pymisp import MISPEvent, MISPObject
+
+from misp_modules.lib.observation_times import set_observation_window
 
 log = logging.getLogger("apiosintDS")
 log.setLevel(logging.DEBUG)
@@ -32,6 +35,7 @@ mispattributes = {
         "filename|sha1",
         "filename|sha256",
     ],
+    "format": "misp_standard",
     "output": [
         "domain",
         "ip-dst",
@@ -78,6 +82,9 @@ def handler(q=False):
     if q is False:
         return False
     request = json.loads(q)
+    source = request.get("attribute") or {}
+    if source.get("type") in mispattributes["input"] and source.get("value"):
+        request[source["type"]] = source["value"]
     tosubmit = []
     if request.get("domain"):
         tosubmit.append(request["domain"])
@@ -195,11 +202,37 @@ def handler(q=False):
             verbose=True,
             localdirectory=sumbit_localdirectory,
         )
-        r["results"] += apiosintParserHover(persistent, response, import_related, submit_stix)
+        rows = apiosintParserHover(persistent, response, import_related, submit_stix)
+        if source.get("uuid"):
+            return _misp_results(rows, source["uuid"])
+        for row in rows:
+            row.pop("first_observed", None)
+            row.pop("last_observed", None)
+        r["results"] += rows
         return r
     except Exception as e:
         log.exception("Could not process apiosintDS")
         return {"error": str(e)}
+
+
+def _misp_results(rows, source_uuid):
+    event = MISPEvent()
+    for row in rows:
+        for value in row["values"]:
+            if value is None or value == "":
+                continue
+            if "first_observed" in row or "last_observed" in row:
+                obj = MISPObject("annotation")
+                obj.comment = row["comment"]
+                obj.add_attribute("text", value=value, to_ids=False, disable_correlation=True)
+                obj.add_reference(source_uuid, "describes")
+                set_observation_window(obj, row.get("first_observed"), row.get("last_observed"))
+                event.add_object(obj)
+            else:
+                extra = {key: row[key] for key in ("comment", "category") if key in row}
+                event.add_attribute(row["types"][0], value, to_ids=False, **extra)
+    payload = json.loads(event.to_json())
+    return {"results": {key: payload[key] for key in ("Attribute", "Object") if key in payload}}
 
 
 def apiosintParserHover(ispersistent, response, import_related, stix):
@@ -335,7 +368,7 @@ def apiosintParserHover(ispersistent, response, import_related, stix):
                                         + str(stixobj["number_observed"])
                                         + " | First seen: "
                                         + stixobj["first_observed"]
-                                        + " | First seen: "
+                                        + " | Last seen: "
                                         + stixobj["last_observed"]
                                     )
                                     ret.append(
@@ -343,6 +376,8 @@ def apiosintParserHover(ispersistent, response, import_related, stix):
                                             "types": ["comment"],
                                             "values": [stxdet],
                                             "comment": "STIX2 details for: " + item["item"],
+                                            "first_observed": stixobj["first_observed"],
+                                            "last_observed": stixobj["last_observed"],
                                         }
                                     )
                                     retHover.append({"types": ["text"], "values": [headStix]})
@@ -561,7 +596,7 @@ def apiosintParserHover(ispersistent, response, import_related, stix):
                                                     + str(stixobj["number_observed"])
                                                     + " | First seen: "
                                                     + stixobj["first_observed"]
-                                                    + " | First seen: "
+                                                    + " | Last seen: "
                                                     + stixobj["last_observed"]
                                                 )
                                                 ret.append(
@@ -569,6 +604,8 @@ def apiosintParserHover(ispersistent, response, import_related, stix):
                                                         "types": ["comment"],
                                                         "values": [stxdet],
                                                         "comment": "STIX2 details for: " + item["item"],
+                                                        "first_observed": stixobj["first_observed"],
+                                                        "last_observed": stixobj["last_observed"],
                                                     }
                                                 )
                                                 retHover.append(
