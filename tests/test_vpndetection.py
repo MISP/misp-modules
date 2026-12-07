@@ -175,13 +175,30 @@ def test_no_flag_set():
     assert _attributes(objects["asn"])["asn"] == ["AS15169"]
 
 
-def test_trial_spent_is_partial():
-    spent = {**VPN, "trial_expired": True, **{f"is_{flag}": None for flag in vpndetection.KEYED_FLAGS}}
-    result, _ = _run(MockResponse(spent))
+def test_missing_vpn_flag_is_partial():
+    # Past a caller's first keyless lookups of a day the answer leaves out is_vpn: the address may still be a VPN.
+    basics = {key: value for key, value in TOR_KEYLESS.items() if key != "is_vpn"}
+    result, _ = _run(MockResponse(basics), value="185.220.101.1", config={})
 
     intelligence = _objects(result)["vpndetection-ip"]
-    assert intelligence["comment"] == vpndetection.PARTIAL_COMMENT
-    assert "is-hosting" not in _attributes(intelligence)
+    assert intelligence["comment"] == vpndetection.NO_VPN_FLAG_COMMENT
+    assert "is-vpn" not in _attributes(intelligence)
+    assert _attributes(intelligence)["is-tor"] == ["1"]
+
+
+def test_missing_vpn_flag_with_no_flag_set_is_partial():
+    basics = {key: value for key, value in CLEAN_KEYLESS.items() if key != "is_vpn"}
+    result, _ = _run(MockResponse(basics), value="8.8.8.8", config={})
+
+    intelligence = _objects(result)["vpndetection-ip"]
+    assert intelligence["comment"] == vpndetection.NO_VPN_FLAG_COMMENT
+    assert _attributes(intelligence) == {"ip": ["8.8.8.8"]}
+
+
+def test_spent_quota():
+    spent = {"error": "this organization's quota is used until it resets"}
+    result, _ = _run(MockResponse(spent, status_code=429, reason="Too Many Requests"))
+    assert result["error"] == "VPNDetection API error 429: this organization's quota is used until it resets"
 
 
 def test_ipv6():
