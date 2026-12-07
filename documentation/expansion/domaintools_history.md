@@ -7,8 +7,9 @@ reads the [WHOIS History API](https://docs.domaintools.com/api/lookups/whois-his
 The `hosting` mode reads
 [Hosting History](https://docs.domaintools.com/api/lookups/hosting-history/).
 
-WHOIS snapshots use the `whois` template and keep registration dates and
-the archived record. Hosting history yields `domain-ip` objects for
+WHOIS lookups query the registered domain of the input. Snapshots use the
+`whois` template, keep the registration dates and archived record, and link
+to the original input attribute. Hosting history yields `domain-ip` objects for
 observed addresses and annotations for inactive or nameserver transitions.
 An archive or change date marks a single observation. Hosting change
 annotations preserve the previous and new values.

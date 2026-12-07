@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from ipaddress import ip_address
 
 import requests
+from publicsuffixlist import PublicSuffixList
 from pymisp import MISPEvent, MISPObject
 
 from misp_modules.lib.domaintools_iris import _value
@@ -15,6 +16,8 @@ from . import check_input_attribute
 API_URL = "https://api.domaintools.com/v1"
 WHOIS_DOC = "https://docs.domaintools.com/api/lookups/whois-history/"
 HOSTING_DOC = "https://docs.domaintools.com/api/lookups/hosting-history/"
+# WHOIS registration follows registry suffixes, including those with multiple labels.
+_PSL = PublicSuffixList(only_icann=True)
 mispattributes = {"input": ["domain", "hostname"], "format": "misp_standard"}
 moduleconfig = ["api_key", "username", "mode", "max_results"]
 moduleinfo = {
@@ -23,7 +26,7 @@ moduleinfo = {
     "name": "DomainTools History",
     "description": "Retrieve historical WHOIS records or hosting observations from DomainTools.",
     "module-type": ["expansion", "hover"],
-    "requirements": ["requests", "pymisp", "DomainTools Enterprise API key"],
+    "requirements": ["requests", "pymisp", "publicsuffixlist", "DomainTools Enterprise API key"],
     "features": "Returns dated WHOIS snapshots or dated IP and nameserver changes for a domain.",
     "references": [WHOIS_DOC, HOSTING_DOC],
     "input": "A domain name or hostname.",
@@ -170,6 +173,10 @@ def handler(q=False):
             limit = 25
         if not re.fullmatch(r"[0-9]{1,3}", str(limit)) or not 1 <= int(limit) <= 100:
             raise HistoryError("max_results must be an integer from 1 to 100.")
+        if mode == "whois":
+            domain = _PSL.privatesuffix(domain)
+            if domain is None:
+                raise HistoryError("WHOIS history requires a registered domain.")
         data = _fetch(domain, mode, int(limit), key, username)
         event = MISPEvent()
         event.add_attribute(**source)
