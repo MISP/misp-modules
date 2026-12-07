@@ -7,9 +7,9 @@ from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
 mispattributes = {"input": ["cpe"], "format": "misp_standard"}
-moduleconfig = ["api_url", "timeout", "max_pages"]
+moduleconfig = ["api_url", "timeout", "max_pages", "apikey"]
 moduleinfo = {
-    "version": "1",
+    "version": "1.1",
     "author": "MISP Project",
     "name": "GCVE CPE",
     "description": (
@@ -19,7 +19,8 @@ moduleinfo = {
     "logo": "",
     "requirements": ["requests", "pymisp"],
     "features": (
-        "Query the public CPE Editor API without an API key. Search results are checked for an exact CPE URI match. "
+        "Check public CPE Editor search results for an exact CPE URI match. An optional apikey uses the exact "
+        "lookup endpoint at https://cpe.gcve.eu for CPE 2.3 formatted strings. "
         "Catalog metadata, deprecation information and PURL mappings are retained in a related annotation. "
         "Vulnerability references become vulnerability objects with their cpe_applicability and rationale preserved. "
         "Only references marked vulnerable populate vulnerable-configuration; other applicability states are context. "
@@ -39,9 +40,9 @@ class ModuleError(ValueError):
     pass
 
 
-def _get(url, params, timeout):
+def _request_json(send, url, timeout, **kwargs):
     try:
-        response = requests.get(url, params=params, timeout=timeout, allow_redirects=False)
+        response = send(url, timeout=timeout, allow_redirects=False, **kwargs)
     except requests.RequestException:
         raise ModuleError("GCVE CPE API request failed or timed out.") from None
     if response.status_code != 200:
@@ -58,7 +59,9 @@ def _get(url, params, timeout):
 def _find_cpe(base_url, value, timeout, max_pages):
     # /api/cpes is a substring search (including SQL LIKE wildcards), not an exact lookup.
     for page in range(1, max_pages + 1):
-        data = _get(f"{base_url}/api/cpes", {"q": value, "page": page, "per_page": 100}, timeout)
+        data = _request_json(
+            requests.get, f"{base_url}/api/cpes", timeout, params={"q": value, "page": page, "per_page": 100}
+        )
         items, total_pages = data.get("items"), data.get("total_pages")
         if (
             not isinstance(items, list)
@@ -75,6 +78,29 @@ def _find_cpe(base_url, value, timeout, max_pages):
         if page >= total_pages:
             return None
     raise ModuleError("No exact CPE match within max_pages; increase max_pages to search further.")
+
+
+def _lookup_cpe(value, timeout, apikey):
+    data = _request_json(
+        requests.post,
+        f"{API_URL}/api/cpes/lookup",
+        timeout,
+        json={"cpes": [value]},
+        headers={"Authorization": f"Bearer {apikey}"},
+    )
+    items = data.get("items")
+    if not isinstance(items, list) or len(items) != 1 or not isinstance(items[0], dict):
+        raise ModuleError("GCVE CPE API returned an invalid exact lookup response.")
+    item = items[0]
+    if item.get("cpe_uri") != value or not isinstance(item.get("found"), bool):
+        raise ModuleError("GCVE CPE API returned an invalid exact lookup response.")
+    entry = item.get("entry")
+    if item["found"]:
+        if isinstance(entry, dict) and entry.get("cpe_uri") == value:
+            return entry
+    elif entry is None:
+        return None
+    raise ModuleError("GCVE CPE API returned an invalid exact lookup response.")
 
 
 def _expand(event, attribute, entry, base_url):
@@ -160,9 +186,19 @@ def handler(q=False):
         parsed = urlsplit(base_url)
         if parsed.scheme not in ("https", "http") or not parsed.netloc or parsed.query or parsed.fragment:
             raise ModuleError("api_url must be an HTTP(S) instance root URL, without a query or fragment.")
+        apikey = config.get("apikey")
+        if apikey is not None:
+            if not isinstance(apikey, str) or not re.fullmatch(r"[!-~]+", apikey.strip()):
+                raise ModuleError("apikey must be a nonempty string without whitespace.")
+            # Server-local keys and request-supplied URLs can be merged by misp-modules.
+            if base_url != API_URL:
+                raise ModuleError("apikey requires api_url to be https://cpe.gcve.eu.")
         event = MISPEvent()
         event.add_attribute(**attribute)
-        entry = _find_cpe(base_url, value, timeout, max_pages)
+        if apikey is not None and value.startswith("cpe:2.3:"):
+            entry = _lookup_cpe(value, timeout, apikey.strip())
+        else:
+            entry = _find_cpe(base_url, value, timeout, max_pages)
         if entry is not None:
             _expand(event, attribute, entry, base_url)
         data = json.loads(event.to_json())

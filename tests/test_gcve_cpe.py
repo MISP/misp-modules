@@ -124,6 +124,15 @@ def test_empty_reference_list_still_returns_catalog_metadata():
     assert not objects(result, "vulnerability")
 
 
+def test_reference_with_null_rationale_has_no_description():
+    reference = dict(ENTRY["vulnerability_references"][0], rationale=None)
+    result, _ = run([response([dict(ENTRY, vulnerability_references=[reference])])])
+    vuln = objects(result, "vulnerability")[0]
+    assert values(vuln, "description") == []
+    assert values(vuln, "vulnerable-configuration") == [CPE]
+    assert json.loads(values(objects(result, "annotation")[0], "text")[0])["vulnerability_references"] == [reference]
+
+
 def test_search_ignores_partial_and_wildcard_matches_then_paginates():
     other = dict(ENTRY, cpe_uri=CPE.replace(":1.0:", ":1.0.1:"))
     result, get = run([response([other], pages=2), response([ENTRY], pages=2)])
@@ -278,3 +287,104 @@ def test_invalid_json_is_reported():
 def test_invalid_exact_entry_is_reported(change):
     result, _ = run([response([dict(ENTRY, **change)])])
     assert "error" in result
+
+
+API_KEY = "example_cpe_key"
+
+
+def test_exact_lookup_uses_bearer_auth_and_expands_entry():
+    item = {"cpe_uri": CPE, "found": True, "entry": ENTRY}
+    with patch.object(module.requests, "post", return_value=response([item])) as post:
+        result, get = run(config={"apikey": f" {API_KEY} ", "timeout": "12.5"})
+    get.assert_not_called()
+    post.assert_called_once_with(
+        "https://cpe.gcve.eu/api/cpes/lookup",
+        json={"cpes": [CPE]},
+        headers={"Authorization": f"Bearer {API_KEY}"},
+        timeout=12.5,
+        allow_redirects=False,
+    )
+    assert API_KEY not in json.dumps(result)
+    assert json.loads(values(objects(result, "annotation")[0], "text")[0]) == ENTRY
+    assert values(objects(result, "vulnerability")[0], "vulnerable-configuration") == [CPE]
+
+
+def test_exact_lookup_miss_preserves_original_attribute():
+    item = {"cpe_uri": CPE, "found": False, "entry": None}
+    with patch.object(module.requests, "post", return_value=response([item])):
+        result, get = run(config={"apikey": API_KEY})
+    get.assert_not_called()
+    assert result["results"]["Object"] == []
+    assert [attribute["uuid"] for attribute in result["results"]["Attribute"]] == [UUID]
+
+
+def test_legacy_uri_binding_uses_public_search_even_with_key():
+    value = "cpe:/a:example:application:1.0"
+    with patch.object(module.requests, "post") as post:
+        result, get = run([response([dict(ENTRY, cpe_uri=value)])], value=value, config={"apikey": API_KEY})
+    post.assert_not_called()
+    get.assert_called_once_with(
+        "https://cpe.gcve.eu/api/cpes",
+        params={"q": value, "page": 1, "per_page": 100},
+        timeout=30,
+        allow_redirects=False,
+    )
+    assert values(objects(result, "vulnerability")[0], "vulnerable-configuration") == [value]
+
+
+@pytest.mark.parametrize(
+    "api_url", ["https://example.org/cpe", "http://cpe.gcve.eu", "https://cpe.gcve.eu@elsewhere.test"]
+)
+def test_authenticated_lookup_rejects_other_instance_urls(api_url):
+    with patch.object(module.requests, "post") as post:
+        result, get = run(config={"apikey": API_KEY, "api_url": api_url})
+    post.assert_not_called()
+    get.assert_not_called()
+    assert result == {"error": "apikey requires api_url to be https://cpe.gcve.eu."}
+
+
+@pytest.mark.parametrize("apikey", [123, "has space", "line\nbreak", "café"])
+def test_invalid_api_key_never_calls_api(apikey):
+    with patch.object(module.requests, "post") as post:
+        result, get = run(config={"apikey": apikey})
+    post.assert_not_called()
+    get.assert_not_called()
+    assert result == {"error": "apikey must be a nonempty string without whitespace."}
+
+
+@pytest.mark.parametrize(
+    "items",
+    [
+        {},
+        [],
+        [None],
+        [{"cpe_uri": CPE, "found": False}, {"cpe_uri": CPE, "found": False}],
+        [{"cpe_uri": CPE + "suffix", "found": False}],
+        [{"cpe_uri": CPE, "found": 1, "entry": ENTRY}],
+        [{"cpe_uri": CPE, "found": True, "entry": None}],
+        [{"cpe_uri": CPE, "found": True, "entry": dict(ENTRY, cpe_uri=CPE + "suffix")}],
+        [{"cpe_uri": CPE, "found": False, "entry": ENTRY}],
+    ],
+)
+def test_invalid_exact_lookup_response_is_rejected(items):
+    with patch.object(module.requests, "post", return_value=response(items)):
+        result, get = run(config={"apikey": API_KEY})
+    get.assert_not_called()
+    assert result == {"error": "GCVE CPE API returned an invalid exact lookup response."}
+
+
+@pytest.mark.parametrize("status", [302, 401, 429, 500])
+def test_authenticated_http_errors_do_not_fall_back_to_search(status):
+    reply = Mock(status_code=status, text=API_KEY)
+    with patch.object(module.requests, "post", return_value=reply):
+        result, get = run(config={"apikey": API_KEY})
+    get.assert_not_called()
+    reply.json.assert_not_called()
+    assert result == {"error": f"GCVE CPE API returned HTTP {status}."}
+
+
+def test_authenticated_transport_error_does_not_expose_api_key():
+    with patch.object(module.requests, "post", side_effect=requests.Timeout(API_KEY)):
+        result, get = run(config={"apikey": API_KEY})
+    get.assert_not_called()
+    assert result == {"error": "GCVE CPE API request failed or timed out."}
