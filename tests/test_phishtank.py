@@ -2,6 +2,8 @@ import gzip
 import json
 from unittest.mock import Mock, patch
 
+import pytest
+
 from misp_modules.modules.expansion import phishtank
 
 UUID = "5b582d80-7a7e-4b6a-9f22-77656e72bb3b"
@@ -21,16 +23,31 @@ def query(value=URL, **config):
     return json.dumps({"attribute": {"type": "url", "value": value, "uuid": UUID}, "config": config})
 
 
-def test_api_response_returns_dated_phishing_object():
-    reply = Mock(status_code=200, json=Mock(return_value={"results": ROW}))
+@pytest.mark.parametrize(
+    ("verified", "online", "expected_status"),
+    [
+        (True, False, {"verified": "Yes", "online": "No"}),
+        (False, True, {"verified": "No", "online": "Yes"}),
+        (None, None, {}),
+    ],
+)
+def test_api_response_returns_phishing_status_text_and_dates(verified, online, expected_status):
+    row = dict(ROW, verified=verified, online=online)
+    reply = Mock(status_code=200, json=Mock(return_value={"results": row}))
     with patch.object(phishtank.requests, "post", return_value=reply) as post:
         result = phishtank.handler(query(apikey="test-key"))["results"]
     assert post.call_args.kwargs["data"] == {"url": URL, "format": "json", "app_key": "test-key"}
     assert post.call_args.kwargs["allow_redirects"] is False
     obj, report = result["Object"]
     assert obj["name"] == "phishing" and report["name"] == "annotation"
+    statuses = {a["object_relation"]: a for a in obj["Attribute"] if a["object_relation"] in ("verified", "online")}
+    assert {relation: attr["value"] for relation, attr in statuses.items()} == expected_status
+    assert all(attr["type"] == "text" for attr in statuses.values())
+    details = json.loads(next(a["value"] for a in report["Attribute"] if a["object_relation"] == "text"))
+    assert details["verified"] is verified
+    assert details["valid"] is True
     assert obj["first_seen"] == "2026-02-01T04:05:06+00:00"
-    assert obj["last_seen"] == report["last_seen"] == "2026-02-01T07:08:09+00:00"
+    assert obj.get("last_seen") == report.get("last_seen") == ("2026-02-01T07:08:09+00:00" if verified else None)
     assert report["ObjectReference"][0]["referenced_uuid"] == obj["uuid"]
 
 

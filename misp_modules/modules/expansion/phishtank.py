@@ -102,10 +102,11 @@ def _phishing(event, attribute, value, row):
     submission = observation_datetime(row.get("submitted_at", row.get("submission_time")))
     verification = observation_datetime(row.get("verified_at", row.get("verification_time")))
     obj = MISPObject("phishing")
+    status_text = {True: "Yes", False: "No"}
     for relation, field in {
         "url": value,
-        "verified": verified,
-        "online": online,
+        "verified": status_text.get(verified),
+        "online": status_text.get(online),
         "submission-time": submission,
         "verification-time": verification,
     }.items():
