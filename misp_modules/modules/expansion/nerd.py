@@ -63,7 +63,12 @@ def _lookup(address, config):
     )
     if response.status_code == 404:
         data = response.json()
-        if isinstance(data, dict) and data.get("error") == "IP address not found":
+        # NERD's API documentation and server code use different no-match messages.
+        if (
+            isinstance(data, dict)
+            and data.get("ip") == address
+            and data.get("error") in ("Not found", "IP address not found")
+        ):
             return None, base
     if response.status_code != 200:
         raise NerdError(f"NERD returned HTTP {response.status_code}.")
