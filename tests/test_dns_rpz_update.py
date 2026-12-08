@@ -66,6 +66,20 @@ def settings(monkeypatch):
         monkeypatch.setenv(f"DNS_RPZ_{key}", value)
 
 
+@pytest.mark.parametrize("operation", ["block", "unblock"])
+@pytest.mark.parametrize("suffix", ["rpz-client-ip", "rpz-ip", "rpz-nsdname", "rpz-nsip"])
+def test_reserved_trigger_suffixes_are_rejected(settings, operation, suffix):
+    with patch.object(module.dns.query, "tcp") as tcp:
+        for dry_run in (True, False):
+            result = run(operation, target=f"sample.example.{suffix.upper()}.", dry_run=dry_run)
+            assert "RPZ trigger suffixes are reserved" in result["error"]
+        tcp.assert_not_called()
+
+
+def test_reserved_trigger_label_inside_hostname_is_allowed():
+    assert run(target="rpz-ip.example.org")["data"]["target"] == "rpz-ip.example.org"
+
+
 @pytest.mark.parametrize(("operation", "status"), [("block", "blocked"), ("unblock", "removal_acknowledged")])
 def test_uses_signed_update_for_only_the_selected_policy(settings, operation, status):
     reply = Mock(had_tsig=True, rcode=Mock(return_value=module.dns.rcode.NOERROR))

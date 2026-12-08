@@ -3,6 +3,8 @@
 Select one MISP event. Set `operation` to `block` or `unblock` and `value`
 to the exact hostname queried by clients. The default `dry_run=true`
 previews locally. Set it to `false` to send the signed update.
+Names ending in a reserved RPZ trigger suffix (`rpz-client-ip`, `rpz-ip`,
+`rpz-nsdname`, or `rpz-nsip`) are rejected. [BIND RPZ reference](https://bind9.readthedocs.io/en/v9.18.1/reference.html#response-policy-zone-rpz-rewriting)
 
 Configure these values on the module server.
 

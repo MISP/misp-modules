@@ -72,6 +72,7 @@ def _annotation(event_uuid, target, operation, outcome):
 
 _PSL = PublicSuffixList()
 _TTL = 30
+_NON_QNAME_TRIGGERS = {"rpz-client-ip", "rpz-ip", "rpz-nsdname", "rpz-nsip"}
 
 
 def _plan(params):
@@ -79,6 +80,8 @@ def _plan(params):
     if operation not in ("block", "unblock") or not isinstance(value, str):
         raise ResponseError("Choose block or unblock and specify one fully qualified hostname.")
     host = _hostname(value)
+    if host.rsplit(".", 1)[-1] in _NON_QNAME_TRIGGERS:
+        raise ResponseError("RPZ trigger suffixes are reserved. Specify an exact hostname.")
     if not _PSL.privatesuffix(host):
         raise ResponseError("Specify a hostname below a public suffix.")
     return operation, host
