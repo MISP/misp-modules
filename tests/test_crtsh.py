@@ -55,7 +55,7 @@ def test_ct_results_merge_log_entries_without_using_validity_as_observation():
 def test_subdomains_are_explicit_and_min_entry_does_not_assert_latest_sighting():
     row = {
         "min_cert_id": 83,
-        "name_value": "*.example.org\nstage.example.org",
+        "name_value": "*.example.org\nstage.example.org\nstage.example.org",
         "issuer_name": "Example CA",
         "min_entry_timestamp": "2026-01-07T12:00:00Z",
     }
@@ -63,6 +63,9 @@ def test_subdomains_are_explicit_and_min_entry_does_not_assert_latest_sighting()
         result = crtsh.handler(query(config={"include_subdomains": "true", "max_results": 1}))
     assert [c.kwargs["params"]["q"] for c in get.call_args_list] == ["example.org", "%.example.org"]
     (obj,) = result["results"]["Object"]
+    dns_names = [attr for attr in obj["Attribute"] if attr["object_relation"] == "dns_names"]
+    assert [attr["value"] for attr in dns_names] == ["*.example.org", "stage.example.org"]
+    assert all(attr["type"] == "hostname" and not attr["to_ids"] for attr in dns_names)
     assert obj["first_seen"] == "2026-01-07T12:00:00+00:00" and "last_seen" not in obj
 
 

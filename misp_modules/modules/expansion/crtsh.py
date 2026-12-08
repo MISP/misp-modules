@@ -117,7 +117,8 @@ def _expand(event, attribute, name, config):
         obj = MISPObject("x509")
         obj.comment = "Certificate Transparency records from crt.sh"
         obj.add_attribute("uri", value=f"{API_URL}?id={cert_id}", to_ids=False)
-        obj.add_attribute("dns_names", value=", ".join(sorted(certificate["names"])), to_ids=False)
+        for dns_name in sorted(certificate["names"]):
+            obj.add_attribute("dns_names", value=dns_name, to_ids=False)
         for relation, field in (
             ("issuer", "issuer_name"),
             ("serial-number", "serial_number"),
