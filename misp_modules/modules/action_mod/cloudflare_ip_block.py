@@ -68,6 +68,7 @@ def _annotation(event_uuid, target, operation, outcome):
 _API = "https://api.cloudflare.com/client/v4"
 _RULES = "/firewall/access_rules/rules"
 _MARKER = "MISP Cloudflare IP Block"
+_PAGE_SIZE = 50
 
 
 def _plan(params):
@@ -92,26 +93,37 @@ def _call(method, path, headers, **options):
     return data
 
 
+def _is_matching_block(rule, kind, target):
+    config = rule.get("configuration")
+    if rule.get("mode") != "block" or not isinstance(config, dict) or config.get("target") != kind:
+        return False
+    value = config.get("value")
+    if not isinstance(value, str):
+        return False
+    try:
+        return str(ip_address(value)) == target
+    except ValueError:
+        return False
+
+
 def _matching_rules(path, headers, kind, target):
-    filters = {"mode": "block", "configuration.target": kind, "configuration.value": target, "match": "all"}
+    filters = {"mode": "block"}
+    # Cloudflare supports single-address list filters only for IPv4.
+    if kind == "ip":
+        filters.update({"configuration.target": "ip", "configuration.value": target, "match": "all"})
     matches = []
     for number in range(1, 6):
-        data = _call("GET", path, headers, params={**filters, "page": number, "per_page": 50})
+        data = _call("GET", path, headers, params={**filters, "page": number, "per_page": _PAGE_SIZE})
         rows = data.get("result")
         if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
             raise ResponseError("Cloudflare returned an invalid access-rule list.")
-        matches.extend(
-            row
-            for row in rows
-            if row.get("mode") == "block"
-            and row.get("configuration") == {
-                "target": kind,
-                "value": target,
-            }
-        )
+        matches.extend(row for row in rows if _is_matching_block(row, kind, target))
         info = data.get("result_info") or {}
         pages = info.get("total_pages")
-        if (type(pages) is int and number >= pages) or (pages is None and len(rows) < 50):
+        page_size = info.get("per_page", _PAGE_SIZE)
+        if type(page_size) is not int or page_size < 1:
+            raise ResponseError("Cloudflare returned an invalid access-rule page size.")
+        if (type(pages) is int and number >= pages) or (pages is None and len(rows) < page_size):
             return matches
     raise ResponseError("Cloudflare access-rule search exceeded five pages.")
 
@@ -137,7 +149,7 @@ def _apply(operation, target):
         payload = {"mode": "block", "configuration": {"target": kind, "value": target}, "notes": _MARKER}
         rule = _call("POST", path, headers, json=payload).get("result")
         rule_id = _rule_id(rule)
-        if rule.get("configuration") != payload["configuration"] or rule.get("mode") != "block":
+        if not _is_matching_block(rule, kind, target):
             raise ResponseError("Cloudflare acknowledged a different access rule. Check the rules before retrying.")
         return {"status": "blocked", "rule_id": rule_id}
     managed = [row for row in matches if row.get("notes") == _MARKER]

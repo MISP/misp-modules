@@ -14,3 +14,8 @@ The action recognizes an existing block and removes only a matching block
 with the module's ownership note. It reports the rule ID after creation or
 removal. If another matching rule remains, `other_block_rules` records the
 count. A linked MISP annotation records the observation time.
+
+For IPv6, the action lists account-level block rules and compares addresses
+locally. If the search cannot finish within five pages, the action reports an
+error before sending a create or delete request.
+[Cloudflare list access rules](https://developers.cloudflare.com/api/resources/firewall/subresources/access_rules/methods/list/)
