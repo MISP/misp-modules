@@ -47,9 +47,12 @@ def _number(config, key, default, maximum):
     return int(value)
 
 
-def _hostname(value):
+def _hostname(value, *, allow_wildcard=False):
     name = value.strip().removesuffix(".").encode("idna").decode("ascii").lower()
-    if len(name) > 253 or not all(re.fullmatch(r"[a-z0-9_][a-z0-9_-]{0,62}", label) for label in name.split(".")):
+    if len(name) > 253 or not all(
+        (allow_wildcard and label == "*") or re.fullmatch(r"[a-z0-9_][a-z0-9_-]{0,62}", label)
+        for label in name.split(".")
+    ):
         raise ValueError("Invalid DNS name for the Shodan lookup.")
     return name
 
@@ -226,7 +229,7 @@ class ShodanParser:
             prefix, kind, value = row.get("subdomain", ""), row.get("type"), row.get("value")
             if not isinstance(prefix, str) or not isinstance(kind, str) or not isinstance(value, str) or not value:
                 continue
-            name = _hostname(f"{prefix}.{domain}") if prefix else domain
+            name = _hostname(f"{prefix}.{domain}", allow_wildcard=True) if prefix else domain
             obj = MISPObject("passive-dns")
             obj.add_attribute("rrname", value=name, to_ids=False)
             obj.add_attribute("rrtype", value=kind.upper(), to_ids=False)
