@@ -1,6 +1,8 @@
 import base64
 import json
 
+import pytest
+
 from misp_modules.modules.import_mod import cortex_job_import as cortex
 
 REPORT = {
@@ -63,17 +65,30 @@ def test_job_envelope_maps_dates_artifacts_and_references():
     assert all(not a["to_ids"] for o in objects for a in o["Attribute"])
 
 
-def test_bare_report_with_optional_full_details():
-    default = cortex.handler(query(REPORT))["results"]["Object"][0]
+@pytest.mark.parametrize("full", [REPORT["full"], [], ["details"], "details", 0, False, None])
+def test_bare_report_with_optional_full_details(full):
+    report = dict(REPORT, full=full)
+    default, *artifacts = cortex.handler(query(report))["results"]["Object"]
     assert all(a["object_relation"] != "attachment" for a in default["Attribute"])
-    source = cortex.handler(query(REPORT, include_full=True))["results"]["Object"][0]
+    assert len(artifacts) == 5
+    assert json.loads(value(default, "text"))["summary"] == REPORT["summary"]
+    source = cortex.handler(query(report, include_full=True))["results"]["Object"][0]
     attachment = next(a for a in source["Attribute"] if a["object_relation"] == "attachment")
     assert attachment["value"] == "cortex-worker-details.json"
-    assert json.loads(base64.b64decode(attachment["data"])) == REPORT["full"]
+    attached = json.loads(base64.b64decode(attachment["data"]))
+    assert type(attached) is type(full) and attached == full
 
 
 def test_rejects_failed_unfinished_and_unrelated_reports():
-    for payload in ({"report": "Running"}, {"report": {"success": False}}, {"success": True}, [], {}):
+    for payload in (
+        {"report": "Running"},
+        {"report": {"success": False}},
+        {"success": True},
+        {"success": True, "full": [], "summary": []},
+        {"success": True, "full": [], "artifacts": {}},
+        [],
+        {},
+    ):
         assert "error" in cortex.handler(query(payload))
     assert "error" in cortex.handler(json.dumps({"data": "%invalid%"}))
 

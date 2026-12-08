@@ -50,8 +50,8 @@ def _load(request):
     report = payload.get("report", payload)
     if not isinstance(report, dict) or report.get("success") is not True:
         raise CortexReportError("A completed, successful Cortex report is required.")
-    if not isinstance(report.get("full"), dict) or not isinstance(report.get("summary", {}), dict):
-        raise CortexReportError("A Cortex report must contain a full report object and an optional summary object.")
+    if "full" not in report or not isinstance(report.get("summary", {}), dict):
+        raise CortexReportError("A Cortex report must contain a 'full' field and an optional summary object.")
     artifacts = report.get("artifacts", [])
     if not isinstance(artifacts, list) or len(artifacts) > MAX_ARTIFACTS:
         raise CortexReportError("A Cortex report can contain up to 1000 artifacts in a JSON array.")

@@ -15,6 +15,6 @@ Cortex job start and end dates are report metadata.
 
 Cortex TLP and artifact tags are retained as source metadata. Set event
 distribution in MISP according to the sharing restrictions of the source
-report. Enable `include_full` to attach the optional raw worker details to
-the annotation. For downloaded artifacts, the import covers the file
-metadata available in the JSON report.
+report. Enable `include_full` to attach the worker's `full` field to the
+annotation as JSON. This field accepts any JSON value. For downloaded
+artifacts, the import covers the file metadata available in the JSON report.
