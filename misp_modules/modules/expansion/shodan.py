@@ -1,19 +1,24 @@
 # -*- coding: utf-8 -*-
 
 import json
+import re
 from datetime import datetime
+from ipaddress import ip_address
 
-import shodan
+import requests
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
+import shodan
 from misp_modules.lib.observation_times import set_observation_window
 
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
+IP_TYPES = ("ip-src", "ip-dst")
+DNS_TYPES = ("domain", "hostname")
+mispattributes = {"input": [*IP_TYPES, *DNS_TYPES], "format": "misp_standard"}
 moduleinfo = {
-    "version": "0.2",
+    "version": "0.3",
     "author": "Raphaël Vinot",
     "description": "Module to query on Shodan.",
     "module-type": ["expansion"],
@@ -21,14 +26,35 @@ moduleinfo = {
     "logo": "shodan.png",
     "requirements": ["shodan python library", "An access to the Shodan API (apikey)"],
     "features": (
-        "The module takes an IP address as input and queries the Shodan API to get some additional data about it."
+        "Look up existing Shodan host and DNS data. Choose host, host_history, dns, dns_history, dns_resolve or "
+        "dns_reverse. The default is host for IPs and dns for names. Historical service and DNS observation dates "
+        "come from the corresponding records. Domain information can consume a Shodan query credit."
     ),
-    "references": ["https://www.shodan.io/"],
-    "input": "An IP address MISP attribute.",
-    "output": "Text with additional data about the input, resulting from the query on Shodan.",
+    "references": ["https://developer.shodan.io/api"],
+    "input": "An IP address, domain, or hostname attribute.",
+    "output": "Linked host, service, certificate and DNS enrichment objects.",
 }
 
-moduleconfig = ["apikey"]
+moduleconfig = ["apikey", "mode", "page", "max_results"]
+
+
+def _number(config, key, default, maximum):
+    value = config.get(key)
+    if value is None or value == "":
+        return default
+    if not re.fullmatch(r"[0-9]{1,3}", str(value)) or not 1 <= int(value) <= maximum:
+        raise ValueError(f"Shodan {key} must be an integer from 1 to {maximum}.")
+    return int(value)
+
+
+def _hostname(value, *, allow_wildcard=False):
+    name = value.strip().removesuffix(".").encode("idna").decode("ascii").lower()
+    if len(name) > 253 or not all(
+        (allow_wildcard and label == "*") or re.fullmatch(r"[a-z0-9_][a-z0-9_-]{0,62}", label)
+        for label in name.split(".")
+    ):
+        raise ValueError("Invalid DNS name for the Shodan lookup.")
+    return name
 
 
 class ShodanParser:
@@ -170,6 +196,95 @@ class ShodanParser:
         results = {key: event[key] for key in ("Attribute", "Object") if (key in event and event[key])}
         return {"results": results}
 
+    def _add_context(self, obj):
+        obj.add_reference(self.attribute.uuid, "related-to")
+        self.misp_event.add_object(obj)
+
+    def _history(self, api, address, limit):
+        report = api.host(address, history=True)
+        if report.get("ip_str") and str(ip_address(report["ip_str"])) != address:
+            raise ValueError("Shodan returned a different host address.")
+        for banner in report.get("data", [])[:limit]:
+            port = banner.get("port")
+            if type(port) is not int or not 0 <= port <= 65535:
+                continue
+            obj = MISPObject("ip-port")
+            obj.comment = "Shodan historical service observation"
+            obj.add_attribute("ip", value=address, to_ids=False)
+            obj.add_attribute("dst-port", value=port, to_ids=False)
+            if isinstance(transport := banner.get("transport"), str) and transport:
+                obj.add_attribute("protocol", value=transport, to_ids=False)
+            if isinstance(product := banner.get("product"), str) and product:
+                obj.add_attribute("text", value=product, to_ids=False)
+            timestamp = banner.get("timestamp")
+            set_observation_window(obj, timestamp, timestamp)
+            self._add_context(obj)
+
+    def _dns_records(self, api, domain, history, config, limit):
+        page = _number(config, "page", 1, 100)
+        result = api.dns.domain_info(domain, history=history, page=page)
+        if result.get("domain", domain).lower().removesuffix(".") != domain:
+            raise ValueError("Shodan returned DNS records for a different domain.")
+        for row in result.get("data", [])[:limit]:
+            prefix, kind, value = row.get("subdomain", ""), row.get("type"), row.get("value")
+            if not isinstance(prefix, str) or not isinstance(kind, str) or not isinstance(value, str) or not value:
+                continue
+            name = _hostname(f"{prefix}.{domain}", allow_wildcard=True) if prefix else domain
+            obj = MISPObject("passive-dns")
+            obj.add_attribute("rrname", value=name, to_ids=False)
+            obj.add_attribute("rrtype", value=kind.upper(), to_ids=False)
+            obj.add_attribute("rdata", value=value, to_ids=False)
+            obj.add_attribute("origin", value="Shodan", to_ids=False)
+            set_observation_window(obj, row.get("first_seen"), row.get("last_seen"))
+            self._add_context(obj)
+
+    def _resolve(self, apikey, value, reverse, limit):
+        endpoint, parameter = ("reverse", "ips") if reverse else ("resolve", "hostnames")
+        response = requests.get(
+            f"https://api.shodan.io/dns/{endpoint}",
+            params={"key": apikey, parameter: value},
+            timeout=(5, 15),
+            allow_redirects=False,
+        )
+        if response.status_code != 200:
+            raise shodan.APIError("Shodan DNS request failed")
+        data = response.json()
+        if not isinstance(data, dict) or data.get("error"):
+            raise ValueError("Shodan returned unexpected DNS data.")
+        if reverse:
+            names = data.get(value) or []
+            if not isinstance(names, list):
+                raise ValueError("Shodan returned unexpected reverse DNS data.")
+            pairs = [(value, _hostname(name)) for name in names[:limit]]
+        else:
+            address = data.get(value)
+            pairs = [(str(ip_address(address)), value)] if address else []
+        for address, name in dict.fromkeys(pairs):
+            obj = MISPObject("domain-ip")
+            obj.add_attribute("ip", value=address, to_ids=False)
+            obj.add_attribute("hostname", value=name, to_ids=False)
+            self._add_context(obj)
+
+    def query_pivot(self, config, mode):
+        api = shodan.Shodan(config["apikey"])
+        limit = _number(config, "max_results", 25, 100)
+        if mode in ("host_history", "dns_reverse") and self.attribute.type in IP_TYPES:
+            address = ip_address(self.attribute.value.strip())
+            if getattr(address, "scope_id", None):
+                raise ValueError("Scoped IPv6 addresses cannot be passed to Shodan.")
+            if mode == "host_history":
+                self._history(api, str(address), limit)
+            else:
+                self._resolve(config["apikey"], str(address), True, limit)
+        elif mode in ("dns", "dns_history", "dns_resolve") and self.attribute.type in DNS_TYPES:
+            name = _hostname(self.attribute.value)
+            if mode == "dns_resolve":
+                self._resolve(config["apikey"], name, False, limit)
+            else:
+                self._dns_records(api, name, mode == "dns_history", config, limit)
+        else:
+            raise ValueError("The selected Shodan mode does not support this attribute type.")
+
     # When we want to add the IP address information in objects such as the
     # domain-ip or ip-port objects referencing the input IP address attribute
     def _get_source_attribute(self):
@@ -222,17 +337,30 @@ class ShodanParser:
 def handler(q=False):
     if q is False:
         return False
-    request = json.loads(q)
-    if not request.get("config", {}).get("apikey"):
+    try:
+        request = json.loads(q)
+    except (ValueError, TypeError):
+        return {"error": "Invalid Shodan request."}
+    config = request.get("config") if isinstance(request, dict) else None
+    if not isinstance(config, dict) or not isinstance(config.get("apikey"), str) or not config["apikey"].strip():
         return {"error": "Shodan authentication is missing"}
-    if not request.get("attribute") or not check_input_attribute(request["attribute"]):
+    if not isinstance(request.get("attribute"), dict) or not check_input_attribute(request["attribute"]):
         return {"error": f"{standard_error_message}, which should contain at least a type, a value and an uuid."}
     attribute = request["attribute"]
     if attribute["type"] not in mispattributes["input"]:
         return {"error": "Unsupported attribute type."}
-    shodan_parser = ShodanParser(attribute)
-    shodan_parser.query_shodan(request["config"]["apikey"])
-    return shodan_parser.get_result()
+    mode = config.get("mode") or ("host" if attribute["type"] in IP_TYPES else "dns")
+    try:
+        shodan_parser = ShodanParser(attribute)
+        if mode == "host" and attribute["type"] in IP_TYPES:
+            shodan_parser.query_shodan(config["apikey"])
+        else:
+            shodan_parser.query_pivot(config, mode)
+        return shodan_parser.get_result()
+    except (shodan.APIError, requests.RequestException):
+        return {"error": "Shodan lookup failed. Check your API plan, key and query credits."}
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return {"error": "Invalid Shodan lookup request or response."}
 
 
 def introspection():
