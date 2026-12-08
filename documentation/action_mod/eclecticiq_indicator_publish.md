@@ -10,7 +10,8 @@ hostnames, URLs and MD5, SHA-1 or SHA-256 hashes. The action accepts up to
 100 indicators per event and sends one
 [Public API v2 entity upsert](https://developers.eclecticiq.com/reference/put_entities).
 Each entity uses a stable external ID based on its MISP attribute UUID.
-The event and attribute TLP contribute the more restrictive value.
+The action uses the most restrictive TLP tag from the event or attribute,
+including legacy `EventTag` and `AttributeTag` wrappers.
 
 Source dates appear in the indicator description and in the confirmed
 annotation's native observation fields. The latest known source date also

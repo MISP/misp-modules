@@ -87,13 +87,14 @@ def _observable(kind, value):
     return IDS_TYPES[kind], value
 
 
-def _tag_color(container):
-    tags = container.get("Tag") or []
+def _tag_colors(container, legacy_key):
     return [
         TLP[name[4:]]
-        for tag in tags
-        if isinstance(tag, dict) and isinstance(tag.get("name"), str)
-        if (name := tag["name"].casefold()).startswith("tlp:") and name[4:] in TLP
+        for key in ("Tag", legacy_key)
+        for entry in container.get(key) or []
+        if isinstance(entry, dict) and isinstance(tag := entry.get("Tag", entry), dict)
+        if isinstance(label := tag.get("name"), str)
+        if (name := label.casefold()).startswith("tlp:") and name[4:] in TLP
     ]
 
 
@@ -109,7 +110,7 @@ def _entity(event_uuid, event_colors, attribute, source_uuid):
         if stamp:
             description.append(f"{field} {stamp.isoformat()}")
     meta = {"tags": ["MISP"]}
-    colors = event_colors + _tag_color(attribute)
+    colors = event_colors + _tag_colors(attribute, "AttributeTag")
     if colors:
         meta["tlp_color"] = max(colors, key=TLP_ORDER.get)
     if latest := last or first:
@@ -163,7 +164,9 @@ def _plan(request):
     for obj in _rows(collections, "Object"):
         if _active(obj):
             rows.extend(_rows(obj, "Attribute"))
-    colors = _tag_color(event)
+    colors = _tag_colors(event, "EventTag")
+    if data is not event:
+        colors.extend(_tag_colors(data, "EventTag"))
     entries, references = {}, {}
     for attr in rows:
         kind = attr.get("type")

@@ -1,6 +1,7 @@
 import json
 from unittest.mock import Mock, patch
 
+import pytest
 import requests
 
 from misp_modules.modules.action_mod import eclecticiq_indicator_publish as publish
@@ -48,6 +49,29 @@ def test_preview_is_stable_and_preserves_dates_and_tlp():
     assert entry["observables"] == [{"type": "domain", "value": "example.org"}]
     assert entry["meta"]["tlp_color"] == "AMBER_STRICT"
     assert entry["meta"]["estimated_observed_time"] == "2023-09-01T10:11:12+00:00"
+
+
+@pytest.mark.parametrize(
+    ("event_tags", "envelope_tags"),
+    [
+        ({"Tag": [{"name": "tlp:green"}]}, {"EventTag": [{"Tag": {"name": "tlp:amber+strict"}}]}),
+        ({"EventTag": [{"Tag": {"name": "tlp:amber+strict"}}]}, {"EventTag": [{"Tag": {"name": "tlp:green"}}]}),
+        ({"Tag": [{"name": "tlp:green"}]}, {"Tag": [{"name": "tlp:amber+strict"}]}),
+    ],
+)
+def test_preview_preserves_most_restrictive_legacy_and_direct_tags(event_tags, envelope_tags):
+    data = {
+        "Event": {"uuid": UUID, **event_tags},
+        "Attribute": [
+            dict(ATTRIBUTE, Tag=[{"name": "tlp:clear"}], AttributeTag=[{"Tag": {"name": "TLP:RED"}}]),
+            dict(ATTRIBUTE, uuid=ENTITY, value="another.example.org"),
+        ],
+        **envelope_tags,
+    }
+    with patch.object(publish.requests, "put") as put:
+        result = publish.handler(json.dumps({"data": data, "params": {"source_id": UUID}}))["data"]
+    put.assert_not_called()
+    assert [entry["meta"]["tlp_color"] for entry in result["payload"]["data"]] == ["RED", "AMBER_STRICT"]
 
 
 def test_confirmed_publish_returns_dated_linked_annotation(monkeypatch):
