@@ -37,10 +37,11 @@ class PassiveDNSError(ValueError):
     pass
 
 
-def _hostname(value):
+def _hostname(value, *, allow_wildcard=False):
     name = value.removesuffix(".").encode("idna").decode("ascii").lower()
     if len(name) > 253 or not all(
-        re.fullmatch(r"[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?", label) for label in name.split(".")
+        (allow_wildcard and label == "*") or re.fullmatch(r"[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?", label)
+        for label in name.split(".")
     ):
         raise PassiveDNSError("A valid DNS name is required.")
     return name
@@ -98,7 +99,7 @@ def _dns_record(row, value, reverse):
         answer = _soa(row)
     if not owner or not answer:
         return None
-    owner = _hostname(owner)
+    owner = _hostname(owner, allow_wildcard=True)
     if reverse:
         if kind not in ("A", "AAAA") or str(ip_address(answer)) != value:
             return None

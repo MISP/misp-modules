@@ -51,10 +51,17 @@ def test_socket_request_and_dated_objects(monkeypatch):
 def test_reverse_checks_address_and_owner():
     ownerless = RECORD.replace("rr-name: example.org.\n", "")
     mismatched = RECORD.replace("192.0.2.1", "192.0.2.2")
-    with patch.object(certat, "_query", return_value="\n\n".join((ownerless, mismatched, RECORD))) as get:
+    wildcard_record = RECORD.replace("rr-name: example.org.", "rr-owner: *.Example.Org.")
+    records = "\n\n".join((ownerless, mismatched, RECORD, wildcard_record))
+    with patch.object(certat, "_query", return_value=records) as get:
         result = certat.handler(query("ip-dst", "192.0.2.1"))["results"]
     get.assert_called_once_with("192.0.2.1", 100)
-    assert len(result["Object"]) == 1
+    ordinary, wildcard = result["Object"]
+    assert [a["value"] for a in ordinary["Attribute"] if a["object_relation"] == "rrname"] == ["example.org"]
+    assert [a["value"] for a in wildcard["Attribute"] if a["object_relation"] == "rrname"] == ["*.example.org"]
+    assert wildcard["ObjectReference"][0]["referenced_uuid"] == UUID
+    assert wildcard["first_seen"] == "2026-03-01T09:00:00+00:00"
+    assert wildcard["last_seen"] == "2026-03-04T10:30:00+00:00"
 
 
 def test_soa_mapping_preserves_rdata():
@@ -83,4 +90,5 @@ def test_empty_and_unavailable_service():
         assert "CERT.at authorization" in certat.handler(query())["error"]
         get.reset_mock()
         assert "valid DNS name" in certat.handler(query(value="example.org\r\nquery"))["error"]
+        assert "valid DNS name" in certat.handler(query(value="*.example.org"))["error"]
         get.assert_not_called()
