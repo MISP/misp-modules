@@ -78,11 +78,14 @@ def _original_message(message):
             break
         part = pending.pop()
         payload = part.get_payload()
-        if not isinstance(payload, list):
-            continue
-        if part.get_content_type() in ("message/rfc822", "message/global"):
+        if isinstance(payload, list) and part.get_content_type() in ("message/rfc822", "message/global"):
             nested.extend(payload)
-        else:
+        elif (part.get_filename() or "").lower().endswith(".eml"):
+            original = part.get_payload(decode=True)
+            if not original or part.defects:
+                raise ValueError("The attached original EML could not be decoded.")
+            nested.append(BytesParser(policy=message.policy).parsebytes(original))
+        elif isinstance(payload, list):
             pending.extend(payload)
     if pending:
         raise ValueError("The EML contains too many MIME parts.")
@@ -102,10 +105,18 @@ def _attachment_domain(attribute):
     if len(content) > MAX_EML_BYTES:
         raise ValueError("EML attachments are limited to 5 MiB.")
     message = _original_message(BytesParser(policy=policy.default).parsebytes(content))
-    headers = message.get_all("From", [])
-    if len(headers) != 1 or headers[0].defects or len(headers[0].addresses) != 1:
+    headers = [value for name, value in message.raw_items() if name.lower() == "from"]
+    if len(headers) != 1:
         raise ValueError("The EML must identify exactly one From mailbox.")
-    address = headers[0].addresses[0]
+    # BytesParser preserves raw non-ASCII header bytes with surrogateescape.
+    try:
+        value = headers[0].encode("utf-8", "surrogateescape").decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise ValueError("The EML From header must use valid UTF-8.") from error
+    header = message.policy.header_fetch_parse("From", value)
+    if header.defects or len(header.addresses) != 1:
+        raise ValueError("The EML must identify exactly one From mailbox.")
+    address = header.addresses[0]
     if not address.username or not address.domain:
         raise ValueError("The EML must identify exactly one From mailbox.")
     return _name(address.domain)

@@ -324,14 +324,18 @@ def test_real_dns_with_cname_and_split_txt(monkeypatch):
     assert [str(v) for v in _values(obj, "dns-ttl")] == ["123"]
 
 
-def test_eml_uses_the_attached_original_from_domain(resolver):
+@pytest.mark.parametrize("as_file", [False, True], ids=["native-mime", "eml-file"])
+def test_eml_uses_the_attached_original_from_domain(resolver, as_file):
     outer = EmailMessage()
     outer["From"] = "Forwarder <forwarder@example.net>"
     outer.set_content("Forwarded report.")
     inner = EmailMessage()
     inner["From"] = "Original sender <sender@example.org>"
     inner.set_content("Original email.")
-    outer.add_attachment(inner)
+    if as_file:
+        outer.add_attachment(inner.as_bytes(), maintype="application", subtype="octet-stream", filename="original.EML")
+    else:
+        outer.add_attachment(inner)
     encoded = base64.b64encode(outer.as_bytes()).decode()
     _answers(resolver, {"example.org.": ('"v=spf1 -all"',), "_dmarc.example.org.": ('"v=DMARC1; p=reject"',)})
     result = _run("message.eml", "attachment", data=encoded)
@@ -344,9 +348,44 @@ def test_eml_uses_the_attached_original_from_domain(resolver):
     assert all(call.args[0].endswith("example.org.") for call in resolver.resolve.call_args_list)
 
 
-def test_eml_multiple_from_mailboxes_prevent_dns_queries(resolver):
-    message = b"From: person@example.org, person@example.net\r\n\r\nMessage body."
+def test_eml_accepts_a_raw_utf8_display_name(resolver):
+    message = "From: Jöhn\r\n <sender@example.org>\r\n\r\nMessage body.".encode("utf-8")
+    _answers(resolver, {"example.org.": ('"v=spf1 -all"',)})
+    result = _run("message.eml", "attachment", data=base64.b64encode(message).decode())
+    (obj,) = _objects(result)
+    assert _values(obj, "domain") == ["example.org"]
+    assert obj["ObjectReference"][0]["referenced_uuid"] == UUID
+    assert all(call.args[0].endswith("example.org.") for call in resolver.resolve.call_args_list)
+
+
+@pytest.mark.parametrize(
+    ("message", "error"),
+    [
+        (b"From: person@example.org, person@example.net\r\n\r\n", "exactly one From mailbox"),
+        ("From: Jöhn <person@example.org>, other@example.net\r\n\r\n".encode("utf-8"), "exactly one From mailbox"),
+        (b"From: J\xf6hn <person@example.org>\r\n\r\n", "valid UTF-8"),
+    ],
+)
+def test_eml_invalid_from_prevents_dns_queries(resolver, message, error):
     raw = base64.b64encode(message).decode()
     result = _run("message.eml", "attachment", data=raw)
-    assert "exactly one From mailbox" in result["error"]
+    assert error in result["error"]
+    resolver.resolve.assert_not_called()
+
+
+@pytest.mark.parametrize("add_native_original", [False, True], ids=["malformed-file", "multiple-originals"])
+def test_eml_invalid_or_ambiguous_original_prevents_dns_queries(resolver, add_native_original):
+    outer = EmailMessage()
+    outer["From"] = "forwarder@example.net"
+    outer.set_content("Forwarded report.")
+    inner = EmailMessage()
+    inner["From"] = "sender@example.org"
+    inner.set_content("Original email.")
+    if add_native_original:
+        outer.add_attachment(inner)
+    content = inner.as_bytes() if add_native_original else b""
+    outer.add_attachment(content, maintype="application", subtype="octet-stream", filename="original.eml")
+    result = _run("message.eml", "attachment", data=base64.b64encode(outer.as_bytes()).decode())
+    expected_error = "more than one attached original" if add_native_original else "original EML"
+    assert expected_error in result["error"]
     resolver.resolve.assert_not_called()

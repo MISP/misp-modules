@@ -8,7 +8,7 @@
   "output": "misp_standard: the original attribute and one email-authentication object per matching TXT resource record, linked to the original attribute by derived-from.",
   "features": [
     "Query SPF at the exact input name and DMARC at _dmarc.<input>. Query DKIM at <selector>._domainkey.<input> for each configured selector.",
-    "For an EML attachment up to 5 MiB, use the From domain of a single attached original message when present, or of the top-level message. Query only the domain and link results to the source attachment.",
+    "For an EML attachment up to 5 MiB, use the From domain of a single attached original message when present, or of the top-level message. Originals can be attached as MIME message parts or .eml files. UTF-8 display names are supported when the From header identifies one mailbox. Query only the domain and link results to the source attachment.",
     "Normalize names to lowercase IDNA, use absolute DNS queries, and disable resolver search paths. DNS CNAME resolution is handled by dnspython.",
     "Concatenate character-string chunks within each TXT resource record without inserting spaces. Separate TXT resource records remain separate objects, including multiple published SPF or DMARC records.",
     "Keep the original queried domain, query name, returned TXT owner, TTL and raw concatenated policy/key text. Record first_seen and last_seen as the UTC observation time of this lookup.",
