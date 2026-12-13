@@ -13,7 +13,8 @@ def test_introspection():
 
 def test_version():
     info = dectrax.version()
-    assert info["version"] == "1.0.0"
+    assert info["version"] == "1.0.1"
+    assert info["name"] == "DECTRAX DentiGrid Threat Intelligence"
     assert "config" in info
     assert "api_url" in info["config"]
 
@@ -42,6 +43,7 @@ def test_handler_invalid_ip():
 
 def test_handler_successful_enrichment(monkeypatch):
     def fetch(*args):
+        assert args[1] == "https://api.grid.dectrax.com"
         return {
             "decoy_service": "RDP",
             "dest_port": 3389,
