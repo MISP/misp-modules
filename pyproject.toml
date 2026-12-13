@@ -20,6 +20,7 @@ dependencies = [
     ## core dependencies
     "orjson>=3.13.0",
     "psutil",
+    "tomli>=2; python_version < '3.11'",
     "tornado",
     "certifi>=2026.10.23",  # remove the compromised emSign root
     "urllib3>=2.8.0",

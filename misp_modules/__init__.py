@@ -17,6 +17,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 import enum
+import functools
 import importlib
 import importlib.abc
 import importlib.metadata
@@ -28,6 +29,11 @@ import types
 import typing
 
 import psutil
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10
+    import tomli as tomllib
 
 # Constants
 LIBRARY_DIR = "lib"
@@ -45,12 +51,28 @@ class ModuleType(enum.Enum):
     GATHERING = "gathering"
 
 
+@functools.cache
 def get_version() -> str:
-    """Return the version."""
+    """Keep the version of the imported code stable until the process restarts."""
+    # Editable installs can retain stale distribution metadata after a checkout changes.
+    pyproject = pathlib.Path(__file__).resolve().parents[1] / "pyproject.toml"
     try:
-        return importlib.metadata.version("misp-modules")
-    except importlib.metadata.PackageNotFoundError:
-        raise ValueError
+        with pyproject.open("rb") as stream:
+            project = tomllib.load(stream).get("project")
+    except (OSError, ValueError):
+        project = None
+    if isinstance(project, dict) and project.get("name") == "misp-modules":
+        version = project.get("version")
+        if isinstance(version, str) and version.strip():
+            return version.strip()
+
+    try:
+        version = importlib.metadata.version("misp-modules")
+    except importlib.metadata.PackageNotFoundError as exc:
+        raise ValueError("Missing misp-modules distribution metadata") from exc
+    if not version or not version.strip():
+        raise ValueError("Missing misp-modules version")
+    return version.strip()
 
 
 def is_valid_module(module: importlib.abc.Traversable) -> bool:

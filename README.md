@@ -17,6 +17,10 @@ For more information: [Extending MISP with Python modules](https://www.misp-proj
 
 Installation instructions can be found in the [installation documentation](https://misp.github.io/misp-modules/install/).
 
+Run `misp-modules --version` (or `-v`) to print the package version without
+starting the server. For a running service, query `GET /version`.
+See [Checking the version](documentation/mkdocs/install.md#checking-the-version).
+
 For optional server-local defaults for module API keys, URLs, and other settings,
 see [Local module configuration defaults](documentation/mkdocs/module-config.md).
 Enable them with `--module-config /etc/misp-modules/modules.json`; API-supplied

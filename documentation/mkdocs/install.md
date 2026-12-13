@@ -254,6 +254,27 @@ If you installed it using pip, you just need to execute the command `misp-module
 
 If you installed it from the cloned repository, just use poetry, i.e., `poetry run misp-modules`.
 
+### Checking the version
+
+Run `misp-modules --version` or `misp-modules -v` in the same environment as
+the service. Both commands print `misp-modules <version>` and exit before
+loading modules or starting a server. You can also use
+`python -m misp_modules --version` to select a specific Python interpreter.
+
+To check a running service, query its version endpoint.
+
+```bash
+curl -fsS http://localhost:6666/version
+```
+
+The response is a JSON object such as `{"version":"3.1.7"}`. For individual
+module versions, see each module's `meta.version` in `GET /modules`.
+
+Source checkouts and editable installs use the version declared in the
+checkout's `pyproject.toml`. Packaged installations use the installed
+distribution metadata. If neither source provides a version, the CLI prints
+`misp-modules unknown` and the endpoint returns HTTP 500.
+
 ### Module statistics
 
 Retrieve a live snapshot with:

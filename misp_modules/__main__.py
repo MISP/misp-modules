@@ -165,9 +165,10 @@ class VersionCheck(tornado.web.RequestHandler):
     def get(self):
         LOGGER.debug("VersionCheck request")
         try:
-            self.write(orjson.dumps({"version": misp_modules.get_version()}))
+            self.write({"version": misp_modules.get_version()})
         except ValueError:
-            self.send_error(500)
+            self.set_status(500)
+            self.write({"error": "Version lookup failed"})
 
 
 class HealthCheck(tornado.web.RequestHandler):
@@ -364,7 +365,7 @@ class QueryModule(tornado.web.RequestHandler):
 
 
 def _installed_version() -> str:
-    """The installed version, or "unknown" when running from a source tree that was never installed."""
+    """Return a printable version even when both sources are unavailable."""
     try:
         return misp_modules.get_version()
     except ValueError:
@@ -374,9 +375,6 @@ def _installed_version() -> str:
 def main():
     """Init function."""
     global MODULES_HANDLERS  # noqa: F824
-
-    signal.signal(signal.SIGINT, handle_signal)
-    signal.signal(signal.SIGTERM, handle_signal)
 
     arg_parser = argparse.ArgumentParser(description="misp-modules", formatter_class=argparse.RawTextHelpFormatter)
     arg_parser.add_argument("-t", "--test", default=False, action="store_true", help="test mode")
@@ -403,6 +401,9 @@ def main():
     arg_parser.add_argument("-s", "--system", default=None, help="legacy option that now has no effect")
     arg_parser.add_argument("-v", "--version", action="version", version=f"misp-modules {_installed_version()}")
     args = arg_parser.parse_args()
+
+    signal.signal(signal.SIGINT, handle_signal)
+    signal.signal(signal.SIGTERM, handle_signal)
 
     global RESTRICT_PAP_RED  # noqa: PLW0603
     RESTRICT_PAP_RED = args.restrict_pap_red
