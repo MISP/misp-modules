@@ -261,6 +261,20 @@ the service. Both commands print `misp-modules <version>` and exit before
 loading modules or starting a server. You can also use
 `python -m misp_modules --version` to select a specific Python interpreter.
 
+To list the modules available in your environment and their individual versions,
+run the following command.
+
+```bash
+misp-modules --list-modules
+```
+
+Each line contains a module name and its version separated by a tab, sorted
+by module name. A missing or unreadable version appears as `unknown`.
+Use `misp-modules --list-modules --custom /path/to/modules` to include
+custom modules with the same overrides as the server. Listing imports the
+modules and exits without opening a listening socket. Modules with missing
+dependencies are skipped, with warnings sent to standard error.
+
 To check a running service, query its version endpoint.
 
 ```bash
