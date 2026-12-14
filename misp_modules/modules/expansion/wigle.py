@@ -6,7 +6,7 @@ import requests
 from pymisp import MISPEvent, MISPObject
 from pymisp.exceptions import PyMISPError
 
-from misp_modules.lib.observation_times import set_observation_window
+from misp_modules.lib.observation_times import observation_datetime, set_observation_window
 
 from . import check_input_attribute
 
@@ -14,7 +14,7 @@ API_URL = "https://api.wigle.net/api/v2/network/search"
 mispattributes = {"input": ["mac-address"], "format": "misp_standard"}
 moduleconfig = ["api_name", "api_token"]
 moduleinfo = {
-    "version": "1.0",
+    "version": "1.1",
     "author": "MISP Project",
     "name": "WiGLE Wi-Fi Geolocation",
     "description": "Look up the estimated location of a Wi-Fi access point by BSSID in WiGLE.",
@@ -26,7 +26,7 @@ moduleinfo = {
     ),
     "references": ["https://api.wigle.net/swagger#/", "https://wigle.net/account"],
     "input": "A mac-address attribute containing a Wi-Fi BSSID.",
-    "output": "A geolocation object linked to the original MAC address when location data is available.",
+    "output": "A linked geolocation object or an annotation when no location is available.",
 }
 
 
@@ -77,7 +77,7 @@ def _lookup(bssid, config):
     return network
 
 
-def _add_location(event, attribute, network):
+def _location_result(network, attribute):
     location = MISPObject("geolocation")
     location.comment = "Estimated Wi-Fi access point location from WiGLE."
     lat, lon = network.get("trilat"), network.get("trilong")
@@ -90,10 +90,17 @@ def _add_location(event, attribute, network):
             value = value.strip()
             relation = "countrycode" if field == "country" and re.fullmatch("[a-zA-Z]{2}", value) else field
             location.add_attribute(relation, value=value.upper() if relation == "countrycode" else value, to_ids=False)
-    if location.attributes:
-        set_observation_window(location, first=network.get("firsttime"), last=network.get("lasttime"))
-        location.add_reference(attribute.uuid, "locates")
-        event.add_object(location)
+    if not location.attributes:
+        location = MISPObject("annotation")
+        location.add_attribute(
+            "text", value="WiGLE returned no usable location for this BSSID.", to_ids=False, disable_correlation=True
+        )
+    first = observation_datetime(network.get("firsttime"))
+    last = observation_datetime(network.get("lasttime"))
+    if first is None and last is None:
+        first, last = attribute.get("first_seen"), attribute.get("last_seen")
+    set_observation_window(location, first=first, last=last)
+    return location
 
 
 def handler(q=False):
@@ -116,10 +123,11 @@ def handler(q=False):
         event = MISPEvent()
         source = event.add_attribute(**attribute)
         network = _lookup(bssid, request.get("config", {}))
-        if network:
-            _add_location(event, source, network)
+        result_object = _location_result(network or {}, attribute)
+        result_object.add_reference(source.uuid, "locates" if result_object.name == "geolocation" else "describes")
+        event.add_object(result_object)
         result = json.loads(event.to_json())
-        return {"results": {key: result.get(key, []) for key in ("Attribute", "Object")}}
+        return {"results": {key: result[key] for key in ("Attribute", "Object")}}
     except WiGLEError as exc:
         return {"error": str(exc)}
     except requests.RequestException:

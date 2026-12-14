@@ -20,5 +20,10 @@ estimate and may be outdated, especially for mobile access points.
 Review it before sharing the event.
 
 An empty search or a match without usable location data returns the
-original attribute with no new objects. Authentication failures, quota
-limits and unexpected responses return a module error.
+original attribute and a linked `annotation` explaining the outcome.
+Authentication failures, quota limits and unexpected responses return a module error.
+
+Both object types use WiGLE's observation dates when available. A single
+valid provider date stays a partial window. If neither is available, the
+object inherits any observation dates from the original attribute. Missing
+dates stay unset.
