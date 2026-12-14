@@ -1,0 +1,9 @@
+# BotsArchive Telegram Bot
+
+Check a public Telegram bot link against the BotsArchive directory.
+
+Run the `botsarchive` expansion on `url`, `link` attributes. Only the public handle from a t.me or telegram.me link is sent. Start parameters and fragments are discarded. The module does not contact the bot. A directory listing does not establish trust.
+
+Returns an annotation with the listed bot name, directory ID and any available description and categories. The result links to the source attribute. Only submit values you are authorized to share with this provider.
+
+[Provider documentation](https://botsarchive.com/docs.html)
