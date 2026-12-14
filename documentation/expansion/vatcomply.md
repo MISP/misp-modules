@@ -7,3 +7,5 @@ Run the `vatcomply` expansion on `text` attributes. Only accepts the VAT relatio
 Returns a linked annotation with the validation result and any available registered business name. The result links to the source attribute. Only submit values you are authorized to share with this provider.
 
 [Provider documentation](https://api.vatcomply.com/docs)
+
+The result inherits available `first_seen` and `last_seen` values from the source attribute as event context. Missing dates stay unset.
