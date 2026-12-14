@@ -33,6 +33,7 @@ import importlib.resources
 import importlib.util
 import types
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import redirect_stdout
 
 import orjson
 import pymisp
@@ -165,9 +166,10 @@ class VersionCheck(tornado.web.RequestHandler):
     def get(self):
         LOGGER.debug("VersionCheck request")
         try:
-            self.write(orjson.dumps({"version": misp_modules.get_version()}))
+            self.write({"version": misp_modules.get_version()})
         except ValueError:
-            self.send_error(500)
+            self.set_status(500)
+            self.write({"error": "Version lookup failed"})
 
 
 class HealthCheck(tornado.web.RequestHandler):
@@ -363,13 +365,79 @@ class QueryModule(tornado.web.RequestHandler):
             self.finish()
 
 
+def _installed_version() -> str:
+    """Return a printable version even when both sources are unavailable."""
+    try:
+        return misp_modules.get_version()
+    except ValueError:
+        return "unknown"
+
+
+def _load_modules(custom: str | None) -> dict:
+    """Discover the same built-in and custom modules for the server and CLI."""
+    handlers = {}
+    # Load libraries as root modules
+    misp_modules.promote_lib_to_root()
+
+    # Load modules
+    for module_type, module in misp_modules.iterate_modules(
+        importlib.resources.files(__package__).joinpath(misp_modules.MODULES_DIR)
+    ):
+        module_name = os.path.splitext(module.name)[0]
+        absolute_module_name = ".".join([__package__, misp_modules.MODULES_DIR, module_type.name, module_name])
+        try:
+            imported_module = importlib.import_module(absolute_module_name)
+        except ImportError as e:
+            LOGGER.warning("MISP module %s (type=%s) failed: %s", module_name, module_type.name, e)
+            continue
+        handlers[module_name] = imported_module
+        handlers[f"type:{module_name}"] = module_type.name
+        LOGGER.info("MISP module %s (type=%s) imported", module_name, module_type.name)
+
+    # Load custom modules
+    if custom:
+        LOGGER.info("Parsing custom modules from root directory: %s", custom)
+        for module_type, module in misp_modules.iterate_modules(pathlib.Path(custom)):
+            module_name = os.path.splitext(module.name)[0]
+            try:
+                imported_module = misp_modules.import_from_path(module_name, str(module_type.joinpath(module.name)))
+            except ImportError as e:
+                LOGGER.warning("CUSTOM MISP module %s (type=%s) failed: %s", module_name, module_type.name, e)
+                continue
+            handlers[module_name] = imported_module
+            handlers[f"type:{module_name}"] = module_type.name
+            LOGGER.info("CUSTOM MISP module %s (type=%s) imported", module_name, module_type.name)
+
+    return handlers
+
+
+def _module_version(name: str, module: types.ModuleType) -> str:
+    try:
+        version = module.version().get("version")
+    except Exception:
+        # A broken metadata hook should not hide the rest of the inventory.
+        LOGGER.warning("Could not read the version of %s", name)
+        return "unknown"
+    if isinstance(version, (str, int, float)):
+        return " ".join(str(version).split()) or "unknown"
+    return "unknown"
+
+
+def _list_modules(custom: str | None) -> None:
+    # Keep messages from third-party imports and metadata hooks off stdout.
+    with redirect_stdout(sys.stderr):
+        handlers = _load_modules(custom)
+        rows = [
+            (name, _module_version(name, module))
+            for name, module in sorted(handlers.items())
+            if not name.startswith("type:")
+        ]
+    for name, version in rows:
+        print(name, version, sep="\t")
+
+
 def main():
     """Init function."""
-    global MODULES_HANDLERS  # noqa: F824
-
-    signal.signal(signal.SIGINT, handle_signal)
-    signal.signal(signal.SIGTERM, handle_signal)
-
     arg_parser = argparse.ArgumentParser(description="misp-modules", formatter_class=argparse.RawTextHelpFormatter)
     arg_parser.add_argument("-t", "--test", default=False, action="store_true", help="test mode")
     arg_parser.add_argument("-d", "--debug", default=False, action="store_true", help="enable debugging")
@@ -393,7 +461,19 @@ def main():
         "--cache-config", default=None, help="JSON file enabling optional per-module result caching"
     )
     arg_parser.add_argument("-s", "--system", default=None, help="legacy option that now has no effect")
+    arg_parser.add_argument("-v", "--version", action="version", version=f"misp-modules {_installed_version()}")
+    arg_parser.add_argument(
+        "--list-modules", action="store_true", help="list available modules and their versions and exit"
+    )
     args = arg_parser.parse_args()
+
+    if args.list_modules:
+        LOGGER.setLevel(logging.WARNING)
+        _list_modules(args.custom)
+        return 0
+
+    signal.signal(signal.SIGINT, handle_signal)
+    signal.signal(signal.SIGTERM, handle_signal)
 
     global RESTRICT_PAP_RED  # noqa: PLW0603
     RESTRICT_PAP_RED = args.restrict_pap_red
@@ -416,37 +496,7 @@ def main():
     # Alert if needed
     warn_if_degraded()
 
-    # Load libraries as root modules
-    misp_modules.promote_lib_to_root()
-
-    # Load modules
-    for module_type, module in misp_modules.iterate_modules(
-        importlib.resources.files(__package__).joinpath(misp_modules.MODULES_DIR)
-    ):
-        module_name = os.path.splitext(module.name)[0]
-        absolute_module_name = ".".join([__package__, misp_modules.MODULES_DIR, module_type.name, module_name])
-        try:
-            imported_module = importlib.import_module(absolute_module_name)
-        except ImportError as e:
-            LOGGER.warning("MISP module %s (type=%s) failed: %s", module_name, module_type.name, e)
-            continue
-        MODULES_HANDLERS[module_name] = imported_module
-        MODULES_HANDLERS[f"type:{module_name}"] = module_type.name
-        LOGGER.info("MISP module %s (type=%s) imported", module_name, module_type.name)
-
-    # Load custom modules
-    if args.custom:
-        LOGGER.info("Parsing custom modules from root directory: %s", args.custom)
-        for module_type, module in misp_modules.iterate_modules(pathlib.Path(args.custom)):
-            module_name = os.path.splitext(module.name)[0]
-            try:
-                imported_module = misp_modules.import_from_path(module_name, str(module_type.joinpath(module.name)))
-            except ImportError as e:
-                LOGGER.warning("CUSTOM MISP module %s (type=%s) failed: %s", module_name, module_type.name, e)
-                continue
-            MODULES_HANDLERS[module_name] = imported_module
-            MODULES_HANDLERS[f"type:{module_name}"] = module_type.name
-            LOGGER.info("CUSTOM MISP module %s (type=%s) imported", module_name, module_type.name)
+    MODULES_HANDLERS.update(_load_modules(args.custom))
 
     try:
         MODULE_CACHE.validate_modules(MODULES_HANDLERS)
