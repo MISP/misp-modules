@@ -22,7 +22,8 @@ def call():
         yield call
 
 
-def test_expansion(call):
+@pytest.mark.parametrize("dated", [False, True])
+def test_expansion(call, dated):
     call.return_value.json.return_value = {
         "context": {"code": 200},
         "data": {
@@ -37,7 +38,10 @@ def test_expansion(call):
             }
         },
     }
-    results = module.handler(query())["results"]
+    request = json.loads(query())
+    if dated:
+        request["attribute"].update(first_seen="2023-01-01T04:00:00+02:00", last_seen="2023-01-05T05:30:00+01:00")
+    results = module.handler(json.dumps(request))["results"]
     call.assert_called_once()
     params = call.call_args.kwargs
     assert params["timeout"] and params["allow_redirects"] is False
@@ -74,3 +78,31 @@ def test_optional_key_is_not_echoed_in_errors(call):
     result = module.handler(query(config={"apikey": "private"}))
     assert call.call_args.kwargs["params"]["key"] == "private"
     assert "private" not in result["error"]
+
+
+def test_uppercase_bech32_normalizes_only_the_lookup(call):
+    value = "BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4"
+    call.return_value.json.return_value = {
+        "context": {"code": 200},
+        "data": {value.lower(): {"address": {"balance": 0, "received": 0, "spent": 0}}},
+    }
+    assert "error" in module.handler(query(value[:3] + value[3:].lower()))
+    call.assert_not_called()
+    request = json.loads(query(value))
+    request["attribute"]["last_seen"] = "2024-01-01T00:00:00Z"
+    results = module.handler(json.dumps(request))["results"]
+    assert results["Object"][0]["last_seen"] == "2024-01-01T00:00:00+00:00"
+    assert "first_seen" not in results["Object"][0]
+    assert call.call_args.args[0].endswith(value.lower())
+    assert results["Attribute"][0]["value"] == value
+
+
+def test_partial_activity_and_inverted_provider_window(call):
+    value = json.loads(query())["attribute"]["value"]
+    record = {"balance": 0, "received": 0, "spent": 0, "last_seen_spending": "2024-01-03T02:00:00+02:00"}
+    call.return_value.json.return_value = {"context": {"code": 200}, "data": {value: {"address": record}}}
+    obj = module.handler(query())["results"]["Object"][0]
+    assert "first_seen" not in obj and obj["last_seen"] == "2024-01-03T00:00:00+00:00"
+    record["first_seen_receiving"] = "2024-02-01"
+    obj = module.handler(query())["results"]["Object"][0]
+    assert "last_seen" not in obj and obj["first_seen"].startswith("2024-02-01")

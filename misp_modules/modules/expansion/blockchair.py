@@ -33,6 +33,9 @@ moduleinfo = {
 
 
 def _expand(value, config):
+    # Bech32 permits either uniform case. Base58 is case sensitive.
+    if value.startswith("BC1") and value.isupper():
+        value = value.lower()
     if not re.fullmatch(r"(?:[13][1-9A-HJ-NP-Za-km-z]{25,34}|bc1[ac-hj-np-z02-9]{11,71})", value):
         return {"error": "Expected a Bitcoin mainnet address."}
     params = {"limit": "0,0"}
@@ -87,11 +90,12 @@ def handler(q=False):
         result = _expand(attribute["value"].strip(), request.get("config"))
         if isinstance(result, dict):
             return result
-        if result is not None:
-            result.add_reference(source.uuid, "describes")
-            event.add_object(result)
+        if not hasattr(result, "first_seen") and not hasattr(result, "last_seen"):
+            set_observation_window(result, first=attribute.get("first_seen"), last=attribute.get("last_seen"))
+        result.add_reference(source.uuid, "describes")
+        event.add_object(result)
         data = json.loads(event.to_json())
-        return {"results": {key: data.get(key, []) for key in ("Attribute", "Object")}}
+        return {"results": {key: data[key] for key in ("Attribute", "Object")}}
     except requests.RequestException:
         return {"error": "Blockchair Bitcoin Wallet request failed or returned invalid JSON."}
     except (KeyError, TypeError, ValueError, PyMISPError):
