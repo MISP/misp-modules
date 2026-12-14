@@ -6,6 +6,8 @@ import requests
 from pymisp import MISPEvent, MISPObject
 from pymisp.exceptions import PyMISPError
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute
 
 API_URL = "https://lookup.binlist.net/"
@@ -21,7 +23,7 @@ moduleinfo = {
     "features": (
         "Sends only a six or eight digit BIN or IIN to the public Binlist service. Full payment "
         "card numbers are rejected. The public endpoint is rate limited and issuer details may be "
-        "approximate. A missing prefix returns only the original attribute."
+        "approximate. A missing prefix returns an annotation."
     ),
     "references": ["https://binlist.net/"],
     "input": "bin",
@@ -86,11 +88,19 @@ def handler(q=False):
         result = _expand(attribute["value"].strip())
         if isinstance(result, dict):
             return result
-        if result is not None:
-            result.add_reference(source.uuid, "describes")
-            event.add_object(result)
+        if result is None:
+            result = MISPObject("annotation")
+            result.add_attribute(
+                "text",
+                value="Binlist returned no issuer details for this prefix.",
+                to_ids=False,
+                disable_correlation=True,
+            )
+        set_observation_window(result, first=attribute.get("first_seen"), last=attribute.get("last_seen"))
+        result.add_reference(source.uuid, "describes")
+        event.add_object(result)
         data = json.loads(event.to_json())
-        return {"results": {key: data.get(key, []) for key in ("Attribute", "Object")}}
+        return {"results": {key: data[key] for key in ("Attribute", "Object")}}
     except requests.RequestException:
         return {"error": "Binlist Issuer Lookup request failed or returned invalid JSON."}
     except (KeyError, TypeError, ValueError, PyMISPError):
