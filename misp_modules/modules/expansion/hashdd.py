@@ -1,20 +1,20 @@
 import json
+import re
 
 import requests
 
-misperrors = {"error": "Error"}
 mispattributes = {"input": ["md5"], "output": ["text"]}
 moduleinfo = {
-    "version": "0.2",
+    "version": "0.3",
     "author": "Alexandre Dulaunoy",
-    "description": "A hover module to check hashes against hashdd.com including NSLR dataset.",
+    "description": "Check an MD5 hash against the NSRL dataset using hashdd.",
     "module-type": ["hover"],
     "name": "Hashdd Lookup",
     "logo": "",
     "requirements": [],
     "features": (
-        "This module takes a hash attribute as input to check its known level, using the hashdd API. This information"
-        " is then displayed."
+        "Displays the known level returned by hashdd. An Unknown result is inconclusive because hashdd can "
+        "return Unknown for all hashes during maintenance. Check [hashdd](https://hashdd.com/) for service status."
     ),
     "references": ["https://hashdd.com/"],
     "input": "A hash MISP attribute (md5).",
@@ -27,25 +27,37 @@ hashddapi_url = "https://api.hashdd.com/v1/knownlevel/nsrl/"
 def handler(q=False):
     if q is False:
         return False
-    v = None
-    request = json.loads(q)
-    for input_type in mispattributes["input"]:
-        if request.get(input_type):
-            v = request[input_type].upper()
-            break
-    if v is None:
-        misperrors["error"] = "Hash value is missing."
-        return misperrors
-    r = requests.get(hashddapi_url + v)
-    if r.status_code == 200:
-        state = json.loads(r.text)
-        summary = state["knownlevel"] if state and state["result"] == "SUCCESS" else state["message"]
-    else:
-        misperrors["error"] = "{} API not accessible".format(hashddapi_url)
-        return misperrors
+    try:
+        request = json.loads(q)
+    except (TypeError, ValueError):
+        return {"error": "Invalid hashdd request."}
+    if not isinstance(request, dict) or not request.get("md5"):
+        return {"error": "Hash value is missing."}
+    md5 = request["md5"]
+    if not isinstance(md5, str) or not re.fullmatch(r"[0-9a-fA-F]{32}", md5):
+        return {"error": "hashdd requires a valid MD5 hash."}
 
-    r = {"results": [{"types": mispattributes["output"], "values": summary}]}
-    return r
+    try:
+        response = requests.get(hashddapi_url + md5.upper(), timeout=(5, 10))
+    except requests.Timeout:
+        return {"error": "The hashdd request timed out."}
+    except requests.RequestException:
+        return {"error": "Could not reach the hashdd API."}
+    if response.status_code != 200:
+        return {"error": f"hashdd returned HTTP {response.status_code}."}
+
+    try:
+        data = response.json()
+    except ValueError:
+        return {"error": "hashdd returned invalid JSON."}
+    if not isinstance(data, dict) or not data.get("result"):
+        return {"error": "hashdd returned an invalid response."}
+    if data["result"] != "SUCCESS":
+        return {"error": "hashdd reported a failed lookup."}
+    level = data.get("knownlevel")
+    if not isinstance(level, str) or not level.strip():
+        return {"error": "hashdd returned no valid known level."}
+    return {"results": [{"types": mispattributes["output"], "values": level.strip()}]}
 
 
 def introspection():
@@ -53,5 +65,4 @@ def introspection():
 
 
 def version():
-    moduleinfo["config"] = moduleconfig
-    return moduleinfo
+    return dict(moduleinfo, config=moduleconfig)
