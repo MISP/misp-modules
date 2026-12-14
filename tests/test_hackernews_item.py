@@ -22,7 +22,8 @@ def call():
         yield call
 
 
-def test_expansion(call):
+@pytest.mark.parametrize("dated", [False, True])
+def test_expansion(call, dated):
     call.return_value.json.return_value = {
         "id": 8863,
         "type": "story",
@@ -30,12 +31,20 @@ def test_expansion(call):
         "url": "https://example.org/",
         "time": 1175714200,
     }
-    results = module.handler(query())["results"]
+    request = json.loads(query())
+    if dated:
+        request["attribute"].update(first_seen="2023-01-01T04:00:00+02:00", last_seen="2023-01-05T05:30:00+01:00")
+    results = module.handler(json.dumps(request))["results"]
     call.assert_called_once()
     params = call.call_args.kwargs
     assert params["timeout"] and params["allow_redirects"] is False
     assert results["Attribute"][0]["uuid"] == UUID
     (obj,) = results["Object"]
+    if dated:
+        assert obj["first_seen"] == "2023-01-01T02:00:00+00:00"
+        assert obj["last_seen"] == "2023-01-05T04:30:00+00:00"
+    else:
+        assert "first_seen" not in obj and "last_seen" not in obj
     assert obj["ObjectReference"][0]["referenced_uuid"] == UUID
     assert all(a["to_ids"] is False for a in obj["Attribute"])
     fields = {a["object_relation"]: a["value"] for a in obj["Attribute"]}
@@ -64,4 +73,8 @@ def test_handles_invalid_response_http_errors_and_timeouts(call):
 def test_no_match_preserves_source(call):
     call.return_value.json.return_value = {"id": 8863, "deleted": True}
     result = module.handler(query())["results"]
-    assert result["Object"] == [] and result["Attribute"][0]["uuid"] == UUID
+    (obj,) = result["Object"]
+    assert obj["name"] == "annotation"
+    assert obj["ObjectReference"][0]["referenced_uuid"] == result["Attribute"][0]["uuid"] == UUID
+    assert obj["Attribute"][0]["value"] == "Hacker News returned no accessible item for this link."
+    assert obj["Attribute"][0]["to_ids"] is False
