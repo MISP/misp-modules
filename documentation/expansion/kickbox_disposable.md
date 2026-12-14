@@ -7,3 +7,5 @@ Run the `kickbox_disposable` expansion on `email-src`, `email-dst`, `email`, `do
 Returns an annotation recording the disposable domain flag. The result links to the source attribute. Only submit values you are authorized to share with this provider.
 
 [Provider documentation](https://open.kickbox.com/)
+
+The result inherits available `first_seen` and `last_seen` values from the source attribute as event context. Missing dates stay unset.
