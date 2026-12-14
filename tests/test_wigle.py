@@ -82,11 +82,37 @@ def test_incomplete_or_invalid_coordinates_preserve_country(get, lat, lon):
 
 
 @pytest.mark.parametrize("results", [[], [{"netid": BSSID, "firsttime": "2025-01-01", "city": " "}]])
-def test_no_location_returns_only_source(get, results):
+def test_no_location_returns_linked_annotation(get, results):
     get.return_value.json.return_value = {"success": True, "results": results}
     result = wigle.handler(query())["results"]
-    assert result["Object"] == []
-    assert result["Attribute"][0]["uuid"] == UUID
+    (obj,) = result["Object"]
+    assert obj["name"] == "annotation"
+    assert obj["ObjectReference"][0]["referenced_uuid"] == result["Attribute"][0]["uuid"] == UUID
+    assert obj["ObjectReference"][0]["relationship_type"] == "describes"
+    assert obj["Attribute"][0]["to_ids"] is False
+    assert "last_seen" not in obj
+    if results:
+        assert obj["first_seen"] == "2025-01-01T00:00:00+00:00"
+    else:
+        assert "first_seen" not in obj
+
+
+@pytest.mark.parametrize("results", [[], [{"netid": BSSID, "city": "Example", "firsttime": "invalid"}]])
+def test_inherit_source_window_if_neither_provider_date_is_available(get, results):
+    get.return_value.json.return_value = {"success": True, "results": results}
+    request = query(first_seen="2023-02-01T16:30:00+02:00", last_seen="2023-02-02T00:00:00Z")
+    (obj,) = wigle.handler(request)["results"]["Object"]
+    assert obj["first_seen"] == "2023-02-01T14:30:00+00:00"
+    assert obj["last_seen"] == "2023-02-02T00:00:00+00:00"
+
+
+def test_keep_partial_provider_window(get):
+    network = {"netid": BSSID, "city": "Example", "lasttime": "2025-03-01T00:00:00Z"}
+    get.return_value.json.return_value = {"success": True, "results": [network]}
+    request = query(first_seen="2023-02-01T00:00:00Z", last_seen="2023-02-02T00:00:00Z")
+    (obj,) = wigle.handler(request)["results"]["Object"]
+    assert "first_seen" not in obj
+    assert obj["last_seen"] == "2025-03-01T00:00:00+00:00"
 
 
 @pytest.mark.parametrize(
