@@ -30,7 +30,13 @@ TYPES = {
 }
 HASH_LENGTHS = {"md5": 32, "sha1": 40, "sha256": 64, "sha512": 128}
 IP_TYPES = ("ip-src", "ip-dst")
-mispattributes = {"input": [*IP_TYPES, *TYPES], "format": "misp_standard"}
+mispattributes = {
+    "input": [*IP_TYPES, *TYPES],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = ["apikey", "max_results"]
 moduleinfo = {
     "version": "1.0",

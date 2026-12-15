@@ -17,8 +17,10 @@ misperrors = {"error": "Error"}
 # mispattributes = {'input': ['sha1', 'sha256', 'md5', 'btc', 'xmr', 'dash' ], 'output': ['btc', 'sha1', 'sha256', 'md5', 'freetext']}
 mispattributes = {
     "input": ["sha1", "sha256", "md5", "btc"],
-    "output": ["btc", "sha1", "sha256", "md5", "freetext"],
     "format": "misp_standard",
+    "output": ["btc"],
+    "objects": ["file"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.1",

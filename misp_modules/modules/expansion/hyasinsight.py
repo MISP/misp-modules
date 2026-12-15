@@ -49,6 +49,8 @@ mispattributes = {
         + sha512_query_input_type
     ),
     "format": "misp_standard",
+    "output": [],
+    "analyst_data": False,
 }
 
 moduleinfo = {
@@ -172,6 +174,7 @@ HYAS_OBJECT_NAMES = {
     OPEN_SOURCE_INDICATORS_ENDPOINT: "Open Source Intel for malware, ssl certificates and other indicators Information",
     MALWARE_RECORDS_ENDPOINT: "Malware Sample Records Information",
 }
+mispattributes["objects"] = sorted(HYAS_OBJECT_NAMES.values())
 
 
 def parse_attribute(comment, feature, value):

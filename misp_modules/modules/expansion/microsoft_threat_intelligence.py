@@ -26,7 +26,14 @@ COLLECTIONS = {
 }
 DNS_MODES = {"passiveDns", "passiveDnsReverse"}
 IP_TYPES = ("ip-src", "ip-dst")
-mispattributes = {"input": [*IP_TYPES, "domain", "hostname"], "format": "misp_standard"}
+mispattributes = {
+    "input": [*IP_TYPES, "domain", "hostname"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "passive-dns", "whois", "x509"],
+    "analyst_data": False,
+    "whois_creation_date": True,
+}
 moduleconfig = ["token", "tenant_id", "client_id", "client_secret", "mode", "max_results", "record_type"]
 moduleinfo = {
     "version": "1.0",

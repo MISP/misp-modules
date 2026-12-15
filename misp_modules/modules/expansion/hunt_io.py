@@ -20,7 +20,14 @@ IP_TYPES = ("ip-src", "ip-dst")
 DNS_RELATIONS = {"a": "a-record", "aaaa": "aaaa-record", "cname": "cname-record", "mx": "mx-record", "ns": "ns-record"}
 WHOIS_DATES = {"CreateDate": "creation-date", "UpdateDate": "modification-date", "ExpiryDate": "expiration-date"}
 
-mispattributes = {"input": [*IP_TYPES, "domain", "hostname"], "output": ["MISP objects"], "format": "misp_standard"}
+mispattributes = {
+    "input": [*IP_TYPES, "domain", "hostname"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "dns-record", "ip-port", "whois"],
+    "analyst_data": False,
+    "whois_creation_date": True,
+}
 moduleconfig = {"api_key": "Required Hunt.io v3 Bearer API key."}
 moduleinfo = {
     "version": "1",

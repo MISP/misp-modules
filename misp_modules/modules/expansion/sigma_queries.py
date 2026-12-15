@@ -6,7 +6,7 @@ from sigma.configuration import SigmaConfiguration
 from sigma.parser.collection import SigmaCollectionParser
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["sigma"], "output": ["text"]}
+mispattributes = {"input": ["sigma"], "output": ["text"], "objects": [], "analyst_data": False}
 moduleinfo = {
     "version": "0.1",
     "author": "Christian Studer",

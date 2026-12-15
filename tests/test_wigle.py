@@ -24,7 +24,13 @@ def get():
 
 
 def test_metadata():
-    assert wigle.introspection() == {"input": ["mac-address"], "format": "misp_standard"}
+    assert wigle.introspection() == {
+        "input": ["mac-address"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["annotation", "geolocation"],
+        "analyst_data": False,
+    }
     assert wigle.version()["module-type"] == ["expansion"]
     assert wigle.version()["config"] == ["api_name", "api_token"]
     assert wigle.handler() is False

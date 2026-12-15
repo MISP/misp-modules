@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import yara
 from yara_validator.constants import MITRE_STIX_DATA_PATH
 
-mispattributes = {"input": ["yara"], "output": ["text"]}
+mispattributes = {"input": ["yara"], "output": ["text"], "objects": [], "analyst_data": False}
 moduleinfo = {
     "version": "0.1",
     "author": "MISP Project",

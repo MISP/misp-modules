@@ -17,7 +17,13 @@ _SYMBOLS = {
     "tron": "TRX",
 }
 
-mispattributes = {"input": list(_INPUT_TYPES), "output": ["MISP objects"], "format": "misp_standard"}
+mispattributes = {
+    "input": list(_INPUT_TYPES),
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["coin-address"],
+    "analyst_data": False,
+}
 moduleinfo = _ransomlook.module_info(
     "RansomLook Wallet Lookup",
     "Look up a tracked wallet or the tracked wallets associated with a ransomware group.",

@@ -29,7 +29,9 @@ MISP_ERRORS = {"error": "Error"}
 
 MISP_ATTRIBUTES = {
     "input": ["attachment", "url", "link"],
-    "output": ["url", "btc"]
+    "output": ["url", "btc", "text"],
+    "objects": [],
+    "analyst_data": False,
 }
 
 MODULE_INFO = {

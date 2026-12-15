@@ -12,7 +12,13 @@ from . import check_input_attribute
 DNS_ZONE = "malware.hash.cymru.com."
 REFERENCE = "https://www.team-cymru.com/mhr"
 HASH_LENGTHS = {"md5": 32, "sha1": 40, "sha256": 64}
-mispattributes = {"input": list(HASH_LENGTHS), "format": "misp_standard"}
+mispattributes = {
+    "input": list(HASH_LENGTHS),
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "file"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1.0",
     "author": "MISP Project",

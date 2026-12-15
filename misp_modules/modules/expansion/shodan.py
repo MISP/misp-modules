@@ -16,7 +16,13 @@ from . import check_input_attribute, standard_error_message
 misperrors = {"error": "Error"}
 IP_TYPES = ("ip-src", "ip-dst")
 DNS_TYPES = ("domain", "hostname")
-mispattributes = {"input": [*IP_TYPES, *DNS_TYPES], "format": "misp_standard"}
+mispattributes = {
+    "input": [*IP_TYPES, *DNS_TYPES],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["domain-ip", "ip-api-address", "ip-port", "passive-dns", "vulnerability", "x509"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.3",
     "author": "Raphaël Vinot",

@@ -2,7 +2,15 @@
 
 from ._lookyloo import CAPTURE_CONFIG, CONFIG, Client, LookylooError, Parser, capture_uuid, parse_request
 
-mispattributes = {"input": ["link", "url", "text", "uuid"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["link", "url", "text", "uuid"],
+    "format": "misp_standard",
+    "output": ["cookie", "email"],
+    "objects": ["cookie", "file", "image", "lookyloo-capture", "url"],
+    "analyst_data": False,
+    "objects_dynamic": True,
+    "output_dynamic": True,
+}
 moduleconfig = CONFIG + CAPTURE_CONFIG
 moduleinfo = {
     "version": "1.0",

@@ -11,8 +11,10 @@ misperrors = {"error": "Error"}
 
 mispattributes = {
     "input": list(onyphe_full.mispattributes["input"]),
-    "output": ["hostname", "domain", "ip-src", "ip-dst", "url"],
     "format": "misp_standard",
+    "output": ["hostname", "domain", "ip-dst", "url", "comment"],
+    "objects": ["domain-ip", "ip-port", "onyphe-service", "vulnerability", "x509"],
+    "analyst_data": False,
 }
 # possible module-types: 'expansion', 'hover' or both
 moduleinfo = {

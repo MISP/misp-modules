@@ -12,6 +12,9 @@ mispattributes = {
         "x509-fingerprint-sha256",
     ],
     "format": "misp_standard",
+    "output": ["ip-dst"],
+    "objects": ["annotation"],
+    "analyst_data": False,
 }
 moduleconfig = COMMON_CONFIG.copy()
 moduleinfo = {

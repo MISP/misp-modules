@@ -41,7 +41,13 @@ _INPUTS = [
     "hostname|port",
     "domain|port",
 ]
-mispattributes = {"input": _INPUTS, "format": "misp_standard"}
+mispattributes = {
+    "input": _INPUTS,
+    "format": "misp_standard",
+    "output": ["ip-dst", "md5", "sha1", "sha256", "text"],
+    "objects": ["annotation", "rst-ioc"],
+    "analyst_data": False,
+}
 
 moduleinfo = {
     "version": "0.4",

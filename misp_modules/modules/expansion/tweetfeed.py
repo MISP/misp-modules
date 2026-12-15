@@ -47,6 +47,9 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["ip-src", "ip-dst", "domain", "hostname", "url", "md5", "sha256"],
     "format": "misp_standard",
+    "output": ["domain", "ip-dst", "link", "md5", "sha256", "text", "url"],
+    "objects": ["domain-ip", "microblog"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

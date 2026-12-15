@@ -15,7 +15,13 @@ API_URL = "https://api.maltiverse.com"
 HASH_LENGTHS = {"md5": 32, "sha1": 40, "sha256": 64, "sha512": 128}
 IP_TYPES = ("ip-src", "ip-dst")
 DNS_TYPES = ("domain", "hostname")
-mispattributes = {"input": [*IP_TYPES, *DNS_TYPES, "url", *HASH_LENGTHS], "format": "misp_standard"}
+mispattributes = {
+    "input": [*IP_TYPES, *DNS_TYPES, "url", *HASH_LENGTHS],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "domain-ip", "file"],
+    "analyst_data": False,
+}
 moduleconfig = ["apikey", "max_results"]
 moduleinfo = {
     "version": "1.0",

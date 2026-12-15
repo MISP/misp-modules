@@ -31,6 +31,10 @@ mispattributes = {
         "url",
     ],
     "format": "misp_standard",
+    "output": ["domain"],
+    "objects": ["asn", "domain-ip", "file", "google-threat-intelligence-report", "url", "whois"],
+    "analyst_data": False,
+    "whois_creation_date": False,
 }
 
 moduleinfo = {

@@ -13,7 +13,13 @@ import requests
 from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["md5", "sha256", "attachment"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["md5", "sha256", "attachment"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "file"],
+    "analyst_data": False,
+}
 moduleconfig = ["apikey", "url", "max_size_mb", "ca_bundle"]
 moduleinfo = {
     "version": "1",

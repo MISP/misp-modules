@@ -15,7 +15,13 @@ import requests
 from bs4 import BeautifulSoup
 from pymisp import MISPEvent, MISPObject
 
-mispattributes = {"input": ["vulnerability", "text"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["vulnerability", "text"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "vulnerability"],
+    "analyst_data": False,
+}
 moduleconfig = ["client_id", "client_secret", "max_advisories", "timeout"]
 moduleinfo = {
     "version": "1.0",

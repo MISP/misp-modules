@@ -35,9 +35,14 @@ mispattributes = {
         "whois-registrant-name",
         "whois-registrar",
         "whois-creation-date",
+        "text",
         "freetext",
         "domain",
+        "ip-src",
+        "ip-dst",
     ],
+    "objects": [],
+    "analyst_data": False,
 }
 
 moduleinfo = {

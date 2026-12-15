@@ -50,6 +50,8 @@ moduleconfig = [
 mispattributes = {
     "input": ["attachment", "malware-sample", "url", "domain"],
     "output": ["link"],
+    "objects": [],
+    "analyst_data": False,
 }
 
 

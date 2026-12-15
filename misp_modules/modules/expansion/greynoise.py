@@ -16,6 +16,9 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["ip-src", "ip-dst", "vulnerability"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["greynoise-ip", "greynoise-ip-details", "greynoise-vuln-info"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "2.0",

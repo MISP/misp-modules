@@ -9,7 +9,13 @@ from misp_modules.lib.observation_times import set_observation_window
 from . import check_input_attribute, checking_error, standard_error_message
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["md5", "sha1", "sha256"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["md5", "sha1", "sha256"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["stairwell"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.1",
     "author": "goodlandsecurity",

@@ -19,6 +19,9 @@ mispattributes = {
         "whois-registrant-email",
     ],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["apivoid-email-verification", "dns-record", "x509"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.3",

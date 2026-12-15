@@ -37,7 +37,13 @@ _INPUTS = [
     "domain|port",
 ]
 # misp_standard: return the fetched body as a downloadable attachment.
-mispattributes = {"input": _INPUTS, "format": "misp_standard"}
+mispattributes = {
+    "input": _INPUTS,
+    "format": "misp_standard",
+    "output": ["text"],
+    "objects": ["file"],
+    "analyst_data": False,
+}
 
 moduleinfo = {
     "version": "0.2",

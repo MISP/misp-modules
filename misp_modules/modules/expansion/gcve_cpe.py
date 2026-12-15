@@ -6,7 +6,13 @@ import requests
 from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["cpe"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["cpe"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "vulnerability"],
+    "analyst_data": False,
+}
 moduleconfig = ["api_url", "timeout", "max_pages"]
 moduleinfo = {
     "version": "1",

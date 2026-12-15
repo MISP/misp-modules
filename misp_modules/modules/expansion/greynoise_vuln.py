@@ -146,7 +146,13 @@ moduleinfo = {
     "input": "vulnerability",
     "output": "MISP objects linked to the original attribute.",
 }
-mispattributes = {"input": ["vulnerability"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["vulnerability"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = ["api_key"]
 REQUIRED = ["api_key"]
 

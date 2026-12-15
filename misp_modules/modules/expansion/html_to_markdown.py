@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 from markdownify import markdownify
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["url"], "output": ["text"]}
+mispattributes = {"input": ["url"], "output": ["text"], "objects": [], "analyst_data": False}
 moduleinfo = {
     "version": "0.1",
     "author": "Sami Mokaddem",

@@ -38,6 +38,8 @@ moduleconfig = ["api_url", "api_key"]
 mispattributes = {
     "input": ["attachment", "malware-sample", "url", "domain"],
     "output": ["text"],
+    "objects": [],
+    "analyst_data": False,
 }
 
 

@@ -2,7 +2,13 @@ from misp_modules.lib import sophos
 from misp_modules.lib.observation_times import observation_datetime
 
 moduleconfig = sophos.CONFIG
-mispattributes = {"input": ["uuid", "text"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["uuid", "text"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "attack-pattern", "edr-report", "report"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1.0",
     "author": "MISP Project",

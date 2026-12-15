@@ -23,7 +23,13 @@ INPUT_TYPES = [
     "email-dst",
     "vulnerability",
 ]
-mispattributes = {"input": INPUT_TYPES, "format": "misp_standard"}
+mispattributes = {
+    "input": INPUT_TYPES,
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = ["url", "api_key", "record_type_id", "field_id", "limit", "test_mode", "timeout"]
 moduleinfo = {
     "version": "1.0",

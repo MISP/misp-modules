@@ -35,7 +35,13 @@ _INPUTS = [
 ]
 # misp_standard: return an image MISPObject with the PNG attached (rendered
 # inline in MISP) instead of a text description.
-mispattributes = {"input": _INPUTS, "format": "misp_standard"}
+mispattributes = {
+    "input": _INPUTS,
+    "format": "misp_standard",
+    "output": ["link", "text"],
+    "objects": ["image"],
+    "analyst_data": False,
+}
 
 moduleinfo = {
     "version": "0.2",

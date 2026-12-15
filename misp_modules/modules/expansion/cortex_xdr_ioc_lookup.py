@@ -7,7 +7,13 @@ from pymisp import MISPEvent, MISPObject
 
 from misp_modules.lib import cortex_xdr as xdr
 
-mispattributes = {"input": xdr.INPUT_TYPES, "format": "misp_standard"}
+mispattributes = {
+    "input": xdr.INPUT_TYPES,
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = [*xdr.CONFIG, "limit", "timeout"]
 moduleinfo = {
     "version": "1.0",

@@ -14,6 +14,9 @@ TIMESTAMP_FIELDS = ("time_first", "time_last", "time_first_ms", "time_last_ms", 
 mispattributes = {
     "input": ["hostname", "domain", "ip-src", "ip-dst", "ip-src|port", "ip-dst|port"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["passive-dns"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.3",

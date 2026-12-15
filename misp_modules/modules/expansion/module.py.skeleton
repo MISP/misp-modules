@@ -1,8 +1,12 @@
 import json
 
 misperrors = {'error': 'Error'}
-mispattributes = {'input': ['hostname', 'domain'], 'output': ['ip-src',
-                                                              'ip-dst']}
+mispattributes = {
+    'input': ['hostname', 'domain'],
+    'output': ['ip-src', 'ip-dst', 'domain'],
+    'objects': [],
+    'analyst_data': False,
+}
 
 # possible module-types: 'expansion', 'hover' or both
 moduleinfo = {'version': '1', 'author': 'YOUR_NAME_HERE',

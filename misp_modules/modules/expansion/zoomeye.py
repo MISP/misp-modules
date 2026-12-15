@@ -10,6 +10,9 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["ip-src", "ip-dst", "domain", "hostname", "x509-fingerprint-sha1"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "ip-port"],
+    "analyst_data": False,
 }
 moduleconfig = ["api_key", "max_results"]
 moduleinfo = {

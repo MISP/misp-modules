@@ -23,8 +23,10 @@ mispattributes = {
         "hostname",
         "url",
     ],
-    "output": ["ip-src", "ip-dst", "text", "domain"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["domain-ip", "file", "url", "vulnerability"],
+    "analyst_data": False,
 }
 
 # possible module-types: 'expansion', 'hover' or both

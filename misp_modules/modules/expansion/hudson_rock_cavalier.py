@@ -20,7 +20,13 @@ DNS_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 COUNT_FIELDS = ("compromised_employees", "compromised_users")
 DATE_FIELDS = ("last_employee_compromised", "last_employee_uploaded", "last_user_compromised", "last_user_uploaded")
 
-mispattributes = {"input": ["domain"], "output": ["MISP objects"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["domain"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["domain-infostealer-exposure"],
+    "analyst_data": False,
+}
 moduleconfig = {
     "api_key": "Required Cavalier API key with search-by-domain permission.",
     "allowed_domains": "Comma-separated list of organization-owned root domains eligible for lookups.",

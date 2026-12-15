@@ -38,6 +38,9 @@ mispattributes = {
         "x509-fingerprint-sha256",
     ],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["asn", "geolocation", "ip-port", "x509"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.1",

@@ -12,7 +12,13 @@ from misp_modules.lib.observation_times import observation_datetime
 from . import check_input_attribute
 
 API_URL = "https://app.opencve.io/api/v2"
-mispattributes = {"input": ["vulnerability"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["vulnerability"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "vulnerability", "weakness"],
+    "analyst_data": False,
+}
 moduleconfig = ["apikey"]
 moduleinfo = {
     "version": "1.0",

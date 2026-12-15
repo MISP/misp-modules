@@ -12,7 +12,13 @@ from . import check_input_attribute
 
 MAX_MESSAGE_BYTES = 5 * 1024 * 1024
 MAX_REPORT_BYTES = 256 * 1024
-mispattributes = {"input": ["attachment"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["attachment"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1.0",
     "author": "MISP Project",

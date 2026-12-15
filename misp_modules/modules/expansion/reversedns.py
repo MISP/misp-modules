@@ -9,6 +9,9 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["ip-src", "ip-dst", "domain|ip"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["dns-record"],
+    "analyst_data": False,
 }
 
 # possible module-types: 'expansion', 'hover' or both

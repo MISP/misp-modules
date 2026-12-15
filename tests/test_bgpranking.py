@@ -65,7 +65,13 @@ def post():
 
 def test_discovery():
     assert bgpranking.handler(False) is False
-    assert bgpranking.introspection() == {"input": ["AS"], "format": "misp_standard"}
+    assert bgpranking.introspection() == {
+        "input": ["AS"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["asn", "bgp-ranking"],
+        "analyst_data": False,
+    }
     assert bgpranking.version()["config"] == ["date", "address_family"]
     assert bgpranking.version()["module-type"] == ["expansion", "hover"]
 

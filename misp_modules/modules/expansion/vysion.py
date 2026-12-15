@@ -21,6 +21,9 @@ mispattributes = {
         "dash",
     ],
     "format": "misp_standard",
+    "output": ["btc", "domain", "dot", "email", "eth", "trx", "url", "xmr", "xrp", "zec"],
+    "objects": ["vysion-page", "vysion-ransomware-feed"],
+    "analyst_data": False,
 }
 
 # possible module-types: 'expansion', 'hover' or both

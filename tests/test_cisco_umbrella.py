@@ -370,7 +370,13 @@ def test_sessions_and_responses_are_closed(api):
 
 def test_discovery_does_not_change_metadata():
     assert module.handler(False) is False
-    assert module.introspection() == {"input": ["domain", "hostname"], "format": "misp_standard"}
+    assert module.introspection() == {
+        "input": ["domain", "hostname"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["annotation"],
+        "analyst_data": False,
+    }
     first = module.version()
     first["name"] = "changed"
     assert module.version()["name"] == "Cisco Umbrella Investigate"

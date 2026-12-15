@@ -29,7 +29,12 @@ moduleinfo = {
     "output": "Link of the report generated in AssemblyLine.",
 }
 moduleconfig = ["apiurl", "user_id", "apikey", "password", "verifyssl"]
-mispattributes = {"input": ["attachment", "malware-sample", "url"], "output": ["link"]}
+mispattributes = {
+    "input": ["attachment", "malware-sample", "url"],
+    "output": ["link"],
+    "objects": [],
+    "analyst_data": False,
+}
 
 
 def _coerce_verify_flag(value, default=True):

@@ -28,6 +28,8 @@ mispattributes = {
         "hostname",
         "whois-registrant-email",
     ],
+    "objects": [],
+    "analyst_data": False,
 }
 
 # possible module-types: 'expansion', 'hover' or both

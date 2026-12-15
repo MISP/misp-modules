@@ -18,7 +18,13 @@ from uuid import UUID, uuid5
 
 from pymisp import MISPObject
 
-mispattributes = {"input": ["text", "attachment"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["text", "attachment"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "content-fingerprint"],
+    "analyst_data": False,
+}
 moduleconfig = ["content_type", "reference", "sample_interval", "max_frames", "timeout"]
 moduleinfo = {
     "version": "1.0",

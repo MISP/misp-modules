@@ -10,6 +10,9 @@ from . import check_input_attribute, standard_error_message
 mispattributes = {
     "input": ["onion-address"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["tor-hiddenservice"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

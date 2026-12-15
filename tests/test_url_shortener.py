@@ -427,7 +427,13 @@ def test_bad_attributes_do_not_query_dns(network, attribute):
 
 def test_module_metadata_and_discovery():
     assert module.handler() is False
-    assert module.introspection() == {"input": ["url"], "format": "misp_standard"}
+    assert module.introspection() == {
+        "input": ["url"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["shortened-link"],
+        "analyst_data": False,
+    }
     assert module.version()["config"] == module.moduleconfig
     assert module.version()["module-type"] == ["expansion"]
     modules_path = module.__file__.rsplit("/expansion/", 1)[0]

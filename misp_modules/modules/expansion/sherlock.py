@@ -28,6 +28,9 @@ mispattributes = {
         "whois-registrant-email",
     ],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["user-account"],
+    "analyst_data": False,
 }
 moduleconfig = ["sherlock_path", "sites", "timeout", "scan_timeout"]
 moduleinfo = {

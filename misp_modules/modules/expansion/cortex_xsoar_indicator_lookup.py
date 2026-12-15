@@ -28,7 +28,13 @@ TYPE_MAP = {
     "ip-dst": "IP",
 }
 HASH_TYPES = {"md5": "File MD5", "sha1": "File SHA-1", "sha256": "File SHA-256", "sha512": "File SHA-512"}
-mispattributes = {"input": list(TYPE_MAP), "format": "misp_standard"}
+mispattributes = {
+    "input": list(TYPE_MAP),
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = ["url", "api_key", "api_key_id", "auth_type", "limit", "timeout"]
 moduleinfo = {
     "version": "1.0",

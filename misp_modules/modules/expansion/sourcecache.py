@@ -13,7 +13,13 @@ from url_archiver import url_archiver
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["link", "url"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["link", "url"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["page-capture"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.2",
     "author": "Alexandre Dulaunoy",

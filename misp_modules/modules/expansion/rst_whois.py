@@ -20,7 +20,14 @@ from ._rstcloud.client import (
 misperrors = {"error": "Error"}
 
 _INPUTS = ["domain", "hostname"]
-mispattributes = {"input": _INPUTS, "format": "misp_standard"}
+mispattributes = {
+    "input": _INPUTS,
+    "format": "misp_standard",
+    "output": ["text"],
+    "objects": ["whois"],
+    "analyst_data": False,
+    "whois_creation_date": True,
+}
 
 moduleinfo = {
     "version": "0.2",

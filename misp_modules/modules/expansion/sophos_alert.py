@@ -1,7 +1,13 @@
 from misp_modules.lib import sophos
 
 moduleconfig = sophos.CONFIG
-mispattributes = {"input": ["uuid"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["uuid"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "edr-report", "user-account"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1.0",
     "author": "MISP Project",

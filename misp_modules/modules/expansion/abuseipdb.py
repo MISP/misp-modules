@@ -10,6 +10,9 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["ip-src", "ip-dst", "hostname", "domain", "domain|ip"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["abuseipdb"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.1",

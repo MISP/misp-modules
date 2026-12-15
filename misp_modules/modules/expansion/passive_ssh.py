@@ -13,6 +13,9 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["ip-src", "ip-dst", "ssh-fingerprint"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["passive-ssh"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

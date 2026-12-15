@@ -17,7 +17,13 @@ TIMEOUT = 15
 REFERENCE = "https://github.com/TheHive-Project/Cortex-Analyzers/tree/master/analyzers/CERTatPassiveDNS"
 FORMAT_REFERENCE = "https://2014.peeringdays.eu/media/document/passive_dns_otmar_lendl.pdf#page=6"
 IP_TYPES = ("ip-src", "ip-dst")
-mispattributes = {"input": [*IP_TYPES, "domain", "hostname"], "format": "misp_standard"}
+mispattributes = {
+    "input": [*IP_TYPES, "domain", "hostname"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["passive-dns"],
+    "analyst_data": False,
+}
 moduleconfig = ["limit"]
 moduleinfo = {
     "version": "1.0",

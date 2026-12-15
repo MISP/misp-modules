@@ -63,6 +63,21 @@ mispattributes = {
         }
     ),
     "format": "misp_standard",
+    "output": ["attachment"],
+    "objects": [
+        "asn",
+        "dns-record",
+        "domain-ip",
+        "file",
+        "geolocation",
+        "ip-port",
+        "modat-dns-record",
+        "modat-service",
+        "software",
+        "vulnerability",
+        "x509",
+    ],
+    "analyst_data": False,
 }
 moduleconfig = ["apikey", "max_results", "page_size", "timeout", "include_dns", "reverse_dns"]
 DEFAULT_CONFIG = {"max_results": 1, "page_size": 10, "timeout": 10, "include_dns": True, "reverse_dns": True}

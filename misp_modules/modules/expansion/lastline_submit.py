@@ -21,9 +21,9 @@ mispattributes = {
         "malware-sample",
         "url",
     ],
-    "output": [
-        "link",
-    ],
+    "output": ["link"],
+    "objects": [],
+    "analyst_data": False,
 }
 
 moduleinfo = {

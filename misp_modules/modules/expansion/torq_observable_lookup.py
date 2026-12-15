@@ -26,7 +26,13 @@ TYPE_MAP = {
     "url": ("TYPE_ID_URL", "url"),
     "filename": ("TYPE_ID_FILE_NAME", "file_name"),
 }
-mispattributes = {"input": list(TYPE_MAP), "format": "misp_standard"}
+mispattributes = {
+    "input": list(TYPE_MAP),
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = ["region", "client_id", "client_secret", "access_token", "limit", "timeout"]
 moduleinfo = {
     "version": "1.0",

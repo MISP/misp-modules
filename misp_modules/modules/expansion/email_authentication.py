@@ -21,7 +21,13 @@ from pymisp.exceptions import PyMISPError
 
 from . import check_input_attribute, standard_error_message
 
-mispattributes = {"input": ["hostname", "domain", "attachment"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["hostname", "domain", "attachment"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["email-authentication"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1.0",
     "author": "MISP",

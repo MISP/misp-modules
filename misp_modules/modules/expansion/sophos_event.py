@@ -1,7 +1,13 @@
 from misp_modules.lib import sophos
 
 moduleconfig = sophos.CONFIG
-mispattributes = {"input": ["text"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["text"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "attack-pattern", "edr-report", "process"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1.0",
     "author": "MISP Project",

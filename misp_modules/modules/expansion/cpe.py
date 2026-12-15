@@ -6,7 +6,13 @@ from pymisp import MISPEvent, MISPObject
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["cpe"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["cpe"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["vulnerability"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "2",
     "author": "Christian Studer",

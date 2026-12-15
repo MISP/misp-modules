@@ -23,7 +23,13 @@ INPUT_TYPES = [
     "vulnerability",
     "filename",
 ]
-mispattributes = {"input": INPUT_TYPES, "format": "misp_standard"}
+mispattributes = {
+    "input": INPUT_TYPES,
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = ["url", "api_key", "org_id", "category", "key_prefix", "timeout"]
 moduleinfo = {
     "version": "1.0",

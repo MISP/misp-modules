@@ -18,7 +18,13 @@ from matplotlib.figure import Figure
 from matplotlib.ticker import FuncFormatter
 from pymisp import MISPObject
 
-mispattributes = {"input": ["attachment", "malware-sample"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["attachment", "malware-sample"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["image"],
+    "analyst_data": False,
+}
 moduleconfig = ["graph_type", "chunks", "max_size_mb"]
 moduleinfo = {
     "version": "1.0",

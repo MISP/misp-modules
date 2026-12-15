@@ -14,6 +14,10 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["hostname", "domain", "ip-src", "ip-dst", "md5", "sha1", "sha256", "url"],
     "format": "misp_standard",
+    "output": ["domain"],
+    "objects": ["asn", "domain-ip", "file", "url", "virustotal-report", "whois"],
+    "analyst_data": False,
+    "whois_creation_date": False,
 }
 moduleinfo = {
     "version": "2",

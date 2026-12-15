@@ -1317,6 +1317,9 @@ moduleinfo["config"] = moduleconfig
 mispattributes = {
     "input": ["md5", "sha1", "sha256", "domain", "hostname", "ip", "ip-src", "ip-dst", "url"],
     "format": "misp_standard",
+    "output": ["imphash", "ip-dst", "md5", "sha1", "sha256", "sha512", "ssdeep", "tlsh", "url"],
+    "objects": ["dns-record", "domain-ip", "file", "ip-port", "report", "url"],
+    "analyst_data": False,
 }
 
 

@@ -7,7 +7,13 @@ from pymisp import MISPEvent, MISPObject
 
 from . import check_input_attribute, standard_error_message
 
-mispattributes = {"input": ["ip-dst", "ip-src"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["ip-dst", "ip-src"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["crowdsec-ip-context"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "2.2",
     "author": "Shivam Sandbhor <shivam@crowdsec.net>",

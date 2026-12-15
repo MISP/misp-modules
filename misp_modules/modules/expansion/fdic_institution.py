@@ -12,7 +12,13 @@ from . import check_input_attribute
 
 API_URL = "https://api.fdic.gov/banks/institutions"
 MAX_RESULTS = 5
-mispattributes = {"input": ["target-org", "whois-registrant-org"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["target-org", "whois-registrant-org"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "ftm-Organization"],
+    "analyst_data": False,
+}
 moduleconfig = []
 moduleinfo = {
     "version": "1.1",

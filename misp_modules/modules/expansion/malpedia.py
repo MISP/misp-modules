@@ -21,8 +21,10 @@ mispattributes = {
         "link",
         "url",
     ],
-    "output": ["MISP objects", "link", "threat-actor"],
     "format": "misp_standard",
+    "output": ["comment", "link", "threat-actor"],
+    "objects": ["file", "intrusion-set", "malware", "yara"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "1.0",

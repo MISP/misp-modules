@@ -12,7 +12,13 @@ from misp_modules.lib.observation_times import observation_datetime, set_observa
 from . import check_input_attribute
 
 API_URL = "https://api.blockchair.com/bitcoin/dashboards/address/"
-mispattributes = {"input": ["btc"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["btc"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["btc-wallet"],
+    "analyst_data": False,
+}
 moduleconfig = ["apikey"]
 moduleinfo = {
     "version": "1.0",

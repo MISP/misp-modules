@@ -19,6 +19,11 @@ from ._lookyloo import (
 mispattributes = {
     "input": ["ip-src", "ip-dst", "domain|ip", "domain", "hostname", "url", "sha512", "filename|sha512", "uuid"],
     "format": "misp_standard",
+    "output": ["cookie", "email"],
+    "objects": ["cookie", "file", "image", "lookyloo-capture", "url"],
+    "analyst_data": False,
+    "objects_dynamic": True,
+    "output_dynamic": True,
 }
 moduleconfig = CONFIG + CAPTURE_CONFIG + ["limit", "offset", "hash_lookup", "enrich_captures", "max_captures"]
 moduleinfo = {

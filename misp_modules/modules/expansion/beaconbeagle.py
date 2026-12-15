@@ -15,6 +15,9 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["ip-src", "ip-dst", "domain", "hostname", "url", "sha256", "AS", "text"],
     "format": "misp_standard",
+    "output": ["AS", "attachment", "domain", "ip-dst", "link", "url", "user-agent"],
+    "objects": ["annotation", "ip-port", "malware-config"],
+    "analyst_data": False,
 }
 moduleconfig = {"max_configs": "Maximum decoded configurations per lookup, 1–20 (default 10)."}
 moduleinfo = {

@@ -42,7 +42,12 @@ mispattributes = {
         "sha256",
         "link",
         "text",
+        "filename",
+        "mime-type",
+        "size-in-bytes",
     ],
+    "objects": [],
+    "analyst_data": False,
 }
 
 moduleinfo = {

@@ -12,7 +12,13 @@ from misp_modules.lib.observation_times import set_observation_window
 from . import check_input_attribute
 
 API_URL = "https://api.etherscan.io/v2/api"
-mispattributes = {"input": ["text"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["text"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["coin-address"],
+    "analyst_data": False,
+}
 moduleconfig = ["apikey"]
 moduleinfo = {
     "version": "1.0",

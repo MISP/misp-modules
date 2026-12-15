@@ -78,7 +78,13 @@ def test_file_input_and_cache_refresh(catalog):
 
 def test_discovery_and_invalid_requests(catalog, monkeypatch):
     assert module.handler() is False
-    assert module.introspection() == {"input": ["sha256", "file"], "format": "misp_standard"}
+    assert module.introspection() == {
+        "input": ["sha256", "file"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["annotation"],
+        "analyst_data": False,
+    }
     assert module.version()["module-type"] == ["expansion"]
     for digest in (SHA256[:-1], "g" * 64, None):
         assert "error" in lookup(digest)

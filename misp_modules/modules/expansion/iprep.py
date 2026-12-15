@@ -5,7 +5,12 @@ import json
 import requests
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["ip-src", "ip-dst"], "output": ["text"]}
+mispattributes = {
+    "input": ["ip-src", "ip-dst"],
+    "output": ["text", "freetext"],
+    "objects": [],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1.0",
     "author": "Keith Faber",
@@ -97,7 +102,7 @@ def parse_iprep(ip, api):
                 misp_comment = "IPRep Source %s: %s" % (name, val["last_seen"])
                 rep.append(
                     {
-                        "types": mispattributes["output"],
+                        "types": ["text"],
                         "categories": ["External analysis"],
                         "values": misp_val,
                         "comment": misp_comment,

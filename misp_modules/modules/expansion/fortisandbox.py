@@ -218,7 +218,13 @@ moduleinfo = {
     "input": "sha1, sha256, attachment, malware-sample",
     "output": "MISP objects linked to the original attribute.",
 }
-mispattributes = {"input": ["sha1", "sha256", "attachment", "malware-sample"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["sha1", "sha256", "attachment", "malware-sample"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "sandbox-report"],
+    "analyst_data": False,
+}
 moduleconfig = ["api_url", "username", "password", "submit_samples", "max_size_mb", "max_results"]
 REQUIRED = ["api_url", "username", "password"]
 

@@ -47,8 +47,10 @@ mispattributes = {
         "email-src",
         "email-dst",
     ],
-    "output": ["text"],
     "format": "misp_standard",
+    "output": ["text"],
+    "objects": ["annotation"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

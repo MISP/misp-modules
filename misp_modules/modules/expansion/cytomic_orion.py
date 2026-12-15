@@ -18,7 +18,13 @@ from misp_modules.lib.observation_times import set_observation_window
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["md5"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["md5"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["cytomic-orion-file", "cytomic-orion-machine"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.3",
     "author": "Koen Van Impe",

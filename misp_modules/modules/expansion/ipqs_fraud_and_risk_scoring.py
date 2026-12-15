@@ -52,6 +52,9 @@ mispattributes = {
         + file_query_input_type
     ),
     "format": "misp_standard",
+    "output": ["filename", "md5", "mime-type", "sha1", "sha256", "size-in-bytes", "text"],
+    "objects": ["IPQS Fraud and Risk Scoring Object"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.1",

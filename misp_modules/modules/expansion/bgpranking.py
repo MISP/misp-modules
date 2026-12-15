@@ -6,7 +6,13 @@ from datetime import date, datetime, timedelta, timezone
 import requests
 from pymisp import MISPEvent, MISPObject
 
-mispattributes = {"input": ["AS"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["AS"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["asn", "bgp-ranking"],
+    "analyst_data": False,
+}
 moduleconfig = ["date", "address_family"]
 moduleinfo = {
     "version": "1",

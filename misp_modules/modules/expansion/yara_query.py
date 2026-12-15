@@ -44,6 +44,8 @@ mispattributes = {
         "imphash",
     ],
     "output": ["yara"],
+    "objects": [],
+    "analyst_data": False,
 }
 
 

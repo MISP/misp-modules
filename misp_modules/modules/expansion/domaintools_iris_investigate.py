@@ -2,7 +2,14 @@
 
 from misp_modules.lib.domaintools_iris import PIVOT_MAP, REFERENCE, enrich
 
-mispattributes = {"input": list(PIVOT_MAP) if "investigate" == "pivot" else ["domain"], "format": "misp_standard"}
+mispattributes = {
+    "input": list(PIVOT_MAP) if "investigate" == "pivot" else ["domain"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "domain-ip", "whois"],
+    "analyst_data": False,
+    "whois_creation_date": True,
+}
 moduleconfig = ["username", "api_key", "results_limit"] + (
     ["guided_pivot_threshold"] if "investigate" == "pivot" else []
 )

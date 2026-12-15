@@ -3,9 +3,11 @@ import requests
 
 misperrors = {'error': 'Error'}
 mispattributes = {
-    'input': ['ip', 'ip-src', 'ip-dst', 'ip-src|port', 'ip-dst|port', 'domain', 'hostname', 'url', 'uri', 'link'],
-    'output': ['text', 'comment'],
-    'format': 'misp_standard',
+    "input": ["ip", "ip-src", "ip-dst", "ip-src|port", "ip-dst|port", "domain", "hostname", "url", "uri", "link"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": [],
+    "analyst_data": False,
 }
 
 userConfig = {
@@ -218,12 +220,7 @@ def get_risk_color(risk_level):
 
 def introspection():
     """Return module metadata for MISP"""
-    modulesetup = {}
-    modulesetup['userConfig'] = userConfig
-    modulesetup['input'] = mispattributes['input']
-    modulesetup['output'] = mispattributes['output']
-    modulesetup['format'] = 'misp_standard'
-    return modulesetup
+    return {**mispattributes, "userConfig": userConfig}
 
 
 def version():

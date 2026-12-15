@@ -141,8 +141,9 @@ def test_wrong_attribute_type_returns_error():
 def test_introspection_and_version():
     assert urlscan.introspection() == urlscan.mispattributes
     assert urlscan.mispattributes["format"] == "misp_standard"
-    # the module used to declare text/link/hash and then emit an undeclared "AS"
-    assert "output" not in urlscan.mispattributes
+    assert urlscan.mispattributes["output"] == []
+    assert "asn" in urlscan.mispattributes["objects"]
+    assert "reputation" in urlscan.mispattributes["objects"]
     assert urlscan.version()["name"] == "URLScan Lookup"
 
 

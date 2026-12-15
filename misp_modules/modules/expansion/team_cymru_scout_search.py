@@ -4,7 +4,15 @@ import requests
 from pymisp import MISPEvent
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["text"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["text"],
+    "format": "misp_standard",
+    "output": ["ip-dst", "text"],
+    "objects": [],
+    "analyst_data": False,
+    "objects_dynamic": True,
+    "output_dynamic": True,
+}
 moduleconfig = ["apikey", "days"]
 moduleinfo = {
     "version": "1",

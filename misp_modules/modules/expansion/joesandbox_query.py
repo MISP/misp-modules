@@ -8,7 +8,26 @@ from . import check_input_attribute, checking_error, standard_error_message
 
 misperrors = {"error": "Error"}
 
-inputSource = ["link"]
+mispattributes = {
+    "input": ["link"],
+    "format": "misp_standard",
+    "output": ["attachment", "domain", "filename", "ip-dst", "regkey", "url"],
+    "objects": [
+        "android-permission",
+        "authenticode-signerinfo",
+        "domain-ip",
+        "elf",
+        "elf-section",
+        "file",
+        "network-connection",
+        "pe",
+        "pe-section",
+        "process",
+        "registry-key",
+        "url",
+    ],
+    "analyst_data": False,
+}
 
 moduleinfo = {
     "version": "0.2",
@@ -84,19 +103,7 @@ def handler(q=False):
 
 
 def introspection():
-    modulesetup = {}
-    try:
-        userConfig
-        modulesetup["userConfig"] = userConfig
-    except NameError:
-        pass
-    try:
-        inputSource
-        modulesetup["input"] = inputSource
-    except NameError:
-        pass
-    modulesetup["format"] = "misp_standard"
-    return modulesetup
+    return mispattributes
 
 
 def version():

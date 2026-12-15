@@ -353,7 +353,13 @@ def test_lookup_templates_and_references(api):
 
 def test_lookup_discovery_and_missing_ipv6(api):
     assert lookup.handler(False) is False
-    assert lookup.introspection() == {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
+    assert lookup.introspection() == {
+        "input": ["ip-src", "ip-dst"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["domain-ip", "ip-port", "offensive-agency-observation"],
+        "analyst_data": False,
+    }
     assert lookup.version()["module-type"] == ["expansion"]
     url = module.SOURCE + "api/host/2001:db8::1"
     api[0][url] = 404, None

@@ -47,6 +47,9 @@ _ASN_ATTRIBUTE_TYPES = {"AS"}
 mispattributes = {
     "input": ["ip-src", "ip-dst", "domain", "hostname", "AS"],
     "format": "misp_standard",
+    "output": ["domain", "ip-dst", "text", "whois-registrant-email", "whois-registrant-org", "whois-registrar"],
+    "objects": ["asn", "domain-ip"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

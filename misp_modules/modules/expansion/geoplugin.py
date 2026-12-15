@@ -9,7 +9,13 @@ from pymisp.exceptions import PyMISPError
 
 from . import check_input_attribute, standard_error_message
 
-mispattributes = {"input": ["ip-src", "ip-dst", "domain|ip"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["ip-src", "ip-dst", "domain|ip"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["geolocation"],
+    "analyst_data": False,
+}
 moduleconfig = ["api_key"]
 moduleinfo = {
     "version": 1,
