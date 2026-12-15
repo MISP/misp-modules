@@ -11,10 +11,11 @@ from misp_modules.lib.observation_times import set_observation_window
 from . import check_input_attribute
 
 API_URL = "https://api.fdic.gov/banks/institutions"
+MAX_RESULTS = 5
 mispattributes = {"input": ["target-org", "whois-registrant-org"], "format": "misp_standard"}
 moduleconfig = []
 moduleinfo = {
-    "version": "1.0",
+    "version": "1.1",
     "author": "MISP Project",
     "name": "FDIC BankFind Institutions",
     "description": "Find US bank records by registered organization name.",
@@ -28,38 +29,75 @@ moduleinfo = {
     "references": ["https://banks.data.fdic.gov/docs/"],
     "input": "target-org, whois-registrant-org",
     "output": (
-        "Returns an annotation with up to five candidate names, FDIC certificates, cities, states and activity flags."
+        "Returns a summary annotation and up to five linked ftm-Organization candidates, active banks first, "
+        "with FDIC certificate IDs, addresses, activity status and BankFind links."
     ),
 }
+
+
+def _institution(bank):
+    name, city, state, cert, active = (bank[k] for k in ("NAME", "CITY", "STALP", "CERT", "ACTIVE"))
+    if (
+        not all(isinstance(part, str) and part.strip() and part.isprintable() for part in (name, city, state))
+        or not re.fullmatch(r"[0-9]+", str(cert))
+        or type(active) is not int
+        or active not in (0, 1)
+    ):
+        raise ValueError("Invalid FDIC institution record.")
+
+    status = "active" if active else "inactive"
+    locality = f"{city}, {state}"
+    address = locality
+    street, zipcode = bank.get("ADDRESS"), bank.get("ZIP")
+    if isinstance(street, str) and street.strip() and street.isprintable():
+        address = f"{street.strip()}, {locality}"
+    if isinstance(zipcode, str) and re.fullmatch(r"[0-9]{5}(?:-[0-9]{4})?", zipcode):
+        address += f" {zipcode}"
+
+    obj = MISPObject("ftm-Organization", strict=True)
+    obj.comment = "Candidate FDIC BankFind match. Verify the certificate before attributing the name."
+    obj.add_attribute("name", value=name, to_ids=False)
+    obj.add_attribute("idNumber", value=f"FDIC {cert}", to_ids=False)
+    obj.add_attribute("address", value=address, to_ids=False, disable_correlation=True)
+    obj.add_attribute("status", value=status, to_ids=False, disable_correlation=True)
+    obj.add_attribute("publisher", value="FDIC BankFind", to_ids=False, disable_correlation=True)
+    obj.add_attribute(
+        "sourceUrl", value=f"https://banks.data.fdic.gov/bankfind-suite/bankfind/details/{cert}", to_ids=False
+    )
+    return obj, f"{name} | FDIC {cert} | {locality} | {status}"
 
 
 def _expand(value):
     if not 2 <= len(value) <= 150 or not re.fullmatch(r"[\w .,'&()\-]+", value) or not any(c.isalpha() for c in value):
         return {"error": "Expected a bank name without query operators."}
-    params = {"filters": f'NAME:"{value}"', "fields": "NAME,CERT,CITY,STALP,ACTIVE", "format": "json", "limit": 5}
+    params = {
+        "filters": f'NAME:"{value}"',
+        "fields": "NAME,CERT,CITY,STALP,ACTIVE,ADDRESS,ZIP",
+        "format": "json",
+        "sort_by": "ACTIVE",
+        "sort_order": "DESC",
+        "limit": MAX_RESULTS,
+    }
     response = requests.get(API_URL, params=params, timeout=(5, 15), allow_redirects=False)
     if response.status_code != 200:
         return {"error": f"FDIC BankFind Institutions returned HTTP {response.status_code}."}
-    records = response.json()["data"]
+    payload = response.json()
+    records = payload["data"]
     if not isinstance(records, list):
         return {"error": "Invalid FDIC response."}
-    if not records:
-        return None
-    lines = ["FDIC BankFind candidate institutions"]
-    for record in records[:5]:
-        bank = record["data"]
-        name, city, state, cert, active = (bank[k] for k in ("NAME", "CITY", "STALP", "CERT", "ACTIVE"))
-        if (
-            not all(isinstance(part, str) and part.strip() and part.isprintable() for part in (name, city, state))
-            or not str(cert).isdigit()
-            or active not in (0, 1)
-        ):
-            return {"error": "Invalid FDIC institution record."}
-        status = "active" if active else "inactive"
-        lines.append(f"{name} | FDIC {cert} | {city}, {state} | {status}")
-    obj = MISPObject("annotation")
-    obj.add_attribute("text", value="\n".join(lines), to_ids=False, disable_correlation=True)
-    return obj
+    annotation = MISPObject("annotation")
+    institutions = []
+    lines = ["FDIC BankFind candidate institutions" if records else "FDIC returned no matching institution."]
+    for record in records[:MAX_RESULTS]:
+        institution, line = _institution(record["data"])
+        institutions.append(institution)
+        lines.append(line)
+    meta = payload.get("meta")
+    total = meta.get("total") if isinstance(meta, dict) else None
+    if institutions and type(total) is int and total > len(institutions):
+        lines.append(f"Showing {len(institutions)} of {total} matches.")
+    annotation.add_attribute("text", value="\n".join(lines), to_ids=False, disable_correlation=True)
+    return [annotation, *institutions]
 
 
 def handler(q=False):
@@ -83,14 +121,14 @@ def handler(q=False):
         result = _expand(attribute["value"].strip())
         if isinstance(result, dict):
             return result
-        if result is None:
-            result = MISPObject("annotation")
-            result.add_attribute(
-                "text", value="FDIC returned no matching institution.", to_ids=False, disable_correlation=True
-            )
-        set_observation_window(result, first=attribute.get("first_seen"), last=attribute.get("last_seen"))
-        result.add_reference(source.uuid, "describes")
-        event.add_object(result)
+        annotation, *institutions = result
+        annotation.add_reference(source.uuid, "describes")
+        for institution in institutions:
+            institution.add_reference(source.uuid, "related-to")
+            annotation.add_reference(institution.uuid, "annotates")
+        for obj in result:
+            set_observation_window(obj, first=attribute.get("first_seen"), last=attribute.get("last_seen"))
+            event.add_object(obj)
         data = json.loads(event.to_json())
         return {"results": {key: data[key] for key in ("Attribute", "Object")}}
     except requests.RequestException:
