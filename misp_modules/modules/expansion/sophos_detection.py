@@ -59,8 +59,10 @@ def _lookup(tenant, kind, value):
             raise ValueError
         meta = row.get("metadata") or {}
         events = row.get("events_metadata") or {}
-        first = _time(events.get("began_at") or meta.get("first_seen_at"))
-        last = _time(events.get("ended_at"))
+        began = _time(events.get("began_at"))
+        ended = _time(events.get("ended_at"))
+        first = began or _time(meta.get("first_seen_at"))
+        last = ended
         if first is None and last is None:
             first = last = _time(meta.get("created_at"))
         title = meta.get("title") or value
@@ -72,14 +74,16 @@ def _lookup(tenant, kind, value):
             pattern = sophos.make_object("attack-pattern", [("id", technique)], first, last)
             report.add_reference(pattern.uuid, "describes")
             yield pattern
-        seen = set()
-        for key, when in (("first_event_id", _time(events.get("began_at"))), ("last_event_id", last)):
+        # A single contributing event may have only one of the two timestamps.
+        event_times = {}
+        for key, when in (("first_event_id", began), ("last_event_id", ended)):
             rn = events.get(key)
-            if rn and rn not in seen:
-                seen.add(rn)
-                event = sophos.make_object("edr-report", [("id", rn), ("product", "Sophos Fusion event")], when, when)
-                report.add_reference(event.uuid, "based-on")
-                yield event
+            if rn and event_times.get(rn) is None:
+                event_times[rn] = when
+        for rn, when in event_times.items():
+            event = sophos.make_object("edr-report", [("id", rn), ("product", "Sophos Fusion event")], when, when)
+            report.add_reference(event.uuid, "based-on")
+            yield event
         yield report
 
 

@@ -33,6 +33,35 @@ def test_detection_window_and_links():
     assert len(report["ObjectReference"]) == 4
 
 
+def test_detection_creation_time_does_not_date_event_references():
+    row = {
+        "id": SOURCE,
+        "metadata": {"created_at": {"seconds": 150, "nanos": 0}},
+        "events_metadata": {"first_event_id": "rn:first", "last_event_id": "rn:last"},
+    }
+    with api(response(row)):
+        first, last, report = module.handler(query())["results"]["Object"]
+    check_window(report, "1970-01-01T00:02:30+00:00", "1970-01-01T00:02:30+00:00")
+    check_window(first, None, None)
+    check_window(last, None, None)
+
+
+def test_single_event_with_only_end_time():
+    row = {
+        "id": SOURCE,
+        "events_metadata": {
+            "first_event_id": "rn:only",
+            "last_event_id": "rn:only",
+            "ended_at": {"seconds": 150, "nanos": 0},
+        },
+    }
+    with api(response(row)):
+        event, report = module.handler(query())["results"]["Object"]
+    end = "1970-01-01T00:02:30+00:00"
+    check_window(event, end, end)
+    check_window(report, None, end)
+
+
 def test_metadata_only_and_rpc_error():
     with api(response({"id": "det-1", "metadata": {"first_seen_at": {"seconds": 1, "nanos": 0}}})):
         (report,) = module.handler(query("text", "det-1"))["results"]["Object"]
