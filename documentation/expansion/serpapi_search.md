@@ -8,6 +8,9 @@ Returns an annotation with up to five candidate titles and reference links for a
 
 [Provider documentation](https://serpapi.com/search-api)
 
-A successful lookup without usable data returns a linked `annotation` explaining the outcome. Request and API errors remain errors.
+A successful search with no organic results returns a linked `annotation` explaining the outcome.
+This includes SerpApi's [documented empty Google response](https://serpapi.com/api-status-and-error-codes),
+which reports `Success` and places the no-results message in the `error` field.
+Other errors, incomplete searches and malformed results remain module errors.
 
 The result inherits available `first_seen` and `last_seen` values from the source attribute as event context. Missing dates stay unset.

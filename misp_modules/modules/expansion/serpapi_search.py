@@ -12,10 +12,11 @@ from misp_modules.lib.observation_times import set_observation_window
 from . import check_input_attribute
 
 API_URL = "https://serpapi.com/search.json"
+NO_RESULTS_MESSAGE = "Google hasn't returned any results for this query."
 mispattributes = {"input": ["malware-type", "threat-actor", "campaign-name"], "format": "misp_standard"}
 moduleconfig = ["apikey"]
 moduleinfo = {
-    "version": "1.0",
+    "version": "1.1",
     "author": "MISP Project",
     "name": "SerpApi Threat References",
     "description": "Find public references for a supplied malware, campaign or threat actor name.",
@@ -26,7 +27,7 @@ moduleinfo = {
         "confidential event data. Neither search snippets nor remote pages are fetched "
         "separately. The API key is sent in the query string and may appear in HTTP debug logs."
     ),
-    "references": ["https://serpapi.com/search-api"],
+    "references": ["https://serpapi.com/search-api", "https://serpapi.com/api-status-and-error-codes"],
     "input": "malware-type, threat-actor, campaign-name",
     "output": "Returns an annotation with up to five candidate titles and reference links for analyst review.",
 }
@@ -50,11 +51,15 @@ def _expand(value, config):
     if response.status_code != 200:
         return {"error": f"SerpApi Threat References returned HTTP {response.status_code}."}
     data = response.json()
-    if data["search_metadata"]["status"] != "Success" or data.get("error"):
+    if data["search_metadata"]["status"] != "Success":
         return {"error": "SerpApi search failed."}
     items = data.get("organic_results", [])
     if not isinstance(items, list):
         return {"error": "Invalid SerpApi organic results."}
+    # SerpApi also uses the error field for successful Google searches with no matches.
+    error = data.get("error")
+    if error and (items or error != NO_RESULTS_MESSAGE):
+        return {"error": "SerpApi search failed."}
     if not items:
         return None
     links = {}

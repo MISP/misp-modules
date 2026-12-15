@@ -78,11 +78,49 @@ def test_handles_invalid_response_http_errors_and_timeouts(call):
     assert "test-secret" not in module.handler(query())["error"]
 
 
-def test_no_match_preserves_source(call):
-    call.return_value.json.return_value = {"search_metadata": {"status": "Success"}, "organic_results": []}
-    result = module.handler(query())["results"]
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"organic_results": []},
+        {
+            "search_information": {"organic_results_state": "Fully empty"},
+            "error": "Google hasn't returned any results for this query.",
+        },
+        {"organic_results": [], "error": "Google hasn't returned any results for this query."},
+    ],
+)
+def test_no_match_preserves_source(call, payload):
+    call.return_value.json.return_value = {"search_metadata": {"status": "Success"}, **payload}
+    request = json.loads(query())
+    request["attribute"]["last_seen"] = "2024-01-01T04:30:00+02:00"
+    result = module.handler(json.dumps(request))["results"]
     (obj,) = result["Object"]
     assert obj["name"] == "annotation"
     assert obj["ObjectReference"][0]["referenced_uuid"] == result["Attribute"][0]["uuid"] == UUID
     assert obj["Attribute"][0]["value"] == "SerpApi returned no organic references."
     assert obj["Attribute"][0]["to_ids"] is False
+    assert obj["last_seen"] == "2024-01-01T02:30:00+00:00" and "first_seen" not in obj
+    assert len(obj["Attribute"]) == 1
+
+
+@pytest.mark.parametrize(
+    "status,payload",
+    [
+        ("Error", {"error": "Google hasn't returned any results for this query."}),
+        ("Processing", {"organic_results": []}),
+        ("Success", {"error": "Invalid API key test-secret"}),
+        ("Success", {"organic_results": None}),
+        (
+            "Success",
+            {
+                "error": "Google hasn't returned any results for this query.",
+                "organic_results": [{"title": "Report", "link": "https://example.org/report"}],
+            },
+        ),
+    ],
+)
+def test_failures_are_not_empty_searches(call, status, payload):
+    call.return_value.json.return_value = {"search_metadata": {"status": status}, **payload}
+    result = module.handler(query())
+    assert "error" in result and "results" not in result
+    assert "test-secret" not in result["error"]
