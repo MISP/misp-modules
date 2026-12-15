@@ -1,13 +1,33 @@
 # WhoisXML API Registration
 
-Retrieve domain registration dates and registrar information from WhoisXML API.
+Configure `apikey` and run `whoisxmlapi` on a `domain` attribute. The module
+sends the normalized domain and key in an HTTPS POST body. Each lookup can
+consume provider credits. Only submit domains you are authorized to share
+with WhoisXML API.
 
-Run the `whoisxmlapi` expansion on `domain` attributes. Configure `apikey` before use. Sends one normalized domain and the API key in an HTTPS POST body. Uses the registry record as a fallback for missing fields. Omits contact details and raw WHOIS text. The lookup consumes provider credits.
+The expansion returns a linked `whois` object with the domain, available
+registrar name and registration dates. It accepts a registry-only response
+when the registry identifies the requested domain. Conflicting domain names
+produce an error. Contact details and raw WHOIS text are omitted.
 
-Returns a whois object for the matching domain with any available registration, update and expiry dates and registrar. The result links to the source attribute. Only submit values you are authorized to share with this provider.
+For each date, the module tries the normalized UTC field from the registrar
+and then the registry. If neither parses, it tries the original dates in the
+same order. Compact dates such as `20240405` mean 5 April 2024.
 
-[Provider documentation](https://whois.whoisxmlapi.com/documentation/making-requests)
+| Provider field | MISP relation |
+| --- | --- |
+| `createdDateNormalized` or `createdDate` | `creation-date` |
+| `updatedDateNormalized` or `updatedDate` | `modification-date` |
+| `expiresDateNormalized` or `expiresDate` | `expiration-date` |
 
-A successful lookup without usable data returns a linked `annotation` explaining the outcome. Request and API errors remain errors.
+Registration dates and provider collection metadata are separate from
+observations of the domain. The object inherits available `first_seen` and
+`last_seen` values from the input attribute. Missing dates stay unset.
 
-The result inherits available `first_seen` and `last_seen` values from the source attribute as event context. Missing dates stay unset. Registration, modification and expiry dates stay in their own WHOIS fields.
+A successful lookup without usable registration details returns a linked
+`annotation`. When the provider reports throttling (`NO_DATA`) and neither
+record supplies usable details, the module returns a retryable error.
+It does not retry automatically.
+
+See the [request documentation](https://whois.whoisxmlapi.com/documentation/making-requests)
+and [response fields and error codes](https://whois.whoisxmlapi.com/documentation/output).

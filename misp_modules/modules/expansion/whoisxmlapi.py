@@ -14,18 +14,21 @@ API_URL = "https://www.whoisxmlapi.com/whoisserver/WhoisService"
 mispattributes = {"input": ["domain"], "format": "misp_standard"}
 moduleconfig = ["apikey"]
 moduleinfo = {
-    "version": "1.0",
+    "version": "1.1",
     "author": "MISP Project",
     "name": "WhoisXML API Registration",
     "description": "Retrieve domain registration dates and registrar information from WhoisXML API.",
     "module-type": ["expansion"],
     "requirements": ["requests", "pymisp", "WhoisXML API Registration credentials"],
     "features": (
-        "Sends one normalized domain and the API key in an HTTPS POST body. Uses the registry "
-        "record as a fallback for missing fields. Omits contact details and raw WHOIS text. The "
+        "Sends one normalized domain and the API key in an HTTPS POST body. Prefers normalized "
+        "dates from the registrar or registry. Omits contact details and raw WHOIS text. The "
         "lookup consumes provider credits."
     ),
-    "references": ["https://whois.whoisxmlapi.com/documentation/making-requests"],
+    "references": [
+        "https://whois.whoisxmlapi.com/documentation/making-requests",
+        "https://whois.whoisxmlapi.com/documentation/output",
+    ],
     "input": "domain",
     "output": (
         "Returns a whois object for the matching domain with any available registration, update "
@@ -45,6 +48,26 @@ def _domain(value):
     ):
         raise ValueError
     return name
+
+
+def _registration_date(records, field):
+    """Prefer the provider's UTC values across both records before trying raw ISO dates."""
+    for key in (field + "Normalized", field):
+        for record in records:
+            value = record.get(key)
+            if not isinstance(value, str):
+                continue
+            # The shared observation parser interprets numeric strings as Unix seconds.
+            # WHOIS can instead supply a compact calendar date such as 20240405.
+            value = value.strip()
+            if re.match(r"[0-9]{8}(?:$|[T ])", value):
+                value = f"{value[:4]}-{value[4:6]}-{value[6:]}"
+            if not re.match(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+                continue
+            timestamp = observation_datetime(value)
+            if timestamp is not None:
+                return timestamp
+    return None
 
 
 def _expand(value, config):
@@ -67,37 +90,34 @@ def _expand(value, config):
     if "ErrorMessage" in data:
         return {"error": "WhoisXML API rejected the lookup."}
     record = data["WhoisRecord"]
-    if (
-        not isinstance(record, dict)
-        or not isinstance(record.get("domainName"), str)
-        or _domain(record["domainName"]) != name
-    ):
-        return {"error": "WhoisXML API returned a different domain."}
-    registry = record.get("registryData") or {}
-    if not isinstance(registry, dict) or (
-        registry.get("domainName")
-        and (not isinstance(registry["domainName"], str) or _domain(registry["domainName"]) != name)
-    ):
-        return {"error": "Mismatched WhoisXML registry record."}
+    if not isinstance(record, dict):
+        return {"error": "Invalid WhoisXML record."}
+    registry = record.get("registryData")
+    if registry is not None and not isinstance(registry, dict):
+        return {"error": "Invalid WhoisXML registry record."}
+    records = (record, registry or {})
+    # Some ccTLDs only return a registry record. Require a match and reject conflicting names.
+    domains = [r.get("domainName") for r in records if r.get("domainName") not in (None, "")]
+    if not domains or any(not isinstance(domain, str) or _domain(domain) != name for domain in domains):
+        return {"error": "WhoisXML API returned a missing or mismatched domain."}
     obj = MISPObject("whois")
     obj.comment = "WhoisXML API"
-    registrar = record.get("registrarName") or registry.get("registrarName")
-    if isinstance(registrar, str) and registrar.strip():
-        obj.add_attribute("registrar", value=registrar.strip(), to_ids=False)
+    for source in records:
+        registrar = source.get("registrarName")
+        if isinstance(registrar, str) and registrar.strip():
+            obj.add_attribute("registrar", value=registrar.strip(), to_ids=False)
+            break
     for field, relation in (
         ("createdDate", "creation-date"),
         ("updatedDate", "modification-date"),
         ("expiresDate", "expiration-date"),
     ):
-        timestamp = (
-            observation_datetime(record.get(field + "Normalized"))
-            or observation_datetime(record.get(field))
-            or observation_datetime(registry.get(field + "Normalized"))
-            or observation_datetime(registry.get(field))
-        )
+        timestamp = _registration_date(records, field)
         if timestamp:
             obj.add_attribute(relation, value=timestamp, to_ids=False)
     if not obj.attributes:
+        if any(source.get("dataError") == "NO_DATA" for source in records):
+            return {"error": "WhoisXML API could not retrieve the record due to throttling. Retry later."}
         return None
     obj.add_attribute("domain", value=name, to_ids=False)
     return obj
