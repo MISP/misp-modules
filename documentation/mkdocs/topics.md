@@ -18,12 +18,12 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (34)
 * [Domains and WHOIS](topics.md#domains-and-whois) (24)
 * [Email and phishing](topics.md#email-and-phishing) (22)
-* [Endpoint security](topics.md#endpoint-security) (55)
+* [Endpoint security](topics.md#endpoint-security) (56)
 * [Examples and testing](topics.md#examples-and-testing) (4)
 * [File and media analysis](topics.md#file-and-media-analysis) (26)
 * [Firewalls and access control](topics.md#firewalls-and-access-control) (14)
 * [Geolocation and mapping](topics.md#geolocation-and-mapping) (22)
-* [Identity and OSINT](topics.md#identity-and-osint) (16)
+* [Identity and OSINT](topics.md#identity-and-osint) (17)
 * [Indicator sharing](topics.md#indicator-sharing) (23)
 * [Malware and file reputation](topics.md#malware-and-file-reputation) (62)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
@@ -33,7 +33,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
-* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (50)
+* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (51)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
 
@@ -410,6 +410,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [ESET Connect Indicator](expansion.md#eset-connect-indicator) · Expansion · `eset_connect_indicator`
 * [ESET Connect Installed Applications](expansion.md#eset-connect-installed-applications) · Expansion · `eset_connect_applications`
 * [ESET Connect Quarantined Object](expansion.md#eset-connect-quarantined-object) · Expansion · `eset_connect_quarantine`
+* [Google Chronicle Entity](expansion.md#google-chronicle-entity) · Expansion · `google_chronicle_entity`
 * [HarfangLab Endpoint Containment](action_mod.md#harfanglab-endpoint-containment) · Action · `harfanglab_containment`
 * [Jamf Protect Prevent List](action_mod.md#jamf-protect-prevent-list) · Action · `jamf_protect_prevent_list`
 * [Kaspersky Security Center Certificate](expansion.md#kaspersky-security-center-certificate) · Expansion · `ksc_certificate`
@@ -528,6 +529,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [DuckDuckGo Instant Answer](expansion.md#duckduckgo-instant-answer) · Expansion · `duckduckgo_instant`
 * [DuckDuckGo Search](expansion.md#duckduckgo-search) · Expansion · `duckduckgo_search`
 * [FDIC BankFind Institutions](expansion.md#fdic-bankfind-institutions) · Expansion · `fdic_institution`
+* [Google Chronicle Entity](expansion.md#google-chronicle-entity) · Expansion · `google_chronicle_entity`
 * [Have I Been Pwned Lookup](expansion.md#have-i-been-pwned-lookup) · Expansion · `hibp`
 * [OpenCorporates Company Search](expansion.md#opencorporates-company-search) · Expansion · `opencorporates`
 * [OSINT Industries](expansion.md#osint-industries) · Expansion · `osint_industries`
@@ -789,6 +791,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [CrowdStrike Falcon Malware Families](expansion.md#crowdstrike-falcon-malware-families) · Expansion · `crowdstrike_malware`
 * [EclecticIQ Observable Lookup](expansion.md#eclecticiq-observable-lookup) · Expansion · `eclecticiq`
 * [ESET Threat Intelligence Report](expansion.md#eset-threat-intelligence-report) · Expansion · `eset_report`
+* [Google Chronicle Entity](expansion.md#google-chronicle-entity) · Expansion · `google_chronicle_entity`
 * [Google Threat Intelligence Lookup](expansion.md#google-threat-intelligence-lookup) · Expansion · `google_threat_intelligence`
 * [GreyNoise Lookup](expansion.md#greynoise-lookup) · Expansion · `greynoise`
 * [HYAS Insight Lookup](expansion.md#hyas-insight-lookup) · Expansion · `hyasinsight`
