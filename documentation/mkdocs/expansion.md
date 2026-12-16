@@ -3517,6 +3517,40 @@ Look up Chronicle threat intelligence for a domain, IP, file hash or IOC ID.
 
 -----
 
+#### [Google Chronicle IOC Detections](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_ioc_detections.py)
+
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_ioc_detections`
+
+Find curated Chronicle detections associated with an IOC.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_ioc_detections.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/google_chronicle_ioc_detections.md)
+
+- **features**:
+>Returns detection IDs, device names, IPs, log sources, priority and actions without exporting user identifiers.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>domain, ip-src, ip-dst, md5, sha1, sha256, text
+
+- **output**:
+>Linked MISP objects (annotation, edr-report).
+
+- **references**:
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.iocs/find
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1alpha/projects.locations.instances.iocs/searchCuratedDetectionsForIoc
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle IOC Sightings](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_ioc_sightings.py)
 
 **Topics** [Indicator sharing](topics.md#indicator-sharing), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_ioc_sightings`
