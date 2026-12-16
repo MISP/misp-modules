@@ -26,6 +26,7 @@
     "expansion/trellix_xdr_alert",
     "expansion/trellix_xdr_case",
     "expansion/trend_vision_one_detections",
+    "expansion/trend_vision_one_workbench",
     "expansion/withsecure_detections",
     "expansion/withsecure_incident",
     "expansion/withsecure_security_event",
@@ -138,6 +139,7 @@
     "expansion/sophos_case",
     "expansion/trellix_edr_investigation",
     "expansion/trellix_xdr_case",
+    "expansion/trend_vision_one_workbench",
     "expansion/withsecure_incident"
   ],
   "Certificates and keys": [
@@ -384,6 +386,7 @@
     "expansion/trellix_insights_event",
     "expansion/trend_vision_one_detections",
     "expansion/trend_vision_one_endpoint",
+    "expansion/trend_vision_one_workbench",
     "expansion/withsecure_detections",
     "expansion/withsecure_device",
     "expansion/withsecure_incident",
