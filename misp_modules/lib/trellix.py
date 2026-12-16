@@ -57,7 +57,11 @@ class Client:
         self.headers = {"Authorization": f"Bearer {token}", "x-api-key": config["api_key"]}
 
     def get(self, path, **params):
-        return _request("GET", API + path, headers=self.headers, params=params)
+        headers = self.headers.copy()
+        if path.startswith("/edr/"):
+            # EDR requires the JSON:API media type even for bodyless GETs.
+            headers["Content-Type"] = "application/vnd.api+json"
+        return _request("GET", API + path, headers=headers, params=params)
 
     def detail(self, path, identifier, **params):
         reply = self.get(f"{path}/{identifier}", **params)
