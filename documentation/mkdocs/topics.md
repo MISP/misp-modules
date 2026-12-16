@@ -4,10 +4,10 @@ Choose a topic or search this page for a module name or identifier. Modules appe
 
 For the same topics in the API, read `mispattributes.topics` from `GET /modules`.
 
-* [Alerts and incidents](topics.md#alerts-and-incidents) (29)
+* [Alerts and incidents](topics.md#alerts-and-incidents) (31)
 * [Audit logs](topics.md#audit-logs) (13)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
-* [Blocklists and reputation](topics.md#blocklists-and-reputation) (56)
+* [Blocklists and reputation](topics.md#blocklists-and-reputation) (57)
 * [Case management](topics.md#case-management) (14)
 * [Certificates and keys](topics.md#certificates-and-keys) (21)
 * [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) (10)
@@ -17,15 +17,15 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Digital forensics](topics.md#digital-forensics) (15)
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (34)
 * [Domains and WHOIS](topics.md#domains-and-whois) (24)
-* [Email and phishing](topics.md#email-and-phishing) (19)
-* [Endpoint security](topics.md#endpoint-security) (48)
+* [Email and phishing](topics.md#email-and-phishing) (20)
+* [Endpoint security](topics.md#endpoint-security) (53)
 * [Examples and testing](topics.md#examples-and-testing) (4)
 * [File and media analysis](topics.md#file-and-media-analysis) (26)
 * [Firewalls and access control](topics.md#firewalls-and-access-control) (14)
 * [Geolocation and mapping](topics.md#geolocation-and-mapping) (22)
 * [Identity and OSINT](topics.md#identity-and-osint) (16)
 * [Indicator sharing](topics.md#indicator-sharing) (23)
-* [Malware and file reputation](topics.md#malware-and-file-reputation) (61)
+* [Malware and file reputation](topics.md#malware-and-file-reputation) (62)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
 * [Network infrastructure](topics.md#network-infrastructure) (48)
 * [Network traffic](topics.md#network-traffic) (6)
@@ -39,6 +39,8 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 
 ## Alerts and incidents
 
+* [Bitdefender GravityZone Endpoint Incidents](expansion.md#bitdefender-gravityzone-endpoint-incidents) · Expansion · `bitdefender_endpoint_incidents`
+* [Bitdefender GravityZone Incident](expansion.md#bitdefender-gravityzone-incident) · Expansion · `bitdefender_incident`
 * [Cortex XSOAR Incident Create](action_mod.md#cortex-xsoar-incident-create) · Action · `cortex_xsoar_incident_create`
 * [CrowdStrike Falcon Alert](expansion.md#crowdstrike-falcon-alert) · Expansion · `crowdstrike_alert`
 * [Doppel Alert and Takedown](action_mod.md#doppel-alert-and-takedown) · Action · `doppel_alert_takedown`
@@ -108,6 +110,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Abuse IPDB](expansion.md#abuse-ipdb) · Expansion · `abuseipdb`
 * [AbuseIPDB IP Report](action_mod.md#abuseipdb-ip-report) · Action · `abuseipdb_report`
 * [alphaMountain_risk](expansion.md#alphamountain_risk) · Expansion · `alphaMountain`
+* [Bitdefender GravityZone File Blocklist](expansion.md#bitdefender-gravityzone-file-blocklist) · Expansion · `bitdefender_blocklist`
 * [BTC Scam Check](expansion.md#btc-scam-check) · Expansion · `btc_scam_check`
 * [Cisco Umbrella Destination Enforcement](action_mod.md#cisco-umbrella-destination-enforcement) · Action · `cisco_umbrella_enforcement`
 * [Cisco Umbrella Investigate](expansion.md#cisco-umbrella-investigate) · Expansion · `cisco_umbrella`
@@ -361,6 +364,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 ## Email and phishing
 
 * [APIVoid](expansion.md#apivoid) · Expansion · `apivoid`
+* [Bitdefender GravityZone Similar Emails](expansion.md#bitdefender-gravityzone-similar-emails) · Expansion · `bitdefender_similar_emails`
 * [DMARC Import](import_mod.md#dmarc-import) · Import · `dmarc_import`
 * [DNSTwist Domain Enrichment](expansion.md#dnstwist-domain-enrichment) · Expansion · `dnstwist`
 * [Email Authentication](expansion.md#email-authentication) · Expansion · `email_authentication`
@@ -383,6 +387,10 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 ## Endpoint security
 
 * [Binalyze AIR Endpoint Response](action_mod.md#binalyze-air-endpoint-response) · Action · `binalyze_air_response`
+* [Bitdefender GravityZone Computer Quarantine](expansion.md#bitdefender-gravityzone-computer-quarantine) · Expansion · `bitdefender_quarantine`
+* [Bitdefender GravityZone Endpoint Incidents](expansion.md#bitdefender-gravityzone-endpoint-incidents) · Expansion · `bitdefender_endpoint_incidents`
+* [Bitdefender GravityZone File Blocklist](expansion.md#bitdefender-gravityzone-file-blocklist) · Expansion · `bitdefender_blocklist`
+* [Bitdefender GravityZone Incident](expansion.md#bitdefender-gravityzone-incident) · Expansion · `bitdefender_incident`
 * [Cisco Secure Endpoint Response](action_mod.md#cisco-secure-endpoint-response) · Action · `cisco_secure_endpoint_response`
 * [Cortex XDR IOC Lookup](expansion.md#cortex-xdr-ioc-lookup) · Expansion · `cortex_xdr_ioc_lookup`
 * [Cortex XDR IOC Publish](action_mod.md#cortex-xdr-ioc-publish) · Action · `cortex_xdr_ioc_publish`
@@ -428,6 +436,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Trellix Insights Event](expansion.md#trellix-insights-event) · Expansion · `trellix_insights_event`
 * [Velociraptor Results Import](import_mod.md#velociraptor-results-import) · Import · `velociraptor_import`
 * [WithSecure Elements Detections](expansion.md#withsecure-elements-detections) · Expansion · `withsecure_detections`
+* [WithSecure Elements Device](expansion.md#withsecure-elements-device) · Expansion · `withsecure_device`
 * [WithSecure Elements Incident](expansion.md#withsecure-elements-incident) · Expansion · `withsecure_incident`
 * [WithSecure Elements Security Event](expansion.md#withsecure-elements-security-event) · Expansion · `withsecure_security_event`
 
@@ -560,6 +569,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [ANYRUN Sandbox Submit](expansion.md#anyrun-sandbox-submit) · Expansion · `anyrun_sandbox_submit`
 * [AssemblyLine Query](expansion.md#assemblyline-query) · Expansion · `assemblyline_query`
 * [AssemblyLine Submit](expansion.md#assemblyline-submit) · Expansion · `assemblyline_submit`
+* [Bitdefender GravityZone Computer Quarantine](expansion.md#bitdefender-gravityzone-computer-quarantine) · Expansion · `bitdefender_quarantine`
 * [CAPE Sandbox Enrichment](expansion.md#cape-sandbox-enrichment) · Expansion · `cape_sandbox`
 * [CIRCL Hashlookup Lookup](expansion.md#circl-hashlookup-lookup) · Expansion · `hashlookup`
 * [ClaamAV](expansion.md#claamav) · Expansion · `clamav`

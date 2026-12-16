@@ -1,5 +1,7 @@
 # Bitdefender GravityZone Similar Emails
 
+**Topics** [Email and phishing](../mkdocs/topics.md#email-and-phishing)
+
 Find emails similar to a reference message in the same GravityZone company. Run `bitdefender_similar_emails` on `text` attributes.
 
 Supply the external mailId as text. This provider identifier differs from the RFC Message-ID. The module labels the reference email when it is returned and includes the similarity hash in the comment.

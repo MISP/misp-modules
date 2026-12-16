@@ -5,6 +5,7 @@ from misp_modules.lib.observation_times import set_observation_window
 
 moduleconfig = ws.CONFIG
 mispattributes = {
+    "topics": ["Endpoint security"],
     "input": ["uuid", "text", "hostname", "ip-src", "ip-dst"],
     "format": "misp_standard",
     "output": [],

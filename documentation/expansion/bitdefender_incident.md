@@ -1,5 +1,7 @@
 # Bitdefender GravityZone Incident
 
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Retrieve a GravityZone endpoint or organization incident and linked evidence. Run `bitdefender_incident` on `text`, `link`, `url` attributes.
 
 Supply the 24-character hexadecimal incident ID as text or use the HTTPS console link ending in #!/incidents/view/ID. Only the ID goes to the configured API. The module maps incident status, priority, severity, attack types and selected endpoint, file, process, IP and URL nodes. It omits command lines, user accounts and raw alert payloads.

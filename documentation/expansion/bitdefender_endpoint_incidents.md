@@ -1,5 +1,7 @@
 # Bitdefender GravityZone Endpoint Incidents
 
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Find endpoint and organization incidents involving one GravityZone endpoint. Run `bitdefender_endpoint_incidents` on `text` attributes.
 
 Supply the 24-character hexadecimal endpoint ID as text. The server filters incidents by endpointId. Each result includes the incident ID, priority, severity, status, attack types and main action when available.

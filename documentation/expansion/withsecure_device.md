@@ -1,5 +1,7 @@
 # WithSecure Elements Device
 
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Look up a managed device by UUID, exact device name or public IP address. Returns the device ID, name, alias, operating system, type, status and reported IP addresses.
 
 ## Configuration

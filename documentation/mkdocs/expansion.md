@@ -428,6 +428,161 @@ Create entropy and byte histogram PNG plots of an attachment or malware sample.
 
 -----
 
+#### [Bitdefender GravityZone File Blocklist](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bitdefender_blocklist.py)
+
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Endpoint security](topics.md#endpoint-security) · **Module** `bitdefender_blocklist`
+
+Check exact MD5, SHA-256 and application path entries in the GravityZone blocklist.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bitdefender_blocklist.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/bitdefender_blocklist.md)
+
+- **features**:
+>Use a filename attribute with the full path for a literal, case-sensitive path match. The API lists rules without a lookup filter, so the module compares them locally. Connection rules and wildcard expansion are excluded. The query value stays local.
+
+- **config**:
+> - apikey
+> - service_key
+
+- **input**:
+>md5, sha256, filename
+
+- **output**:
+>Linked MISP objects (file, annotation).
+
+- **references**:
+> - https://www.bitdefender.com/business/support/en/77209-125277-public-api.html
+> - https://www.bitdefender.com/business/support/en/77209-135328-getblocklistitems.html
+
+- **requirements**:
+> - requests
+> - pymisp
+> - GravityZone Control Center API read access
+
+-----
+
+#### [Bitdefender GravityZone Endpoint Incidents](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bitdefender_endpoint_incidents.py)
+
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Endpoint security](topics.md#endpoint-security) · **Module** `bitdefender_endpoint_incidents`
+
+Find endpoint and organization incidents involving one GravityZone endpoint.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bitdefender_endpoint_incidents.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/bitdefender_endpoint_incidents.md)
+
+- **features**:
+>Supply the 24-character hexadecimal endpoint ID as text. The server filters incidents by endpointId. Each result includes the incident ID, priority, severity, status, attack types and main action when available.
+
+- **config**:
+> - apikey
+> - service_key
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (incident).
+
+- **references**:
+> - https://www.bitdefender.com/business/support/en/77209-125277-public-api.html
+> - https://www.bitdefender.com/business/support/en/77209-1463999-getincidentslist.html
+
+- **requirements**:
+> - requests
+> - pymisp
+> - GravityZone Control Center API read access
+
+-----
+
+#### [Bitdefender GravityZone Incident](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bitdefender_incident.py)
+
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Endpoint security](topics.md#endpoint-security) · **Module** `bitdefender_incident`
+
+Retrieve a GravityZone endpoint or organization incident and linked evidence.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bitdefender_incident.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/bitdefender_incident.md)
+
+- **features**:
+>Supply the 24-character hexadecimal incident ID as text or use the HTTPS console link ending in #!/incidents/view/ID. Only the ID goes to the configured API. The module maps incident status, priority, severity, attack types and selected endpoint, file, process, IP and URL nodes. It omits command lines, user accounts and raw alert payloads.
+
+- **config**:
+> - apikey
+> - service_key
+
+- **input**:
+>text, link, url
+
+- **output**:
+>Linked MISP objects (incident, device, file, process, domain-ip, url).
+
+- **references**:
+> - https://www.bitdefender.com/business/support/en/77209-125277-public-api.html
+> - https://www.bitdefender.com/business/support/en/77209-1464000-getincident.html
+
+- **requirements**:
+> - requests
+> - pymisp
+> - GravityZone Control Center API read access
+
+-----
+
+#### [Bitdefender GravityZone Computer Quarantine](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bitdefender_quarantine.py)
+
+**Topics** [Endpoint security](topics.md#endpoint-security), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `bitdefender_quarantine`
+
+Look up files quarantined by GravityZone on computers and virtual machines.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bitdefender_quarantine.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/bitdefender_quarantine.md)
+
+- **features**:
+>Search by SHA-256, filename without a directory, endpoint IP or exact threat name as text. The module checks partial API matches locally and links files to endpoint devices and detection signatures. It ignores malformed SHA-256 values.
+
+- **config**:
+> - apikey
+> - service_key
+
+- **input**:
+>sha256, filename, ip-src, ip-dst, text
+
+- **output**:
+>Linked MISP objects (file, device, av-signature).
+
+- **references**:
+> - https://www.bitdefender.com/business/support/en/77209-125277-public-api.html
+> - https://www.bitdefender.com/business/support/en/77209-140256-getquarantineitemslist.html
+
+- **requirements**:
+> - requests
+> - pymisp
+> - GravityZone Control Center API read access
+
+-----
+
+#### [Bitdefender GravityZone Similar Emails](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bitdefender_similar_emails.py)
+
+**Topics** [Email and phishing](topics.md#email-and-phishing) · **Module** `bitdefender_similar_emails`
+
+Find emails similar to a reference message in the same GravityZone company.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bitdefender_similar_emails.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/bitdefender_similar_emails.md)
+
+- **features**:
+>Supply the external mailId as text. This provider identifier differs from the RFC Message-ID. The module labels the reference email when it is returned and includes the similarity hash in the comment.
+
+- **config**:
+> - apikey
+> - service_key
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (email).
+
+- **references**:
+> - https://www.bitdefender.com/business/support/en/77209-125277-public-api.html
+> - https://www.bitdefender.com/business/support/en/77209-1471093-getsimilaremails.html
+
+- **requirements**:
+> - requests
+> - pymisp
+> - GravityZone Control Center API read access
+
+-----
+
 #### [Blockchair Bitcoin Wallet](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/blockchair.py)
 
 **Topics** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `blockchair`
@@ -10479,6 +10634,37 @@ List the detections of a Broad Context Detection (BCD) by incident UUID.
 
 - **output**:
 >Returns edr-report, file, process objects.
+
+- **references**:
+>https://connect.withsecure.com/api-reference/elements/
+
+- **requirements**:
+> - requests
+> - pymisp
+> - WithSecure Elements API read access
+
+-----
+
+#### [WithSecure Elements Device](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/withsecure_device.py)
+
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `withsecure_device`
+
+Look up a managed device by UUID, exact device name or public IP address.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/withsecure_device.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/withsecure_device.md)
+
+- **features**:
+>Returns the device ID, name, alias, operating system, type, status and reported IP addresses.
+
+- **config**:
+> - client_id
+> - client_secret
+> - organization_id
+
+- **input**:
+>uuid, text, hostname, ip-src, ip-dst
+
+- **output**:
+>Returns device objects.
 
 - **references**:
 >https://connect.withsecure.com/api-reference/elements/
