@@ -9833,6 +9833,35 @@ Check whether an indicator appears in the Vision One suspicious object list.
 
 -----
 
+#### [TrendAI Vision One Intelligence Sweep](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_sweep.py)
+
+**Topics** [Indicator sharing](topics.md#indicator-sharing), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `trend_vision_one_sweep`
+
+Check an existing Vision One intelligence sweep by task ID.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_sweep.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trend_vision_one_sweep.md)
+
+- **features**:
+>Retrieves the task status, report ID and hit flag. An unfinished task is never treated as a negative result. The module does not upload indicators, initiate a sweep or follow temporary download URLs.
+
+- **config**:
+>token
+
+- **input**:
+>text, uuid
+
+- **output**:
+>Linked MISP objects (report).
+
+- **references**:
+>https://github.com/trendmicro/tm-v1-api-cookbook/tree/main/ioc-intelligence-sweeping
+
+- **requirements**:
+> - requests
+> - pymisp
+> - TrendAI Vision One API read access
+
+-----
+
 #### [TrendAI Vision One Workbench Alert](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_workbench.py)
 
 **Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Case management](topics.md#case-management), [Endpoint security](topics.md#endpoint-security) · **Module** `trend_vision_one_workbench`
