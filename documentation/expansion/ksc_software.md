@@ -1,5 +1,7 @@
 # Kaspersky Security Center Software
 
+**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Look up a software inventory entry by exact application display name. Run `ksc_software` on `text` attributes.
 
 Reads InvSrvViewName and returns the publisher and version of each match. Use the name attribute of a MISP software object. Returns software objects.

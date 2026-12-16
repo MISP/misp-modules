@@ -1,5 +1,7 @@
 # File and media metadata
 
+**Topic** [File and media analysis](../mkdocs/topics.md#file-and-media-analysis)
+
 Run `file_metadata` on an existing MISP attachment, or select **File and Media
 Metadata Import** (`file_metadata_import`) to upload one file directly into an
 event. Both modules run ExifTool on the MISP modules server. They read the

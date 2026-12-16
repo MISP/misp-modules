@@ -1,5 +1,7 @@
 # Trellix XDR Alert
 
+**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+
 Retrieve an XDR alert by UUID. Run `trellix_xdr_alert` on `uuid` attributes.
 
 Configure `client_id`, `client_secret` and `api_key` for the same Trellix tenant. Grant the client `xdr.alr.r`.

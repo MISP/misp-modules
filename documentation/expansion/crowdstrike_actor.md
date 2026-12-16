@@ -1,5 +1,7 @@
 # CrowdStrike Falcon Actors
 
+**Topic** [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns)
+
 Enable `crowdstrike_actor` and configure `api_id` with the OAuth2 client ID and `apikey` with the client secret. Grant **Actors (Falcon Intelligence) Read**.
 
 Run the expansion on a `threat-actor` or `text` attribute. [QueryIntelActorEntities](https://developer.crowdstrike.com/api-reference/collections/intel/#queryintelactorentities) searches across fields. Review the first ten matches before accepting them. A match can come from the description or an alias.

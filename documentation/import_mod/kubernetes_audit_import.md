@@ -1,5 +1,7 @@
 # Kubernetes API Audit Logs Import
 
+**Topic** [Audit logs](../mkdocs/topics.md#audit-logs)
+
 The importer reads saved Kubernetes API server audit logs locally. It works with files supplied by the analyst.
 
 | Source | Supported input |

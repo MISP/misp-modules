@@ -1,5 +1,7 @@
 # Symantec Threat Intel Network History
 
+**Topic** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
+
 Retrieve Symantec category changes and risk level history for a network indicator. Run `symantec_history` on `domain`, `hostname`, `ip-src`, `ip-dst`, `url` attributes.
 
 ## Configuration

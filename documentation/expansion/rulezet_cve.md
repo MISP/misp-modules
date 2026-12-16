@@ -1,5 +1,7 @@
 # Rulezet CVE Rule Lookup
 
+**Topic** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries)
+
 Enable the `rulezet_cve` expansion in MISP. Open an event and run
 **Rulezet CVE Rule Lookup** on a `vulnerability` attribute containing one CVE.
 In **Enrichment Results**, select the returned rules and metadata you want

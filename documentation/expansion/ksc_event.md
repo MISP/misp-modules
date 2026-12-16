@@ -1,5 +1,7 @@
 # Kaspersky Security Center Event
 
+**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+
 Retrieve a KSC event by numeric event database ID or exact NetBIOS hostname. Run `ksc_event` on `counter`, `hostname` attributes.
 
 Queries EventsSrvViewName for event type, severity, product and endpoint details. Virus and suspicious object events can include a linked antivirus signature. Returns edr-report and av-signature objects.

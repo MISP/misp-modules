@@ -1,5 +1,7 @@
 # Trellix Insights Campaign
 
+**Topic** [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns)
+
 Find an Insights campaign by UUID or exact name and retrieve its indicators. Run `trellix_insights_campaign` on `uuid`, `campaign-name` attributes.
 
 Configure `client_id`, `client_secret` and `api_key` for the same Trellix tenant. The default scope is `ins.user`. Set `insights_scope` to `ins.suser` or `ins.ms.r` if required by your subscription.

@@ -1,5 +1,7 @@
 # ESET Connect Blocked Executable
 
+**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Look up a blocked executable by UUID. Run `eset_connect_blocked_executable` on `uuid` attributes.
 
 Reads the block record, hashes and application name. It never changes a blocking scope. Returns file objects.

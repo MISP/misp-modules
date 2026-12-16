@@ -1,5 +1,7 @@
 # Microsoft Graph Threat Intelligence Profile
 
+**Topic** [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns)
+
 Enable `microsoft_graph_profile` with **ThreatIntelligence.Read.All**. Provide a Microsoft Graph `token` or configure `tenant_id`, `client_id` and `client_secret` for the application credentials flow. The module uses the global Microsoft Graph v1.0 endpoint.
 
 Use a `text` attribute containing the Graph intelligence profile ID for a profile and up to 50 indicators from the first page. A `threat-actor` attribute searches for actor profiles and returns up to ten matches. The object comment includes the ID for a subsequent lookup.

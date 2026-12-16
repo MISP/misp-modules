@@ -1,5 +1,7 @@
 # BPF capture filter export
 
+**Topic** [Network traffic](../mkdocs/topics.md#network-traffic)
+
 `bpf_export` converts IDS-marked MISP event and object network attributes into a
 single libpcap capture expression, suitable for tcpdump and other tools accepting
 [pcap-filter syntax](https://www.tcpdump.org/manpages/pcap-filter.7.html).

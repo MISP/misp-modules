@@ -1,5 +1,7 @@
 # MineMeld LocalDB Indicator Publish
 
+**Topic** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+
 Use this action with an existing self-hosted MineMeld deployment. In a MISP
 event workflow, set `operation` to the indicator type `ip`, `domain`, or
 `url` and set `value` to the selected indicator. The default `dry_run=true`

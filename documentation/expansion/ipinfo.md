@@ -1,5 +1,7 @@
 # IPInfo.io Lookup
 
+**Topic** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
+
 Choose `api=hosted_domains` to query the dedicated
 [Hosted Domains API](https://ipinfo.io/developers/hosted-domains) for the
 source IP address. This mode requires a `token` with Hosted Domains access.

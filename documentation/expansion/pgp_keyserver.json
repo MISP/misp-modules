@@ -1,4 +1,5 @@
 {
+  "topic": "Certificates and keys",
   "name": "PGP Keyserver",
   "module": "pgp_keyserver",
   "module-type": [

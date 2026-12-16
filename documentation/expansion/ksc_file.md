@@ -1,5 +1,7 @@
 # Kaspersky Security Center File
 
+**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Look up an Application Control file by MD5, SHA-256 or exact filename. Run `ksc_file` on `md5`, `sha256`, `filename` attributes.
 
 Reads ACExeFilesSrvViewName and links the file to its product, publisher and version when available. Returns file and software objects.

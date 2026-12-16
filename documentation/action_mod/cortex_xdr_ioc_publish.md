@@ -1,5 +1,7 @@
 # Cortex XDR IOC Publish
 
+**Topic** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+
 `cortex_xdr_ioc_publish` is a workflow action that uploads IDS-marked MISP
 observables as Cortex XDR IOC rules. It defaults to a credential-free preview.
 Set `dry_run=false` to enable API lookups and uploads.

@@ -1,5 +1,7 @@
 # Mylnikov Wi-Fi Geolocation
 
+**Topic** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
+
 Query the open Mylnikov dataset for an existing Wi-Fi access point BSSID.
 
 Run the `mylnikov` expansion on `mac-address` attributes. Sends one complete BSSID with data=open. Estimates can be stale or imprecise. An unlisted access point returns an annotation. Review sharing permissions for both the identifier and location.

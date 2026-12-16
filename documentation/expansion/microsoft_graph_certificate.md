@@ -1,5 +1,7 @@
 # Microsoft Graph TLS Certificate
 
+**Topic** [Certificates and keys](../mkdocs/topics.md#certificates-and-keys)
+
 Enable `microsoft_graph_certificate` with **ThreatIntelligence.Read.All**. Provide a Microsoft Graph `token` or configure `tenant_id`, `client_id` and `client_secret` for the application credentials flow. The module uses the global Microsoft Graph v1.0 endpoint.
 
 Run the expansion on an `x509-fingerprint-sha1` attribute. Graph searches for the exact SHA-1. The module checks the returned digest and maps the serial number, issuer, subject, alternative DNS names, IP addresses and validity dates to an `x509` object.

@@ -1,5 +1,7 @@
 # Sophos Fusion Detection
 
+**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+
 Retrieve a Sophos Fusion detection by ID. Run `sophos_detection` on `uuid`, `text` attributes.
 
 Configure `client_id` and `client_secret` for a [tenant service principal](https://developer.sophos.com/getting-started-tenant/) with read access to this API. The module discovers the tenant through Who-am-I. Partner and organization credentials are unsupported.

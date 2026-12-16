@@ -1,5 +1,7 @@
 # Etherscan ETH Balance
 
+**Topic** [Cryptocurrency and finance](../mkdocs/topics.md#cryptocurrency-and-finance)
+
 Read the current ETH balance of a supplied Ethereum mainnet address.
 
 Run the `etherscan` expansion on `text` attributes. Configure `apikey` before use. Use the address-crypto relation of a coin-address object. Verify the network before use because other chains share the address format. The snapshot contains no transaction history. The API key is in the query string and may appear in HTTP debug logs.

@@ -1,5 +1,7 @@
 # ESET Connect Incident
 
+**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+
 Retrieve an ESET incident by UUID. Run `eset_connect_incident` on `uuid` attributes.
 
 Maps the incident name, severity, status and description and preserves ATT&CK technique IDs, affected asset IDs and indicator UUIDs in the incident context. Returns incident objects.

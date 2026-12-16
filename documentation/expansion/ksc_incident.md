@@ -1,5 +1,7 @@
 # Kaspersky Security Center Incident
 
+**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+
 Retrieve a KSC incident by numeric incident ID. Run `ksc_incident` on `counter` attributes.
 
 Uses HostGroup.FindIncidents to return the reported incident type, severity, handling state and linked endpoint. Excludes user identities and free-text incident bodies. Returns incident and device objects.

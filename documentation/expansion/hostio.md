@@ -1,5 +1,7 @@
 # Host.io
 
+**Topic** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns)
+
 Retrieve Host.io DNS, website and co-hosted domain observations.
 
 Uses Bearer authentication and GET /api/full/{domain} or /api/domains/ip/{ip}. max_results defaults to 5 (1-100), matching the free plan page size. A single page is requested; a notice identifies additional domains. DNS records become a dns-record object; website, IPinfo and related-domain metadata remain in a referenced annotation.

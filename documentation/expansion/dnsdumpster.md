@@ -1,5 +1,7 @@
 # DNSDumpster Lookup
 
+**Topic** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns)
+
 Expand a domain or hostname with previously collected records from the
 [DNSDumpster domain API](https://dnsdumpster.com/developer/). Set `apikey`
 to your DNSDumpster API key.

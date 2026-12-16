@@ -1,5 +1,7 @@
 # Plum Island Search
 
+**Topic** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+
 `plum_island_search` searches existing Plum observations through the read-only
 Discovery API v1 structured `search` endpoint. It returns matching IPs as
 `ip-dst` attributes (`to_ids=False`) and referenced annotations with matching

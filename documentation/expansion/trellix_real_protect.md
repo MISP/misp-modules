@@ -1,5 +1,7 @@
 # Trellix Real Protect Samples
 
+**Topic** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+
 Find samples associated with a file MD5 in Real Protect. Run `trellix_real_protect` on `md5` attributes.
 
 Configure `client_id`, `client_secret` and `api_key` for the same Trellix tenant. Grant the client `rp.gen.r`.

@@ -1,5 +1,7 @@
 # Pulsedive indicator lookup
 
+**Topic** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
+
 Expand `ip-src`, `ip-dst`, `domain`, `hostname` or HTTP(S) `url` attributes using
 Pulsedive's existing indicator database. The module never submits an indicator
 or starts an active scan.

@@ -1,5 +1,7 @@
 # ESET Connect Device
 
+**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Look up a managed device by device UUID, system hostname or primary local IP address. Run `eset_connect_device` on `uuid`, `hostname`, `ip-src`, `ip-dst` attributes.
 
 Uses exact hostname or local address filters and includes the operating system, public address and device status when available. Returns device objects.

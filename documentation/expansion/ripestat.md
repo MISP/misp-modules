@@ -1,5 +1,7 @@
 # RIPEstat
 
+**Topic** [Routing and ASN](../mkdocs/topics.md#routing-and-asn)
+
 Enrich `ip-src`, `ip-dst` and `AS` attributes with the public
 [RIPEstat Data API](https://stat.ripe.net/docs/data-api/ripestat-data-api).
 No API key or additional dependency is required beyond `requests` and PyMISP.

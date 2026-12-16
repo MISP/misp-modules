@@ -1,5 +1,7 @@
 # Symantec Threat Intel Insight
 
+**Topic** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
+
 Look up file and network reputation, confidence, prevalence and targeting in Symantec Threat Intel. Run `symantec_insight` on `sha256`, `domain`, `hostname`, `ip-src`, `ip-dst`, `url` attributes.
 
 ## Configuration

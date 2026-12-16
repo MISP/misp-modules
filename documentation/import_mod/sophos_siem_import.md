@@ -1,5 +1,7 @@
 # Sophos SIEM Import
 
+**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+
 Configure `client_id` and `client_secret` for a [tenant service principal](https://developer.sophos.com/getting-started-tenant/) with SIEM read access. This import discovers the regional API host through Who-am-I.
 
 Select `alerts` (default) or `events` for `stream`. Set `minutes` from 1 to 1440 (default 60). No file is needed. The module follows cursors for up to three pages of 200 records. If more remain, choose a shorter interval. IDs are deduplicated within each run. Overlapping imports can repeat records.

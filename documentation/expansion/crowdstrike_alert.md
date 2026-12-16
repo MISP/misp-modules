@@ -1,5 +1,7 @@
 # CrowdStrike Falcon Alert
 
+**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+
 Enable `crowdstrike_alert` and configure `api_id` with the OAuth2 client ID and `apikey` with the client secret. Grant **Alerts Read**. Use a `text` attribute containing one complete Falcon `composite_id`.
 
 [PostEntitiesAlertsV2](https://developer.crowdstrike.com/api-reference/collections/alerts/#postentitiesalertsv2) retrieves the alert without changing it. The `edr-report` links to the source attribute and, when available, a `crowdstrike-report` for file and command details and a `device` for the affected endpoint.

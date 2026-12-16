@@ -1,5 +1,7 @@
 # Sophos Endpoint
 
+**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Look up managed computers and servers in a Sophos tenant. Run `sophos_endpoint` on `hostname`, `ip-src`, `ip-dst`, `mac-address`, `uuid` attributes.
 
 Configure `client_id` and `client_secret` for a [tenant service principal](https://developer.sophos.com/getting-started-tenant/) with read access to this API. The module discovers the tenant through Who-am-I. Partner and organization credentials are unsupported.

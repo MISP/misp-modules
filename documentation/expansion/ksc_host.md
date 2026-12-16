@@ -1,5 +1,7 @@
 # Kaspersky Security Center Host
 
+**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Look up a KSC host by exact DNS name, NetBIOS name or IPv4 address. Run `ksc_host` on `hostname`, `ip-src`, `ip-dst` attributes.
 
 Uses HostGroup.FindHosts on the current Administration Server. Returns the device name, KSC identifier, DNS name, IPv4 address and operating system. Returns device objects.

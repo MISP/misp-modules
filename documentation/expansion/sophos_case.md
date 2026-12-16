@@ -1,5 +1,7 @@
 # Sophos Fusion Case
 
+**Topic** [Case management](../mkdocs/topics.md#case-management)
+
 Retrieve a Sophos Fusion case and evidence references by case UUID. Run `sophos_case` on `uuid` attributes.
 
 Configure `client_id` and `client_secret` for a [tenant service principal](https://developer.sophos.com/getting-started-tenant/) with read access to this API. The module discovers the tenant through Who-am-I. Partner and organization credentials are unsupported.

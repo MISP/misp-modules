@@ -1,5 +1,7 @@
 # OpenCorporates Company Search
 
+**Topic** [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
+
 Find candidate company registrations for an organization name.
 
 Run the `opencorporates` expansion on `target-org`, `whois-registrant-org` attributes. Configure `api_token` before use. Queries OpenCorporates once with the organization name. Treat search results as candidates requiring review. No officer or contact data is imported. The API token travels in the query string so HTTP debug logs may contain it.

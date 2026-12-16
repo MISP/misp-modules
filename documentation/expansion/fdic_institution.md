@@ -1,5 +1,7 @@
 # FDIC BankFind Institutions
 
+**Topic** [Cryptocurrency and finance](../mkdocs/topics.md#cryptocurrency-and-finance)
+
 Run `fdic_institution` on a `target-org` or `whois-registrant-org` attribute
 containing a bank's registered name, such as `Bank of America, National Association`.
 The module submits the quoted name to the public

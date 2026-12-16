@@ -1,5 +1,7 @@
 # Pandora Submit
 
+**Topic** [Sandbox analysis](../mkdocs/topics.md#sandbox-analysis)
+
 The `pandora_submit` expansion module submits an `attachment` or `malware-sample`
 to [Pandora](https://github.com/pandora-analysis/pandora). It uses
 `https://pandora.circl.lu` when no instance URL is configured and returns an

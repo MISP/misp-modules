@@ -1,5 +1,7 @@
 # DNS RPZ Update
 
+**Topic** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
+
 Select one MISP event. Set `operation` to `block` or `unblock` and `value`
 to the exact hostname queried by clients. The default `dry_run=true`
 previews locally. Set it to `false` to send the signed update.

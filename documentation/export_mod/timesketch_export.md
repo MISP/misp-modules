@@ -1,5 +1,7 @@
 # Timesketch timestamped observations export
 
+**Topic** [Digital forensics](../mkdocs/topics.md#digital-forensics)
+
 `timesketch_export` produces UTF-8 JSONL for Timesketch's normal JSONL importer.
 It complements existing Timesketch playbooks and accepts MISP events in standard
 (`Event`), bare or legacy sibling-collection form, individually or as a list.

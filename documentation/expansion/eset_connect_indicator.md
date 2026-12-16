@@ -1,5 +1,7 @@
 # ESET Connect Indicator
 
+**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Retrieve an ESET indicator by indicator UUID. Run `eset_connect_indicator` on `uuid` attributes.
 
 Requests the full indicator view and links event reports to file, URL, network and threat intelligence evidence. Returns edr-report, file, url and ip-port objects.

@@ -1,5 +1,7 @@
 # Kaspersky Threat Intelligence Portal
 
+**Topic** [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns)
+
 Retrieve Kaspersky commercial Threat Intelligence Portal reports.
 
 Uses Bearer authentication with GET /api/hash, /api/ip, /api/domain or /api/url and explicit report sections. url defaults to https://tip.kaspersky.com. Requires a commercial TIP key; this is separate from the public OpenTIP API. File hashes, sizes and names become file objects; DNS resolutions become domain-ip objects. Zone, license/quota and report sections are retained as provider context without changing detection flags. max_results defaults to 25 (1-100) for files and DNS resolutions.

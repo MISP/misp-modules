@@ -1,5 +1,7 @@
 # CrowdStrike Falcon Intelligence Reports
 
+**Topic** [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns)
+
 Enable `crowdstrike_report` and configure `api_id` with the OAuth2 client ID and `apikey` with the client secret. Grant **Reports (Falcon Intelligence) Read**.
 
 Run the expansion on a `text`, `threat-actor`, `malware-type` or `campaign-name` attribute. [QueryIntelReportEntities](https://developer.crowdstrike.com/api-reference/collections/intel/#queryintelreportentities) searches across fields. The module sends the attribute value to Falcon and returns up to ten matches without downloading attachments.

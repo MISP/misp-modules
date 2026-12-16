@@ -1,5 +1,7 @@
 # BeaconBeagle lookup
 
+**Topic** [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns)
+
 Enrich MISP attributes with public Cobalt Strike observations from
 [BeaconBeagle](https://beaconbeagle.com/api/). No API key is required.
 

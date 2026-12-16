@@ -1,5 +1,7 @@
 # Kaspersky Security Center Execution
 
+**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Find endpoint execution history for a file hash or exact filename in KSC. Run `ksc_execution` on `md5`, `sha256`, `filename` attributes.
 
 Reads ACHostExeFilesSrvViewName and links each file instance to its device. Results include the file path and launch count when reported. Returns file and device objects.

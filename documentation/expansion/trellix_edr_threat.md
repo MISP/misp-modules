@@ -1,5 +1,7 @@
 # Trellix EDR Threat
 
+**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+
 Look up an EDR threat by numeric threat ID. Run `trellix_edr_threat` on `counter` attributes.
 
 Configure `client_id`, `client_secret` and `api_key` for the same Trellix tenant. Grant the client `soc.act.tg`.
