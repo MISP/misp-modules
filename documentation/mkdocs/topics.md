@@ -4,7 +4,7 @@ Choose a topic or search this page for a module name or identifier. Modules appe
 
 For the same topics in the API, read `mispattributes.topics` from `GET /modules`.
 
-* [Alerts and incidents](topics.md#alerts-and-incidents) (41)
+* [Alerts and incidents](topics.md#alerts-and-incidents) (42)
 * [Audit logs](topics.md#audit-logs) (17)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
 * [Blocklists and reputation](topics.md#blocklists-and-reputation) (59)
@@ -18,7 +18,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (35)
 * [Domains and WHOIS](topics.md#domains-and-whois) (24)
 * [Email and phishing](topics.md#email-and-phishing) (23)
-* [Endpoint security](topics.md#endpoint-security) (58)
+* [Endpoint security](topics.md#endpoint-security) (59)
 * [Examples and testing](topics.md#examples-and-testing) (4)
 * [File and media analysis](topics.md#file-and-media-analysis) (26)
 * [Firewalls and access control](topics.md#firewalls-and-access-control) (14)
@@ -59,6 +59,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Google Chronicle Investigation](expansion.md#google-chronicle-investigation) · Expansion · `google_chronicle_investigation`
 * [Google Chronicle IOC Detections](expansion.md#google-chronicle-ioc-detections) · Expansion · `google_chronicle_ioc_detections`
 * [Google Chronicle IOC State](expansion.md#google-chronicle-ioc-state) · Expansion · `google_chronicle_ioc_state`
+* [Google Chronicle Watchlist Membership](expansion.md#google-chronicle-watchlist-membership) · Expansion · `google_chronicle_watchlist`
 * [Hayabusa and Chainsaw Findings Import](import_mod.md#hayabusa-and-chainsaw-findings-import) · Import · `evtx_findings_import`
 * [Kaspersky Security Center Event](expansion.md#kaspersky-security-center-event) · Expansion · `ksc_event`
 * [Kaspersky Security Center Incident](expansion.md#kaspersky-security-center-incident) · Expansion · `ksc_incident`
@@ -442,6 +443,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Google Chronicle Collection Entities](expansion.md#google-chronicle-collection-entities) · Expansion · `google_chronicle_collection_entities`
 * [Google Chronicle Entity](expansion.md#google-chronicle-entity) · Expansion · `google_chronicle_entity`
 * [Google Chronicle Entity Risk](expansion.md#google-chronicle-entity-risk) · Expansion · `google_chronicle_entity_risk`
+* [Google Chronicle Watchlist Membership](expansion.md#google-chronicle-watchlist-membership) · Expansion · `google_chronicle_watchlist`
 * [HarfangLab Endpoint Containment](action_mod.md#harfanglab-endpoint-containment) · Action · `harfanglab_containment`
 * [Jamf Protect Prevent List](action_mod.md#jamf-protect-prevent-list) · Action · `jamf_protect_prevent_list`
 * [Kaspersky Security Center Certificate](expansion.md#kaspersky-security-center-certificate) · Expansion · `ksc_certificate`

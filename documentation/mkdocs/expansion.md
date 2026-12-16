@@ -4321,6 +4321,40 @@ Find normalized Google SecOps events for a MISP indicator.
 
 -----
 
+#### [Google Chronicle Watchlist Membership](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_watchlist.py)
+
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Endpoint security](topics.md#endpoint-security) · **Module** `google_chronicle_watchlist`
+
+Check whether an indicator matches a member of a Chronicle watchlist.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_watchlist.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/google_chronicle_watchlist.md)
+
+- **features**:
+>Compares typed entity values locally and returns only matching membership annotations. Unrelated watchlist records and user properties remain private.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+> - watchlist
+
+- **input**:
+>hostname, domain, ip-src, ip-dst, email-src, email-dst, md5, sha1, sha256
+
+- **output**:
+>Linked MISP objects (annotation).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1alpha/projects.locations.instances.watchlists/listEntities
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Safe Browsing Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_safe_browsing.py)
 
 **Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Email and phishing](topics.md#email-and-phishing), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `google_safe_browsing`
