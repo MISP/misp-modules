@@ -2,11 +2,14 @@ import json
 import re
 from ipaddress import ip_address
 from urllib.parse import quote
-from uuid import UUID
 
 import requests
 from pymisp import MISPEvent, MISPObject
 
+from misp_modules.lib.microsoft_graph import GraphError as GraphTIError
+from misp_modules.lib.microsoft_graph import access_token as _token
+from misp_modules.lib.microsoft_graph import hostname as _hostname
+from misp_modules.lib.microsoft_graph import request as _request
 from misp_modules.lib.observation_times import observation_datetime, set_observation_window
 
 from . import check_input_attribute
@@ -49,57 +52,6 @@ moduleinfo = {
     "input": "A domain, hostname, IPv4 address or IPv6 address.",
     "output": "Linked passive-dns, whois, x509 or annotation objects.",
 }
-
-
-class GraphTIError(ValueError):
-    pass
-
-
-def _hostname(value):
-    name = value.removesuffix(".").encode("idna").decode("ascii").lower()
-    if len(name) > 253 or not all(
-        re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label) for label in name.split(".")
-    ):
-        raise GraphTIError("A valid DNS name is required.")
-    return name
-
-
-def _request(method, endpoint, **options):
-    response = requests.request(method, endpoint, timeout=(5, 20), allow_redirects=False, **options)
-    if response.status_code != 200:
-        raise GraphTIError(
-            f"Microsoft returned HTTP {response.status_code}. Check token permissions and endpoint entitlement."
-        )
-    data = response.json()
-    if not isinstance(data, dict):
-        raise GraphTIError("Microsoft returned an invalid response.")
-    return data
-
-
-def _token(config):
-    if token := config.get("token"):
-        if isinstance(token, str) and re.fullmatch(r"[!-~]{1,16384}", token):
-            return token
-        raise GraphTIError("The token must be a nonempty string without whitespace.")
-    tenant, client, secret = (config.get(key) for key in ("tenant_id", "client_id", "client_secret"))
-    if not all(isinstance(value, str) and value for value in (tenant, client, secret)):
-        raise GraphTIError("Configure a Graph token or tenant ID, client ID and client secret.")
-    tenant = str(UUID(tenant))
-    client = str(UUID(client))
-    result = _request(
-        "POST",
-        f"https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token",
-        data={
-            "client_id": client,
-            "client_secret": secret,
-            "grant_type": "client_credentials",
-            "scope": "https://graph.microsoft.com/.default",
-        },
-    )
-    token = result.get("access_token")
-    if not isinstance(token, str) or not re.fullmatch(r"[!-~]{1,16384}", token):
-        raise GraphTIError("Microsoft did not return a usable Graph access token.")
-    return token
 
 
 def _child(row, field):
