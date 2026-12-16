@@ -8,7 +8,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Audit logs](topics.md#audit-logs) (16)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
 * [Blocklists and reputation](topics.md#blocklists-and-reputation) (59)
-* [Case management](topics.md#case-management) (20)
+* [Case management](topics.md#case-management) (21)
 * [Certificates and keys](topics.md#certificates-and-keys) (21)
 * [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) (10)
 * [Data breaches and exposure](topics.md#data-breaches-and-exposure) (7)
@@ -33,7 +33,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (24)
-* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (61)
+* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (62)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
 
@@ -192,6 +192,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Google Chronicle Case Detections](expansion.md#google-chronicle-case-detections) · Expansion · `google_chronicle_case_detections`
 * [Google Chronicle Case Events](expansion.md#google-chronicle-case-events) · Expansion · `google_chronicle_case_events`
 * [Google Chronicle Investigation](expansion.md#google-chronicle-investigation) · Expansion · `google_chronicle_investigation`
+* [Google Chronicle SOAR Entity](expansion.md#google-chronicle-soar-entity) · Expansion · `google_chronicle_soar_entity`
 * [Kaspersky Security Center Incident](expansion.md#kaspersky-security-center-incident) · Expansion · `ksc_incident`
 * [Microsoft Graph Defender Incident](expansion.md#microsoft-graph-defender-incident) · Expansion · `microsoft_graph_incident`
 * [Redmine Issue Create](action_mod.md#redmine-issue-create) · Action · `redmine_issue_create`
@@ -837,6 +838,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Google Chronicle IOC Sightings](expansion.md#google-chronicle-ioc-sightings) · Expansion · `google_chronicle_ioc_sightings`
 * [Google Chronicle IOC State](expansion.md#google-chronicle-ioc-state) · Expansion · `google_chronicle_ioc_state`
 * [Google Chronicle Related Entities](expansion.md#google-chronicle-related-entities) · Expansion · `google_chronicle_related_entities`
+* [Google Chronicle SOAR Entity](expansion.md#google-chronicle-soar-entity) · Expansion · `google_chronicle_soar_entity`
 * [Google Chronicle Threat Associations](expansion.md#google-chronicle-threat-associations) · Expansion · `google_chronicle_associations`
 * [Google Chronicle Threat Collections](expansion.md#google-chronicle-threat-collections) · Expansion · `google_chronicle_collections`
 * [Google Chronicle UDM Search](expansion.md#google-chronicle-udm-search) · Expansion · `google_chronicle_udm_search`
