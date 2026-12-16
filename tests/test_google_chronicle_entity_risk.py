@@ -22,3 +22,20 @@ def test_literal():
     with api() as get:
         assert "error" in module.handler(query("email-src", 'a"@example.org'))
         get.assert_not_called()
+
+
+def test_computation_windows_are_context():
+    row = {"entityIndicator": {"hostname": "pc"}, "riskScore": 8}
+    with api(
+        {
+            "entityRiskScores": [
+                dict(row, riskWindow={"startTime": START, "endTime": END}),
+                dict(row, riskWindow={"startTime": END}),
+            ]
+        }
+    ):
+        a, b = module.handler(query("hostname", "pc"))["results"]["Object"]
+    assert START in fields(a)["summary"] and END in fields(a)["summary"]
+    assert START not in fields(b)["summary"] and END in fields(b)["summary"]
+    check(a)
+    check(b)

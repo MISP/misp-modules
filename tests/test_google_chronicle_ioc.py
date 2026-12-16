@@ -37,3 +37,18 @@ def test_by_id():
     assert get.call_args.args == (BASE + "/iocs/123",)
     assert fields(item)["url"] == "https://example.org/"
     check(report)
+
+
+@pytest.mark.parametrize(
+    "kind,value,category",
+    [("domain", "example.org", "DOMAIN"), ("sha256", SHA, "FILE_HASH"), ("ip-src", "192.0.2.1", "IP")],
+)
+def test_display_name_fallback(kind, value, category):
+    row = {"name": PARENT + "/iocs/one", "iocType": category, "displayName": value.upper(), "priority": "HIGH"}
+    with api(
+        {"iocs": [dict(row, iocType="URL"), dict(row, artifactIndicator={"domain": "other.org"}), row]}, post=True
+    ):
+        report, item = module.handler(query(kind, value))["results"]["Object"]
+    assert "HIGH" in fields(report)["summary"]
+    assert value in fields(item).values()
+    check(item)
