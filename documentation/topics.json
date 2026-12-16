@@ -41,6 +41,7 @@
     "import_mod/suricata_import"
   ],
   "Audit logs": [
+    "expansion/google_chronicle_case_events",
     "expansion/google_chronicle_event",
     "expansion/google_chronicle_udm_search",
     "expansion/sophos_audit",
@@ -147,6 +148,7 @@
     "expansion/google_chronicle_case",
     "expansion/google_chronicle_case_alerts",
     "expansion/google_chronicle_case_detections",
+    "expansion/google_chronicle_case_events",
     "expansion/ksc_incident",
     "expansion/microsoft_graph_incident",
     "expansion/sophos_case",
