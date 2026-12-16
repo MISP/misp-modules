@@ -3385,6 +3385,40 @@ Retrieve GLIMPS Detect results by SHA-256 or analysis UUID supplied as text. Set
 
 -----
 
+#### [Google Chronicle Entity](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_entity.py)
+
+**Topics** [Endpoint security](mkdocs/topics.md#endpoint-security), [Identity and OSINT](mkdocs/topics.md#identity-and-osint), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_entity`
+
+Retrieve Google SecOps entity snapshots for a MISP indicator or entity ID.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_entity.py)] · [Guide](expansion/google_chronicle_entity.md)
+
+- **features**:
+>Maps device names, network indicators, hashes and account identifiers from entity snapshots. Each result references the input attribute.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>hostname, domain, ip-src, ip-dst, email-src, email-dst, md5, sha1, sha256, text
+
+- **output**:
+>Linked MISP objects (annotation, device, domain-ip, email, file, ip-port, url, user-account).
+
+- **references**:
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances/summarizeEntity
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.entities/get
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Safe Browsing Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_safe_browsing.py)
 
 **Topics** [Blocklists and reputation](mkdocs/topics.md#blocklists-and-reputation), [Email and phishing](mkdocs/topics.md#email-and-phishing), [URLs and web archives](mkdocs/topics.md#urls-and-web-archives) · **Module** `google_safe_browsing`
