@@ -3419,6 +3419,39 @@ Retrieve Google SecOps entity snapshots for a MISP indicator or entity ID.
 
 -----
 
+#### [Google Chronicle Entity Alerts](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_entity_alerts.py)
+
+**Topics** [Alerts and incidents](mkdocs/topics.md#alerts-and-incidents), [Detection rules and queries](mkdocs/topics.md#detection-rules-and-queries) · **Module** `google_chronicle_entity_alerts`
+
+Count Chronicle alerts by rule for a MISP indicator.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_entity_alerts.py)] · [Guide](expansion/google_chronicle_entity_alerts.md)
+
+- **features**:
+>Returns one linked report per matching rule and flags results that exceed the service limit.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>hostname, domain, ip-src, ip-dst, email-src, email-dst, md5, sha1, sha256
+
+- **output**:
+>Linked MISP objects (annotation, report).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances/findEntityAlerts
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Related Entities](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_related_entities.py)
 
 **Topics** [Network infrastructure](mkdocs/topics.md#network-infrastructure), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_related_entities`
