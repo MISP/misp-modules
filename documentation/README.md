@@ -3385,6 +3385,41 @@ Retrieve GLIMPS Detect results by SHA-256 or analysis UUID supplied as text. Set
 
 -----
 
+#### [Google Chronicle Threat Associations](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_associations.py)
+
+**Topics** [Threat actors and campaigns](mkdocs/topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_associations`
+
+Find threat actors and malware families associated with an IOC or threat collection.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_associations.py)] · [Guide](expansion/google_chronicle_associations.md)
+
+- **features**:
+>Returns threat names, types, identifiers and aliases. Actor and malware reference dates remain specific to each association.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>domain, ip-src, ip-dst, md5, sha1, sha256, text
+
+- **output**:
+>Linked MISP objects (annotation, report).
+
+- **references**:
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.iocs/find
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.iocAssociations/fetchRelated
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.iocAssociations/get
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Entity](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_entity.py)
 
 **Topics** [Endpoint security](mkdocs/topics.md#endpoint-security), [Identity and OSINT](mkdocs/topics.md#identity-and-osint), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_entity`

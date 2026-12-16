@@ -32,8 +32,8 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Routing and ASN](topics.md#routing-and-asn) (10)
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
-* [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
-* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (57)
+* [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (20)
+* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (58)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
 
@@ -773,6 +773,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [CrowdStrike Falcon Actors](expansion.md#crowdstrike-falcon-actors) · Expansion · `crowdstrike_actor`
 * [CrowdStrike Falcon Intelligence Reports](expansion.md#crowdstrike-falcon-intelligence-reports) · Expansion · `crowdstrike_report`
 * [ESET Threat Intelligence Report](expansion.md#eset-threat-intelligence-report) · Expansion · `eset_report`
+* [Google Chronicle Threat Associations](expansion.md#google-chronicle-threat-associations) · Expansion · `google_chronicle_associations`
 * [Kaspersky Threat Intelligence Portal](expansion.md#kaspersky-threat-intelligence-portal) · Expansion · `kaspersky`
 * [MalBeacon](expansion.md#malbeacon) · Expansion · `malbeacon`
 * [Malpedia lookup](expansion.md#malpedia-lookup) · Expansion · `malpedia`
@@ -809,6 +810,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Google Chronicle IOC Sightings](expansion.md#google-chronicle-ioc-sightings) · Expansion · `google_chronicle_ioc_sightings`
 * [Google Chronicle IOC State](expansion.md#google-chronicle-ioc-state) · Expansion · `google_chronicle_ioc_state`
 * [Google Chronicle Related Entities](expansion.md#google-chronicle-related-entities) · Expansion · `google_chronicle_related_entities`
+* [Google Chronicle Threat Associations](expansion.md#google-chronicle-threat-associations) · Expansion · `google_chronicle_associations`
 * [Google Threat Intelligence Lookup](expansion.md#google-threat-intelligence-lookup) · Expansion · `google_threat_intelligence`
 * [GreyNoise Lookup](expansion.md#greynoise-lookup) · Expansion · `greynoise`
 * [HYAS Insight Lookup](expansion.md#hyas-insight-lookup) · Expansion · `hyasinsight`
