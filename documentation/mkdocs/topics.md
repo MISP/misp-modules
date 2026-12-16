@@ -7,7 +7,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Alerts and incidents](topics.md#alerts-and-incidents) (33)
 * [Audit logs](topics.md#audit-logs) (13)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
-* [Blocklists and reputation](topics.md#blocklists-and-reputation) (57)
+* [Blocklists and reputation](topics.md#blocklists-and-reputation) (58)
 * [Case management](topics.md#case-management) (15)
 * [Certificates and keys](topics.md#certificates-and-keys) (21)
 * [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) (10)
@@ -33,7 +33,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Sandbox analysis](topics.md#sandbox-analysis) (30)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
-* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (51)
+* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (52)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
 
@@ -162,6 +162,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Symantec Threat Intel Network History](expansion.md#symantec-threat-intel-network-history) · Expansion · `symantec_history`
 * [Symantec Threat Intel Related Indicators](expansion.md#symantec-threat-intel-related-indicators) · Expansion · `symantec_related`
 * [Team Cymru Malware Hash Registry](expansion.md#team-cymru-malware-hash-registry) · Expansion · `team_cymru_mhr`
+* [TrendAI Vision One Suspicious Object](expansion.md#trendai-vision-one-suspicious-object) · Expansion · `trend_vision_one_suspicious_object`
 * [URLhaus Lookup](expansion.md#urlhaus-lookup) · Expansion · `urlhaus`
 * [VirusTotal Public API Lookup](expansion.md#virustotal-public-api-lookup) · Expansion · `virustotal_public`
 * [VirusTotal v3 Lookup](expansion.md#virustotal-v3-lookup) · Expansion · `virustotal`
@@ -830,6 +831,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [ThreatMiner Lookup](expansion.md#threatminer-lookup) · Expansion · `threatminer`
 * [Trellix Insights Campaign](expansion.md#trellix-insights-campaign) · Expansion · `trellix_insights_campaign`
 * [TrendAI Vision One Sandbox Indicators](expansion.md#trendai-vision-one-sandbox-indicators) · Expansion · `trend_vision_one_sandbox_indicators`
+* [TrendAI Vision One Suspicious Object](expansion.md#trendai-vision-one-suspicious-object) · Expansion · `trend_vision_one_suspicious_object`
 * [TruSTAR Enrich](expansion.md#trustar-enrich) · Expansion · `trustar_enrich`
 * [TweetFeed Lookup](expansion.md#tweetfeed-lookup) · Expansion · `tweetfeed`
 * [VirusTotal Public API Lookup](expansion.md#virustotal-public-api-lookup) · Expansion · `virustotal_public`
