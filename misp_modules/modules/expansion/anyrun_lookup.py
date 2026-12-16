@@ -171,6 +171,9 @@ moduleinfo = {
 mispattributes = {
     "input": ["domain", "hostname", "ip-src", "ip-dst", "url", "md5", "sha1", "sha256"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "domain-ip", "file", "sandbox-report", "url"],
+    "analyst_data": False,
 }
 moduleconfig = ["api_key", "lookup_days", "max_results"]
 REQUIRED = ["api_key"]

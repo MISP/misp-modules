@@ -12,6 +12,9 @@ from ._malwagon_api import DEFAULT_TIMEOUT, MalwagonClient, MalwagonError, Malwa
 mispattributes = {
     "input": ["attachment", "malware-sample", "url"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["file", "sandbox-report"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "1",

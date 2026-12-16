@@ -13,7 +13,13 @@ import requests
 from PIL import Image
 from pymisp import MISPObject
 
-mispattributes = {"input": ["attachment"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["attachment"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["image-analysis"],
+    "analyst_data": False,
+}
 moduleconfig = ["model", "mode", "timeout"]
 moduleinfo = {
     "version": "1.0",

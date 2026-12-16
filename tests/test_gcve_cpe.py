@@ -65,7 +65,13 @@ def values(obj, relation):
 
 def test_discovery_contract():
     assert module.handler(False) is False
-    assert module.introspection() == {"input": ["cpe"], "format": "misp_standard"}
+    assert module.introspection() == {
+        "input": ["cpe"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["annotation", "vulnerability"],
+        "analyst_data": False,
+    }
     assert module.version()["config"] == module.moduleconfig
     assert "expansion" in module.version()["module-type"]
 

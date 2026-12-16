@@ -11,8 +11,10 @@ from . import check_input_attribute, standard_error_message
 
 mispattributes = {
     "input": ["phone-number", "whois-registrant-phone"],
-    "output": ["MISP objects", "text"],
     "format": "misp_standard",
+    "output": ["text"],
+    "objects": ["phone-number"],
+    "analyst_data": False,
 }
 moduleconfig = ["default_region", "language"]
 moduleinfo = {

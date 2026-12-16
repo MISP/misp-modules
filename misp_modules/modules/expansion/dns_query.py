@@ -44,6 +44,9 @@ mispattributes = {
         "ip-dst|port",
     ],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["dns-resource-record"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "1.0",

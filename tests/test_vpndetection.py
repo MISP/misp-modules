@@ -257,7 +257,13 @@ def test_handler_without_query():
 
 def test_version_and_introspection():
     assert vpndetection.version()["config"] == ["api_key"]
-    assert vpndetection.introspection() == {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
+    assert vpndetection.introspection() == {
+        "input": ["ip-src", "ip-dst"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["asn", "geolocation", "vpndetection-ip"],
+        "analyst_data": False,
+    }
 
 
 @pytest.mark.skipif(not os.environ.get("VPNDETECTION_LIVE"), reason="set VPNDETECTION_LIVE=1 to call the live API")

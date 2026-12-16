@@ -22,6 +22,9 @@ mispattributes = {
         "ip-dst|port",
     ],
     "format": "misp_standard",
+    "output": ["domain"],
+    "objects": ["asn", "domain-ip", "file", "url", "virustotal-report", "whois"],
+    "analyst_data": False,
 }
 
 # possible module-types: 'expansion', 'hover' or both

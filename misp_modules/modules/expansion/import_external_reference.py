@@ -16,7 +16,13 @@ from markdownify import markdownify
 from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["url"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["url"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["page-capture"],
+    "analyst_data": False,
+}
 moduleconfig = ["max_size_mb"]
 moduleinfo = {
     "version": "1",

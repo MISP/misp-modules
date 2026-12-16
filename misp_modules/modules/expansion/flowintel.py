@@ -30,8 +30,10 @@ mispattributes = {
         "vulnerability",
         "text",
     ],
-    "output": ["link"],
     "format": "misp_standard",
+    "output": ["link"],
+    "objects": [],
+    "analyst_data": False,
 }
 
 moduleinfo = {

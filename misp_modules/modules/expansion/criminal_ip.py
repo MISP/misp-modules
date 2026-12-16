@@ -160,7 +160,13 @@ moduleinfo = {
     "input": "ip-src, ip-dst, domain, hostname, text",
     "output": "MISP objects linked to the original attribute.",
 }
-mispattributes = {"input": ["ip-src", "ip-dst", "domain", "hostname", "text"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["ip-src", "ip-dst", "domain", "hostname", "text"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "network-connection"],
+    "analyst_data": False,
+}
 moduleconfig = ["api_key", "submit_unknown", "max_results"]
 REQUIRED = ["api_key"]
 

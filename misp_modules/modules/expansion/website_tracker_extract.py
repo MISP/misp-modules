@@ -12,7 +12,13 @@ from uuid import UUID, uuid4, uuid5
 
 from pymisp import MISPObject
 
-mispattributes = {"input": ["attachment", "text"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["attachment", "text"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["tracking-id"],
+    "analyst_data": False,
+}
 moduleconfig = []
 moduleinfo = {
     "version": "1.0",

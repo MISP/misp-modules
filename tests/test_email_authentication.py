@@ -279,7 +279,13 @@ def test_limits_and_bad_encoding_preserve_success(resolver, monkeypatch):
 def test_settings_and_metadata():
     assert module._settings({k: "" for k in module.moduleconfig}, "example.org") == module._settings({}, "example.org")
     assert module.handler() is False
-    assert module.introspection() == {"input": ["hostname", "domain", "attachment"], "format": "misp_standard"}
+    assert module.introspection() == {
+        "input": ["hostname", "domain", "attachment"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["email-authentication"],
+        "analyst_data": False,
+    }
     assert module.version()["config"] == module.moduleconfig
     assert "config" not in module.moduleinfo
 

@@ -12,7 +12,13 @@ resolver.lifetime = 1
 
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["btc"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["btc"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["reputation"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.2",
     "author": "Christian Studer",

@@ -43,8 +43,10 @@ SEARCH_FIELDS = {
 
 mispattributes = {
     "input": [*IP_TYPES, *DNS_TYPES, *(f"x509-fingerprint-{algorithm}" for algorithm in FINGERPRINTS)],
-    "output": ["MISP objects"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "dns-record", "ip-port", "x509"],
+    "analyst_data": False,
 }
 moduleconfig = {
     "api_key": "Required Netlas Bearer API key.",

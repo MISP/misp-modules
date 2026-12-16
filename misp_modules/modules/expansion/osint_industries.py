@@ -11,6 +11,9 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["email-src", "email-dst", "phone-number", "github-username", "btc"],
     "format": "misp_standard",
+    "output": ["link"],
+    "objects": ["annotation", "user-account"],
+    "analyst_data": False,
 }
 moduleconfig = ["apikey", "max_results"]
 moduleinfo = {

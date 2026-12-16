@@ -6,7 +6,7 @@ import numpy as np
 import pdftotext
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["attachment"], "output": ["freetext", "text"]}
+mispattributes = {"input": ["attachment"], "output": ["freetext", "text"], "objects": [], "analyst_data": False}
 moduleinfo = {
     "version": "0.1",
     "author": "Sascha Rommelfangen",

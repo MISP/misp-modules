@@ -76,7 +76,30 @@ mapping_out = {  # mapping between the MISP attributes type and the compatible C
     "malware_families": {"type": "text", "category": "Attribution"},
 }
 misp_type_out = [item["type"] for item in mapping_out.values()]
-mispattributes = {"input": misp_type_in, "format": "misp_standard"}
+mispattributes = {
+    "input": misp_type_in,
+    "format": "misp_standard",
+    "output": [
+        "datetime",
+        "email-src",
+        "email-subject",
+        "filename",
+        "hostname",
+        "ip-dst",
+        "md5",
+        "mutex",
+        "regkey",
+        "sha1",
+        "sha256",
+        "text",
+        "threat-actor",
+        "url",
+        "user-agent",
+        "x509-fingerprint-md5",
+    ],
+    "objects": [],
+    "analyst_data": False,
+}
 
 
 class CrowdStrikeError(ValueError):

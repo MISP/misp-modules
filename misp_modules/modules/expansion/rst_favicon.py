@@ -36,7 +36,13 @@ _INPUTS = [
 ]
 # misp_standard: file object (md5/sha1/sha256 pivotable in Netlas/Censys)
 # plus a standalone favicon_hash attribute (Murmur3/MMH3, Shodan/FOFA).
-mispattributes = {"input": _INPUTS, "format": "misp_standard"}
+mispattributes = {
+    "input": _INPUTS,
+    "format": "misp_standard",
+    "output": ["link", "other", "text"],
+    "objects": ["file"],
+    "analyst_data": False,
+}
 
 moduleinfo = {
     "version": "0.3",

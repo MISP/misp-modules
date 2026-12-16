@@ -15,7 +15,13 @@ IP_TYPES = ("ip-src", "ip-dst")
 DNS_TYPES = ("domain", "hostname")
 SECTIONS = {"act": "Active DNS", "acth": "Active DNS history", "pas": "Passive DNS", "pash": "Passive DNS history"}
 MAX_BODY = 2 * 1024 * 1024
-mispattributes = {"input": [*IP_TYPES, *DNS_TYPES], "format": "misp_standard"}
+mispattributes = {
+    "input": [*IP_TYPES, *DNS_TYPES],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "asn", "domain-ip", "passive-dns"],
+    "analyst_data": False,
+}
 moduleconfig = ["mode", "max_results"]
 moduleinfo = {
     "version": "1.0",

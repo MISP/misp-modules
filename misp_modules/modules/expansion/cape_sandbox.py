@@ -229,7 +229,13 @@ moduleinfo = {
     "input": "text, attachment, malware-sample",
     "output": "MISP objects linked to the original attribute.",
 }
-mispattributes = {"input": ["text", "attachment", "malware-sample"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["text", "attachment", "malware-sample"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "domain-ip", "file", "sandbox-report"],
+    "analyst_data": False,
+}
 moduleconfig = ["api_url", "api_key", "submit_samples", "max_size_mb", "max_results"]
 REQUIRED = ["api_url"]
 

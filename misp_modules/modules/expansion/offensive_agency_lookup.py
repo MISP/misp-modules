@@ -9,7 +9,13 @@ from pymisp.exceptions import PyMISPError
 from misp_modules.lib.gathering import stable_uuid
 from misp_modules.lib.offensive_agency import SOURCE, fetch, host_ip, host_objects, reference
 
-mispattributes = {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["ip-src", "ip-dst"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["domain-ip", "ip-port", "offensive-agency-observation"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "name": "Offensive Agency Lookup",
     "version": "1.0",

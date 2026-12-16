@@ -39,7 +39,12 @@ def service(monkeypatch):
 
 def test_discovery():
     assert module.handler(False) is False
-    assert module.introspection() == {"input": ["attachment", "malware-sample"], "output": ["link"]}
+    assert module.introspection() == {
+        "input": ["attachment", "malware-sample"],
+        "output": ["link"],
+        "objects": [],
+        "analyst_data": False,
+    }
     assert module.version()["config"] == module.moduleconfig
     assert "config" not in module.moduleinfo
 

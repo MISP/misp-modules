@@ -160,11 +160,38 @@ organisation restriction and supported input.
 
 ### introspection
 
-The function that returns a dict of the supported attributes (input and output) by your expansion module.
+`GET /modules` returns the dictionary from `introspection()` under `mispattributes`.
+Clients can use it to choose an expansion before sending a query. Declare the union
+of possible results across inputs, configurations and provider responses. A single
+response may contain any subset of these results, including none.
+
+* `input` lists the attribute types or object templates accepted by the module.
+* `objects` lists the exact template names of returned MISP objects, including
+  objects built by shared parsers. Use `[]` for attribute-only modules.
+* `output` lists standalone attribute types in both formats. Exclude object fields
+  and the source attribute echoed for references or tags. Use `[]` for object-only
+  modules. Simplified responses can also specify `freetext` for the MISP importer.
+* `analyst_data` is `True` when the module can return MISP analyst Notes, Opinions
+  or Relationships. An `annotation` object or an object reference alone leaves it `False`.
+
+For open-ended results, such as imported events, list known outputs and set
+`objects_dynamic` or `output_dynamic` to `True` for each list that may contain
+additional values. Clients should treat a missing key in a legacy or custom
+module as unknown and can fall back to their own mapping.
+
+Run `poetry run pytest tests/test_expansion_metadata.py` when adding or changing
+an expansion. CI compares the declared lists with literal `MISPObject` names,
+standalone event attributes and simplified result rows. If the module delegates
+to a shared parser, include its output sources in `SHARED_PARSERS` in that test.
+Cover dynamically chosen names in the module's response tests.
 
 ~~~python
-mispattributes = {'input': ['link', 'url'],
-                  'output': ['attachment', 'malware-sample']}
+mispattributes = {
+    "input": ["link", "url"],
+    "output": ["attachment", "malware-sample"],
+    "objects": [],
+    "analyst_data": False,
+}
 
 def introspection():
     return mispattributes
@@ -343,13 +370,15 @@ An expansion module can also be triggered on a whole MISP object instead of a si
 To make a module available for object enrichment:
 
 * list the **object template names** your module accepts in `mispattributes['input']` (object names and attribute types share the same namespace),
-* declare `'output': ['MISP objects']` and `'format': 'misp_standard'`,
+* set `format` to `misp_standard` and declare the possible outputs as described in [introspection](#introspection),
 * read the object from the `object` key of the request in your handler.
 
 ~~~python
 mispattributes = {
     "input": ["domain-ip"],          # object template name, not an attribute type
-    "output": ["MISP objects"],
+    "output": ["comment"],
+    "objects": ["whois"],
+    "analyst_data": False,
     "format": "misp_standard",
 }
 ~~~
@@ -435,7 +464,9 @@ misperrors = {"error": "Error"}
 
 mispattributes = {
     "input": ["domain-ip"],
-    "output": ["MISP objects"],
+    "output": ["comment"],
+    "objects": ["whois"],
+    "analyst_data": False,
     "format": "misp_standard",
 }
 

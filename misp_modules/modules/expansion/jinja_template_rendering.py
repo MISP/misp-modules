@@ -6,7 +6,7 @@ import logging
 from jinja2.sandbox import SandboxedEnvironment
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["text"], "output": ["text"]}
+mispattributes = {"input": ["text"], "output": ["text"], "objects": [], "analyst_data": False}
 moduleinfo = {
     "version": "0.1",
     "author": "Sami Mokaddem",

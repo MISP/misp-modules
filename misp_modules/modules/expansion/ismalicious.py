@@ -8,8 +8,10 @@ from . import check_input_attribute, standard_error_message
 misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["ip-src", "ip-dst", "hostname", "domain", "url", "domain|ip"],
-    "output": ["text"],
     "format": "misp_standard",
+    "output": ["text"],
+    "objects": [],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "1.1",

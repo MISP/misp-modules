@@ -146,7 +146,13 @@ moduleinfo = {
     "input": "domain, hostname",
     "output": "MISP objects linked to the original attribute.",
 }
-mispattributes = {"input": ["domain", "hostname"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["domain", "hostname"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "domain-ip"],
+    "analyst_data": False,
+}
 moduleconfig = ["resolve", "timeout", "threads", "max_results"]
 REQUIRED = []
 

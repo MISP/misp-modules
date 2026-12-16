@@ -11,6 +11,9 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["email", "email-src", "email-dst", "target-email", "whois-registrant-email"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["breach", "reputation"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "1.1",

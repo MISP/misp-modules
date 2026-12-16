@@ -8,7 +8,13 @@ from pymisp import MISPEvent
 
 from . import check_input_attribute
 
-mispattributes = {"input": ["domain", "hostname"], "output": ["text"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["domain", "hostname"],
+    "format": "misp_standard",
+    "output": ["text"],
+    "objects": [],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1.0",
     "author": "DarkEye",

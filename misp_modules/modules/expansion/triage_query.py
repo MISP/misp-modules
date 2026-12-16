@@ -187,7 +187,13 @@ moduleinfo = {
     "input": "link, md5, sha1, sha256",
     "output": "MISP objects linked to the original attribute.",
 }
-mispattributes = {"input": ["link", "md5", "sha1", "sha256"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["link", "md5", "sha1", "sha256"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "file", "sandbox-report"],
+    "analyst_data": False,
+}
 moduleconfig = ["api_key", "api_url", "max_results"]
 REQUIRED = ["api_key"]
 

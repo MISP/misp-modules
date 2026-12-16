@@ -77,6 +77,9 @@ jobs:
       - name: Lint with flake8
         run: poetry run flake8 --extend-exclude=misp_modules/lib/,tests/,website/
 
+      - name: Check declared expansion objects and standalone attributes
+        run: poetry run pytest -rs tests/test_expansion_metadata.py
+
       - name: Run server in background
         run: poetry run misp-modules -l 127.0.0.1 2>error.log &
 
@@ -88,7 +91,7 @@ jobs:
           http://127.0.0.1:6666/healthcheck
 
       - name: Test package
-        run: poetry run pytest
+        run: poetry run pytest --ignore=tests/test_expansion_metadata.py
 
       - name: Show error log
         if: always()

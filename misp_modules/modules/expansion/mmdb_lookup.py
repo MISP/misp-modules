@@ -9,6 +9,9 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["ip-src", "ip-src|port", "ip-dst", "ip-dst|port"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["asn", "geolocation"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "1",

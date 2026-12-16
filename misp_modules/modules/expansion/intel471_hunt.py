@@ -8,7 +8,13 @@ import requests
 from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["vulnerability", "text"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["vulnerability", "text"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "sigma"],
+    "analyst_data": False,
+}
 moduleconfig = ["apikey", "search_type", "max_results"]
 moduleinfo = {
     "version": "1",

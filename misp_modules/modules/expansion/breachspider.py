@@ -8,7 +8,13 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 
 from . import check_input_attribute, standard_error_message
 
-mispattributes = {"input": ["cpe", "vulnerability"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["cpe", "vulnerability"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "vulnerability"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": 2,
     "author": "BreachSpider",

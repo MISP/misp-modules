@@ -23,6 +23,9 @@ KEY_LIMIT = 5 * 1024 * 1024
 mispattributes = {
     "input": ["text", "email", "email-src", "email-dst", "target-email", "whois-registrant-email"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["pgp-key", "pgp-meta", "pgp-sign"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "1.1",

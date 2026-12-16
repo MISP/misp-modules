@@ -16,6 +16,8 @@ mispattributes = {
         "ip-src|port",
     ],
     "output": ["text"],
+    "objects": [],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.1",

@@ -15,17 +15,9 @@ mispattributes = {
         "sha256",
         "sha512",
     ],
-    "output": [
-        "domain",
-        "ip-src",
-        "ip-dst",
-        "text",
-        "md5",
-        "sha1",
-        "sha256",
-        "sha512",
-        "email",
-    ],
+    "output": ["domain", "ip-src", "ip-dst", "text", "md5", "sha1", "sha256", "sha512", "email", "hostname"],
+    "objects": [],
+    "analyst_data": False,
 }
 
 # possible module-types: 'expansion', 'hover' or both

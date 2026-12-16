@@ -159,7 +159,13 @@ moduleinfo = {
     "input": "text",
     "output": "MISP objects linked to the original attribute.",
 }
-mispattributes = {"input": ["text"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["text"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "domain-ip"],
+    "analyst_data": False,
+}
 moduleconfig = ["api_key", "max_results"]
 REQUIRED = ["api_key"]
 

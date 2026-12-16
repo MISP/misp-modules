@@ -22,6 +22,8 @@ mispattributes = {
         "sha256",
     ],
     "output": ["freetext"],
+    "objects": [],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.2",

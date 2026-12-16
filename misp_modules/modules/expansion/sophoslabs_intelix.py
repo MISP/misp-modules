@@ -34,7 +34,13 @@ misperrors = {"error": "Error"}
 
 misp_types_in = ["sha256", "ip", "ip-src", "ip-dst", "uri", "url", "domain", "hostname"]
 
-mispattributes = {"input": misp_types_in, "format": "misp_standard"}
+mispattributes = {
+    "input": misp_types_in,
+    "format": "misp_standard",
+    "output": ["text"],
+    "objects": ["domain-ip", "file", "url"],
+    "analyst_data": False,
+}
 
 
 class SophosLabsApi:

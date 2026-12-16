@@ -53,6 +53,8 @@ mispattributes = {
         "datetime",
         "text",
     ],
+    "objects": [],
+    "analyst_data": False,
 }
 
 moduleinfo = {

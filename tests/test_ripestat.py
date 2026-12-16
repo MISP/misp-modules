@@ -55,7 +55,13 @@ def get():
 
 def test_discovery():
     assert ripestat.handler(False) is False
-    assert ripestat.introspection() == {"input": ["ip-src", "ip-dst", "AS"], "format": "misp_standard"}
+    assert ripestat.introspection() == {
+        "input": ["ip-src", "ip-dst", "AS"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["asn"],
+        "analyst_data": False,
+    }
     assert ripestat.version()["config"] == ["sourceapp"]
 
 

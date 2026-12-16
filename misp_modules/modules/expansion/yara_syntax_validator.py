@@ -3,7 +3,7 @@ import yara
 import re
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["yara"], "output": ["text"]}
+mispattributes = {"input": ["yara"], "output": ["text"], "objects": [], "analyst_data": False}
 moduleinfo = {
     "version": "0.2",
     "author": "Dennis Rand and Theo Geffe",

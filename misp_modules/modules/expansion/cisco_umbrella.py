@@ -14,7 +14,13 @@ import idna
 import requests
 from pymisp import MISPEvent, MISPObject
 
-mispattributes = {"input": ["domain", "hostname"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["domain", "hostname"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = ["api_key", "api_secret", "timeout"]
 moduleinfo = {
     "version": "1.0",

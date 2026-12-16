@@ -49,6 +49,9 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["domain", "hostname", "url"],
     "format": "misp_standard",
+    "output": ["link"],
+    "objects": ["phishing"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

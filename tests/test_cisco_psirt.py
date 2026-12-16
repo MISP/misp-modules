@@ -470,7 +470,13 @@ def test_sessions_and_responses_close_on_success(api):
 
 def test_discovery_contract():
     assert module.handler(False) is False
-    assert module.introspection() == {"input": ["vulnerability", "text"], "format": "misp_standard"}
+    assert module.introspection() == {
+        "input": ["vulnerability", "text"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["annotation", "vulnerability"],
+        "analyst_data": False,
+    }
     assert module.version()["config"] == module.moduleconfig and module.version()["name"] == "Cisco PSIRT"
 
 

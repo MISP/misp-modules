@@ -12,7 +12,13 @@ from misp_modules.lib.observation_times import set_observation_window
 from . import check_input_attribute
 
 API_URL = "https://api.mylnikov.org/geolocation/wifi"
-mispattributes = {"input": ["mac-address"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["mac-address"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "geolocation"],
+    "analyst_data": False,
+}
 moduleconfig = []
 moduleinfo = {
     "version": "1.0",

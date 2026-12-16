@@ -61,7 +61,14 @@ mapping_out = {  # mapping between the MISP attributes type and the compatible C
     "ja3": {"type": "ja3-fingerprint-md5", "to_ids": True},
 }
 misp_type_out = [item["type"] for item in mapping_out.values()]
-misp_attributes = {"input": misp_type_in, "format": "misp_standard"}
+misp_attributes = {
+    "input": misp_type_in,
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["c25_generic_info"],
+    "analyst_data": False,
+    "objects_dynamic": True,
+}
 
 
 def handler(q=False):

@@ -255,7 +255,13 @@ def test_handler_without_query():
 
 def test_version_and_introspection():
     assert internetdata.version()["config"] == ["api_key"]
-    assert internetdata.introspection() == {"input": ["ip-src", "ip-dst", "AS"], "format": "misp_standard"}
+    assert internetdata.introspection() == {
+        "input": ["ip-src", "ip-dst", "AS"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["asn", "geolocation", "internetdata-ip"],
+        "analyst_data": False,
+    }
 
 
 @pytest.mark.skipif(not os.environ.get("INTERNETDATA_LIVE"), reason="set INTERNETDATA_LIVE=1 to call the live API")

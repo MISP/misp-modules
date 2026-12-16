@@ -24,6 +24,8 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["attachment", "malware-sample"],
     "output": ["text", "sha1", "sha256", "md5", "link"],
+    "objects": [],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.3",

@@ -37,6 +37,9 @@ mispattributes = {
         "whois-registrant-email",
     ],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["user-account"],
+    "analyst_data": False,
 }
 moduleconfig = []
 

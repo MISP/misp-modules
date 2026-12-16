@@ -4,7 +4,13 @@ from misp_modules.lib.observation_times import set_observation_window
 
 from . import _ransomlook
 
-mispattributes = {"input": list(_ransomlook.NAME_TYPES), "output": ["MISP objects"], "format": "misp_standard"}
+mispattributes = {
+    "input": list(_ransomlook.NAME_TYPES),
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["intrusion-set", "ransomware-group-post", "url"],
+    "analyst_data": False,
+}
 moduleinfo = _ransomlook.module_info(
     "RansomLook Group Lookup",
     "Look up a ransomware group, its tracked mirrors and associated posts.",

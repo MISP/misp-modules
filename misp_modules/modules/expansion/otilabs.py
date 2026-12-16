@@ -9,7 +9,13 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 from . import check_input_attribute, checking_error, standard_error_message
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["domain", "hostname"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["domain", "hostname"],
+    "format": "misp_standard",
+    "output": ["text"],
+    "objects": ["dns-record", "domain-ip", "whois", "x509"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1",
     "author": "OTI Labs",

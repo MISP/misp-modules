@@ -13,6 +13,9 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["md5", "sha1", "sha256", "ip-src", "ip-dst", "domain", "hostname", "url"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "domain-ip", "file"],
+    "analyst_data": False,
 }
 moduleconfig = ["apikey", "url", "max_results"]
 moduleinfo = {

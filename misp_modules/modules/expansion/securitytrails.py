@@ -22,6 +22,9 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["hostname", "domain", "ip-src", "ip-dst"],
     "format": "misp_standard",
+    "output": ["domain"],
+    "objects": ["domain-ip", "passive-dns", "whois"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

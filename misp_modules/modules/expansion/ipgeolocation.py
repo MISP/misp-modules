@@ -25,6 +25,9 @@ log = logging.getLogger("ipgeolocation")
 mispattributes = {
     "input": ["ip-src", "ip-dst", "ip-src|port", "ip-dst|port", "domain|ip"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["asn", "domain-ip", "geolocation", "ipgeolocation-ip"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": 1,

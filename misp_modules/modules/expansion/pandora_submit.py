@@ -10,7 +10,12 @@ from urllib.parse import quote, urlsplit
 import requests
 
 DEFAULT_URL = "https://pandora.circl.lu"
-mispattributes = {"input": ["attachment", "malware-sample"], "output": ["link"]}
+mispattributes = {
+    "input": ["attachment", "malware-sample"],
+    "output": ["link"],
+    "objects": [],
+    "analyst_data": False,
+}
 moduleconfig = ["url", "apikey", "timeout", "validity", "password"]
 moduleinfo = {
     "version": "1.0",

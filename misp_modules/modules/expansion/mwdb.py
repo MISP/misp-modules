@@ -14,7 +14,12 @@ from pymisp.exceptions import PyMISPError
 from requests.exceptions import RequestException
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["attachment", "malware-sample"], "output": ["link"]}
+mispattributes = {
+    "input": ["attachment", "malware-sample"],
+    "output": ["link"],
+    "objects": [],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "2",
     "author": "Koen Van Impe",

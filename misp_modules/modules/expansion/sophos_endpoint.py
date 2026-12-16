@@ -4,7 +4,13 @@ from ipaddress import ip_address
 from misp_modules.lib import sophos
 
 moduleconfig = sophos.CONFIG
-mispattributes = {"input": ["hostname", "ip-src", "ip-dst", "mac-address", "uuid"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["hostname", "ip-src", "ip-dst", "mac-address", "uuid"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "device"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1.0",
     "author": "MISP Project",

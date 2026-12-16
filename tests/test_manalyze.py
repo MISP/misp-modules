@@ -66,7 +66,13 @@ def attributes(obj):
 
 def test_discovery():
     assert module.handler() is False
-    assert module.introspection() == {"input": ["attachment", "malware-sample"], "format": "misp_standard"}
+    assert module.introspection() == {
+        "input": ["attachment", "malware-sample"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["annotation", "file", "malware-analysis"],
+        "analyst_data": False,
+    }
     assert module.version()["config"] == module.moduleconfig
     assert module.version()["module-type"] == ["expansion"]
 

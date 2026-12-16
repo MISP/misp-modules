@@ -9,6 +9,22 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["domain", "ip-src", "ip-dst", "ip"],
     "format": "misp_standard",
+    "output": [
+        "dns-soa-email",
+        "domain",
+        "email-src",
+        "ip-dst",
+        "stix2-pattern",
+        "text",
+        "whois-creation-date",
+        "whois-registrant-email",
+        "whois-registrant-name",
+        "whois-registrant-phone",
+        "whois-registrar",
+        "domain|ip",
+    ],
+    "objects": ["asn", "geolocation", "whoisfreaks-domain-reputation", "whoisfreaks-ip-security"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "3",

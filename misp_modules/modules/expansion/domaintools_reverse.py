@@ -31,7 +31,13 @@ MODES = {
     "reverse_ip_whois": IP_TYPES,
     "reverse_whois_quote": CONTACT_TYPES,
 }
-mispattributes = {"input": [*IP_TYPES, *DNS_TYPES, *CONTACT_TYPES], "format": "misp_standard"}
+mispattributes = {
+    "input": [*IP_TYPES, *DNS_TYPES, *CONTACT_TYPES],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "domain-ip", "whois"],
+    "analyst_data": False,
+}
 moduleconfig = ["api_key", "username", "mode", "scope", "max_results"]
 moduleinfo = {
     "version": "1.0",

@@ -49,7 +49,10 @@ mispattributes = {
         "sha1",
         "sha256",
         "link",
+        "ssl-cert-attributes",
     ],
+    "objects": [],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "1.0",

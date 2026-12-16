@@ -18,8 +18,10 @@ mispattributes = {
     "input": [
         "link",
     ],
-    "output": ["text"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["dns-record", "file", "http-request", "network-connection", "sandbox-report", "sb-signature", "url"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

@@ -13,6 +13,9 @@ from . import check_input_attribute, standard_error_message
 mispattributes = {
     "input": ["ip-src", "ip-dst", "domain|ip", "hostname", "domain"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["dns-record", "ptrclassify"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": 2,

@@ -13,7 +13,13 @@ from pymisp.exceptions import PyMISPError
 
 from . import check_input_attribute, standard_error_message
 
-mispattributes = {"input": ["url", "link", "domain", "hostname"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["url", "link", "domain", "hostname"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["page-capture"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1.0",
     "author": "MISP",

@@ -66,8 +66,10 @@ mispattributes = {
             "x509-fingerprint-sha256",
         }
     ),
-    "output": ["stix2-pattern"],
     "format": "misp_standard",
+    "output": ["stix2-pattern"],
+    "objects": [],
+    "analyst_data": False,
 }
 moduleconfig = []
 moduleinfo = {

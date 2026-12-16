@@ -11,7 +11,13 @@ from . import check_input_attribute
 
 OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
 MAX_INPUT = 20 * 1024 * 1024
-mispattributes = {"input": ["attachment"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["attachment"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["elf", "elf-section", "email", "file", "macho", "macho-section", "pe", "pe-section", "url"],
+    "analyst_data": False,
+}
 moduleconfig = ["extract_urls", "remove_subject_markers", "extract_forwarded_emails"]
 moduleinfo = {
     "version": "1.0",

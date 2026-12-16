@@ -9,7 +9,12 @@ misperrors = {"error": "Error"}
 # with what that importer is built to find - registrant emails, nameservers,
 # addresses, related domains. Returning a whois object carrying the record as
 # one text attribute would look tidier and extract nothing.
-mispattributes = {"input": ["domain", "ip-src", "ip-dst"], "output": ["freetext"]}
+mispattributes = {
+    "input": ["domain", "ip-src", "ip-dst"],
+    "output": ["freetext"],
+    "objects": [],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.2",
     "author": "Raphaël Vinot",

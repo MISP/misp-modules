@@ -11,7 +11,13 @@ from misp_modules.lib.observation_times import set_observation_window
 from . import check_input_attribute
 
 API_URL = "https://open.kickbox.com/v1/disposable/"
-mispattributes = {"input": ["email-src", "email-dst", "email", "domain"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["email-src", "email-dst", "email", "domain"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = []
 moduleinfo = {
     "version": "1.0",

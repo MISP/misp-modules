@@ -180,6 +180,11 @@ def test_missing_optional_fields(transport):
 
 def test_module_contract():
     assert vulndb.handler() is False
-    assert vulndb.introspection() == {"input": ["vulnerability"], "output": ["text", "link", "cpe"]}
+    assert vulndb.introspection() == {
+        "input": ["vulnerability"],
+        "output": ["text", "link", "cpe"],
+        "objects": [],
+        "analyst_data": False,
+    }
     assert vulndb.version()["config"] == vulndb.moduleconfig
     assert vulndb.version()["references"] == ["https://vulndb.flashpoint.io/"]

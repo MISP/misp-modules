@@ -7,7 +7,13 @@ from pymisp import MISPEvent, MISPObject
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["md5", "sha1", "sha256"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["md5", "sha1", "sha256"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["hashlookup"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "2",
     "author": "Alexandre Dulaunoy",

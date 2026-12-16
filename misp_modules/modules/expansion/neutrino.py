@@ -7,7 +7,13 @@ from pymisp import MISPEvent, MISPObject
 from misp_modules.lib.observation_times import set_observation_window
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["ip-src", "ip-dst"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = ["user_id", "api_key", "vpn_lookup"]
 moduleinfo = {
     "version": "1",

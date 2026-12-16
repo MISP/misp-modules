@@ -21,6 +21,9 @@ MAX_BYTES = 20 * 1024 * 1024
 mispattributes = {
     "input": [*HASH_LENGTHS, *IP_TYPES, *DNS_TYPES, "url", "attachment", "text"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "file", "sandbox-report"],
+    "analyst_data": False,
 }
 moduleconfig = ["apikey", "backend", "submit", "cloud_sample_sharing"]
 moduleinfo = {

@@ -59,7 +59,13 @@ def image(result):
 
 def test_discovery():
     assert module.handler(False) is False
-    assert module.introspection() == {"input": ["attachment", "malware-sample"], "format": "misp_standard"}
+    assert module.introspection() == {
+        "input": ["attachment", "malware-sample"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["image"],
+        "analyst_data": False,
+    }
     assert module.version()["config"] == module.moduleconfig
 
 

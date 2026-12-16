@@ -280,7 +280,13 @@ def test_offline_no_match_and_discovery():
         assert objects(run("<script>gtag('config', 'G-ABC1234567');</script>"))
         assert objects(run("<html>No trackers</html>")) == {}
     assert module.handler() is False
-    assert module.introspection() == {"input": ["attachment", "text"], "format": "misp_standard"}
+    assert module.introspection() == {
+        "input": ["attachment", "text"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["tracking-id"],
+        "analyst_data": False,
+    }
     assert module.version()["config"] == []
 
 

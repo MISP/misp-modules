@@ -42,6 +42,9 @@ misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["hostname", "domain", "ip-src", "ip-dst", "url", "sha256"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "asn", "domain-ip", "geolocation", "image", "reputation", "url", "x509"],
+    "analyst_data": False,
 }
 
 # Page URLs whose wording gives the brand a phishing page is imitating.

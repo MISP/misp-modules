@@ -26,10 +26,19 @@ logger = logging.getLogger(__name__)
 API_BASE_URL = "https://api.attackerkb.com/v1"
 moduleconfig: list[str] = ["api_key"]
 misperrors: dict[str, str] = {"error": "Unable to query AttackerKB API"}
-mispattributes: dict[str, str | list[str]] = {
+mispattributes: dict[str, str | bool | list[str]] = {
     "input": ["vulnerability", "comment"],
-    "output": ["MISPObject"],
-    "format": "misp_standard"
+    "format": "misp_standard",
+    "output": [],
+    "objects": [
+        "attackerkb-assessment",
+        "attackerkb-error",
+        "attackerkb-miss",
+        "attackerkb-rapid7-analysis",
+        "attackerkb-references",
+        "attackerkb-report",
+    ],
+    "analyst_data": False,
 }
 moduleinfo: dict[str, Any] = {
     "version": "1",

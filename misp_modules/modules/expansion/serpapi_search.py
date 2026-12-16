@@ -13,7 +13,13 @@ from . import check_input_attribute
 
 API_URL = "https://serpapi.com/search.json"
 NO_RESULTS_MESSAGE = "Google hasn't returned any results for this query."
-mispattributes = {"input": ["malware-type", "threat-actor", "campaign-name"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["malware-type", "threat-actor", "campaign-name"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = ["apikey"]
 moduleinfo = {
     "version": "1.1",

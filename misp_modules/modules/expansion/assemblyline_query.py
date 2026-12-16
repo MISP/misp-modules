@@ -11,7 +11,13 @@ from . import check_input_attribute, standard_error_message
 from ._assemblyline_api import AssemblyLineAPI, AssemblyLineError
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["link"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["link"],
+    "format": "misp_standard",
+    "output": ["domain", "ip-dst", "url"],
+    "objects": ["file"],
+    "analyst_data": False,
+}
 
 moduleinfo = {
     "version": "1",

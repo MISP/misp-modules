@@ -5,7 +5,7 @@ import json
 from backscatter import Backscatter
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["ip-src", "ip-dst"], "output": ["freetext"]}
+mispattributes = {"input": ["ip-src", "ip-dst"], "output": ["freetext"], "objects": [], "analyst_data": False}
 moduleinfo = {
     "version": "1",
     "author": "brandon@backscatter.io",

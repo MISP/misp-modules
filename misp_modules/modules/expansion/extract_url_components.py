@@ -6,7 +6,13 @@ from pymisp.tools._psl_faup import PSLFaup as Faup
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["url"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["url"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["url"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1",
     "author": "MISP Team",

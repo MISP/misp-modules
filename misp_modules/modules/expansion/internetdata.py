@@ -7,7 +7,13 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 
 from . import check_input_attribute, standard_error_message
 
-mispattributes = {"input": ["ip-src", "ip-dst", "AS"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["ip-src", "ip-dst", "AS"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["asn", "geolocation", "internetdata-ip"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": 1,
     "author": "InternetData",

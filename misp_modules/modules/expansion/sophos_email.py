@@ -6,6 +6,9 @@ moduleconfig = sophos.CONFIG
 mispattributes = {
     "input": ["email-src", "email-dst", "email-subject", "email-attachment", "uuid"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "email", "file"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "1.0",

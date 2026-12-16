@@ -6,7 +6,13 @@ from . import check_input_attribute, standard_error_message
 from ._vulnerability_parser.vulnerability_parser import VulnerabilityLookupParser
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["vulnerability"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["vulnerability"],
+    "format": "misp_standard",
+    "output": ["weakness"],
+    "objects": ["vulnerability", "weakness"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "2",
     "author": "Alexandre Dulaunoy",

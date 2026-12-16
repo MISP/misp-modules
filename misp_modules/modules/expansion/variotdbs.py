@@ -7,7 +7,13 @@ from . import check_input_attribute, standard_error_message
 from ._vulnerability_parser.vulnerability_parser import VulnerabilityMapping, VulnerabilityParser
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["vulnerability"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["vulnerability"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["exploit"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1",
     "author": "Christian Studer",

@@ -2,7 +2,13 @@
 
 from misp_modules.lib import file_metadata
 
-mispattributes = {"input": ["attachment"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["attachment"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["file", "file-metadata"],
+    "analyst_data": False,
+}
 moduleconfig = ["scan_embedded"]
 moduleinfo = {
     "version": "1.0",

@@ -1,6 +1,12 @@
 from . import _ransomlook
 
-mispattributes = {"input": list(_ransomlook.NAME_TYPES), "output": ["MISP objects"], "format": "misp_standard"}
+mispattributes = {
+    "input": list(_ransomlook.NAME_TYPES),
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["intrusion-set", "organization", "person", "url"],
+    "analyst_data": False,
+}
 moduleinfo = _ransomlook.module_info(
     "RansomLook Actor Lookup",
     "Look up a public RansomLook threat actor profile.",

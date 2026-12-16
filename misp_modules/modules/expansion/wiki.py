@@ -10,7 +10,13 @@ from pymisp.exceptions import PyMISPError
 from SPARQLWrapper import JSON, POST, SPARQLWrapper
 from SPARQLWrapper.SPARQLExceptions import SPARQLWrapperException
 
-mispattributes = {"input": ["text"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["text"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1.0",
     "author": "Roman Graf, MISP Project",

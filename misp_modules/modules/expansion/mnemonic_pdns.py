@@ -12,7 +12,13 @@ from . import check_input_attribute
 
 BASE_URL = "https://api.mnemonic.no/pdns/v3"
 IP_TYPES = ("ip-src", "ip-dst")
-mispattributes = {"input": ["domain", "hostname", *IP_TYPES], "format": "misp_standard"}
+mispattributes = {
+    "input": ["domain", "hostname", *IP_TYPES],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["passive-dns"],
+    "analyst_data": False,
+}
 moduleconfig = ["apikey", "max_results"]
 moduleinfo = {
     "version": "1.0",

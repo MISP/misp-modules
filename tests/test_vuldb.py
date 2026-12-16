@@ -44,7 +44,13 @@ def values(obj):
 
 def test_discovery():
     assert vuldb.handler(False) is False
-    assert vuldb.introspection() == {"input": ["vulnerability", "cpe"], "format": "misp_standard"}
+    assert vuldb.introspection() == {
+        "input": ["vulnerability", "cpe"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["vulnerability"],
+        "analyst_data": False,
+    }
     assert vuldb.version()["config"] == vuldb.moduleconfig
     assert vuldb.version()["data-source"] == "external"
     assert vuldb.version()["module-type"] == ["expansion"]

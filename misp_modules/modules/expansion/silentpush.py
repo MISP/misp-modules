@@ -7,7 +7,13 @@ import requests
 from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["domain", "hostname", "ip-src", "ip-dst", "url"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["domain", "hostname", "ip-src", "ip-dst", "url"],
+    "format": "misp_standard",
+    "output": ["AS", "hostname"],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = ["apikey"]
 moduleinfo = {
     "version": "1",

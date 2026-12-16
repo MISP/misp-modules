@@ -13,7 +13,13 @@ API_URL = "https://api.stopforumspam.org/api"
 USAGE_URL = "https://www.stopforumspam.com/usage"
 IP_TYPES = ("ip-src", "ip-dst")
 EMAIL_TYPES = ("email-src", "email-dst", "email")
-mispattributes = {"input": [*IP_TYPES, *EMAIL_TYPES], "format": "misp_standard"}
+mispattributes = {
+    "input": [*IP_TYPES, *EMAIL_TYPES],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1.0",
     "author": "MISP Project",

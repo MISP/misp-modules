@@ -30,6 +30,9 @@ misperrors = {
 mispattributes = {
     "input": ["ip-src", "ip-dst", "ip"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["honeypot"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

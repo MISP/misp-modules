@@ -344,5 +344,11 @@ def test_invalid_inputs_do_not_call_api(kwargs, error):
 
 def test_introspection():
     assert ipinfo.handler(False) is False
-    assert ipinfo.introspection() == {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
+    assert ipinfo.introspection() == {
+        "input": ["ip-src", "ip-dst"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["annotation", "asn", "domain-ip", "geolocation"],
+        "analyst_data": False,
+    }
     assert ipinfo.version()["config"] == ["token", "api", "page", "limit"]

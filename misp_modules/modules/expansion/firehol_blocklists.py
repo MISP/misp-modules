@@ -14,7 +14,13 @@ from . import check_input_attribute
 
 MAX_FILE_BYTES = 32 * 1024 * 1024
 CATALOG = "https://iplists.firehol.org/"
-mispattributes = {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["ip-src", "ip-dst"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = ["max_age_days"]
 moduleinfo = {
     "version": "1.0",

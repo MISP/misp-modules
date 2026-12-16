@@ -28,6 +28,9 @@ mispattributes = {
         "url",
     ],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["trustar_report"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

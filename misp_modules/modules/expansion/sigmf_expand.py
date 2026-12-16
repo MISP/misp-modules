@@ -25,8 +25,10 @@ log.addHandler(sh)
 misperrors = {"error": "Error"}
 mispattributes = {
     "input": ["sigmf-recording", "sigmf-archive"],
-    "output": ["MISP objects"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["sigmf-expanded-recording", "sigmf-recording"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.1",

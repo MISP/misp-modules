@@ -12,7 +12,10 @@ mispattributes = {
         # 'url',
         # Any other Attribute type...
     ],
-    'format': 'misp_standard'
+    'format': 'misp_standard',
+    'output': [],  # Standalone attribute types, excluding the input used for references.
+    'objects': [],  # Names of all object templates the handler may return.
+    'analyst_data': False,
 }
 
 moduleinfo = {

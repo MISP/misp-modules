@@ -7,7 +7,13 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["text", "url", "link", "other"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["text", "url", "link", "other"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["reputation"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1.0",
     "author": "extuno.com Tolga SEZER",
