@@ -2,6 +2,7 @@
 
 import json
 import re
+import time
 from ipaddress import ip_address
 from urllib.parse import urlsplit
 from uuid import UUID
@@ -20,9 +21,45 @@ class ESETError(Exception):
     """Only raise with a safe message suitable for MISP."""
 
 
-def _request(method, url, **kwargs):
+class _NoMatch(Exception):
+    """The requested ESET resource did not exist."""
+
+
+def _poll(url, reply, deadline, headers, params):
+    """Retry the same cached query, keeping its ID local to this page."""
+    pending_id = None
+    for attempt in range(13):
+        pending_id = reply.headers.get("response-id", pending_id)
+        if not isinstance(pending_id, str) or not re.fullmatch(r"[a-zA-Z0-9-]{1,128}", pending_id):
+            raise ESETError("Invalid pending ESET response ID.")
+        delay = min(2**attempt, 10)
+        remaining = deadline - time.monotonic() - delay
+        if remaining <= 0:
+            break
+        time.sleep(delay)
+        reply = requests.request(
+            "GET",
+            url,
+            headers={**headers, "response-id": pending_id},
+            params=params,
+            timeout=(5, min(35, remaining)),
+            allow_redirects=False,
+        )
+        if reply.status_code != 202:
+            return reply
+    raise ESETError("ESET Connect query is still pending. Try again later.")
+
+
+def _request(method, url, *, detail=False, **kwargs):
+    # ESET can send 202 after 30 seconds and allows 120 seconds for processing.
+    # https://help.eset.com/eset_connect/en-US/how_api_works.html
     try:
-        reply = requests.request(method, url, timeout=(5, 15), allow_redirects=False, **kwargs)
+        deadline = time.monotonic() + 125
+        reply = requests.request(method, url, timeout=(5, 35), allow_redirects=False, **kwargs)
+        if detail and reply.status_code == 404:
+            raise _NoMatch
+        if method == "GET" and reply.status_code == 202:
+            reply = _poll(url, reply, deadline, **kwargs)
         if reply.status_code != 200:
             raise ESETError(f"ESET Connect returned HTTP {reply.status_code}.")
         data = reply.json()
@@ -54,11 +91,11 @@ class Client:
             raise ESETError("ESET Connect authentication failed.")
         self.headers = {"Authorization": f"Bearer {token.strip()}"}
 
-    def get(self, path, **params):
-        return _request("GET", self.origin + path, headers=self.headers, params=params)
+    def get(self, path, *, detail=False, **params):
+        return _request("GET", self.origin + path, detail=detail, headers=self.headers, params=params)
 
     def detail(self, path, key, identifier, **params):
-        row = self.get(f"{path}/{identifier}", **params)[key]
+        row = self.get(f"{path}/{identifier}", detail=True, **params)[key]
         if str(UUID(row["uuid"])) != identifier:
             raise ESETError("Unexpected ESET Connect resource.")
         return row
@@ -164,9 +201,12 @@ def expand(q, kinds, service, lookup):
         event = MISPEvent()
         original = event.add_attribute(**source)
         client = Client(request.get("config") or {}, service)
-        for obj in lookup(client, kind, value):
-            obj.add_reference(original.uuid, "related-to")
-            event.add_object(obj)
+        try:
+            for obj in lookup(client, kind, value):
+                obj.add_reference(original.uuid, "related-to")
+                event.add_object(obj)
+        except _NoMatch:
+            pass
         if not event.objects:
             note = make_object("annotation", [("text", "No matching ESET Connect records.")], window(source))
             note.add_reference(original.uuid, "describes")
