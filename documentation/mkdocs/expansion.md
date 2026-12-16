@@ -459,6 +459,38 @@ Check exact MD5, SHA-256 and application path entries in the GravityZone blockli
 
 -----
 
+#### [Bitdefender GravityZone Endpoint](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bitdefender_endpoint.py)
+
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `bitdefender_endpoint`
+
+Look up a GravityZone endpoint by exact name, MAC address or managed endpoint ID.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bitdefender_endpoint.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/bitdefender_endpoint.md)
+
+- **features**:
+>Use a text attribute for the 24-character hexadecimal endpoint ID. Name and MAC searches use recursive inventory filters and verify exact matches locally. A name must contain at least three characters. The returned device alias holds the endpoint ID.
+
+- **config**:
+> - apikey
+> - service_key
+
+- **input**:
+>hostname, mac-address, text
+
+- **output**:
+>Linked MISP objects (device).
+
+- **references**:
+> - https://www.bitdefender.com/business/support/en/77209-125277-public-api.html
+> - https://www.bitdefender.com/business/support/en/77209-128483-getendpointslist.html
+> - https://www.bitdefender.com/business/support/en/77209-128484-getmanagedendpointdetails.html
+
+- **requirements**:
+> - requests
+> - pymisp
+> - GravityZone Control Center API read access
+
+-----
+
 #### [Bitdefender GravityZone Endpoint Incidents](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bitdefender_endpoint_incidents.py)
 
 **Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Endpoint security](topics.md#endpoint-security) · **Module** `bitdefender_endpoint_incidents`
@@ -482,6 +514,37 @@ Find endpoint and organization incidents involving one GravityZone endpoint.
 - **references**:
 > - https://www.bitdefender.com/business/support/en/77209-125277-public-api.html
 > - https://www.bitdefender.com/business/support/en/77209-1463999-getincidentslist.html
+
+- **requirements**:
+> - requests
+> - pymisp
+> - GravityZone Control Center API read access
+
+-----
+
+#### [Bitdefender GravityZone Exchange Quarantine](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bitdefender_exchange_quarantine.py)
+
+**Topics** [Email and phishing](topics.md#email-and-phishing) · **Module** `bitdefender_exchange_quarantine`
+
+Look up GravityZone Exchange quarantine records by exact threat name.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bitdefender_exchange_quarantine.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/bitdefender_exchange_quarantine.md)
+
+- **features**:
+>Supply a threat name as text. The module checks exact matches after filtering and links the detection to its email metadata. This service requires Security for Exchange.
+
+- **config**:
+> - apikey
+> - service_key
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (email, ip-port, av-signature).
+
+- **references**:
+> - https://www.bitdefender.com/business/support/en/77209-125277-public-api.html
+> - https://www.bitdefender.com/business/support/en/77209-140256-getquarantineitemslist.html
 
 - **requirements**:
 > - requests

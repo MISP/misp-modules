@@ -2,6 +2,7 @@ from misp_modules.lib import gravityzone as gz
 
 moduleconfig = gz.CONFIG
 mispattributes = {
+    "topics": ["Email and phishing"],
     "input": ["text"],
     "format": "misp_standard",
     "output": [],

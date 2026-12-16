@@ -2,6 +2,7 @@ from misp_modules.lib import gravityzone as gz
 
 moduleconfig = gz.CONFIG
 mispattributes = {
+    "topics": ["Endpoint security"],
     "input": ["hostname", "mac-address", "text"],
     "format": "misp_standard",
     "output": [],

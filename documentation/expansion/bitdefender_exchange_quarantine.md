@@ -1,5 +1,7 @@
 # Bitdefender GravityZone Exchange Quarantine
 
+**Topics** [Email and phishing](../mkdocs/topics.md#email-and-phishing)
+
 Look up GravityZone Exchange quarantine records by exact threat name. Run `bitdefender_exchange_quarantine` on `text` attributes.
 
 Supply a threat name as text. The module checks exact matches after filtering and links the detection to its email metadata. This service requires Security for Exchange.
