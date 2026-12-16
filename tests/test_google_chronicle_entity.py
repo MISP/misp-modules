@@ -40,3 +40,18 @@ def test_invalid_or_mismatched_id():
         assert "error" in module.handler(query("text", "../other"))
         get.assert_not_called()
         assert "error" in module.handler(query())
+
+
+def test_asset_ip_dates_and_duplicates():
+    row = {
+        "entity": {
+            "ip": ["192.0.2.1", "192.0.2.2"],
+            "asset": {"ip": ["192.0.2.2", "192.0.2.3"], "firstSeenTime": START},
+        }
+    }
+    with api({"entities": [row]}) as get:
+        direct, shared, asset = module.handler(query("ip-src", "192.0.2.2"))["results"]["Object"]
+    get.assert_called_once()
+    check(direct)
+    check(shared, START)
+    check(asset, START)
