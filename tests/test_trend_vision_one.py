@@ -47,6 +47,7 @@ def test_partial_results_and_empty():
         "https://example.org/v3.0/search/detections",
         "//example.org/page",
         "/v3.0/other",
+        "/public/eiqs/v3/query/endpoints?skipToken=one",
         "/v3.0/search/detections",
         BASE + "@example.org/path",
     ],
