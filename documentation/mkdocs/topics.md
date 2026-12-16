@@ -7,7 +7,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Alerts and incidents](topics.md#alerts-and-incidents) (33)
 * [Audit logs](topics.md#audit-logs) (13)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
-* [Blocklists and reputation](topics.md#blocklists-and-reputation) (57)
+* [Blocklists and reputation](topics.md#blocklists-and-reputation) (58)
 * [Case management](topics.md#case-management) (14)
 * [Certificates and keys](topics.md#certificates-and-keys) (21)
 * [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) (10)
@@ -33,7 +33,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
-* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (53)
+* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (54)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
 
@@ -126,6 +126,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Extuno Lookup](expansion.md#extuno-lookup) · Expansion · `extuno`
 * [FireHOL Blocklist Check](expansion.md#firehol-blocklist-check) · Expansion · `firehol_blocklists`
 * [Flowtriq DDoS Intelligence](expansion.md#flowtriq-ddos-intelligence) · Expansion · `flowtriq`
+* [Google Chronicle IOC Intelligence](expansion.md#google-chronicle-ioc-intelligence) · Expansion · `google_chronicle_ioc`
 * [Google Safe Browsing Lookup](expansion.md#google-safe-browsing-lookup) · Expansion · `google_safe_browsing`
 * [Google Threat Intelligence Lookup](expansion.md#google-threat-intelligence-lookup) · Expansion · `google_threat_intelligence`
 * [GreyNoise Lookup](expansion.md#greynoise-lookup) · Expansion · `greynoise`
@@ -800,6 +801,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [ESET Threat Intelligence Report](expansion.md#eset-threat-intelligence-report) · Expansion · `eset_report`
 * [Google Chronicle Entity](expansion.md#google-chronicle-entity) · Expansion · `google_chronicle_entity`
 * [Google Chronicle Indicator Prevalence](expansion.md#google-chronicle-indicator-prevalence) · Expansion · `google_chronicle_prevalence`
+* [Google Chronicle IOC Intelligence](expansion.md#google-chronicle-ioc-intelligence) · Expansion · `google_chronicle_ioc`
 * [Google Chronicle Related Entities](expansion.md#google-chronicle-related-entities) · Expansion · `google_chronicle_related_entities`
 * [Google Threat Intelligence Lookup](expansion.md#google-threat-intelligence-lookup) · Expansion · `google_threat_intelligence`
 * [GreyNoise Lookup](expansion.md#greynoise-lookup) · Expansion · `greynoise`

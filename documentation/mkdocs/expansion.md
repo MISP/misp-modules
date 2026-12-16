@@ -3483,6 +3483,40 @@ Retrieve Chronicle entity risk scores and detection counts.
 
 -----
 
+#### [Google Chronicle IOC Intelligence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_ioc.py)
+
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_ioc`
+
+Look up Chronicle threat intelligence for a domain, IP, file hash or IOC ID.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_ioc.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/google_chronicle_ioc.md)
+
+- **features**:
+>Returns matching indicator objects and linked provider reports with priority, confidence, verdict counts and GTI scores.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>domain, ip-src, ip-dst, md5, sha1, sha256, text
+
+- **output**:
+>Linked MISP objects (annotation, domain-ip, file, ip-port, report, url).
+
+- **references**:
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.iocs/find
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.iocs/get
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Indicator Prevalence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_prevalence.py)
 
 **Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_prevalence`
