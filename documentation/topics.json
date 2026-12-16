@@ -291,6 +291,7 @@
     "expansion/email_authentication",
     "expansion/email_security_check",
     "expansion/farsight_passivedns",
+    "expansion/google_chronicle_dns",
     "expansion/hostio",
     "expansion/mnemonic_pdns",
     "expansion/modat",
@@ -669,6 +670,7 @@
   ],
   "Network traffic": [
     "expansion/flowtriq",
+    "expansion/google_chronicle_dns",
     "expansion/google_chronicle_udm_search",
     "export_mod/bpf_export",
     "export_mod/zeek_intel_export",
