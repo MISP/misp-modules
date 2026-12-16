@@ -36,6 +36,17 @@ def _request(method, url, **kwargs):
     return data
 
 
+def jsonapi_page(page):
+    """Return records and just the opaque offset from a JSON:API next link."""
+    link = (page.get("links") or page.get("Links") or {}).get("next")
+    if not link:
+        return page["data"], None
+    offsets = parse_qs(urlsplit(link).query).get("page[offset]", [])
+    if len(offsets) != 1:
+        raise TrellixError("Invalid Trellix page offset.")
+    return page["data"], offsets[0]
+
+
 class Client:
     def __init__(self, config, scope):
         if not isinstance(config, dict) or not all(
@@ -71,24 +82,21 @@ class Client:
             raise TrellixError("Unexpected Trellix resource.")
         return row["attributes"]
 
-    def pages(self, path, **params):
-        """Only reuse the opaque offset from a next link. Keep the original URL and filters."""
+    def pages(self, path, *, unpack=jsonapi_page, **params):
+        """Keep the original URL and filters across supported pagination formats."""
         params["page[limit]"] = 25
         seen = set()
         for _ in range(4):
-            page = self.get(path, **params)
-            rows = page["data"]
+            rows, offset = unpack(self.get(path, **params))
             if not isinstance(rows, list) or len(rows) > 25:
                 raise TrellixError("Invalid Trellix page.")
             yield from rows
-            link = (page.get("links") or page.get("Links") or {}).get("next")
-            if not link:
+            if offset is None:
                 return
-            offsets = parse_qs(urlsplit(link).query).get("page[offset]", [])
-            if len(offsets) != 1 or offsets[0] in seen or len(offsets[0]) > 2048:
+            if not isinstance(offset, str) or not offset.strip() or len(offset) > 2048 or offset in seen:
                 raise TrellixError("Invalid Trellix page offset.")
-            seen.add(offsets[0])
-            params["page[offset]"] = offsets[0]
+            seen.add(offset)
+            params["page[offset]"] = offset
         raise TrellixError("Trellix lookup exceeded four pages. No partial results returned.")
 
 
