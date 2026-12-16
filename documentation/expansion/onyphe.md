@@ -1,6 +1,6 @@
 # ONYPHE enrichment
 
-**Topic** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
 
 The `onyphe` and `onyphe_full` expansion modules follow the [ONYPHE OpenAPI reference](https://github.com/onyphe/material/tree/master/openapi), version 2026-10-21.
 

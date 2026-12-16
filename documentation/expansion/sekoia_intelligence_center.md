@@ -1,6 +1,6 @@
 # Sekoia Intelligence Center
 
-**Topic** [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
+**Topics** [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
 
 Configure `api_key` for the
 [Sekoia Intelligence Center API](https://docs.sekoia.com/cti/features/integrations/api/).

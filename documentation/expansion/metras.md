@@ -1,6 +1,6 @@
 # Metras Enrichment
 
-**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Enrich file hashes and IP addresses with Metras EDR inventory and fleet context.
 

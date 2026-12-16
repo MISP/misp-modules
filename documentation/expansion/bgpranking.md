@@ -1,6 +1,6 @@
 # BGP Ranking
 
-**Topic** [Routing and ASN](../mkdocs/topics.md#routing-and-asn)
+**Topics** [Routing and ASN](../mkdocs/topics.md#routing-and-asn)
 
 Enrich an `AS` attribute with the public [CIRCL BGP Ranking](https://bgpranking.circl.lu/)
 service. No API key or additional dependency is required beyond `requests` and

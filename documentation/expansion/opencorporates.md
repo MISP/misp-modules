@@ -1,6 +1,6 @@
 # OpenCorporates Company Search
 
-**Topic** [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
+**Topics** [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
 
 Find candidate company registrations for an organization name.
 

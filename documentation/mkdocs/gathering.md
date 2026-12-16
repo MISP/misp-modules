@@ -6,7 +6,7 @@ See the [gathering guide](gathering-guide.md) for the feed contract and how to a
 
 #### [BeaconBeagle Gathering](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/gathering/beaconbeagle_gathering.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `beaconbeagle_gathering`
+**Topics** [Network infrastructure](topics.md#network-infrastructure), [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `beaconbeagle_gathering`
 
 Gather Cobalt Strike configurations, beacon hosts and C2 infrastructure into a MISP feed ZIP.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/gathering/beaconbeagle_gathering.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/gathering/beaconbeagle.md)
@@ -29,7 +29,7 @@ Gather Cobalt Strike configurations, beacon hosts and C2 infrastructure into a M
 
 #### [Offensive Agency](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/gathering/offensive_agency.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `offensive_agency`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `offensive_agency`
 
 Gather Offensive Agency exposure statistics, inventory matches or the full historical host export.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/gathering/offensive_agency.py)]
@@ -46,7 +46,7 @@ Gather Offensive Agency exposure statistics, inventory matches or the full histo
 
 #### [SinkDB](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/gathering/sinkdb.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `sinkdb`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Network infrastructure](topics.md#network-infrastructure) · **Module** `sinkdb`
 
 Gather the complete abuse.ch SinkDB sinkhole export into one fixed MISP event.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/gathering/sinkdb.py)]
@@ -65,7 +65,7 @@ Gather the complete abuse.ch SinkDB sinkhole export into one fixed MISP event.
 
 #### [WithAName](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/gathering/withaname.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `withaname`
+**Topics** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `withaname`
 
 Gather witha.name DDoSia configurations as a deterministic MISP feed.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/gathering/withaname.py)]

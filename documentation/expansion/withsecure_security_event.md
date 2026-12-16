@@ -1,6 +1,6 @@
 # WithSecure Elements Security Event
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Retrieve a security event by ID or recent events for a device UUID or email target. Links security events to the reported device, file, URL, EDR incident or case when available.
 

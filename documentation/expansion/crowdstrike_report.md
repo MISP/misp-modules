@@ -1,6 +1,6 @@
 # CrowdStrike Falcon Intelligence Reports
 
-**Topic** [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns)
+**Topics** [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
 
 Enable `crowdstrike_report` and configure `api_id` with the OAuth2 client ID and `apikey` with the client secret. Grant **Reports (Falcon Intelligence) Read**.
 

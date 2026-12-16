@@ -1,6 +1,6 @@
 # MobSF
 
-**Topic** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+**Topics** [File and media analysis](../mkdocs/topics.md#file-and-media-analysis), [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
 
 The `mobsf` expansion module integrates MISP with a
 [Mobile Security Framework (MobSF)](https://github.com/MobSF/Mobile-Security-Framework-MobSF)

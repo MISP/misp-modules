@@ -1,6 +1,6 @@
 # Mylnikov Wi-Fi Geolocation
 
-**Topic** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
+**Topics** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
 
 Query the open Mylnikov dataset for an existing Wi-Fi access point BSSID.
 

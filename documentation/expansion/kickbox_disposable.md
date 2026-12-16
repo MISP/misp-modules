@@ -1,6 +1,6 @@
 # Kickbox Disposable Email
 
-**Topic** [Email and phishing](../mkdocs/topics.md#email-and-phishing)
+**Topics** [Email and phishing](../mkdocs/topics.md#email-and-phishing)
 
 Check whether Kickbox classifies an email domain as disposable.
 

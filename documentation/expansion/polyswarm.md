@@ -1,6 +1,6 @@
 # PolySwarm Enrichment
 
-**Topic** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
 
 Retrieve PolySwarm sample reputation, engine verdicts and file metadata.
 

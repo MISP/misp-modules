@@ -1,6 +1,6 @@
 # OSQuery Pack Publish
 
-**Topic** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries)
+**Topics** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 This workflow action publishes a local JSON query pack using the same builder
 as [OSQuery Export](../export_mod/osqueryexport.md). It supports native osquery

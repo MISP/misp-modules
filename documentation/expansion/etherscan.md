@@ -1,6 +1,6 @@
 # Etherscan ETH Balance
 
-**Topic** [Cryptocurrency and finance](../mkdocs/topics.md#cryptocurrency-and-finance)
+**Topics** [Cryptocurrency and finance](../mkdocs/topics.md#cryptocurrency-and-finance)
 
 Read the current ETH balance of a supplied Ethereum mainnet address.
 

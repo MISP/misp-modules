@@ -1,6 +1,6 @@
 # Trellix EDR Threat
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Look up an EDR threat by numeric threat ID. Run `trellix_edr_threat` on `counter` attributes.
 

@@ -1,6 +1,6 @@
 # IPInfo.io Lookup
 
-**Topic** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
+**Topics** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping), [Network infrastructure](../mkdocs/topics.md#network-infrastructure), [Routing and ASN](../mkdocs/topics.md#routing-and-asn)
 
 Choose `api=hosted_domains` to query the dedicated
 [Hosted Domains API](https://ipinfo.io/developers/hosted-domains) for the

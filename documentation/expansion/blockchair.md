@@ -1,6 +1,6 @@
 # Blockchair Bitcoin Wallet
 
-**Topic** [Cryptocurrency and finance](../mkdocs/topics.md#cryptocurrency-and-finance)
+**Topics** [Cryptocurrency and finance](../mkdocs/topics.md#cryptocurrency-and-finance)
 
 Retrieve aggregate Bitcoin address statistics from Blockchair.
 

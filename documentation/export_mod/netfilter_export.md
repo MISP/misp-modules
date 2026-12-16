@@ -1,6 +1,6 @@
 # Netfilter nftables export
 
-**Topic** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
+**Topics** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
 
 `netfilter_export` converts IDS-marked network attributes from MISP events and
 objects into an ASCII `.nft` fragment for an **existing chain in an `inet` table**.

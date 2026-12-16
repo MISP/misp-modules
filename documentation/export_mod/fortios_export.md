@@ -1,6 +1,6 @@
 # Fortinet FortiOS ACL export
 
-**Topic** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
+**Topics** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
 
 `fortios_export` targets **FortiOS 7.4+ unified firewall policies**, with IPv4
 `srcaddr`/`dstaddr` and IPv6 `srcaddr6`/`dstaddr6`. It emits required address and

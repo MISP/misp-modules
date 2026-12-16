@@ -1,6 +1,6 @@
 # Cuckoo and CAPE report imports
 
-**Topic** [Sandbox analysis](mkdocs/topics.md#sandbox-analysis)
+**Topics** [Malware and file reputation](mkdocs/topics.md#malware-and-file-reputation), [Sandbox analysis](mkdocs/topics.md#sandbox-analysis)
 
 Use the `cuckooimport` import module to upload a standalone JSON analysis report,
 a ZIP archive, or a bzip2 tarball. Archives must contain `reports/report.json`

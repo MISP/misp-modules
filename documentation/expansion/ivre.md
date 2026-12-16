@@ -1,6 +1,6 @@
 # IVRE
 
-**Topic** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
 
 Retrieve active scan observations from an IVRE web API.
 

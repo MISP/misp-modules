@@ -1,6 +1,6 @@
 # NeutrinoAPI IP Blocklist
 
-**Topic** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
 
 Expand public IPv4/IPv6 `ip-src` and `ip-dst` attributes with NeutrinoAPI's
 IP Blocklist endpoint.

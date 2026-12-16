@@ -1,6 +1,6 @@
 # Juniper Junos ACL export
 
-**Topic** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
+**Topics** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
 
 `junos_export` produces Junos **stateless firewall filter** terms in `set` format,
 using `family inet` and `family inet6`. It does not generate SRX zone-based

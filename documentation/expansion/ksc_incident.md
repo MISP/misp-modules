@@ -1,6 +1,6 @@
 # Kaspersky Security Center Incident
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Case management](../mkdocs/topics.md#case-management), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Retrieve a KSC incident by numeric incident ID. Run `ksc_incident` on `counter` attributes.
 

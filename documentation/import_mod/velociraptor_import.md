@@ -1,6 +1,6 @@
 # Velociraptor results import
 
-**Topic** [Digital forensics](../mkdocs/topics.md#digital-forensics)
+**Topics** [Digital forensics](../mkdocs/topics.md#digital-forensics), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 `velociraptor_import` imports **selected, offline result exports** from Velociraptor.
 It accepts UTF-8 JSON (one row or an array), JSONL, and comma-separated CSV with

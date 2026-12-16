@@ -1,6 +1,6 @@
 # Offensive Agency Lookup
 
-**Topic** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
 
 Run `offensive_agency_lookup` on an `ip-src` or `ip-dst` attribute to query
 Offensive Agency's `/api/host/<ip>` endpoint. It accepts IPv4 and IPv6 and

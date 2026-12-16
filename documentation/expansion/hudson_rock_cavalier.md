@@ -1,6 +1,6 @@
 # Hudson Rock Cavalier Domain Overview
 
-**Topic** [Data breaches and exposure](../mkdocs/topics.md#data-breaches-and-exposure)
+**Topics** [Data breaches and exposure](../mkdocs/topics.md#data-breaches-and-exposure)
 
 Enable the `hudson_rock_cavalier` expansion module. Set `api_key` to a
 Cavalier v3 API key scoped to `search-by-domain`. Use a key that has no

@@ -1,6 +1,6 @@
 # Kaspersky Security Center Certificate
 
-**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+**Topics** [Certificates and keys](../mkdocs/topics.md#certificates-and-keys), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Look up a signing certificate in the KSC Application Control inventory by thumbprint. Run `ksc_certificate` on `x509-fingerprint-sha1`, `x509-fingerprint-sha256` attributes.
 

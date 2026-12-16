@@ -1,6 +1,6 @@
 # ESET Connect Blocked Executable
 
-**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Look up a blocked executable by UUID. Run `eset_connect_blocked_executable` on `uuid` attributes.
 

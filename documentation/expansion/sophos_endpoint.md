@@ -1,6 +1,6 @@
 # Sophos Endpoint
 
-**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Look up managed computers and servers in a Sophos tenant. Run `sophos_endpoint` on `hostname`, `ip-src`, `ip-dst`, `mac-address`, `uuid` attributes.
 

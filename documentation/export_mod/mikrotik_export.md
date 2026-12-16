@@ -1,6 +1,6 @@
 # MikroTik RouterOS ACL export
 
-**Topic** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
+**Topics** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
 
 `mikrotik_export` produces RouterOS v7 `/ip firewall filter add` and
 `/ipv6 firewall filter add` commands. See the [shared ACL guide](network_acl_exports.md)

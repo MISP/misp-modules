@@ -1,6 +1,6 @@
 # Team Cymru Scout Search
 
-**Topic** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
 
 Run an explicit Scout search query and import the returned intelligence.
 

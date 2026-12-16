@@ -1,6 +1,6 @@
 # Trellix XDR Case
 
-**Topic** [Case management](../mkdocs/topics.md#case-management)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Case management](../mkdocs/topics.md#case-management)
 
 Look up an XDR case by numeric case ID. Run `trellix_xdr_case` on `counter` attributes.
 

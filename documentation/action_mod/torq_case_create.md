@@ -1,6 +1,6 @@
 # Torq Case Create
 
-**Topic** [Case management](../mkdocs/topics.md#case-management)
+**Topics** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows), [Case management](../mkdocs/topics.md#case-management)
 
 `torq_case_create` creates one Torq case referencing one selected MISP event using
 [`POST /public/v1alpha/cases`](https://developers.torq.io/apidocs/create-a-case).

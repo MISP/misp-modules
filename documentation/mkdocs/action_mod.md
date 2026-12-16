@@ -4,7 +4,7 @@
 
 #### [AbuseIPDB IP Report](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/abuseipdb_report.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `abuseipdb_report`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Indicator sharing](topics.md#indicator-sharing) · **Module** `abuseipdb_report`
 
 Submit one public IP abuse report with selected categories.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/abuseipdb_report.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/abuseipdb_report.md)
@@ -30,7 +30,7 @@ Submit one public IP abuse report with selected categories.
 
 #### [AWS Lambda Reporting Job](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/aws_lambda_report.py)
 
-**Topic** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `aws_lambda_report`
+**Topics** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `aws_lambda_report`
 
 Queue a preconfigured AWS Lambda event reporting function.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/aws_lambda_report.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/aws_lambda_report.md)
@@ -56,7 +56,7 @@ Queue a preconfigured AWS Lambda event reporting function.
 
 #### [Binalyze AIR Endpoint Response](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/binalyze_air_response.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `binalyze_air_response`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `binalyze_air_response`
 
 Request containment or approved event-log collection for a single Binalyze AIR asset.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/binalyze_air_response.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/binalyze_air_response.md)
@@ -83,7 +83,7 @@ Request containment or approved event-log collection for a single Binalyze AIR a
 
 #### [Cisco Secure Endpoint Response](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cisco_secure_endpoint_response.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `cisco_secure_endpoint_response`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `cisco_secure_endpoint_response`
 
 Manage connector isolation, configured group assignment and simple custom detections.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cisco_secure_endpoint_response.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/cisco_secure_endpoint_response.md)
@@ -110,7 +110,7 @@ Manage connector isolation, configured group assignment and simple custom detect
 
 #### [Cisco Umbrella Destination Enforcement](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cisco_umbrella_enforcement.py)
 
-**Topic** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `cisco_umbrella_enforcement`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Domains and WHOIS](topics.md#domains-and-whois), [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `cisco_umbrella_enforcement`
 
 Add a hostname to a Cisco Umbrella block list or remove a MISP-managed entry.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cisco_umbrella_enforcement.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/cisco_umbrella_enforcement.md)
@@ -137,7 +137,7 @@ Add a hostname to a Cisco Umbrella block list or remove a MISP-managed entry.
 
 #### [Cortex XDR IOC Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cortex_xdr_ioc_publish.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `cortex_xdr_ioc_publish`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries), [Endpoint security](topics.md#endpoint-security), [Indicator sharing](topics.md#indicator-sharing) · **Module** `cortex_xdr_ioc_publish`
 
 Upload missing Cortex XDR IOC rules from IDS-marked MISP event and object attributes.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cortex_xdr_ioc_publish.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/cortex_xdr_ioc_publish.md)
@@ -166,7 +166,7 @@ Upload missing Cortex XDR IOC rules from IDS-marked MISP event and object attrib
 
 #### [Cortex XSOAR Incident Create](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cortex_xsoar_incident_create.py)
 
-**Topic** [Case management](topics.md#case-management) · **Module** `cortex_xsoar_incident_create`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Automation and workflows](topics.md#automation-and-workflows), [Case management](topics.md#case-management) · **Module** `cortex_xsoar_incident_create`
 
 Create a Cortex XSOAR 8 incident with a MISP event reference and selected-data counts.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cortex_xsoar_incident_create.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/cortex_xsoar_incident_create.md)
@@ -195,7 +195,7 @@ Create a Cortex XSOAR 8 incident with a MISP event reference and selected-data c
 
 #### [CrowdStrike IOC Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/crowdstrike_ioc_publish.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `crowdstrike_ioc_publish`
+**Topics** [Endpoint security](topics.md#endpoint-security), [Indicator sharing](topics.md#indicator-sharing) · **Module** `crowdstrike_ioc_publish`
 
 <img src=../logos/crowdstrike.png height=60>
 
@@ -225,7 +225,7 @@ Create and renew module-owned Falcon custom IOCs from MISP event and object attr
 
 #### [DNS RPZ Update](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/dns_rpz_update.py)
 
-**Topic** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `dns_rpz_update`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [DNS and passive DNS](topics.md#dns-and-passive-dns), [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `dns_rpz_update`
 
 Add or remove one NXDOMAIN policy in an administrator-configured DNS Response Policy Zone.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/dns_rpz_update.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/dns_rpz_update.md)
@@ -251,7 +251,7 @@ Add or remove one NXDOMAIN policy in an administrator-configured DNS Response Po
 
 #### [Doppel Alert and Takedown](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/doppel_alert_takedown.py)
 
-**Topic** [Takedowns](topics.md#takedowns) · **Module** `doppel_alert_takedown`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Takedowns](topics.md#takedowns) · **Module** `doppel_alert_takedown`
 
 Create Doppel alerts or explicitly request takedown for an existing alert.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/doppel_alert_takedown.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/doppel_alert_takedown.md)
@@ -282,7 +282,7 @@ Create Doppel alerts or explicitly request takedown for an existing alert.
 
 #### [EclecticIQ Indicator Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/eclecticiq_indicator_publish.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `eclecticiq_indicator_publish`
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `eclecticiq_indicator_publish`
 
 Publish marked indicators from one MISP event to EclecticIQ Intelligence Center.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/eclecticiq_indicator_publish.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/eclecticiq_indicator_publish.md)
@@ -311,7 +311,7 @@ Publish marked indicators from one MISP event to EclecticIQ Intelligence Center.
 
 #### [Elastic Security Alert Status](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/elastic_security_alert_status.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `elastic_security_alert_status`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Automation and workflows](topics.md#automation-and-workflows) · **Module** `elastic_security_alert_status`
 
 Set an explicit set of Elastic Security detection alerts to a workflow status.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/elastic_security_alert_status.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/elastic_security_alert_status.md)
@@ -337,7 +337,7 @@ Set an explicit set of Elastic Security detection alerts to a workflow status.
 
 #### [Export to Sentinel or Defender](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/export_sentinel.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `export_sentinel`
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `export_sentinel`
 
 Export indicators to Microsoft Sentinel or Microsoft Defender. Requires an existing installation of MISP2Sentinel or MISP2Defender.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/export_sentinel.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/export_sentinel.md)
@@ -352,7 +352,7 @@ Export indicators to Microsoft Sentinel or Microsoft Defender. Requires an exist
 
 #### [Gatewatcher CTI Exposure Summary](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/gatewatcher_cti_exposure.py)
 
-**Topic** [Data breaches and exposure](topics.md#data-breaches-and-exposure) · **Module** `gatewatcher_cti_exposure`
+**Topics** [Data breaches and exposure](topics.md#data-breaches-and-exposure) · **Module** `gatewatcher_cti_exposure`
 
 Summarize Gatewatcher CTI Identity exposure for one configured organization domain.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/gatewatcher_cti_exposure.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/gatewatcher_cti_exposure.md)
@@ -378,7 +378,7 @@ Summarize Gatewatcher CTI Identity exposure for one configured organization doma
 
 #### [HarfangLab Endpoint Containment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/harfanglab_containment.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `harfanglab_containment`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `harfanglab_containment`
 
 Request isolation or release and read the reported isolation state for one HarfangLab agent.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/harfanglab_containment.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/harfanglab_containment.md)
@@ -404,7 +404,7 @@ Request isolation or release and read the reported isolation state for one Harfa
 
 #### [IRC](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/irc.py)
 
-**Topic** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `irc`
+**Topics** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `irc`
 
 Send a message to an IRC channel.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/irc.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/irc.md)
@@ -428,7 +428,7 @@ Send a message to an IRC channel.
 
 #### [Jamf Protect Prevent List](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/jamf_protect_prevent_list.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `jamf_protect_prevent_list`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Endpoint security](topics.md#endpoint-security) · **Module** `jamf_protect_prevent_list`
 
 Create or remove a MISP-managed single-hash prevent list in Jamf Protect.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/jamf_protect_prevent_list.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/jamf_protect_prevent_list.md)
@@ -455,7 +455,7 @@ Create or remove a MISP-managed single-hash prevent list in Jamf Protect.
 
 #### [Matrix](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/matrix.py)
 
-**Topic** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `matrix`
+**Topics** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `matrix`
 
 Send a message to an unencrypted Matrix room.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/matrix.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/matrix.md)
@@ -482,7 +482,7 @@ Send a message to an unencrypted Matrix room.
 
 #### [Mattermost](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/mattermost.py)
 
-**Topic** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `mattermost`
+**Topics** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `mattermost`
 
 Simplistic module to send message to a Mattermost channel.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/mattermost.py)]
@@ -497,7 +497,7 @@ Simplistic module to send message to a Mattermost channel.
 
 #### [MineMeld LocalDB Indicator Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/minemeld_indicator_publish.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `minemeld_indicator_publish`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Indicator sharing](topics.md#indicator-sharing) · **Module** `minemeld_indicator_publish`
 
 Publish one IP, domain or URL indicator to an existing self-hosted MineMeld LocalDB node.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/minemeld_indicator_publish.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/minemeld_indicator_publish.md)
@@ -523,7 +523,7 @@ Publish one IP, domain or URL indicator to an existing self-hosted MineMeld Loca
 
 #### [n8n Webhook](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/n8n_webhook.py)
 
-**Topic** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `n8n_webhook`
+**Topics** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `n8n_webhook`
 
 Send selected MISP event attributes to an authenticated n8n Webhook trigger.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/n8n_webhook.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/n8n_webhook.md)
@@ -551,7 +551,7 @@ Send selected MISP event attributes to an authenticated n8n Webhook trigger.
 
 #### [Netcraft Takedown Request](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/netcraft_takedown.py)
 
-**Topic** [Takedowns](topics.md#takedowns) · **Module** `netcraft_takedown`
+**Topics** [Email and phishing](topics.md#email-and-phishing), [Takedowns](topics.md#takedowns), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `netcraft_takedown`
 
 Submit a reviewed phishing URL to a contracted Netcraft takedown endpoint.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/netcraft_takedown.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/netcraft_takedown.md)
@@ -577,7 +577,7 @@ Submit a reviewed phishing URL to a contracted Netcraft takedown endpoint.
 
 #### [Nextcloud talk](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/nextcloud_talk.py)
 
-**Topic** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `nextcloud_talk`
+**Topics** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `nextcloud_talk`
 
 Simplistic module to send a message to a Nextcloud talk conversation.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/nextcloud_talk.py)]
@@ -592,7 +592,7 @@ Simplistic module to send a message to a Nextcloud talk conversation.
 
 #### [OSQuery Pack Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/osquery_pack_publish.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `osquery_pack_publish`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries), [Endpoint security](topics.md#endpoint-security) · **Module** `osquery_pack_publish`
 
 <img src=../logos/osquery.png height=60>
 
@@ -621,7 +621,7 @@ Publish a MISP query pack to a configured local osquery pack directory.
 
 #### [QRadar Reference Set Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/qradar_reference_set_publish.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `qradar_reference_set_publish`
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `qradar_reference_set_publish`
 
 Publish typed MISP indicators to an existing QRadar reference set and explicit domain.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/qradar_reference_set_publish.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/qradar_reference_set_publish.md)
@@ -650,7 +650,7 @@ Publish typed MISP indicators to an existing QRadar reference set and explicit d
 
 #### [Redmine Issue Create](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/redmine_issue_create.py)
 
-**Topic** [Case management](topics.md#case-management) · **Module** `redmine_issue_create`
+**Topics** [Automation and workflows](topics.md#automation-and-workflows), [Case management](topics.md#case-management) · **Module** `redmine_issue_create`
 
 Create a Redmine issue from the selected MISP event.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/redmine_issue_create.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/redmine_issue_create.md)
@@ -678,7 +678,7 @@ Create a Redmine issue from the selected MISP event.
 
 #### [Request Tracker Ticket](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/request_tracker_ticket.py)
 
-**Topic** [Case management](topics.md#case-management) · **Module** `request_tracker_ticket`
+**Topics** [Automation and workflows](topics.md#automation-and-workflows), [Case management](topics.md#case-management) · **Module** `request_tracker_ticket`
 
 Find or create a Request Tracker ticket for the selected MISP event.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/request_tracker_ticket.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/request_tracker_ticket.md)
@@ -707,7 +707,7 @@ Find or create a Request Tracker ticket for the selected MISP event.
 
 #### [SentinelOne IOC Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/sentinelone_ioc_publish.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `sentinelone_ioc_publish`
+**Topics** [Endpoint security](topics.md#endpoint-security), [Indicator sharing](topics.md#indicator-sharing) · **Module** `sentinelone_ioc_publish`
 
 Publish MISP event and object indicators to SentinelOne Threat Intelligence with explicit scope.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/sentinelone_ioc_publish.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/sentinelone_ioc_publish.md)
@@ -735,7 +735,7 @@ Publish MISP event and object indicators to SentinelOne Threat Intelligence with
 
 #### [Shuffle Workflow Execute](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/shuffle_workflow_execute.py)
 
-**Topic** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `shuffle_workflow_execute`
+**Topics** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `shuffle_workflow_execute`
 
 Start a Shuffle workflow with selected MISP event and object attributes as its JSON execution argument.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/shuffle_workflow_execute.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/shuffle_workflow_execute.md)
@@ -763,7 +763,7 @@ Start a Shuffle workflow with selected MISP event and object attributes as its J
 
 #### [Signal](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/signal.py)
 
-**Topic** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `signal`
+**Topics** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `signal`
 
 Send a message to Signal recipients or a group through signal-cli-rest-api.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/signal.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/signal.md)
@@ -791,7 +791,7 @@ Send a message to Signal recipients or a group through signal-cli-rest-api.
 
 #### [Slack](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/slack.py)
 
-**Topic** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `slack`
+**Topics** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `slack`
 
 Simplistic module to send messages to a Slack channel.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/slack.py)]
@@ -806,7 +806,7 @@ Simplistic module to send messages to a Slack channel.
 
 #### [Splunk ES Notable Status](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/splunk_es_notable_status.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `splunk_es_notable_status`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Automation and workflows](topics.md#automation-and-workflows) · **Module** `splunk_es_notable_status`
 
 Set the Incident Review status of explicitly identified Splunk ES notable events.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/splunk_es_notable_status.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/splunk_es_notable_status.md)
@@ -835,7 +835,7 @@ Set the Incident Review status of explicitly identified Splunk ES notable events
 
 #### [Telegram Notification](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/telegram.py)
 
-**Topic** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `telegram`
+**Topics** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `telegram`
 
 Send a plain-text event notification to a configured Telegram chat.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/telegram.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/telegram.md)
@@ -863,7 +863,7 @@ Send a plain-text event notification to a configured Telegram chat.
 
 #### [Test action](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/testaction.py)
 
-**Topic** [Examples and testing](topics.md#examples-and-testing) · **Module** `testaction`
+**Topics** [Examples and testing](topics.md#examples-and-testing) · **Module** `testaction`
 
 This module is merely a test, always returning true. Triggers on event publishing.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/testaction.py)]
@@ -878,7 +878,7 @@ This module is merely a test, always returning true. Triggers on event publishin
 
 #### [Tines Case Create](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/tines_case_create.py)
 
-**Topic** [Case management](topics.md#case-management) · **Module** `tines_case_create`
+**Topics** [Automation and workflows](topics.md#automation-and-workflows), [Case management](topics.md#case-management) · **Module** `tines_case_create`
 
 Create a Tines Cases v2 case with a MISP event reference and selected-data counts.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/tines_case_create.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/tines_case_create.md)
@@ -906,7 +906,7 @@ Create a Tines Cases v2 case with a MISP event reference and selected-data count
 
 #### [Torq Case Create](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/torq_case_create.py)
 
-**Topic** [Case management](topics.md#case-management) · **Module** `torq_case_create`
+**Topics** [Automation and workflows](topics.md#automation-and-workflows), [Case management](topics.md#case-management) · **Module** `torq_case_create`
 
 Create a Torq case with a MISP event reference, provenance tags and selected-data counts.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/torq_case_create.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/torq_case_create.md)
@@ -935,7 +935,7 @@ Create a Torq case with a MISP event reference, provenance tags and selected-dat
 
 #### [Watcher Domain Response](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/watcher_domain.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `watcher_domain`
+**Topics** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `watcher_domain`
 
 Manage event-owned entries in Watcher Legitimate Domains and Website Monitoring.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/watcher_domain.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/watcher_domain.md)
@@ -961,7 +961,7 @@ Manage event-owned entries in Watcher Legitimate Domains and Website Monitoring.
 
 #### [Wazuh CDB Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/wazuh_cdb_publish.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `wazuh_cdb_publish`
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `wazuh_cdb_publish`
 
 Upload MISP event and object indicators to an explicitly named Wazuh CDB source list.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/wazuh_cdb_publish.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/wazuh_cdb_publish.md)
@@ -993,7 +993,7 @@ Upload MISP event and object indicators to an explicitly named Wazuh CDB source 
 
 #### [ZeroFox Alert Response](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/zerofox_alert_action.py)
 
-**Topic** [Takedowns](topics.md#takedowns) · **Module** `zerofox_alert_action`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Takedowns](topics.md#takedowns) · **Module** `zerofox_alert_action`
 
 Close a ZeroFox alert or request a takedown for an existing alert.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/zerofox_alert_action.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/zerofox_alert_action.md)
@@ -1019,7 +1019,7 @@ Close a ZeroFox alert or request a takedown for an existing alert.
 
 #### [Zscaler ZIA Block List Update](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/zscaler_zia_block.py)
 
-**Topic** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `zscaler_zia_block`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `zscaler_zia_block`
 
 Stage one incremental ZIA ATP denylist or custom block-category change using OneAPI.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/zscaler_zia_block.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/zscaler_zia_block.md)

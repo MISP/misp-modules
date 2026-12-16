@@ -1,6 +1,6 @@
 # Cortex Job Report Import
 
-**Topic** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
+**Topics** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
 
 Upload the saved JSON response from Cortex's `GET /api/job/{id}/report`
 endpoint or the JSON output of a successful Cortex worker. The import

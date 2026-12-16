@@ -1,6 +1,6 @@
 # Sherlock Lookup
 
-**Topic** [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
+**Topics** [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
 
 **Troubleshooting**
 

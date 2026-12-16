@@ -1,6 +1,6 @@
 # LastInfoSec
 
-**Topic** [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
+**Topics** [Indicator sharing](../mkdocs/topics.md#indicator-sharing), [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
 
 Retrieve LastInfoSec STIX 2.1 intelligence and convert it to MISP.
 

@@ -1,6 +1,6 @@
 # GPX export
 
-**Topic** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
+**Topics** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
 
 `gpx_export` exports MISP `gpx` and `geolocation` objects. It has no configuration,
 extra dependencies or network calls. It accepts bare events, standard

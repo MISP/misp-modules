@@ -1,6 +1,6 @@
 # VirusTotal Graph export
 
-**Topic** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+**Topics** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
 
 `vt_graph` exports selected MISP events through the official `vt-graph-api`
 Python SDK. The integration uses VirusTotal API v3. The compatibility review was

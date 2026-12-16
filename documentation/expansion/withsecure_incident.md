@@ -1,6 +1,6 @@
 # WithSecure Elements Incident
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Case management](../mkdocs/topics.md#case-management), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Look up a Broad Context Detection (BCD) by incident UUID. Returns the BCD name, severity, risk score, categories, sources, investigation status and resolution.
 

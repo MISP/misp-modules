@@ -1,5 +1,5 @@
 {
-  "topic": "Network infrastructure",
+  "topics": ["Certificates and keys", "DNS and passive DNS", "Network infrastructure"],
   "name": "MODAT Magnify",
   "module": "modat",
   "module-type": [

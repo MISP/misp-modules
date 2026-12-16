@@ -1,6 +1,6 @@
 # IPstack Geolocation
 
-**Topic** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
+**Topics** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
 
 Retrieve IPstack location data for one public IPv4 or IPv6 address.
 

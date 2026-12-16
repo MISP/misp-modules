@@ -1,6 +1,6 @@
 # ANY.RUN Threat Intelligence Lookup
 
-**Topic** [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
+**Topics** [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
 
 Search ANY.RUN threat intelligence for existing observations without submitting a sandbox task. lookup_days defaults to 180 (1–365). Each result section is capped by max_results. Returned summaries preserve provider threat levels, tags and observation dates.
 

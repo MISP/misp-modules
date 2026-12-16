@@ -1,6 +1,6 @@
 # ESET Connect Executable
 
-**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Look up an ESET Inspect executable by UUID. Run `eset_connect_executable` on `uuid` attributes.
 

@@ -1,6 +1,6 @@
 # VirusTotal Sample Downloader
 
-**Topic** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
 
 Download an existing file from VirusTotal by hash.
 

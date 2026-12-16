@@ -1,6 +1,6 @@
 # WiGLE Wi-Fi Geolocation
 
-**Topic** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
+**Topics** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
 
 Set `api_name` and `api_token` to the API Name and API Token from your
 [WiGLE account](https://wigle.net/account). Enable the `wigle` expansion

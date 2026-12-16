@@ -1,6 +1,6 @@
 # Intel 471 Hunter
 
-**Topic** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries)
+**Topics** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries)
 
 Retrieve Intel 471 Hunter hunt packages, Sigma rules and analyst guidance.
 

@@ -1,6 +1,6 @@
 # Flowintel case lookup
 
-**Topic** [Case management](../mkdocs/topics.md#case-management)
+**Topics** [Case management](../mkdocs/topics.md#case-management)
 
 The `flowintel` enrichment/hover module queries an existing Flowintel instance for
 cases containing the selected MISP attribute value. Hits return `link` attributes

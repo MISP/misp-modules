@@ -1,6 +1,6 @@
 # ADTimeline import
 
-**Topic** [Digital forensics](../mkdocs/topics.md#digital-forensics)
+**Topics** [Audit logs](../mkdocs/topics.md#audit-logs), [Digital forensics](../mkdocs/topics.md#digital-forensics)
 
 Import native `timeline_*.csv` produced by [ANSSI-FR/ADTimeline](https://github.com/ANSSI-FR/ADTimeline), using the file import UI or `/query` with module `adtimeline_import` and base64 `data`. The file remains attached verbatim, with its SHA-256, size and sanitized basename. No Active Directory connection, PowerShell execution or remote resource access occurs during import.
 

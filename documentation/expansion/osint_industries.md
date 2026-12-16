@@ -1,6 +1,6 @@
 # OSINT Industries
 
-**Topic** [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
+**Topics** [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
 
 Find OSINT Industries account and identity context for an email, phone, username or wallet.
 

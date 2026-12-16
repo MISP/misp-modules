@@ -1,6 +1,6 @@
 # Google Workspace Audit Logs Import
 
-**Topic** [Audit logs](../mkdocs/topics.md#audit-logs)
+**Topics** [Audit logs](../mkdocs/topics.md#audit-logs)
 
 Import saved Google Workspace Admin SDK Reports API `activities.list` responses for `login`, `admin`, `drive`, and `token` (OAuth). The importer reads the uploaded file locally and requires no Google credentials.
 

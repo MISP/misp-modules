@@ -1,6 +1,6 @@
 # ESET Connect Detection
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Retrieve an ESET detection by UUID. Run `eset_connect_detection` on `uuid` attributes.
 

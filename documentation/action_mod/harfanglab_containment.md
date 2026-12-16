@@ -1,6 +1,6 @@
 # HarfangLab Endpoint Containment
 
-**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Select one MISP event and supply the exact `agent_id` from HarfangLab EDR.
 The `operation` parameter accepts `isolate`, `release`, or `status`. The

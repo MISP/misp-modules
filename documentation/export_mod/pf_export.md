@@ -1,6 +1,6 @@
 # OpenBSD PF export
 
-**Topic** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
+**Topics** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
 
 `pf_export` converts IDS-marked network attributes from MISP events and objects
 into a UTF-8/ASCII `.conf` fragment containing OpenBSD PF `block drop quick` rules

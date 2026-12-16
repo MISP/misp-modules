@@ -1,6 +1,6 @@
 # Tor Project Exit Observations
 
-**Topic** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
 
 Expand `ip-src` or `ip-dst` using the [Tor Project exit-address feed](https://check.torproject.org/exit-addresses).
 Each matching relay fingerprint produces an existing `tor-node` object linked

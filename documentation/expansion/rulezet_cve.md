@@ -1,6 +1,6 @@
 # Rulezet CVE Rule Lookup
 
-**Topic** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries)
+**Topics** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries), [Vulnerabilities and advisories](../mkdocs/topics.md#vulnerabilities-and-advisories)
 
 Enable the `rulezet_cve` expansion in MISP. Open an event and run
 **Rulezet CVE Rule Lookup** on a `vulnerability` attribute containing one CVE.

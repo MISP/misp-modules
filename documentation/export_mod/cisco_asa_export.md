@@ -1,6 +1,6 @@
 # Cisco ASA ACL export
 
-**Topic** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
+**Topics** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
 
 `cisco_asa_export` targets ASA **9.x unified IPv4/IPv6 extended ACLs**. This is
 separate from the [IOS/IOS-XE exporter](cisco_acl_export.md) and the Firepower

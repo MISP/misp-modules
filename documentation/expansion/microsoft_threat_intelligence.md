@@ -1,6 +1,6 @@
 # Microsoft Graph Threat Intelligence
 
-**Topic** [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure), [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
 
 Use a [Microsoft Graph threat intelligence license and access token](https://learn.microsoft.com/graph/api/resources/security-threatintelligence-overview)
 with `ThreatIntelligence.Read.All`. Provide `token` directly or supply

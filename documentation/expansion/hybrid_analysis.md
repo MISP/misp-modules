@@ -1,6 +1,6 @@
 # Hybrid Analysis Sandbox
 
-**Topic** [Sandbox analysis](../mkdocs/topics.md#sandbox-analysis)
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation), [Sandbox analysis](../mkdocs/topics.md#sandbox-analysis)
 
 Look up Hybrid Analysis reports or submit a file or URL for sandbox analysis.
 

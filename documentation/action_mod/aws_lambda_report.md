@@ -1,6 +1,6 @@
 # AWS Lambda Reporting Job
 
-**Topic** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
+**Topics** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
 
 Install `boto3` on the module server and set `MISP_AWS_LAMBDA_FUNCTION_ARN` to a reporting function ARN with a version or alias. The region is taken from the ARN. Give the module server's AWS role permission to invoke that exact function using the SDK credential chain.
 

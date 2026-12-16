@@ -1,6 +1,6 @@
 # KML and KMZ export
 
-**Topic** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
+**Topics** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
 
 `kml_export` and `kmz_export` export MISP `kml` dataset objects and standalone
 `geolocation` objects. No configuration, additional dependencies or network

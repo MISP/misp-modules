@@ -1,6 +1,6 @@
 # Trellix XDR Alert
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
 
 Retrieve an XDR alert by UUID. Run `trellix_xdr_alert` on `uuid` attributes.
 

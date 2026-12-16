@@ -1,6 +1,6 @@
 # Hygiene Warninglist Check
 
-**Topic** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
 
 Check an observable against local MISP warninglists and record the matching lists.
 

@@ -1,6 +1,6 @@
 # StopForumSpam
 
-**Topic** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Email and phishing](../mkdocs/topics.md#email-and-phishing)
 
 Look up IP addresses (IPv4 or IPv6) and email addresses using the
 [StopForumSpam API](https://www.stopforumspam.com/usage). The module performs

@@ -1,6 +1,6 @@
 # Host.io
 
-**Topic** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns)
+**Topics** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns), [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois)
 
 Retrieve Host.io DNS, website and co-hosted domain observations.
 

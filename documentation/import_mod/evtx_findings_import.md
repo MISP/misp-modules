@@ -1,6 +1,6 @@
 # Hayabusa / Chainsaw findings import
 
-**Topic** [Digital forensics](../mkdocs/topics.md#digital-forensics)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Audit logs](../mkdocs/topics.md#audit-logs), [Digital forensics](../mkdocs/topics.md#digital-forensics)
 
 `evtx_findings_import` imports **detection outputs**, preserving rule metadata and
 linked Windows event context. It does not run Hayabusa/Chainsaw, parse EVTX binaries,

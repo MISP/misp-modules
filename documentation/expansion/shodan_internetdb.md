@@ -1,6 +1,6 @@
 # Shodan InternetDB
 
-**Topic** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure), [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups), [Vulnerabilities and advisories](../mkdocs/topics.md#vulnerabilities-and-advisories)
 
 Look up exposed services, hostnames, CPEs and vulnerabilities in the free Shodan InternetDB API.
 

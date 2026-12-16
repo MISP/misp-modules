@@ -1,6 +1,6 @@
 # Trellix Real Protect Samples
 
-**Topic** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
 
 Find samples associated with a file MD5 in Real Protect. Run `trellix_real_protect` on `md5` attributes.
 

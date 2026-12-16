@@ -1,6 +1,6 @@
 # Microsoft Defender for Endpoint KQL export
 
-**Topic** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries)
+**Topics** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 `defender_endpoint_export` generates Advanced Hunting queries locally. It does not contact Microsoft or execute queries. Supported MISP attribute types are `sha256`, `sha1`, `md5`, `domain`, `url`, `ip-src` and `ip-dst`, including attributes inside objects.
 

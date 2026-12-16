@@ -1,6 +1,6 @@
 # SentinelOne IOC Publish
 
-**Topic** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security), [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
 
 `sentinelone_ioc_publish` is a **workflow action** that publishes selected MISP
 indicators to SentinelOne's Threat Intelligence database. Publishing uses the

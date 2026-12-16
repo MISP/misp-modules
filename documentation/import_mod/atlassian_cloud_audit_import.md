@@ -1,6 +1,6 @@
 # Atlassian Cloud Audit Logs Import
 
-**Topic** [Audit logs](../mkdocs/topics.md#audit-logs)
+**Topics** [Audit logs](../mkdocs/topics.md#audit-logs)
 
 Import an audit CSV downloaded from Atlassian Administration or saved JSON from the Atlassian Organizations Events API. The module reads the upload locally and requires no Atlassian credentials.
 

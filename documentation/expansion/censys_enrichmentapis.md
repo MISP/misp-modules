@@ -1,6 +1,6 @@
 # Censys Enrichment APIs
 
-**Topic** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+**Topics** [Certificates and keys](../mkdocs/topics.md#certificates-and-keys), [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
 
 Retrieve Censys host enrichment, web properties on ports 80 and 443, or certificate metadata. Configure a platform API token and organization ID. Host service results are bounded; the annotation retains provider fields including scores and labels when present. Web property and certificate requests may consume standard credits under the account plan.
 

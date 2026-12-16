@@ -1,6 +1,6 @@
 # Zeek Intel Export
 
-**Topic** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+**Topics** [Indicator sharing](../mkdocs/topics.md#indicator-sharing), [Network traffic](../mkdocs/topics.md#network-traffic)
 
 `zeek_intel_export` converts supplied MISP event and object attributes into a Zeek
 Intel Framework input file. It produces the native tab-separated ASCII format,

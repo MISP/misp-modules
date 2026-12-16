@@ -1,6 +1,6 @@
 # Plum Island IP History
 
-**Topic** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
 
 `plum_island` reads historical IPv4/IPv6 observations using
 `POST /api/v1/discovery/show_ip`. It returns referenced MISP annotation objects

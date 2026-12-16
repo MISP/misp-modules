@@ -1,6 +1,6 @@
 # GeoJSON export
 
-**Topic** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
+**Topics** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
 
 `geojson_export` exports MISP `geojson` and `geolocation` objects. It accepts bare
 events, `{"Event": {...}}` wrappers, legacy wrappers with sibling `Object` arrays,

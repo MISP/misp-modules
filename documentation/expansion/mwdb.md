@@ -1,6 +1,6 @@
 # MWDB Submit
 
-**Topic** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
 
 The `mwdb` expansion module uploads an attachment or an unpacked MISP malware sample to MWDB and returns a link to the file. It uses an API key and the `mwdblib` Python client. Analysis may be triggered by the MWDB instance's Karton integration; the module does not wait for analysis.
 

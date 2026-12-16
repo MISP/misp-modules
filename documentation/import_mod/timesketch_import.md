@@ -1,6 +1,6 @@
 # Timesketch / Plaso selected findings import
 
-**Topic** [Digital forensics](../mkdocs/topics.md#digital-forensics)
+**Topics** [Digital forensics](../mkdocs/topics.md#digital-forensics)
 
 `timesketch_import` imports entries that an analyst has selected, annotated or
 prefiltered in a timeline. It complements the existing MISP Timesketch playbooks

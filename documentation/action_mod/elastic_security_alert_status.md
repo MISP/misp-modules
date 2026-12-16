@@ -1,6 +1,6 @@
 # Elastic Security Alert Status
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
 
 Configure `ELASTIC_SECURITY_URL` as the Kibana HTTPS origin, `ELASTIC_SECURITY_API_KEY` as the encoded Kibana API key and, optionally, `ELASTIC_SECURITY_SPACE_ID` on the module server. Give the API key permission to update detection alerts in the selected space.
 

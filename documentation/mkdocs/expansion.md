@@ -4,7 +4,7 @@
 
 #### [Abuse IPDB](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/abuseipdb.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `abuseipdb`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `abuseipdb`
 
 AbuseIPDB MISP expansion module
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/abuseipdb.py)]
@@ -21,7 +21,7 @@ AbuseIPDB MISP expansion module
 
 #### [alphaMountain_risk](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/alphaMountain.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `alphaMountain`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `alphaMountain`
 
 alphaMountain threat intelligence lookup for IPs, domains, hostnames, and URLs - adds risk score tags
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/alphaMountain.py)]
@@ -38,7 +38,7 @@ alphaMountain threat intelligence lookup for IPs, domains, hostnames, and URLs -
 
 #### [ANY.RUN Threat Intelligence Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/anyrun_lookup.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `anyrun_lookup`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `anyrun_lookup`
 
 Search ANY.RUN threat intelligence for existing observations without submitting a sandbox task. lookup_days defaults to 180 (1–365). Each result section is capped by max_results. Returned summaries preserve provider threat levels, tags and observation dates.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/anyrun_lookup.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/anyrun_lookup.md)
@@ -71,7 +71,7 @@ Search ANY.RUN threat intelligence for existing observations without submitting 
 
 #### [ANYRUN Sandbox Submit](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/anyrun_sandbox_submit.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `anyrun_sandbox_submit`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `anyrun_sandbox_submit`
 
 A module designed to submit URLs or files to the ANY.RUN Sandbox for analysis and return the unique analysis link and ID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/anyrun_sandbox_submit.py)]
@@ -123,7 +123,7 @@ A module designed to submit URLs or files to the ANY.RUN Sandbox for analysis an
 
 #### [APIFreaks Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/apifreaks.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `apifreaks`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `apifreaks`
 
 <img src=../logos/apifreaks.png height=60>
 
@@ -173,7 +173,7 @@ An expansion module for https://apifreaks.com/ that provides an enriched analysi
 
 #### [OSINT DigitalSide](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/apiosintds.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `apiosintds`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `apiosintds`
 
 On demand query API for OSINT.digitalside.it project.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/apiosintds.py)]
@@ -209,7 +209,7 @@ On demand query API for OSINT.digitalside.it project.
 
 #### [APIVoid](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/apivoid.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `apivoid`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [DNS and passive DNS](topics.md#dns-and-passive-dns), [Domains and WHOIS](topics.md#domains-and-whois), [Email and phishing](topics.md#email-and-phishing) · **Module** `apivoid`
 
 <img src=../logos/apivoid.png height=60>
 
@@ -241,7 +241,7 @@ Query APIVoid v2 for DNS records, SSL certificates and email verification.
 
 #### [AssemblyLine Query](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/assemblyline_query.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `assemblyline_query`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `assemblyline_query`
 
 <img src=../logos/assemblyline.png height=60>
 
@@ -278,7 +278,7 @@ A module to query the AssemblyLine API with a submission ID to get the submissio
 
 #### [AssemblyLine Submit](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/assemblyline_submit.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `assemblyline_submit`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `assemblyline_submit`
 
 <img src=../logos/assemblyline.png height=60>
 
@@ -310,7 +310,7 @@ A module to submit samples and URLs to AssemblyLine for advanced analysis, and r
 
 #### [Backscatter.io](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/backscatter_io.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `backscatter_io`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `backscatter_io`
 
 <img src=../logos/backscatter_io.png height=60>
 
@@ -339,7 +339,7 @@ Backscatter.io module to bring mass-scanning observations into MISP.
 
 #### [BeaconBeagle Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/beaconbeagle.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `beaconbeagle`
+**Topics** [Network infrastructure](topics.md#network-infrastructure), [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `beaconbeagle`
 
 Look up Cobalt Strike beacon and C2 infrastructure, configurations and configuration-field pivots.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/beaconbeagle.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/beaconbeagle.md)
@@ -369,7 +369,7 @@ Look up Cobalt Strike beacon and C2 infrastructure, configurations and configura
 
 #### [BGP Ranking](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bgpranking.py)
 
-**Topic** [Routing and ASN](topics.md#routing-and-asn) · **Module** `bgpranking`
+**Topics** [Routing and ASN](topics.md#routing-and-asn) · **Module** `bgpranking`
 
 Query CIRCL BGP Ranking for the daily ranking of an Autonomous System number.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bgpranking.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/bgpranking.md)
@@ -399,7 +399,7 @@ Query CIRCL BGP Ranking for the daily ranking of an Autonomous System number.
 
 #### [binGraph](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bingraph.py)
 
-**Topic** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `bingraph`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `bingraph`
 
 Create entropy and byte histogram PNG plots of an attachment or malware sample.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bingraph.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/bingraph.md)
@@ -430,7 +430,7 @@ Create entropy and byte histogram PNG plots of an attachment or malware sample.
 
 #### [Blockchair Bitcoin Wallet](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/blockchair.py)
 
-**Topic** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `blockchair`
+**Topics** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `blockchair`
 
 Retrieve aggregate Bitcoin address statistics from Blockchair.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/blockchair.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/blockchair.md)
@@ -458,7 +458,7 @@ Retrieve aggregate Bitcoin address statistics from Blockchair.
 
 #### [BotsArchive Telegram Bot](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/botsarchive.py)
 
-**Topic** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `botsarchive`
+**Topics** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `botsarchive`
 
 Check a public Telegram bot link against the BotsArchive directory.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/botsarchive.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/botsarchive.md)
@@ -483,7 +483,7 @@ Check a public Telegram bot link against the BotsArchive directory.
 
 #### [BreachSpider Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/breachspider.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `breachspider`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `breachspider`
 
 <img src=../logos/breachspider.png height=60>
 
@@ -519,7 +519,7 @@ An expansion and hover module to find the CVEs that affect an industrial (ICS/OT
 
 #### [BTC Scam Check](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/btc_scam_check.py)
 
-**Topic** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `btc_scam_check`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `btc_scam_check`
 
 <img src=../logos/bitcoin.png height=60>
 
@@ -545,7 +545,7 @@ An expansion hover module to query a special dns blacklist to check if a bitcoin
 
 #### [BTC Steroids](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/btc_steroids.py)
 
-**Topic** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `btc_steroids`
+**Topics** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `btc_steroids`
 
 <img src=../logos/bitcoin.png height=60>
 
@@ -565,7 +565,7 @@ An expansion hover module to get a blockchain balance from a BTC address in MISP
 
 #### [CAPE Sandbox Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cape_sandbox.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `cape_sandbox`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `cape_sandbox`
 
 Submit supplied samples to CAPEv2 or retrieve a completed JSON report by numeric task ID. Set api_url to the API v2 base, for example https://cape.example/apiv2. api_key is optional when the server permits unauthenticated requests. submit_samples defaults to false. max_size_mb defaults to 25 (1–100). Submission returns task IDs; use a text attribute containing a task ID for a later report lookup. Completed reports yield file hashes, network pivots and extracted configurations.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cape_sandbox.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/cape_sandbox.md)
@@ -600,7 +600,7 @@ Submit supplied samples to CAPEv2 or retrieve a completed JSON report by numeric
 
 #### [CCCS YARA Metadata Validator](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cccs_yara.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `cccs_yara`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `cccs_yara`
 
 <img src=../logos/yara.png height=60>
 
@@ -627,7 +627,7 @@ Validate YARA rule metadata against the CCCS YARA specification.
 
 #### [Censys Enrich](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/censys_enrich.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `censys_enrich`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [Geolocation and mapping](topics.md#geolocation-and-mapping), [Network infrastructure](topics.md#network-infrastructure) · **Module** `censys_enrich`
 
 An expansion module to enrich attributes in MISP by quering the censys.io API
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/censys_enrich.py)]
@@ -655,7 +655,7 @@ An expansion module to enrich attributes in MISP by quering the censys.io API
 
 #### [Censys Enrichment APIs](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/censys_enrichmentapis.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `censys_enrichmentapis`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [Network infrastructure](topics.md#network-infrastructure) · **Module** `censys_enrichmentapis`
 
 Retrieve Censys host enrichment, web properties on ports 80 and 443, or certificate metadata. Configure a platform API token and organization ID. Host service results are bounded; the annotation retains provider fields including scores and labels when present. Web property and certificate requests may consume standard credits under the account plan.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/censys_enrichmentapis.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/censys_enrichmentapis.md)
@@ -688,7 +688,7 @@ Retrieve Censys host enrichment, web properties on ports 80 and 443, or certific
 
 #### [CERT.at Passive DNS](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/certat_passivedns.py)
 
-**Topic** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `certat_passivedns`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `certat_passivedns`
 
 Retrieve passive DNS observations from the CERT.at restricted WHOIS service.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/certat_passivedns.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/certat_passivedns.md)
@@ -717,7 +717,7 @@ Retrieve passive DNS observations from the CERT.at restricted WHOIS service.
 
 #### [CIRCL Passive DNS](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/circl_passivedns.py)
 
-**Topic** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `circl_passivedns`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `circl_passivedns`
 
 <img src=../logos/passivedns.png height=60>
 
@@ -749,7 +749,7 @@ Module to access CIRCL Passive DNS.
 
 #### [CIRCL Passive SSL](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/circl_passivessl.py)
 
-**Topic** [Certificates and keys](topics.md#certificates-and-keys) · **Module** `circl_passivessl`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys) · **Module** `circl_passivessl`
 
 <img src=../logos/passivessl.png height=60>
 
@@ -782,7 +782,7 @@ Modules to access CIRCL Passive SSL.
 
 #### [Cisco PSIRT](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cisco_psirt.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `cisco_psirt`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `cisco_psirt`
 
 Retrieve Cisco PSIRT security advisories by CVE, Cisco advisory ID or Cisco bug ID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cisco_psirt.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/cisco_psirt.md)
@@ -817,7 +817,7 @@ Retrieve Cisco PSIRT security advisories by CVE, Cisco advisory ID or Cisco bug 
 
 #### [Cisco Umbrella Investigate](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cisco_umbrella.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `cisco_umbrella`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `cisco_umbrella`
 
 Enrich a domain with Cisco Umbrella Investigate categorization and risk scores.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cisco_umbrella.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/cisco_umbrella.md)
@@ -850,7 +850,7 @@ Enrich a domain with Cisco Umbrella Investigate categorization and risk scores.
 
 #### [ClaamAV](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/clamav.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `clamav`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `clamav`
 
 Submit file to ClamAV
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/clamav.py)]
@@ -865,7 +865,7 @@ Submit file to ClamAV
 
 #### [Cluster25 Expand](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cluster25_expand.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `cluster25_expand`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `cluster25_expand`
 
 <img src=../logos/cluster25.png height=60>
 
@@ -911,7 +911,7 @@ Module to query Cluster25 CTI.
 
 #### [Content fingerprint](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/content_fingerprint.py)
 
-**Topic** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `content_fingerprint`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `content_fingerprint`
 
 Fingerprint text, images and video, and compare supplied content with a reference item.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/content_fingerprint.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/content_fingerprint.md)
@@ -945,7 +945,7 @@ Fingerprint text, images and video, and compare supplied content with a referenc
 
 #### [Markdown to PDF converter](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/convert_markdown_to_pdf.py)
 
-**Topic** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `convert_markdown_to_pdf`
+**Topics** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `convert_markdown_to_pdf`
 
 Render the markdown (under GFM) into PDF. Requires pandoc (https://pandoc.org/), wkhtmltopdf (https://wkhtmltopdf.org/) and mermaid dependencies.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/convert_markdown_to_pdf.py)]
@@ -976,7 +976,7 @@ Render the markdown (under GFM) into PDF. Requires pandoc (https://pandoc.org/),
 
 #### [Cortex XDR IOC Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cortex_xdr_ioc_lookup.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `cortex_xdr_ioc_lookup`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries), [Endpoint security](topics.md#endpoint-security), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `cortex_xdr_ioc_lookup`
 
 Look up exact hash, domain and IP IOC rules in a Cortex XDR tenant.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cortex_xdr_ioc_lookup.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/cortex_xdr_ioc_lookup.md)
@@ -1012,7 +1012,7 @@ Look up exact hash, domain and IP IOC rules in a Cortex XDR tenant.
 
 #### [Cortex XSOAR Indicator Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cortex_xsoar_indicator_lookup.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `cortex_xsoar_indicator_lookup`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `cortex_xsoar_indicator_lookup`
 
 Look up a MISP observable in Cortex XSOAR 8's indicator store with reputation and expiration metadata.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cortex_xsoar_indicator_lookup.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/cortex_xsoar_indicator_lookup.md)
@@ -1049,7 +1049,7 @@ Look up a MISP observable in Cortex XSOAR 8's indicator store with reputation an
 
 #### [Country Code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/countrycode.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `countrycode`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `countrycode`
 
 Module to expand country codes.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/countrycode.py)]
@@ -1069,7 +1069,7 @@ Module to expand country codes.
 
 #### [CPE Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cpe.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `cpe`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `cpe`
 
 <img src=../logos/cve.png height=60>
 
@@ -1101,7 +1101,7 @@ An expansion module to query the CVE search API with a cpe code to get its relat
 
 #### [Criminal IP Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/criminal_ip.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `criminal_ip`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Network infrastructure](topics.md#network-infrastructure) · **Module** `criminal_ip`
 
 Retrieve IPv4 risk and infrastructure reports, existing domain scan listings, or a completed domain scan by numeric text ID. Provider JSON retains risk scores, flags and available vulnerability data. submit_unknown defaults to false; true submits a domain only when its report listing is empty. Submission returns a scan receipt without polling. Use its scan_id as text input to retrieve the full report.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/criminal_ip.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/criminal_ip.md)
@@ -1134,7 +1134,7 @@ Retrieve IPv4 risk and infrastructure reports, existing domain scan listings, or
 
 #### [CrowdSec CTI](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/crowdsec.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `crowdsec`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `crowdsec`
 
 <img src=../logos/crowdsec.png height=60>
 
@@ -1170,7 +1170,7 @@ Module to access CrowdSec CTI API.
 
 #### [CrowdStrike Falcon Actors](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/crowdstrike_actor.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `crowdstrike_actor`
+**Topics** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `crowdstrike_actor`
 
 <img src=../logos/crowdstrike.png height=60>
 
@@ -1201,7 +1201,7 @@ Search Falcon Intelligence for threat actor profiles.
 
 #### [CrowdStrike Falcon Alert](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/crowdstrike_alert.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `crowdstrike_alert`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Endpoint security](topics.md#endpoint-security) · **Module** `crowdstrike_alert`
 
 <img src=../logos/crowdstrike.png height=60>
 
@@ -1232,7 +1232,7 @@ Retrieve a Falcon alert, detection details and device by composite ID.
 
 #### [CrowdStrike Falcon](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/crowdstrike_falcon.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `crowdstrike_falcon`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `crowdstrike_falcon`
 
 <img src=../logos/crowdstrike.png height=60>
 
@@ -1296,7 +1296,7 @@ Query CrowdStrike Falcon Intelligence indicators on demand.
 
 #### [CrowdStrike Falcon Malware Families](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/crowdstrike_malware.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `crowdstrike_malware`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `crowdstrike_malware`
 
 <img src=../logos/crowdstrike.png height=60>
 
@@ -1327,7 +1327,7 @@ Search Falcon Intelligence for malware family profiles.
 
 #### [CrowdStrike Falcon Intelligence Reports](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/crowdstrike_report.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `crowdstrike_report`
+**Topics** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `crowdstrike_report`
 
 <img src=../logos/crowdstrike.png height=60>
 
@@ -1358,7 +1358,7 @@ Search Falcon Intelligence reports and link the actors and malware families they
 
 #### [Cuckoo Submit](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cuckoo_submit.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `cuckoo_submit`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `cuckoo_submit`
 
 <img src=../logos/cuckoo.png height=60>
 
@@ -1390,7 +1390,7 @@ Submit files and URLs to Cuckoo Sandbox
 
 #### [CVE Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cve.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `cve`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `cve`
 
 <img src=../logos/vulnerability_lookup.png height=60>
 
@@ -1414,7 +1414,7 @@ An expansion hover module to expand information about CVE id.
 
 #### [CVE Advanced Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cve_advanced.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `cve_advanced`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `cve_advanced`
 
 <img src=../logos/cve.png height=60>
 
@@ -1445,7 +1445,7 @@ An expansion module to query the CIRCL CVE search API for more information about
 
 #### [CyberChef Decode](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cyberchef_decode.py)
 
-**Topic** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `cyberchef_decode`
+**Topics** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `cyberchef_decode`
 
 Decode Base64, hexadecimal or decimal character codes locally.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cyberchef_decode.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/cyberchef_decode.md)
@@ -1472,7 +1472,7 @@ Decode Base64, hexadecimal or decimal character codes locally.
 
 #### [Cytomic Orion Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cytomic_orion.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `cytomic_orion`
+**Topics** [Endpoint security](topics.md#endpoint-security), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `cytomic_orion`
 
 <img src=../logos/cytomic_orion.png height=60>
 
@@ -1515,7 +1515,7 @@ An expansion module to enrich attributes in MISP by quering the Cytomic Orion AP
 
 #### [DarkEye](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/darkeye.py)
 
-**Topic** [Data breaches and exposure](topics.md#data-breaches-and-exposure) · **Module** `darkeye`
+**Topics** [Data breaches and exposure](topics.md#data-breaches-and-exposure) · **Module** `darkeye`
 
 Look up domain exposure metadata in HaveIBeenRansom and Breach House.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/darkeye.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/darkeye.md)
@@ -1552,7 +1552,7 @@ Look up domain exposure metadata in HaveIBeenRansom and Breach House.
 
 #### [DBL Spamhaus Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dbl_spamhaus.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `dbl_spamhaus`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `dbl_spamhaus`
 
 <img src=../logos/spamhaus.jpg height=60>
 
@@ -1582,7 +1582,7 @@ Checks Spamhaus DBL for a domain name.
 
 #### [DECTRAX DentiGrid Threat Intelligence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dectrax.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `dectrax`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Network infrastructure](topics.md#network-infrastructure) · **Module** `dectrax`
 
 Enrich IP observables against DECTRAX DentiGrid honeypot telemetry, decoy interactions, and EDL interdiction status.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dectrax.py)]
@@ -1617,7 +1617,7 @@ Enrich IP observables against DECTRAX DentiGrid honeypot telemetry, decoy intera
 
 #### [DNS Resolver](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dns.py)
 
-**Topic** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `dns`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `dns`
 
 Simple DNS expansion service to resolve IP address from MISP attributes
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dns.py)]
@@ -1648,7 +1648,7 @@ Simple DNS expansion service to resolve IP address from MISP attributes
 
 #### [DNS Record Enumeration](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dns_query.py)
 
-**Topic** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `dns_query`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `dns_query`
 
 Enumerate DNS record types and extract domain, IP, email and URL pivots.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dns_query.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/dns_query.json)
@@ -1678,7 +1678,7 @@ Enumerate DNS record types and extract domain, IP, email and URL pivots.
 
 #### [DNSDumpster Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dnsdumpster.py)
 
-**Topic** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `dnsdumpster`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `dnsdumpster`
 
 Retrieve recorded domain and DNS relationships through the DNSDumpster API.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dnsdumpster.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/dnsdumpster.md)
@@ -1709,7 +1709,7 @@ Retrieve recorded domain and DNS relationships through the DNSDumpster API.
 
 #### [DNSlytics Domain Search](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dnslytics.py)
 
-**Topic** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `dnslytics`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `dnslytics`
 
 Run an explicit DNSlytics domain dataset query supplied as a text attribute. One request retrieves page 1; at most max_results domains are imported. Domain metadata preserves active or dropped status when supplied. The premium endpoint consumes credits; a local cap does not reduce the provider charge. This initial module does not perform additional DNS or IP2ASN requests.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dnslytics.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/dnslytics.md)
@@ -1741,7 +1741,7 @@ Run an explicit DNSlytics domain dataset query supplied as a text attribute. One
 
 #### [DNSTwist Domain Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dnstwist.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `dnstwist`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Domains and WHOIS](topics.md#domains-and-whois), [Email and phishing](topics.md#email-and-phishing) · **Module** `dnstwist`
 
 Generate domain permutations locally with optional DNS resolution. Install dnstwist in the module server Python environment. resolve defaults to false and performs no DNS checks. Set resolve=true to return DNS-resolving candidates with available A, AAAA, NS and MX observations. timeout defaults to 30 seconds (1–120); threads defaults to 4 (1–16). An isolated subprocess prevents changes to the module server argument list and bounds runtime. Generated candidates and resolving domains are investigation leads, not maliciousness assertions. Each result preserves its mutation algorithm.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dnstwist.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/dnstwist.md)
@@ -1776,7 +1776,7 @@ Generate domain permutations locally with optional DNS resolution. Install dnstw
 
 #### [DOCX Enrich](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/docx_enrich.py)
 
-**Topic** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `docx_enrich`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `docx_enrich`
 
 <img src=../logos/docx.png height=60>
 
@@ -1799,7 +1799,7 @@ Module to extract freetext from a .docx document.
 
 #### [DomainTools Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/domaintools.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `domaintools`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `domaintools`
 
 <img src=../logos/domaintools.png height=60>
 
@@ -1851,7 +1851,7 @@ Legacy DomainTools WHOIS, reputation and reverse lookup expansion module.
 
 #### [DomainTools History](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/domaintools_history.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `domaintools_history`
+**Topics** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `domaintools_history`
 
 Retrieve historical WHOIS records or hosting observations from DomainTools.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/domaintools_history.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/domaintools_history.md)
@@ -1885,7 +1885,7 @@ Retrieve historical WHOIS records or hosting observations from DomainTools.
 
 #### [DomainTools Iris Enrich](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/domaintools_iris_enrich.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `domaintools_iris_enrich`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [DNS and passive DNS](topics.md#dns-and-passive-dns), [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `domaintools_iris_enrich`
 
 <img src=../logos/domaintools.png height=60>
 
@@ -1920,7 +1920,7 @@ Retrieve DomainTools Iris Enrich results using the provider reference field and 
 
 #### [DomainTools Iris Investigate](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/domaintools_iris_investigate.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `domaintools_iris_investigate`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [DNS and passive DNS](topics.md#dns-and-passive-dns), [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `domaintools_iris_investigate`
 
 <img src=../logos/domaintools.png height=60>
 
@@ -1955,7 +1955,7 @@ Retrieve DomainTools Iris Investigate results using the provider reference field
 
 #### [DomainTools Iris Pivot](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/domaintools_iris_pivot.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `domaintools_iris_pivot`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [DNS and passive DNS](topics.md#dns-and-passive-dns), [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `domaintools_iris_pivot`
 
 <img src=../logos/domaintools.png height=60>
 
@@ -1991,7 +1991,7 @@ Retrieve DomainTools Iris Pivot results using the provider reference field and q
 
 #### [DomainTools Reverse Lookups](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/domaintools_reverse.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `domaintools_reverse`
+**Topics** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `domaintools_reverse`
 
 Retrieve reverse IP, nameserver or IP WHOIS context from DomainTools.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/domaintools_reverse.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/domaintools_reverse.md)
@@ -2024,7 +2024,7 @@ Retrieve reverse IP, nameserver or IP WHOIS context from DomainTools.
 
 #### [DomainTools Reverse WHOIS Report](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/domaintools_reverse_whois_report.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `domaintools_reverse_whois_report`
+**Topics** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `domaintools_reverse_whois_report`
 
 Retrieve the DomainTools report for an explicitly selected WHOIS registrant term.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/domaintools_reverse_whois_report.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/domaintools_reverse_whois_report.md)
@@ -2057,7 +2057,7 @@ Retrieve the DomainTools report for an explicitly selected WHOIS registrant term
 
 #### [DShield SANS ISC](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dshield.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `dshield`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Network infrastructure](topics.md#network-infrastructure) · **Module** `dshield`
 
 Look up IP reports, target counts, network ownership and threat-feed observations in DShield / SANS ISC.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dshield.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/dshield.md)
@@ -2084,7 +2084,7 @@ Look up IP reports, target counts, network ownership and threat-feed observation
 
 #### [DuckDuckGo Instant Answer](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/duckduckgo_instant.py)
 
-**Topic** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `duckduckgo_instant`
+**Topics** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `duckduckgo_instant`
 
 Retrieve a short public reference for a threat, campaign or organization name.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/duckduckgo_instant.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/duckduckgo_instant.md)
@@ -2109,7 +2109,7 @@ Retrieve a short public reference for a threat, campaign or organization name.
 
 #### [DuckDuckGo Search](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/duckduckgo_search.py)
 
-**Topic** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `duckduckgo_search`
+**Topics** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `duckduckgo_search`
 
 Search DuckDuckGo for web references to an attribute without an API key.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/duckduckgo_search.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/duckduckgo_search.json)
@@ -2139,7 +2139,7 @@ Search DuckDuckGo for web references to an attribute without an API key.
 
 #### [EclecticIQ Observable Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eclecticiq.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `eclecticiq`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `eclecticiq`
 
 Look up an observable and related entities in EclecticIQ Intelligence Center.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eclecticiq.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/eclecticiq.md)
@@ -2170,7 +2170,7 @@ Look up an observable and related entities in EclecticIQ Intelligence Center.
 
 #### [Email Authentication](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/email_authentication.py)
 
-**Topic** [Email and phishing](topics.md#email-and-phishing) · **Module** `email_authentication`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Email and phishing](topics.md#email-and-phishing) · **Module** `email_authentication`
 
 Gather published SPF, DKIM and DMARC DNS records for a hostname, domain or EML sender.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/email_authentication.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/email_authentication.json)
@@ -2204,7 +2204,7 @@ Gather published SPF, DKIM and DMARC DNS records for a hostname, domain or EML s
 
 #### [Email Security Check](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/email_security_check.py)
 
-**Topic** [Email and phishing](topics.md#email-and-phishing) · **Module** `email_security_check`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Email and phishing](topics.md#email-and-phishing) · **Module** `email_security_check`
 
 Check email security posture (SPF, DKIM, DMARC, MTA-STS) for a domain.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/email_security_check.py)]
@@ -2229,7 +2229,7 @@ Check email security posture (SPF, DKIM, DMARC, MTA-STS) for a domain.
 
 #### [EQL Query Generator](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eql.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `eql`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `eql`
 
 <img src=../logos/eql.png height=60>
 
@@ -2252,7 +2252,7 @@ EQL query generation for a MISP attribute.
 
 #### [ESET Connect Installed Applications](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_applications.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_applications`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_applications`
 
 List applications reported by ESET for a device UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_applications.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/eset_connect_applications.md)
@@ -2285,7 +2285,7 @@ List applications reported by ESET for a device UUID.
 
 #### [ESET Connect Blocked Executable](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_blocked_executable.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_blocked_executable`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_blocked_executable`
 
 Look up a blocked executable by UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_blocked_executable.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/eset_connect_blocked_executable.md)
@@ -2318,7 +2318,7 @@ Look up a blocked executable by UUID.
 
 #### [ESET Connect Detection](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_detection.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `eset_connect_detection`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_detection`
 
 Retrieve an ESET detection by UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_detection.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/eset_connect_detection.md)
@@ -2351,7 +2351,7 @@ Retrieve an ESET detection by UUID.
 
 #### [ESET Connect Detection Group](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_detection_group.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `eset_connect_detection_group`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_detection_group`
 
 Retrieve an ESET detection group by UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_detection_group.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/eset_connect_detection_group.md)
@@ -2384,7 +2384,7 @@ Retrieve an ESET detection group by UUID.
 
 #### [ESET Connect Device](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_device.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_device`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_device`
 
 Look up a managed device by device UUID, system hostname or primary local IP address.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_device.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/eset_connect_device.md)
@@ -2417,7 +2417,7 @@ Look up a managed device by device UUID, system hostname or primary local IP add
 
 #### [ESET Connect Executable](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_executable.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_executable`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_executable`
 
 Look up an ESET Inspect executable by UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_executable.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/eset_connect_executable.md)
@@ -2450,7 +2450,7 @@ Look up an ESET Inspect executable by UUID.
 
 #### [ESET Connect Incident](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_incident.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `eset_connect_incident`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Case management](topics.md#case-management), [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_incident`
 
 Retrieve an ESET incident by UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_incident.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/eset_connect_incident.md)
@@ -2483,7 +2483,7 @@ Retrieve an ESET incident by UUID.
 
 #### [ESET Connect Incident Indicators](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_incident_indicators.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `eset_connect_incident_indicators`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Case management](topics.md#case-management), [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_incident_indicators`
 
 List indicators associated with an ESET incident by incident UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_incident_indicators.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/eset_connect_incident_indicators.md)
@@ -2516,7 +2516,7 @@ List indicators associated with an ESET incident by incident UUID.
 
 #### [ESET Connect Indicator](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_indicator.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_indicator`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_indicator`
 
 Retrieve an ESET indicator by indicator UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_indicator.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/eset_connect_indicator.md)
@@ -2549,7 +2549,7 @@ Retrieve an ESET indicator by indicator UUID.
 
 #### [ESET Connect Quarantined Object](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_quarantine.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_quarantine`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `eset_connect_quarantine`
 
 Look up quarantined items by object UUID or exact email Message-ID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_connect_quarantine.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/eset_connect_quarantine.md)
@@ -2582,7 +2582,7 @@ Look up quarantined items by object UUID or exact email Message-ID.
 
 #### [ESET Threat Intelligence Report](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_report.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `eset_report`
+**Topics** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `eset_report`
 
 Download an ESET ETI PDF from a supported report download link and return a report object with its PDF attachment and SHA-256. Only HTTPS report paths on eti.eset.com, www.eset.com or eset.com are accepted. The complete generated api_token is forwarded unchanged as the provider Bearer credential. Redirects are rejected to keep credentials on the selected host. max_size_mb defaults to 25 (1–100); streamed responses are capped before importing. The report content hash supports duplicate detection when reviewing enrichment results.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eset_report.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/eset_report.md)
@@ -2615,7 +2615,7 @@ Download an ESET ETI PDF from a supported report download link and return a repo
 
 #### [Etherscan ETH Balance](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/etherscan.py)
 
-**Topic** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `etherscan`
+**Topics** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `etherscan`
 
 Read the current ETH balance of a supplied Ethereum mainnet address.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/etherscan.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/etherscan.md)
@@ -2644,7 +2644,7 @@ Read the current ETH balance of a supplied Ethereum mainnet address.
 
 #### [EUPI Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/eupi.py)
 
-**Topic** [Email and phishing](topics.md#email-and-phishing) · **Module** `eupi`
+**Topics** [Email and phishing](topics.md#email-and-phishing), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `eupi`
 
 <img src=../logos/eupi.png height=60>
 
@@ -2677,7 +2677,7 @@ A module to query the Phishing Initiative service (https://phishing-initiative.l
 
 #### [URL Components Extractor](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/extract_url_components.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `extract_url_components`
+**Topics** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `extract_url_components`
 
 Extract URL components
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/extract_url_components.py)]
@@ -2689,7 +2689,7 @@ Extract URL components
 
 #### [Extuno Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/extuno.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `extuno`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `extuno`
 
 <img src=../logos/extuno.png height=60>
 
@@ -2724,7 +2724,7 @@ Query Extuno for the reputation of a browser extension, an IDE extension or a pa
 
 #### [Farsight DNSDB Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/farsight_passivedns.py)
 
-**Topic** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `farsight_passivedns`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `farsight_passivedns`
 
 <img src=../logos/farsight.png height=60>
 
@@ -2763,7 +2763,7 @@ Module to access Farsight DNSDB Passive DNS.
 
 #### [FDIC BankFind Institutions](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/fdic_institution.py)
 
-**Topic** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `fdic_institution`
+**Topics** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance), [Identity and OSINT](topics.md#identity-and-osint) · **Module** `fdic_institution`
 
 Find US bank records by registered organization name.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/fdic_institution.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/fdic_institution.md)
@@ -2788,7 +2788,7 @@ Find US bank records by registered organization name.
 
 #### [File and Media Metadata](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/file_metadata.py)
 
-**Topic** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `file_metadata`
+**Topics** [Digital forensics](topics.md#digital-forensics), [File and media analysis](topics.md#file-and-media-analysis) · **Module** `file_metadata`
 
 Extract selected file, document and media metadata locally with ExifTool.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/file_metadata.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/file_metadata.md)
@@ -2821,7 +2821,7 @@ Extract selected file, document and media metadata locally with ExifTool.
 
 #### [FireHOL Blocklist Check](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/firehol_blocklists.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `firehol_blocklists`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `firehol_blocklists`
 
 Check an IP address for exact membership in local FireHOL blocklist snapshots.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/firehol_blocklists.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/firehol_blocklists.md)
@@ -2849,7 +2849,7 @@ Check an IP address for exact membership in local FireHOL blocklist snapshots.
 
 #### [FIRST EPSS Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/first_epss.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `first_epss`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `first_epss`
 
 Query FIRST directly for a CVE EPSS probability, percentile and score date without requiring another vulnerability service. EPSS estimates exploitation probability over the next 30 days. Values remain in the provider range 0–1. The module reuses the bundled epss-score template. An empty response does not become a zero score.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/first_epss.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/first_epss.md)
@@ -2880,7 +2880,7 @@ Query FIRST directly for a CVE EPSS probability, percentile and score date witho
 
 #### [Flowintel case lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/flowintel.py)
 
-**Topic** [Case management](topics.md#case-management) · **Module** `flowintel`
+**Topics** [Case management](topics.md#case-management) · **Module** `flowintel`
 
 Find Flowintel cases containing the queried attribute value.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/flowintel.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/flowintel.md)
@@ -2912,7 +2912,7 @@ Find Flowintel cases containing the queried attribute value.
 
 #### [Flowtriq DDoS Intelligence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/flowtriq.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `flowtriq`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Network traffic](topics.md#network-traffic) · **Module** `flowtriq`
 
 <img src=../logos/flowtriq.png height=60>
 
@@ -2942,7 +2942,7 @@ Query Flowtriq for DDoS attack intelligence on IP addresses
 
 #### [FortiSandbox Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/fortisandbox.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `fortisandbox`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `fortisandbox`
 
 Authenticate to a FortiSandbox appliance and retrieve an existing rating by SHA-1 or SHA-256. Set api_url to the appliance HTTPS origin, without /jsonrpc. For supplied files, calculate SHA-256 and look up the rating first. submit_samples defaults to false; true permits submission when the rating is unknown. max_size_mb defaults to 25 (1–100). A submission receipt is returned without polling. Provider ratings remain in their original vocabulary.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/fortisandbox.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/fortisandbox.md)
@@ -2978,7 +2978,7 @@ Authenticate to a FortiSandbox appliance and retrieve an existing rating by SHA-
 
 #### [GCVE CPE](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/gcve_cpe.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `gcve_cpe`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `gcve_cpe`
 
 Expand CPE attributes with GCVE CPE catalog metadata, package mappings and vulnerability references.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/gcve_cpe.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/gcve_cpe.md)
@@ -3009,7 +3009,7 @@ Expand CPE attributes with GCVE CPE catalog metadata, package mappings and vulne
 
 #### [GeoIP ASN Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/geoip_asn.py)
 
-**Topic** [Routing and ASN](topics.md#routing-and-asn) · **Module** `geoip_asn`
+**Topics** [Network infrastructure](topics.md#network-infrastructure), [Routing and ASN](topics.md#routing-and-asn) · **Module** `geoip_asn`
 
 <img src=../logos/maxmind.png height=60>
 
@@ -3042,7 +3042,7 @@ Query a local copy of the MaxMind GeoLite2 ASN database (MMDB format)
 
 #### [GeoIP City Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/geoip_city.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `geoip_city`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `geoip_city`
 
 <img src=../logos/maxmind.png height=60>
 
@@ -3072,7 +3072,7 @@ An expansion module to query a local copy of MaxMind GeoIP2 or GeoLite2 database
 
 #### [GeoIP Country Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/geoip_country.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `geoip_country`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `geoip_country`
 
 <img src=../logos/maxmind.png height=60>
 
@@ -3104,7 +3104,7 @@ Query a local MaxMind GeoIP2 or GeoLite2 Country database (MMDB format)
 
 #### [geoPlugin Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/geoplugin.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `geoplugin`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `geoplugin`
 
 An expansion and hover module to geolocate an IP address with geoPlugin.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/geoplugin.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/geoplugin.md)
@@ -3133,7 +3133,7 @@ An expansion and hover module to geolocate an IP address with geoPlugin.
 
 #### [GLIMPS Malware Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/glimps_malware.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `glimps_malware`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `glimps_malware`
 
 Retrieve GLIMPS Detect results by SHA-256 or analysis UUID supplied as text. Set api_url to the service HTTPS origin. Supplied samples are hashed and looked up first. submit_samples defaults to false; true permits submitting a previously unknown sample. max_size_mb defaults to 25 (1–100). Submission returns an analysis UUID for later text lookup. Provider verdicts and analysis details are retained in a sandbox-report object. The access token for an expert view is excluded from imported report data.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/glimps_malware.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/glimps_malware.md)
@@ -3167,7 +3167,7 @@ Retrieve GLIMPS Detect results by SHA-256 or analysis UUID supplied as text. Set
 
 #### [Google Safe Browsing Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_safe_browsing.py)
 
-**Topic** [Email and phishing](topics.md#email-and-phishing) · **Module** `google_safe_browsing`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Email and phishing](topics.md#email-and-phishing), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `google_safe_browsing`
 
 Google safe browsing expansion module
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_safe_browsing.py)]
@@ -3182,7 +3182,7 @@ Google safe browsing expansion module
 
 #### [Google Threat Intelligence Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_threat_intelligence.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_threat_intelligence`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_threat_intelligence`
 
 <img src=../logos/google_threat_intelligence.png height=60>
 
@@ -3219,7 +3219,7 @@ An expansion module to have the observable's threat score assessed by Google Thr
 
 #### [GreyNoise Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/greynoise.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `greynoise`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Network infrastructure](topics.md#network-infrastructure), [Threat intelligence lookups](topics.md#threat-intelligence-lookups), [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `greynoise`
 
 <img src=../logos/greynoise.png height=60>
 
@@ -3250,7 +3250,7 @@ Module to query IP and CVE information from GreyNoise
 
 #### [GreyNoise Vulnerability Intelligence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/greynoise_vuln.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `greynoise_vuln`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `greynoise_vuln`
 
 Retrieve dedicated GreyNoise CVE intelligence, including available exploitation activity, exploit counts, product details and prioritization fields. Provider fields are preserved in a referenced annotation. Coverage depends on the API key entitlement. An absent CVE returns no enrichment and does not imply no exploitation.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/greynoise_vuln.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/greynoise_vuln.md)
@@ -3281,7 +3281,7 @@ Retrieve dedicated GreyNoise CVE intelligence, including available exploitation 
 
 #### [Hashdd Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/hashdd.py)
 
-**Topic** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `hashdd`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `hashdd`
 
 Check an MD5 hash against the NSRL dataset using hashdd.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/hashdd.py)]
@@ -3302,7 +3302,7 @@ Check an MD5 hash against the NSRL dataset using hashdd.
 
 #### [CIRCL Hashlookup Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/hashlookup.py)
 
-**Topic** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `hashlookup`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `hashlookup`
 
 <img src=../logos/circl.png height=60>
 
@@ -3331,7 +3331,7 @@ An expansion module to query the CIRCL hashlookup services to find it if a hash 
 
 #### [Have I Been Pwned Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/hibp.py)
 
-**Topic** [Data breaches and exposure](topics.md#data-breaches-and-exposure) · **Module** `hibp`
+**Topics** [Data breaches and exposure](topics.md#data-breaches-and-exposure), [Identity and OSINT](topics.md#identity-and-osint) · **Module** `hibp`
 
 <img src=../logos/hibp.png height=60>
 
@@ -3360,7 +3360,7 @@ Module to access haveibeenpwned.com API.
 
 #### [Host.io](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/hostio.py)
 
-**Topic** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `hostio`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `hostio`
 
 Retrieve Host.io DNS, website and co-hosted domain observations.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/hostio.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/hostio.md)
@@ -3388,7 +3388,7 @@ Retrieve Host.io DNS, website and co-hosted domain observations.
 
 #### [HTML to Markdown](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/html_to_markdown.py)
 
-**Topic** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `html_to_markdown`
+**Topics** [Data conversion and reporting](topics.md#data-conversion-and-reporting), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `html_to_markdown`
 
 Expansion module to fetch the html content from an url and convert it into markdown.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/html_to_markdown.py)]
@@ -3409,7 +3409,7 @@ Expansion module to fetch the html content from an url and convert it into markd
 
 #### [Hudson Rock Cavalier Domain Overview](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/hudson_rock_cavalier.py)
 
-**Topic** [Data breaches and exposure](topics.md#data-breaches-and-exposure) · **Module** `hudson_rock_cavalier`
+**Topics** [Data breaches and exposure](topics.md#data-breaches-and-exposure) · **Module** `hudson_rock_cavalier`
 
 Retrieve aggregate infostealer exposure counts and dates for an organization domain.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/hudson_rock_cavalier.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/hudson_rock_cavalier.md)
@@ -3440,7 +3440,7 @@ Retrieve aggregate infostealer exposure counts and dates for an organization dom
 
 #### [Hunt.io Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/hunt_io.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `hunt_io`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `hunt_io`
 
 Retrieve observed infrastructure context for an IP address or domain from Hunt.io API v3.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/hunt_io.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/hunt_io.md)
@@ -3472,7 +3472,7 @@ Retrieve observed infrastructure context for an IP address or domain from Hunt.i
 
 #### [HYAS Insight Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/hyasinsight.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `hyasinsight`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `hyasinsight`
 
 <img src=../logos/hyas.png height=60>
 
@@ -3505,7 +3505,7 @@ HYAS Insight integration to MISP provides direct, high volume access to HYAS Ins
 
 #### [Hybrid Analysis Sandbox](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/hybrid_analysis.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `hybrid_analysis`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `hybrid_analysis`
 
 Look up Hybrid Analysis reports or submit a file or URL for sandbox analysis.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/hybrid_analysis.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/hybrid_analysis.md)
@@ -3535,7 +3535,7 @@ Look up Hybrid Analysis reports or submit a file or URL for sandbox analysis.
 
 #### [Hygiene Warninglist Check](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/hygiene.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `hygiene`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `hygiene`
 
 Check an observable against local MISP warninglists and record the matching lists.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/hygiene.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/hygiene.md)
@@ -3565,7 +3565,7 @@ Check an observable against local MISP warninglists and record the matching list
 
 #### [Import External Reference](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/import_external_reference.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `import_external_reference`
+**Topics** [Data conversion and reporting](topics.md#data-conversion-and-reporting), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `import_external_reference`
 
 Capture a public web reference as Markdown or a PDF attachment.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/import_external_reference.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/import_external_reference.md)
@@ -3595,7 +3595,7 @@ Capture a public web reference as Markdown or a PDF attachment.
 
 #### [Intel471 Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/intel471.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `intel471`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `intel471`
 
 <img src=../logos/intel471.png height=60>
 
@@ -3641,7 +3641,7 @@ Module to access Intel 471
 
 #### [Intel 471 Hunter](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/intel471_hunt.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `intel471_hunt`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `intel471_hunt`
 
 Retrieve Intel 471 Hunter hunt packages, Sigma rules and analyst guidance.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/intel471_hunt.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/intel471_hunt.md)
@@ -3671,7 +3671,7 @@ Retrieve Intel 471 Hunter hunt packages, Sigma rules and analyst guidance.
 
 #### [InternetData Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/internetdata.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `internetdata`
+**Topics** [Network infrastructure](topics.md#network-infrastructure), [Routing and ASN](topics.md#routing-and-asn) · **Module** `internetdata`
 
 <img src=../logos/internetdata.png height=60>
 
@@ -3705,7 +3705,7 @@ An expansion and hover module to look up an IP address or an AS with InternetDat
 
 #### [Intezer Sandbox](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/intezer.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `intezer`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `intezer`
 
 Retrieve Intezer Analyze file reports or submit an attachment for analysis.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/intezer.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/intezer.md)
@@ -3733,7 +3733,7 @@ Retrieve Intezer Analyze file reports or submit an attachment for analysis.
 
 #### [IP2Location.io Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ip2locationio.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `ip2locationio`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `ip2locationio`
 
 <img src=../logos/ip2locationio.png height=60>
 
@@ -3766,7 +3766,7 @@ An expansion module to query IP2Location.io to gather more information on a give
 
 #### [ipapi.is Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ipapi_is.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `ipapi_is`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping), [Network infrastructure](topics.md#network-infrastructure), [Routing and ASN](topics.md#routing-and-asn) · **Module** `ipapi_is`
 
 <img src=../logos/ipapi_is.png height=60>
 
@@ -3797,7 +3797,7 @@ An expansion and hover module to enrich an IP address with geolocation, ASN, com
 
 #### [IPASN-History Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ipasn.py)
 
-**Topic** [Routing and ASN](topics.md#routing-and-asn) · **Module** `ipasn`
+**Topics** [Network infrastructure](topics.md#network-infrastructure), [Routing and ASN](topics.md#routing-and-asn) · **Module** `ipasn`
 
 Module to query an IP ASN history service (https://github.com/D4-project/IPASN-History).
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ipasn.py)]
@@ -3824,7 +3824,7 @@ Module to query an IP ASN history service (https://github.com/D4-project/IPASN-H
 
 #### [IPGeolocation.io Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ipgeolocation.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `ipgeolocation`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Geolocation and mapping](topics.md#geolocation-and-mapping), [Network infrastructure](topics.md#network-infrastructure), [Routing and ASN](topics.md#routing-and-asn) · **Module** `ipgeolocation`
 
 <img src=../logos/ipgeolocation.png height=60>
 
@@ -3861,7 +3861,7 @@ An expansion and hover module to enrich an IP address with geolocation, ASN, com
 
 #### [IPInfo.io Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ipinfo.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `ipinfo`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping), [Network infrastructure](topics.md#network-infrastructure), [Routing and ASN](topics.md#routing-and-asn) · **Module** `ipinfo`
 
 <img src=../logos/ipinfo.png height=60>
 
@@ -3901,7 +3901,7 @@ An expansion module to query IPinfo for geolocation, ASN and contextual IP intel
 
 #### [IPQualityScore Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ipqs_fraud_and_risk_scoring.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `ipqs_fraud_and_risk_scoring`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Email and phishing](topics.md#email-and-phishing) · **Module** `ipqs_fraud_and_risk_scoring`
 
 <img src=../logos/ipqualityscore.png height=60>
 
@@ -3945,7 +3945,7 @@ IPQualityScore MISP Expansion Module for IP reputation,        Email Validation,
 
 #### [IPRep Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/iprep.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `iprep`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `iprep`
 
 Module to query IPRep data for IP addresses.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/iprep.py)]
@@ -3972,7 +3972,7 @@ Module to query IPRep data for IP addresses.
 
 #### [IPstack Geolocation](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ipstack.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `ipstack`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `ipstack`
 
 Retrieve IPstack location data for one public IPv4 or IPv6 address.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ipstack.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/ipstack.md)
@@ -4001,7 +4001,7 @@ Retrieve IPstack location data for one public IPv4 or IPv6 address.
 
 #### [isMalicious Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ismalicious.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `ismalicious`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `ismalicious`
 
 <img src=../logos/ismalicious.png height=60>
 
@@ -4032,7 +4032,7 @@ Query isMalicious for IP, domain, hostname, and URL reputation.
 
 #### [IVRE](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ivre.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `ivre`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `ivre`
 
 Retrieve active scan observations from an IVRE web API.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ivre.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/ivre.md)
@@ -4063,7 +4063,7 @@ Retrieve active scan observations from an IVRE web API.
 
 #### [Ninja Template Rendering](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/jinja_template_rendering.py)
 
-**Topic** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `jinja_template_rendering`
+**Topics** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `jinja_template_rendering`
 
 Render the template with the data passed
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/jinja_template_rendering.py)]
@@ -4075,7 +4075,7 @@ Render the template with the data passed
 
 #### [Joe Sandbox Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/joesandbox_query.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `joesandbox_query`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `joesandbox_query`
 
 <img src=../logos/joesandbox.png height=60>
 
@@ -4114,7 +4114,7 @@ Query Joe Sandbox API with a submission url to get the json report and extract i
 
 #### [Joe Sandbox Submit](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/joesandbox_submit.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `joesandbox_submit`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `joesandbox_submit`
 
 <img src=../logos/joesandbox.png height=60>
 
@@ -4150,7 +4150,7 @@ A module to submit files or URLs to Joe Sandbox for an advanced analysis, and re
 
 #### [Kaspersky Threat Intelligence Portal](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/kaspersky.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `kaspersky`
+**Topics** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `kaspersky`
 
 Retrieve Kaspersky commercial Threat Intelligence Portal reports.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/kaspersky.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/kaspersky.md)
@@ -4179,7 +4179,7 @@ Retrieve Kaspersky commercial Threat Intelligence Portal reports.
 
 #### [Kickbox Disposable Email](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/kickbox_disposable.py)
 
-**Topic** [Email and phishing](topics.md#email-and-phishing) · **Module** `kickbox_disposable`
+**Topics** [Email and phishing](topics.md#email-and-phishing) · **Module** `kickbox_disposable`
 
 Check whether Kickbox classifies an email domain as disposable.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/kickbox_disposable.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/kickbox_disposable.md)
@@ -4204,7 +4204,7 @@ Check whether Kickbox classifies an email domain as disposable.
 
 #### [Kaspersky Security Center Certificate](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_certificate.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `ksc_certificate`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [Endpoint security](topics.md#endpoint-security) · **Module** `ksc_certificate`
 
 Look up a signing certificate in the KSC Application Control inventory by thumbprint.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_certificate.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/ksc_certificate.md)
@@ -4236,7 +4236,7 @@ Look up a signing certificate in the KSC Application Control inventory by thumbp
 
 #### [Kaspersky Security Center Event](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_event.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `ksc_event`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Endpoint security](topics.md#endpoint-security) · **Module** `ksc_event`
 
 Retrieve a KSC event by numeric event database ID or exact NetBIOS hostname.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_event.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/ksc_event.md)
@@ -4268,7 +4268,7 @@ Retrieve a KSC event by numeric event database ID or exact NetBIOS hostname.
 
 #### [Kaspersky Security Center Execution](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_execution.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `ksc_execution`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `ksc_execution`
 
 Find endpoint execution history for a file hash or exact filename in KSC.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_execution.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/ksc_execution.md)
@@ -4300,7 +4300,7 @@ Find endpoint execution history for a file hash or exact filename in KSC.
 
 #### [Kaspersky Security Center File](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_file.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `ksc_file`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `ksc_file`
 
 Look up an Application Control file by MD5, SHA-256 or exact filename.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_file.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/ksc_file.md)
@@ -4332,7 +4332,7 @@ Look up an Application Control file by MD5, SHA-256 or exact filename.
 
 #### [Kaspersky Security Center Host](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_host.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `ksc_host`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `ksc_host`
 
 Look up a KSC host by exact DNS name, NetBIOS name or IPv4 address.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_host.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/ksc_host.md)
@@ -4364,7 +4364,7 @@ Look up a KSC host by exact DNS name, NetBIOS name or IPv4 address.
 
 #### [Kaspersky Security Center Incident](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_incident.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `ksc_incident`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Case management](topics.md#case-management), [Endpoint security](topics.md#endpoint-security) · **Module** `ksc_incident`
 
 Retrieve a KSC incident by numeric incident ID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_incident.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/ksc_incident.md)
@@ -4396,7 +4396,7 @@ Retrieve a KSC incident by numeric incident ID.
 
 #### [Kaspersky Security Center Quarantine](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_quarantine.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `ksc_quarantine`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `ksc_quarantine`
 
 Look up KSC quarantine metadata by exact filename or numeric item ID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_quarantine.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/ksc_quarantine.md)
@@ -4428,7 +4428,7 @@ Look up KSC quarantine metadata by exact filename or numeric item ID.
 
 #### [Kaspersky Security Center Software](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_software.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `ksc_software`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `ksc_software`
 
 Look up a software inventory entry by exact application display name.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ksc_software.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/ksc_software.md)
@@ -4460,7 +4460,7 @@ Look up a software inventory entry by exact application display name.
 
 #### [Lamis Network Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/lamis_network.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `lamis_network`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `lamis_network`
 
 Lamis Network IP Intelligence and Risk Scoring expansion module.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/lamis_network.py)]
@@ -4490,7 +4490,7 @@ Lamis Network IP Intelligence and Risk Scoring expansion module.
 
 #### [LastInfoSec](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/lastinfosec.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `lastinfosec`
+**Topics** [Indicator sharing](topics.md#indicator-sharing), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `lastinfosec`
 
 Retrieve LastInfoSec STIX 2.1 intelligence and convert it to MISP.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/lastinfosec.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/lastinfosec.md)
@@ -4520,7 +4520,7 @@ Retrieve LastInfoSec STIX 2.1 intelligence and convert it to MISP.
 
 #### [Lastline Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/lastline_query.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `lastline_query`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `lastline_query`
 
 <img src=../logos/lastline.png height=60>
 
@@ -4552,7 +4552,7 @@ Query Lastline with an analysis link and parse the report into MISP attributes a
 
 #### [Lastline Submit](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/lastline_submit.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `lastline_submit`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `lastline_submit`
 
 <img src=../logos/lastline.png height=60>
 
@@ -4583,7 +4583,7 @@ Module to submit a file or URL to Lastline.
 
 #### [LibreTranslate](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/libretranslate.py)
 
-**Topic** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `libretranslate`
+**Topics** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `libretranslate`
 
 Translate a MISP text attribute using a configured LibreTranslate instance.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/libretranslate.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/libretranslate.md)
@@ -4617,7 +4617,7 @@ Translate a MISP text attribute using a configured LibreTranslate instance.
 
 #### [LOLDrivers Hash Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/loldrivers_hash.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `loldrivers_hash`
+**Topics** [Endpoint security](topics.md#endpoint-security), [Malware and file reputation](topics.md#malware-and-file-reputation), [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `loldrivers_hash`
 
 Look up a driver SHA-256 in a local copy of the LOLDrivers catalog.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/loldrivers_hash.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/loldrivers_hash.md)
@@ -4641,7 +4641,7 @@ Look up a driver SHA-256 in a local copy of the LOLDrivers catalog.
 
 #### [Lookyloo lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/lookyloo.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `lookyloo`
+**Topics** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `lookyloo`
 
 Find Lookyloo captures by UUID or containing an IP, hostname, URL, resource hash or favicon hash.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/lookyloo.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/lookyloo.json)
@@ -4684,7 +4684,7 @@ Find Lookyloo captures by UUID or containing an IP, hostname, URL, resource hash
 
 #### [Lookyloo capture](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/lookyloo_capture.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `lookyloo_capture`
+**Topics** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `lookyloo_capture`
 
 Enrich a Lookyloo capture link or UUID with observed resources and analysis context.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/lookyloo_capture.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/lookyloo_capture.json)
@@ -4722,7 +4722,7 @@ Enrich a Lookyloo capture link or UUID with observed resources and analysis cont
 
 #### [Macaddress.io Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/macaddress_io.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `macaddress_io`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `macaddress_io`
 
 <img src=../logos/macaddress_io.png height=60>
 
@@ -4758,7 +4758,7 @@ MISP hover module for macaddress.io
 
 #### [macadress.com Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/macadress_com.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `macadress_com`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `macadress_com`
 
 <img src=../logos/macadress_com.png height=60>
 
@@ -4795,7 +4795,7 @@ Module to access macadress.com API.
 
 #### [Macvendors Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/macvendors.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `macvendors`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `macvendors`
 
 <img src=../logos/macvendors.png height=60>
 
@@ -4822,7 +4822,7 @@ Module to access Macvendors API.
 
 #### [MalBeacon](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/malbeacon.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `malbeacon`
+**Topics** [Network infrastructure](topics.md#network-infrastructure), [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `malbeacon`
 
 Retrieve MalBeacon C2 and actor infrastructure observations.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/malbeacon.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/malbeacon.md)
@@ -4850,7 +4850,7 @@ Retrieve MalBeacon C2 and actor infrastructure observations.
 
 #### [Malpedia lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/malpedia.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `malpedia`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries), [Malware and file reputation](topics.md#malware-and-file-reputation), [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `malpedia`
 
 Search Malpedia families and actors, or expand a sample hash or Malpedia record URL.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/malpedia.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/malpedia.json)
@@ -4882,7 +4882,7 @@ Search Malpedia families and actors, or expand a sample hash or Malpedia record 
 
 #### [MalShare Upload](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/malshare_upload.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `malshare_upload`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `malshare_upload`
 
 Module to push malware samples to MalShare
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/malshare_upload.py)]
@@ -4897,7 +4897,7 @@ Module to push malware samples to MalShare
 
 #### [Maltiverse Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/maltiverse.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `maltiverse`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `maltiverse`
 
 Look up existing Maltiverse threat intelligence by IP address, hostname, URL or sample hash.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/maltiverse.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/maltiverse.md)
@@ -4926,7 +4926,7 @@ Look up existing Maltiverse threat intelligence by IP address, hostname, URL or 
 
 #### [Malwagon Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/malwagon.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `malwagon`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `malwagon`
 
 Look up a SHA256 digest in the Malwagon sandbox and return the scans it already has for it.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/malwagon.py)]
@@ -4961,7 +4961,7 @@ Look up a SHA256 digest in the Malwagon sandbox and return the scans it already 
 
 #### [Malwagon Submit](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/malwagon_submit.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `malwagon_submit`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `malwagon_submit`
 
 Detonate a sample or a URL in the Malwagon sandbox and return the analysis.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/malwagon_submit.py)]
@@ -5002,7 +5002,7 @@ Detonate a sample or a URL in the Malwagon sandbox and return the analysis.
 
 #### [Malware Bazaar Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/malwarebazaar.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `malwarebazaar`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `malwarebazaar`
 
 Query Malware Bazaar to get additional information about the input hash.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/malwarebazaar.py)]
@@ -5028,7 +5028,7 @@ Query Malware Bazaar to get additional information about the input hash.
 
 #### [Manalyze](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/manalyze.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `manalyze`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `manalyze`
 
 Analyze PE attachments and malware samples with a local Manalyze installation.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/manalyze.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/manalyze.md)
@@ -5058,7 +5058,7 @@ Analyze PE attachments and malware samples with a local Manalyze installation.
 
 #### [McAfee MVISION Insights Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/mcafee_insights_enrich.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `mcafee_insights_enrich`
+**Topics** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `mcafee_insights_enrich`
 
 Lookup McAfee MVISION Insights Details
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/mcafee_insights_enrich.py)]
@@ -5075,7 +5075,7 @@ Lookup McAfee MVISION Insights Details
 
 #### [OPSWAT MetaDefender](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/metadefender.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `metadefender`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `metadefender`
 
 Retrieve MetaDefender reports and reputation or submit an attachment for analysis.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/metadefender.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/metadefender.md)
@@ -5108,7 +5108,7 @@ Retrieve MetaDefender reports and reputation or submit an attachment for analysi
 
 #### [Metras Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/metras.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `metras`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `metras`
 
 Enrich file hashes and IP addresses with Metras EDR inventory and fleet context.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/metras.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/metras.md)
@@ -5137,7 +5137,7 @@ Enrich file hashes and IP addresses with Metras EDR inventory and fleet context.
 
 #### [Microsoft Graph Defender Alert](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/microsoft_graph_alert.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `microsoft_graph_alert`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `microsoft_graph_alert`
 
 Retrieve a Defender alert and its evidence by Graph alert ID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/microsoft_graph_alert.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/microsoft_graph_alert.md)
@@ -5170,7 +5170,7 @@ Retrieve a Defender alert and its evidence by Graph alert ID.
 
 #### [Microsoft Graph Threat Intelligence Article](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/microsoft_graph_article.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `microsoft_graph_article`
+**Topics** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `microsoft_graph_article`
 
 Retrieve a Microsoft threat intelligence article and its indicators or search by a single term.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/microsoft_graph_article.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/microsoft_graph_article.md)
@@ -5204,7 +5204,7 @@ Retrieve a Microsoft threat intelligence article and its indicators or search by
 
 #### [Microsoft Graph TLS Certificate](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/microsoft_graph_certificate.py)
 
-**Topic** [Certificates and keys](topics.md#certificates-and-keys) · **Module** `microsoft_graph_certificate`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys) · **Module** `microsoft_graph_certificate`
 
 Find a TLS certificate by its SHA-1 fingerprint in Microsoft Threat Intelligence.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/microsoft_graph_certificate.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/microsoft_graph_certificate.md)
@@ -5236,7 +5236,7 @@ Find a TLS certificate by its SHA-1 fingerprint in Microsoft Threat Intelligence
 
 #### [Microsoft Graph Defender Incident](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/microsoft_graph_incident.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `microsoft_graph_incident`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Case management](topics.md#case-management) · **Module** `microsoft_graph_incident`
 
 Retrieve a Defender incident with its related alerts by Graph incident ID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/microsoft_graph_incident.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/microsoft_graph_incident.md)
@@ -5269,7 +5269,7 @@ Retrieve a Defender incident with its related alerts by Graph incident ID.
 
 #### [Microsoft Graph Threat Intelligence Profile](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/microsoft_graph_profile.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `microsoft_graph_profile`
+**Topics** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `microsoft_graph_profile`
 
 Retrieve an actor or tool profile and its indicators or search by actor name.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/microsoft_graph_profile.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/microsoft_graph_profile.md)
@@ -5303,7 +5303,7 @@ Retrieve an actor or tool profile and its indicators or search by actor name.
 
 #### [Microsoft Graph Threat Intelligence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/microsoft_threat_intelligence.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `microsoft_threat_intelligence`
+**Topics** [Network infrastructure](topics.md#network-infrastructure), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `microsoft_threat_intelligence`
 
 Enrich an IP address or hostname using Microsoft Graph threat intelligence host records.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/microsoft_threat_intelligence.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/microsoft_threat_intelligence.md)
@@ -5338,7 +5338,7 @@ Enrich an IP address or hostname using Microsoft Graph threat intelligence host 
 
 #### [GeoIP Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/mmdb_lookup.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `mmdb_lookup`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `mmdb_lookup`
 
 <img src=../logos/circl.png height=60>
 
@@ -5369,7 +5369,7 @@ A hover and expansion module to enrich an ip with geolocation and ASN informatio
 
 #### [mnemonic PassiveDNS](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/mnemonic_pdns.py)
 
-**Topic** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `mnemonic_pdns`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `mnemonic_pdns`
 
 Look up historical DNS answers for a hostname or IP address in mnemonic PassiveDNS.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/mnemonic_pdns.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/mnemonic_pdns.md)
@@ -5398,7 +5398,7 @@ Look up historical DNS answers for a hostname or IP address in mnemonic PassiveD
 
 #### [MobSF](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/mobsf.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `mobsf`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `mobsf`
 
 Submit mobile applications to MobSF or retrieve static analysis reports by MD5.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/mobsf.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/mobsf.md)
@@ -5429,7 +5429,7 @@ Submit mobile applications to MobSF or retrieve static analysis reports by MD5.
 
 #### [MODAT Magnify](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/modat.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `modat`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [DNS and passive DNS](topics.md#dns-and-passive-dns), [Network infrastructure](topics.md#network-infrastructure) · **Module** `modat`
 
 Enrich internet infrastructure using MODAT Magnify host, service and DNS observations.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/modat.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/modat.json)
@@ -5465,7 +5465,7 @@ Enrich internet infrastructure using MODAT Magnify host, service and DNS observa
 
 #### [MWDB Submit](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/mwdb.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `mwdb`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `mwdb`
 
 Module to push malware samples to a MWDB instance
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/mwdb.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/mwdb.md)
@@ -5499,7 +5499,7 @@ Module to push malware samples to a MWDB instance
 
 #### [MWDB Query](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/mwdb_query.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `mwdb_query`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `mwdb_query`
 
 Query an MWDB instance for an existing file by hash.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/mwdb_query.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/mwdb_query.md)
@@ -5527,7 +5527,7 @@ Query an MWDB instance for an existing file by hash.
 
 #### [Mylnikov Wi-Fi Geolocation](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/mylnikov.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `mylnikov`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `mylnikov`
 
 Query the open Mylnikov dataset for an existing Wi-Fi access point BSSID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/mylnikov.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/mylnikov.md)
@@ -5552,7 +5552,7 @@ Query the open Mylnikov dataset for an existing Wi-Fi access point BSSID.
 
 #### [n8n Data Table Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/n8n_data_table_lookup.py)
 
-**Topic** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `n8n_data_table_lookup`
+**Topics** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `n8n_data_table_lookup`
 
 Find an observable in a selected n8n Data Table string column using the public REST API.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/n8n_data_table_lookup.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/n8n_data_table_lookup.md)
@@ -5589,7 +5589,7 @@ Find an observable in a selected n8n Data Table string column using the public R
 
 #### [NERD IP Reputation](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/nerd.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `nerd`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `nerd`
 
 Look up IPv4 reputation in the Network Entity Reputation Database.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/nerd.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/nerd.md)
@@ -5619,7 +5619,7 @@ Look up IPv4 reputation in the Network Entity Reputation Database.
 
 #### [NetAPI Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/netapi.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `netapi`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `netapi`
 
 <img src=../logos/netapi.png height=60>
 
@@ -5657,7 +5657,7 @@ Check a domain, hostname, URL or IP address against the NetAPI compromised feeds
 
 #### [Netlas Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/netlas.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `netlas`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [DNS and passive DNS](topics.md#dns-and-passive-dns), [Network infrastructure](topics.md#network-infrastructure) · **Module** `netlas`
 
 Retrieve DNS, TLS certificate, and service observations for an exact indicator from Netlas.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/netlas.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/netlas.md)
@@ -5688,7 +5688,7 @@ Retrieve DNS, TLS certificate, and service observations for an exact indicator f
 
 #### [NeutrinoAPI IP Blocklist](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/neutrino.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `neutrino`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `neutrino`
 
 Enrich public IP addresses with NeutrinoAPI blocklist categories, detection flags, timestamps and sensor context.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/neutrino.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/neutrino.md)
@@ -5718,7 +5718,7 @@ Enrich public IP addresses with NeutrinoAPI blocklist categories, detection flag
 
 #### [OCR Enrich](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ocr_enrich.py)
 
-**Topic** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `ocr_enrich`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `ocr_enrich`
 
 Module to process some optical character recognition on pictures.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ocr_enrich.py)]
@@ -5739,7 +5739,7 @@ Module to process some optical character recognition on pictures.
 
 #### [ODS Enrich](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ods_enrich.py)
 
-**Topic** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `ods_enrich`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `ods_enrich`
 
 <img src=../logos/ods.png height=60>
 
@@ -5763,7 +5763,7 @@ Module to extract freetext from a .ods document.
 
 #### [ODT Enrich](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/odt_enrich.py)
 
-**Topic** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `odt_enrich`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `odt_enrich`
 
 <img src=../logos/odt.png height=60>
 
@@ -5786,7 +5786,7 @@ Module to extract freetext from a .odt document.
 
 #### [Offensive Agency Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/offensive_agency_lookup.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `offensive_agency_lookup`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `offensive_agency_lookup`
 
 Look up an IP address in Offensive Agency's ONYPHE observations.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/offensive_agency_lookup.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/offensive_agency_lookup.md)
@@ -5812,7 +5812,7 @@ Look up an IP address in Offensive Agency's ONYPHE observations.
 
 #### [Ollama Image Analysis](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ollama_image_analysis.py)
 
-**Topic** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `ollama_image_analysis`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `ollama_image_analysis`
 
 Describe an image or transcribe its visible text using an Ollama vision model.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ollama_image_analysis.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/ollama_image_analysis.md)
@@ -5846,7 +5846,7 @@ Describe an image or transcribe its visible text using an Ollama vision model.
 
 #### [Onion Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/onion_lookup.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `onion_lookup`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `onion_lookup`
 
 <img src=../logos/onion.png height=60>
 
@@ -5860,7 +5860,7 @@ MISP module using the MISP standard. Uses the onion-lookup service to get inform
 
 #### [Onyphe Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/onyphe.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `onyphe`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `onyphe`
 
 <img src=../logos/onyphe.jpg height=60>
 
@@ -5896,7 +5896,7 @@ Module to process a query on Onyphe.
 
 #### [Onyphe Full Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/onyphe_full.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `onyphe_full`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `onyphe_full`
 
 <img src=../logos/onyphe.jpg height=60>
 
@@ -5932,7 +5932,7 @@ Module to process a full query on Onyphe.
 
 #### [OpenCorporates Company Search](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/opencorporates.py)
 
-**Topic** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `opencorporates`
+**Topics** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `opencorporates`
 
 Find candidate company registrations for an organization name.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/opencorporates.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/opencorporates.md)
@@ -5961,7 +5961,7 @@ Find candidate company registrations for an organization name.
 
 #### [OpenCTI Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/opencti.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `opencti`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `opencti`
 
 Query an OpenCTI instance for exact observable matches and their context and source references.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/opencti.py)]
@@ -5992,7 +5992,7 @@ Query an OpenCTI instance for exact observable matches and their context and sou
 
 #### [OpenCVE Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/opencve.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `opencve`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `opencve`
 
 Enrich a CVE identifier using the OpenCVE v2 catalog API.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/opencve.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/opencve.md)
@@ -6021,7 +6021,7 @@ Enrich a CVE identifier using the OpenCVE v2 catalog API.
 
 #### [Orange Cyberdefense Datalake](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/orange_cyberdefense.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `orange_cyberdefense`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `orange_cyberdefense`
 
 Look up indicators in the Orange Cyberdefense Datalake API.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/orange_cyberdefense.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/orange_cyberdefense.md)
@@ -6049,7 +6049,7 @@ Look up indicators in the Orange Cyberdefense Datalake API.
 
 #### [Orion Malware](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/orion_malware.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `orion_malware`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `orion_malware`
 
 Retrieve existing Orion Malware reports by file hash.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/orion_malware.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/orion_malware.md)
@@ -6078,7 +6078,7 @@ Retrieve existing Orion Malware reports by file hash.
 
 #### [OSINT Industries](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/osint_industries.py)
 
-**Topic** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `osint_industries`
+**Topics** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `osint_industries`
 
 Find OSINT Industries account and identity context for an email, phone, username or wallet.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/osint_industries.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/osint_industries.md)
@@ -6106,7 +6106,7 @@ Find OSINT Industries account and identity context for an email, phone, username
 
 #### [OTI Labs Domain Intelligence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/otilabs.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `otilabs`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [DNS and passive DNS](topics.md#dns-and-passive-dns), [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `otilabs`
 
 An expansion module for the OTI Labs Domain Intelligence API (https://oti-labs.com/domain-intelligence-api). One request returns WHOIS/RDAP registration, DNS records, the certificate the domain serves, live subdomains with their IP addresses and the SPF, DMARC and DKIM records.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/otilabs.py)]
@@ -6137,7 +6137,7 @@ An expansion module for the OTI Labs Domain Intelligence API (https://oti-labs.c
 
 #### [AlienVault OTX Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/otx.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `otx`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `otx`
 
 <img src=../logos/otx.png height=60>
 
@@ -6183,7 +6183,7 @@ Module to get information from AlienVault OTX.
 
 #### [Outlook MSG Attachment Analysis](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/outlook_msg.py)
 
-**Topic** [Email and phishing](topics.md#email-and-phishing) · **Module** `outlook_msg`
+**Topics** [Digital forensics](topics.md#digital-forensics), [Email and phishing](topics.md#email-and-phishing) · **Module** `outlook_msg`
 
 Parse an Outlook MSG attachment already present in a MISP event.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/outlook_msg.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/outlook_msg.md)
@@ -6213,7 +6213,7 @@ Parse an Outlook MSG attachment already present in a MISP event.
 
 #### [Palo Alto WildFire](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/paloalto_wildfire.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `paloalto_wildfire`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `paloalto_wildfire`
 
 Retrieve WildFire verdicts and XML reports, or submit an attachment for analysis.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/paloalto_wildfire.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/paloalto_wildfire.md)
@@ -6243,7 +6243,7 @@ Retrieve WildFire verdicts and XML reports, or submit an attachment for analysis
 
 #### [Pandora Submit](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/pandora_submit.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `pandora_submit`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `pandora_submit`
 
 Submit attachments and malware samples to Pandora and return a link to the analysis.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/pandora_submit.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/pandora_submit.md)
@@ -6276,7 +6276,7 @@ Submit attachments and malware samples to Pandora and return a link to the analy
 
 #### [Passive SSH Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/passive_ssh.py)
 
-**Topic** [Certificates and keys](topics.md#certificates-and-keys) · **Module** `passive_ssh`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [Network infrastructure](topics.md#network-infrastructure) · **Module** `passive_ssh`
 
 An expansion module to enrich, SSH key fingerprints and IP addresses with information collected by passive-ssh
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/passive_ssh.py)]
@@ -6293,7 +6293,7 @@ An expansion module to enrich, SSH key fingerprints and IP addresses with inform
 
 #### [PassiveTotal Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/passivetotal.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `passivetotal`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `passivetotal`
 
 <img src=../logos/passivetotal.png height=60>
 
@@ -6356,7 +6356,7 @@ The PassiveTotal MISP expansion module brings the datasets derived from Internet
 
 #### [PDF Enrich](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/pdf_enrich.py)
 
-**Topic** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `pdf_enrich`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `pdf_enrich`
 
 <img src=../logos/pdf.jpg height=60>
 
@@ -6379,7 +6379,7 @@ Module to extract freetext from a PDF document.
 
 #### [PeeringDB Network](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/peeringdb.py)
 
-**Topic** [Routing and ASN](topics.md#routing-and-asn) · **Module** `peeringdb`
+**Topics** [Network infrastructure](topics.md#network-infrastructure), [Routing and ASN](topics.md#routing-and-asn) · **Module** `peeringdb`
 
 Look up a registered network name and type by autonomous system number.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/peeringdb.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/peeringdb.md)
@@ -6404,7 +6404,7 @@ Look up a registered network name and type by autonomous system number.
 
 #### [PGP Keyserver](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/pgp_keyserver.py)
 
-**Topic** [Certificates and keys](topics.md#certificates-and-keys) · **Module** `pgp_keyserver`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [Identity and OSINT](topics.md#identity-and-osint) · **Module** `pgp_keyserver`
 
 Pivot on OpenPGP key IDs, fingerprints, email addresses and UIDs using an HKP keyserver.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/pgp_keyserver.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/pgp_keyserver.json)
@@ -6439,7 +6439,7 @@ Pivot on OpenPGP key IDs, fingerprints, email addresses and UIDs using an HKP ke
 
 #### [PhishTank URL Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/phishtank.py)
 
-**Topic** [Email and phishing](topics.md#email-and-phishing) · **Module** `phishtank`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Email and phishing](topics.md#email-and-phishing), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `phishtank`
 
 Check a URL against PhishTank.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/phishtank.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/phishtank.md)
@@ -6468,7 +6468,7 @@ Check a URL against PhishTank.
 
 #### [phishunt Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/phishunt.py)
 
-**Topic** [Email and phishing](topics.md#email-and-phishing) · **Module** `phishunt`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Email and phishing](topics.md#email-and-phishing) · **Module** `phishunt`
 
 Look up a host in phishunt (phishunt.io), the free CC0 feed of live phishing domains: the phishing URLs detected on that exact host, the brand they target, when they were first seen, where they are hosted and which other feeds flag them.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/phishunt.py)]
@@ -6494,7 +6494,7 @@ Look up a host in phishunt (phishunt.io), the free CC0 feed of live phishing dom
 
 #### [Phone Number Information](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/phone_number_info.py)
 
-**Topic** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `phone_number_info`
+**Topics** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `phone_number_info`
 
 Offline phone-number normalization, numbering-plan geography and original carrier lookup.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/phone_number_info.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/phone_number_info.json)
@@ -6529,7 +6529,7 @@ Offline phone-number normalization, numbering-plan geography and original carrie
 
 #### [Plum Island IP History](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/plum_island.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `plum_island`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `plum_island`
 
 Retrieve historical scan observations from the Plum Island Discovery API v1.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/plum_island.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/plum_island.md)
@@ -6568,7 +6568,7 @@ Retrieve historical scan observations from the Plum Island Discovery API v1.
 
 #### [Plum Island Search](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/plum_island_search.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `plum_island_search`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [Network infrastructure](topics.md#network-infrastructure) · **Module** `plum_island_search`
 
 Find IPs observed with a domain, hostname, network or certificate fingerprint in Plum Island.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/plum_island_search.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/plum_island_search.md)
@@ -6606,7 +6606,7 @@ Find IPs observed with a domain, hostname, network or certificate fingerprint in
 
 #### [PolySwarm Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/polyswarm.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `polyswarm`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `polyswarm`
 
 Retrieve PolySwarm sample reputation, engine verdicts and file metadata.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/polyswarm.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/polyswarm.md)
@@ -6635,7 +6635,7 @@ Retrieve PolySwarm sample reputation, engine verdicts and file metadata.
 
 #### [PolySwarm Sandbox](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/polyswarm_sandbox.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `polyswarm_sandbox`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `polyswarm_sandbox`
 
 Retrieve PolySwarm sandbox tasks or submit an existing PolySwarm sample for sandbox analysis.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/polyswarm_sandbox.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/polyswarm_sandbox.md)
@@ -6666,7 +6666,7 @@ Retrieve PolySwarm sandbox tasks or submit an existing PolySwarm sample for sand
 
 #### [PPTX Enrich](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/pptx_enrich.py)
 
-**Topic** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `pptx_enrich`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `pptx_enrich`
 
 <img src=../logos/pptx.png height=60>
 
@@ -6689,7 +6689,7 @@ Module to extract freetext from a .pptx document.
 
 #### [Proofpoint ET Intelligence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/proofpoint_et_intelligence.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `proofpoint_et_intelligence`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `proofpoint_et_intelligence`
 
 Enrich domains, IPv4 addresses and MD5 hashes using Proofpoint ET Intelligence.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/proofpoint_et_intelligence.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/proofpoint_et_intelligence.md)
@@ -6717,7 +6717,7 @@ Enrich domains, IPv4 addresses and MD5 hashes using Proofpoint ET Intelligence.
 
 #### [PTR Classification](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ptrclassify.py)
 
-**Topic** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `ptrclassify`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `ptrclassify`
 
 Classify PTR hostnames and tag queried attributes with the ptrclassify taxonomy.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ptrclassify.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/ptrclassify.json)
@@ -6747,7 +6747,7 @@ Classify PTR hostnames and tag queried attributes with the ptrclassify taxonomy.
 
 #### [Pulsedive](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/pulsedive.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `pulsedive`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `pulsedive`
 
 Look up IP, domain and URL risk, linked threats, feeds and DNS observations in Pulsedive.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/pulsedive.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/pulsedive.md)
@@ -6776,7 +6776,7 @@ Look up IP, domain and URL risk, linked threats, feeds and DNS observations in P
 
 #### [Qintel QSentry Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/qintel_qsentry.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `qintel_qsentry`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `qintel_qsentry`
 
 <img src=../logos/qintel.png height=60>
 
@@ -6806,7 +6806,7 @@ A hover and expansion module which queries Qintel QSentry for ip reputation data
 
 #### [QR Code Decode](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/qrcode.py)
 
-**Topic** [Email and phishing](topics.md#email-and-phishing) · **Module** `qrcode`
+**Topics** [Email and phishing](topics.md#email-and-phishing), [File and media analysis](topics.md#file-and-media-analysis), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `qrcode`
 
 Decode QR codes from attachments OR remote URLs (Anti-Quishing).
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/qrcode.py)]
@@ -6827,7 +6827,7 @@ Decode QR codes from attachments OR remote URLs (Anti-Quishing).
 
 #### [Qualys CVE Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/qualys_cve.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `qualys_cve`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `qualys_cve`
 
 Retrieve Qualys KnowledgeBase vulnerability details for a CVE identifier.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/qualys_cve.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/qualys_cve.md)
@@ -6857,7 +6857,7 @@ Retrieve Qualys KnowledgeBase vulnerability details for a CVE identifier.
 
 #### [RandomcoinDB Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ransomcoindb.py)
 
-**Topic** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `ransomcoindb`
+**Topics** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `ransomcoindb`
 
 Module to access the ransomcoinDB (see https://ransomcoindb.concinnity-risks.com)
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ransomcoindb.py)]
@@ -6889,7 +6889,7 @@ Module to access the ransomcoinDB (see https://ransomcoindb.concinnity-risks.com
 
 #### [RansomLook Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ransomlook.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `ransomlook`
+**Topics** [Data breaches and exposure](topics.md#data-breaches-and-exposure), [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `ransomlook`
 
 Search RansomLook for ransomware posts, groups, markets, breach metadata and ransom notes.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ransomlook.py)]
@@ -6917,7 +6917,7 @@ Search RansomLook for ransomware posts, groups, markets, breach metadata and ran
 
 #### [RansomLook Actor Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ransomlook_actor.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `ransomlook_actor`
+**Topics** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `ransomlook_actor`
 
 Look up a public RansomLook threat actor profile.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ransomlook_actor.py)]
@@ -6942,7 +6942,7 @@ Look up a public RansomLook threat actor profile.
 
 #### [RansomLook Group Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ransomlook_group.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `ransomlook_group`
+**Topics** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `ransomlook_group`
 
 Look up a ransomware group, its tracked mirrors and associated posts.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ransomlook_group.py)]
@@ -6970,7 +6970,7 @@ Look up a ransomware group, its tracked mirrors and associated posts.
 
 #### [RansomLook Wallet Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ransomlook_wallet.py)
 
-**Topic** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `ransomlook_wallet`
+**Topics** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance), [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `ransomlook_wallet`
 
 Look up a tracked wallet or the tracked wallets associated with a ransomware group.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ransomlook_wallet.py)]
@@ -6998,7 +6998,7 @@ Look up a tracked wallet or the tracked wallets associated with a ransomware gro
 
 #### [Rapid7 AttackerKB lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rapid7_attackerkb.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `rapid7_attackerkb`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `rapid7_attackerkb`
 
 <img src=../logos/rapid7.png height=60>
 
@@ -7034,7 +7034,7 @@ Module to lookup CVE attributes in Rapid7 AttackerKB.
 
 #### [Real-time Blackhost Lists Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rbl.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `rbl`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `rbl`
 
 Module to check an IPv4 address against known RBLs.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rbl.py)]
@@ -7063,7 +7063,7 @@ Module to check an IPv4 address against known RBLs.
 
 #### [RDAP Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rdap.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `rdap`
+**Topics** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `rdap`
 
 An expansion module to query the public RDAP bootstrap (rdap.org) for registration data of a domain, hostname, IP address or URL. RDAP (Registration Data Access Protocol, RFC 9082/9083) is the free, unauthenticated and structured successor to WHOIS.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rdap.py)]
@@ -7085,7 +7085,7 @@ An expansion module to query the public RDAP bootstrap (rdap.org) for registrati
 
 #### [Recorded Future Enrich](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/recordedfuture.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `recordedfuture`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `recordedfuture`
 
 <img src=../logos/recordedfuture.png height=60>
 
@@ -7118,7 +7118,7 @@ Module to enrich attributes with threat intelligence from Recorded Future.
 
 #### [Reverse DNS](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/reversedns.py)
 
-**Topic** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `reversedns`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `reversedns`
 
 Simple Reverse DNS expansion service to resolve reverse DNS from MISP attributes.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/reversedns.py)]
@@ -7146,7 +7146,7 @@ Simple Reverse DNS expansion service to resolve reverse DNS from MISP attributes
 
 #### [ReversingLabs Malware Presence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/reversinglabs_malware_presence.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `reversinglabs_malware_presence`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `reversinglabs_malware_presence`
 
 Retrieve ReversingLabs file reputation and malware presence.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/reversinglabs_malware_presence.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/reversinglabs_malware_presence.md)
@@ -7175,7 +7175,7 @@ Retrieve ReversingLabs file reputation and malware presence.
 
 #### [ReversingLabs Spectra Analyze](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/reversinglabs_spectra_analyze.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `reversinglabs_spectra_analyze`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Malware and file reputation](topics.md#malware-and-file-reputation), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `reversinglabs_spectra_analyze`
 
 <img src=../logos/reversinglabs.png height=60>
 
@@ -7209,7 +7209,7 @@ Module to enrich file hashes, domains, IPs and URLs with ReversingLabs Spectra A
 
 #### [ReversingLabs Spectra Intelligence Submission](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/reversinglabs_spectra_intel_submission.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `reversinglabs_spectra_intel_submission`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `reversinglabs_spectra_intel_submission`
 
 Submit a file hash, URL or attachment to ReversingLabs Spectra Intelligence dynamic analysis.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/reversinglabs_spectra_intel_submission.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/reversinglabs_spectra_intel_submission.md)
@@ -7241,7 +7241,7 @@ Submit a file hash, URL or attachment to ReversingLabs Spectra Intelligence dyna
 
 #### [RIPEstat](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ripestat.py)
 
-**Topic** [Routing and ASN](topics.md#routing-and-asn) · **Module** `ripestat`
+**Topics** [Network infrastructure](topics.md#network-infrastructure), [Routing and ASN](topics.md#routing-and-asn) · **Module** `ripestat`
 
 Query RIPEstat for the announcing ASNs, prefixes and ASN holders of IP, prefix and AS attributes.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ripestat.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/ripestat.md)
@@ -7268,7 +7268,7 @@ Query RIPEstat for the announcing ASNs, prefixes and ASN holders of IP, prefix a
 
 #### [Robtex](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/robtex.py)
 
-**Topic** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `robtex`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Network infrastructure](topics.md#network-infrastructure) · **Module** `robtex`
 
 Look up Robtex passive DNS observations or network information.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/robtex.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/robtex.md)
@@ -7297,7 +7297,7 @@ Look up Robtex passive DNS observations or network information.
 
 #### [RST Cloud Cobalt Strike Beacon](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_cs_beacon.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `rst_cs_beacon`
+**Topics** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `rst_cs_beacon`
 
 Scan a target IP[:port] for a Cobalt Strike beacon configuration via RST Scan API.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_cs_beacon.py)]
@@ -7329,7 +7329,7 @@ Scan a target IP[:port] for a Cobalt Strike beacon configuration via RST Scan AP
 
 #### [RST Cloud Favicon](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_favicon.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `rst_favicon`
+**Topics** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `rst_favicon`
 
 Fetch a target's favicon (image + all hashes for Shodan/Netlas/Censys pivoting) via RST Scan API.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_favicon.py)]
@@ -7360,7 +7360,7 @@ Fetch a target's favicon (image + all hashes for Shodan/Netlas/Censys pivoting) 
 
 #### [RST Cloud HTML Fetcher](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_html.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `rst_html`
+**Topics** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `rst_html`
 
 Fetch rendered HTML body or extracted JavaScript for a URL/IP target via RST Scan API.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_html.py)]
@@ -7393,7 +7393,7 @@ Fetch rendered HTML body or extracted JavaScript for a URL/IP target via RST Sca
 
 #### [RST Cloud IoC Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_ioc.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `rst_ioc`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `rst_ioc`
 
 Enrich indicators with RST Cloud threat intelligence. Returns an rst-ioc object (score, attribution, geo/ASN for IPs, DNS/WHOIS for domains, parsed components for URLs, related hashes for file hashes) linked back to the enriched attribute.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_ioc.py)]
@@ -7426,7 +7426,7 @@ Enrich indicators with RST Cloud threat intelligence. Returns an rst-ioc object 
 
 #### [RST Cloud Noise Control](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_noise_control.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `rst_noise_control`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `rst_noise_control`
 
 Check whether a value (IP, domain, URL or hash) is known-good / noise via RST Noise Control. Returns an rst-noise object (verdict, category) linked back to the enriched attribute.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_noise_control.py)]
@@ -7459,7 +7459,7 @@ Check whether a value (IP, domain, URL or hash) is known-good / noise via RST No
 
 #### [RST Cloud Screenshot](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_screenshot.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `rst_screenshot`
+**Topics** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `rst_screenshot`
 
 Capture a page screenshot (first/full/last frame) of a URL/IP target via RST Scan API.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_screenshot.py)]
@@ -7492,7 +7492,7 @@ Capture a page screenshot (first/full/last frame) of a URL/IP target via RST Sca
 
 #### [RST Cloud SSL Certificate](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_ssl.py)
 
-**Topic** [Certificates and keys](topics.md#certificates-and-keys) · **Module** `rst_ssl`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys) · **Module** `rst_ssl`
 
 Fetch the SSL certificate for an IP[:port] as an x509 object via RST Scan API.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_ssl.py)]
@@ -7524,7 +7524,7 @@ Fetch the SSL certificate for an IP[:port] as an x509 object via RST Scan API.
 
 #### [RST Cloud Whois](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_whois.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `rst_whois`
+**Topics** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `rst_whois`
 
 Retrieve parsed WHOIS information for a domain via RST Cloud.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rst_whois.py)]
@@ -7554,7 +7554,7 @@ Retrieve parsed WHOIS information for a domain via RST Cloud.
 
 #### [Rulezet CVE Rule Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rulezet_cve.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `rulezet_cve`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries), [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `rulezet_cve`
 
 <img src=../logos/rulezet.png height=60>
 
@@ -7588,7 +7588,7 @@ Find defensive Rulezet detection rules for a CVE and make them available to impo
 
 #### [Rulezet Rule Validator](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/rulezet_validator.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `rulezet_validator`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `rulezet_validator`
 
 <img src=../logos/rulezet.png height=60>
 
@@ -7620,7 +7620,7 @@ Validate the syntax of detection rules (YARA, Sigma, Suricata, Zeek, NOVA, Wazuh
 
 #### [ScanMalware Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/scanmalware.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `scanmalware`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `scanmalware`
 
 <img src=../logos/scanmalware.png height=60>
 
@@ -7650,7 +7650,7 @@ Query ScanMalware for subdomains, browser-observed hosts and sandbox scan result
 
 #### [SecurityTrails Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/securitytrails.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `securitytrails`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `securitytrails`
 
 <img src=../logos/securitytrails.png height=60>
 
@@ -7682,7 +7682,7 @@ An expansion modules for SecurityTrails.
 
 #### [Sekoia Intelligence Center](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sekoia_intelligence_center.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `sekoia_intelligence_center`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `sekoia_intelligence_center`
 
 Look up existing Sekoia threat intelligence for an observable.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sekoia_intelligence_center.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/sekoia_intelligence_center.md)
@@ -7713,7 +7713,7 @@ Look up existing Sekoia threat intelligence for an observable.
 
 #### [SerpApi Threat References](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/serpapi_search.py)
 
-**Topic** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `serpapi_search`
+**Topics** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `serpapi_search`
 
 Find public references for a supplied malware, campaign or threat actor name.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/serpapi_search.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/serpapi_search.md)
@@ -7743,7 +7743,7 @@ Find public references for a supplied malware, campaign or threat actor name.
 
 #### [ShadowTrackr](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/shadowtrackr.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `shadowtrackr`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Network infrastructure](topics.md#network-infrastructure) · **Module** `shadowtrackr`
 
 Enrich IP addresses with ShadowTrackr false-positive and infrastructure context.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/shadowtrackr.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/shadowtrackr.md)
@@ -7770,7 +7770,7 @@ Enrich IP addresses with ShadowTrackr false-positive and infrastructure context.
 
 #### [Sherlock Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sherlock.py)
 
-**Topic** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `sherlock`
+**Topics** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `sherlock`
 
 Find social media accounts by username with Sherlock.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sherlock.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/sherlock.md)
@@ -7801,7 +7801,7 @@ Find social media accounts by username with Sherlock.
 
 #### [Shodan Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/shodan.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `shodan`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `shodan`
 
 <img src=../logos/shodan.png height=60>
 
@@ -7834,7 +7834,7 @@ Module to query on Shodan.
 
 #### [Shodan InternetDB](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/shodan_internetdb.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `shodan_internetdb`
+**Topics** [Network infrastructure](topics.md#network-infrastructure), [Threat intelligence lookups](topics.md#threat-intelligence-lookups), [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `shodan_internetdb`
 
 Look up exposed services, hostnames, CPEs and vulnerabilities in the free Shodan InternetDB API.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/shodan_internetdb.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/shodan_internetdb.md)
@@ -7858,7 +7858,7 @@ Look up exposed services, hostnames, CPEs and vulnerabilities in the free Shodan
 
 #### [Shuffle Datastore Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/shuffle_datastore_lookup.py)
 
-**Topic** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `shuffle_datastore_lookup`
+**Topics** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `shuffle_datastore_lookup`
 
 Look up a MISP observable's key in a selected Shuffle organization and Datastore category.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/shuffle_datastore_lookup.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/shuffle_datastore_lookup.md)
@@ -7894,7 +7894,7 @@ Look up a MISP observable's key in a selected Shuffle organization and Datastore
 
 #### [SiberKapan Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/siberkapan.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `siberkapan`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `siberkapan`
 
 Hover and expansion module to look up an IP address, a domain, a hostname or a URL in SiberKapan threat intelligence.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/siberkapan.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/siberkapan.md)
@@ -7920,7 +7920,7 @@ Hover and expansion module to look up an IP address, a domain, a hostname or a U
 
 #### [Sigma Rule Converter](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sigma_queries.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `sigma_queries`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `sigma_queries`
 
 <img src=../logos/sigma.png height=60>
 
@@ -7946,7 +7946,7 @@ An expansion hover module to display the result of sigma queries.
 
 #### [Sigma Syntax Validator](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sigma_syntax_validator.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `sigma_syntax_validator`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `sigma_syntax_validator`
 
 <img src=../logos/sigma.png height=60>
 
@@ -7978,7 +7978,7 @@ An expansion hover module to perform a syntax check on sigma rules.
 
 #### [SigMF Expansion](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sigmf_expand.py)
 
-**Topic** [Digital forensics](topics.md#digital-forensics) · **Module** `sigmf_expand`
+**Topics** [Digital forensics](topics.md#digital-forensics), [File and media analysis](topics.md#file-and-media-analysis) · **Module** `sigmf_expand`
 
 Expands a SigMF Recording object into a SigMF Expanded Recording object, extracts a SigMF archive into a SigMF Recording object.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sigmf_expand.py)]
@@ -7990,7 +7990,7 @@ Expands a SigMF Recording object into a SigMF Expanded Recording object, extract
 
 #### [Silent Push Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/silentpush.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `silentpush`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Network infrastructure](topics.md#network-infrastructure) · **Module** `silentpush`
 
 Retrieve domain and IP risk and infrastructure context from Silent Push.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/silentpush.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/silentpush.md)
@@ -8017,7 +8017,7 @@ Retrieve domain and IP risk and infrastructure context from Silent Push.
 
 #### [SoChain](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sochain.py)
 
-**Topic** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `sochain`
+**Topics** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `sochain`
 
 Get the balance, activity, counterparties and address poisoning findings of a BTC, LTC, DOGE or ZEC address from SoChain.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sochain.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/sochain.json)
@@ -8050,7 +8050,7 @@ Get the balance, activity, counterparties and address poisoning findings of a BT
 
 #### [Socialscan Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/socialscan.py)
 
-**Topic** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `socialscan`
+**Topics** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `socialscan`
 
 A hover module to get information on the availability of an email address or username on some online platforms.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/socialscan.py)]
@@ -8074,7 +8074,7 @@ A hover module to get information on the availability of an email address or use
 
 #### [SOCRadar Threat Intelligence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/socradar_lookup.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `socradar_lookup`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `socradar_lookup`
 
 <img src=../logos/socradar.png height=60>
 
@@ -8107,7 +8107,7 @@ Enrich MISP attributes with SOCRadar threat intelligence. Queries SOCRadar IoC E
 
 #### [Sophos Central Alert](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_alert.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `sophos_alert`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `sophos_alert`
 
 Retrieve a Sophos Common API alert by its UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_alert.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/sophos_alert.md)
@@ -8137,7 +8137,7 @@ Retrieve a Sophos Common API alert by its UUID.
 
 #### [Sophos Audit Events](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_audit.py)
 
-**Topic** [Audit logs](topics.md#audit-logs) · **Module** `sophos_audit`
+**Topics** [Audit logs](topics.md#audit-logs) · **Module** `sophos_audit`
 
 Find Sophos audit activity by origin IP or actor email.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_audit.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/sophos_audit.md)
@@ -8167,7 +8167,7 @@ Find Sophos audit activity by origin IP or actor email.
 
 #### [Sophos Fusion Case](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_case.py)
 
-**Topic** [Case management](topics.md#case-management) · **Module** `sophos_case`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Case management](topics.md#case-management) · **Module** `sophos_case`
 
 Retrieve a Sophos Fusion case and evidence references by case UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_case.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/sophos_case.md)
@@ -8197,7 +8197,7 @@ Retrieve a Sophos Fusion case and evidence references by case UUID.
 
 #### [Sophos Fusion Detection](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_detection.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `sophos_detection`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Endpoint security](topics.md#endpoint-security) · **Module** `sophos_detection`
 
 Retrieve a Sophos Fusion detection by ID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_detection.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/sophos_detection.md)
@@ -8227,7 +8227,7 @@ Retrieve a Sophos Fusion detection by ID.
 
 #### [Sophos Email Quarantine](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_email.py)
 
-**Topic** [Email and phishing](topics.md#email-and-phishing) · **Module** `sophos_email`
+**Topics** [Email and phishing](topics.md#email-and-phishing) · **Module** `sophos_email`
 
 Find quarantined email by sender, recipient, subject, attachment name or Sophos email UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_email.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/sophos_email.md)
@@ -8257,7 +8257,7 @@ Find quarantined email by sender, recipient, subject, attachment name or Sophos 
 
 #### [Sophos Endpoint](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_endpoint.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `sophos_endpoint`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `sophos_endpoint`
 
 Look up managed computers and servers in a Sophos tenant.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_endpoint.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/sophos_endpoint.md)
@@ -8287,7 +8287,7 @@ Look up managed computers and servers in a Sophos tenant.
 
 #### [Sophos Fusion Event](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_event.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `sophos_event`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `sophos_event`
 
 Retrieve a Sophos Fusion event by resource name.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_event.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/sophos_event.md)
@@ -8317,7 +8317,7 @@ Retrieve a Sophos Fusion event by resource name.
 
 #### [Sophos Mobile Scan Results](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_mobile.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `sophos_mobile`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `sophos_mobile`
 
 Look up a managed mobile device and its Intercept X scan results by Sophos device UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophos_mobile.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/sophos_mobile.md)
@@ -8347,7 +8347,7 @@ Look up a managed mobile device and its Intercept X scan results by Sophos devic
 
 #### [SophosLabs Intelix Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sophoslabs_intelix.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `sophoslabs_intelix`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Malware and file reputation](topics.md#malware-and-file-reputation), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `sophoslabs_intelix`
 
 <img src=../logos/sophoslabs_intelix.svg height=60>
 
@@ -8378,7 +8378,7 @@ An expansion module to query the Sophoslabs intelix API to get additional inform
 
 #### [URL Archiver](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sourcecache.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `sourcecache`
+**Topics** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `sourcecache`
 
 Module to cache web pages of analysis reports, OSINT sources. The module returns a page-capture object holding the cached page.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/sourcecache.py)]
@@ -8405,7 +8405,7 @@ Module to cache web pages of analysis reports, OSINT sources. The module returns
 
 #### [SpamAssassin Email Report](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/spamassassin.py)
 
-**Topic** [Email and phishing](topics.md#email-and-phishing) · **Module** `spamassassin`
+**Topics** [Email and phishing](topics.md#email-and-phishing) · **Module** `spamassassin`
 
 Score a MISP email attachment through an administrator-configured SpamAssassin daemon.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/spamassassin.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/spamassassin.md)
@@ -8429,7 +8429,7 @@ Score a MISP email attachment through an administrator-configured SpamAssassin d
 
 #### [SpamCop Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/spamcop.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `spamcop`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Email and phishing](topics.md#email-and-phishing) · **Module** `spamcop`
 
 Check an IPv4 address against the SpamCop Blocking List (SCBL).
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/spamcop.py)]
@@ -8457,7 +8457,7 @@ Check an IPv4 address against the SpamCop Blocking List (SCBL).
 
 #### [Splunk Saved Search Results](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/splunk_saved_search.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `splunk_saved_search`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `splunk_saved_search`
 
 Correlate an observable with completed results of an administrator-selected Splunk saved search.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/splunk_saved_search.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/splunk_saved_search.md)
@@ -8487,7 +8487,7 @@ Correlate an observable with completed results of an administrator-selected Splu
 
 #### [SSH Fingerprint](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ssh_fingerprint.py)
 
-**Topic** [Certificates and keys](topics.md#certificates-and-keys) · **Module** `ssh_fingerprint`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [Network infrastructure](topics.md#network-infrastructure) · **Module** `ssh_fingerprint`
 
 Grab SSH server fingerprint from an IP and return as passive-ssh MISP object.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ssh_fingerprint.py)]
@@ -8508,7 +8508,7 @@ Grab SSH server fingerprint from an IP and return as passive-ssh MISP object.
 
 #### [Qualys SSL Labs](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ssllabs.py)
 
-**Topic** [Certificates and keys](topics.md#certificates-and-keys) · **Module** `ssllabs`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys) · **Module** `ssllabs`
 
 Retrieve SSL Labs API v4 TLS assessments, endpoint grades and certificate details for a hostname.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ssllabs.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/ssllabs.md)
@@ -8539,7 +8539,7 @@ Retrieve SSL Labs API v4 TLS assessments, endpoint grades and certificate detail
 
 #### [Stairwell Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/stairwell.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `stairwell`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `stairwell`
 
 <img src=../logos/stairwell.png height=60>
 
@@ -8569,7 +8569,7 @@ Module to query the Stairwell API to get additional information about the input 
 
 #### [STIX2 Pattern Generator](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/stix2_pattern.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `stix2_pattern`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `stix2_pattern`
 
 <img src=../logos/stix.png height=60>
 
@@ -8599,7 +8599,7 @@ Generate a validated STIX 2.1 pattern from a MISP attribute.
 
 #### [STIX2 Pattern Syntax Validator](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/stix2_pattern_syntax_validator.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `stix2_pattern_syntax_validator`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `stix2_pattern_syntax_validator`
 
 <img src=../logos/stix.png height=60>
 
@@ -8627,7 +8627,7 @@ An expansion hover module to perform a syntax check on stix2 patterns.
 
 #### [StopForumSpam](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/stopforumspam.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `stopforumspam`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Email and phishing](topics.md#email-and-phishing) · **Module** `stopforumspam`
 
 Check StopForumSpam for existing IP address or email abuse reports.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/stopforumspam.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/stopforumspam.md)
@@ -8652,7 +8652,7 @@ Check StopForumSpam for existing IP address or email abuse reports.
 
 #### [Symantec Threat Intel Network History](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/symantec_history.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `symantec_history`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `symantec_history`
 
 Retrieve Symantec category changes and risk level history for a network indicator.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/symantec_history.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/symantec_history.md)
@@ -8684,7 +8684,7 @@ Retrieve Symantec category changes and risk level history for a network indicato
 
 #### [Symantec Threat Intel Insight](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/symantec_insight.py)
 
-**Topic** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `symantec_insight`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `symantec_insight`
 
 Look up file and network reputation, confidence, prevalence and targeting in Symantec Threat Intel.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/symantec_insight.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/symantec_insight.md)
@@ -8716,7 +8716,7 @@ Look up file and network reputation, confidence, prevalence and targeting in Sym
 
 #### [Symantec Threat Intel Process Chain](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/symantec_process_chain.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `symantec_process_chain`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `symantec_process_chain`
 
 Retrieve ranked process lineages from Symantec telemetry for a SHA-256 hash.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/symantec_process_chain.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/symantec_process_chain.md)
@@ -8748,7 +8748,7 @@ Retrieve ranked process lineages from Symantec telemetry for a SHA-256 hash.
 
 #### [Symantec Threat Intel Protection](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/symantec_protection.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `symantec_protection`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `symantec_protection`
 
 Retrieve Symantec protection records for a file hash, domain or CVE identifier.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/symantec_protection.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/symantec_protection.md)
@@ -8780,7 +8780,7 @@ Retrieve Symantec protection records for a file hash, domain or CVE identifier.
 
 #### [Symantec Threat Intel Related Indicators](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/symantec_related.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `symantec_related`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `symantec_related`
 
 Find indicators that Symantec associates with a file or network indicator.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/symantec_related.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/symantec_related.md)
@@ -8812,7 +8812,7 @@ Find indicators that Symantec associates with a file or network indicator.
 
 #### [Team Cymru Malware Hash Registry](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/team_cymru_mhr.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `team_cymru_mhr`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `team_cymru_mhr`
 
 Look up a file hash in Team Cymru's Malware Hash Registry using DNS.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/team_cymru_mhr.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/team_cymru_mhr.md)
@@ -8837,7 +8837,7 @@ Look up a file hash in Team Cymru's Malware Hash Registry using DNS.
 
 #### [Team Cymru Scout](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/team_cymru_scout.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `team_cymru_scout`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `team_cymru_scout`
 
 Retrieve Scout foundation intelligence for an IP address or search for a domain.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/team_cymru_scout.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/team_cymru_scout.md)
@@ -8865,7 +8865,7 @@ Retrieve Scout foundation intelligence for an IP address or search for a domain.
 
 #### [Team Cymru Scout Search](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/team_cymru_scout_search.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `team_cymru_scout_search`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `team_cymru_scout_search`
 
 Run an explicit Scout search query and import the returned intelligence.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/team_cymru_scout_search.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/team_cymru_scout_search.md)
@@ -8894,7 +8894,7 @@ Run an explicit Scout search query and import the returned intelligence.
 
 #### [ThreatCrowd Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/threatcrowd.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `threatcrowd`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `threatcrowd`
 
 <img src=../logos/threatcrowd.png height=60>
 
@@ -8938,7 +8938,7 @@ Module to get information from ThreatCrowd.
 
 #### [ThreadFox Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/threatfox.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `threatfox`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `threatfox`
 
 Module to search for an IOC on ThreatFox by abuse.ch.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/threatfox.py)]
@@ -8953,7 +8953,7 @@ Module to search for an IOC on ThreatFox by abuse.ch.
 
 #### [ThreatMiner Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/threatminer.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `threatminer`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `threatminer`
 
 <img src=../logos/threatminer.png height=60>
 
@@ -9000,7 +9000,7 @@ Module to get information from ThreatMiner.
 
 #### [Tines Record Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/tines_record_lookup.py)
 
-**Topic** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `tines_record_lookup`
+**Topics** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `tines_record_lookup`
 
 Find a MISP observable in a selected Tines record type and field using Records v2 search.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/tines_record_lookup.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/tines_record_lookup.md)
@@ -9037,7 +9037,7 @@ Find a MISP observable in a selected Tines record type and field using Records v
 
 #### [TLS Certificate Check](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/tls_certificate_check.py)
 
-**Topic** [Certificates and keys](topics.md#certificates-and-keys) · **Module** `tls_certificate_check`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys) · **Module** `tls_certificate_check`
 
 Extract TLS certificate details from a domain and return as x509 MISP object.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/tls_certificate_check.py)]
@@ -9058,7 +9058,7 @@ Extract TLS certificate details from a domain and return as x509 MISP object.
 
 #### [Tor Project Exit Observations](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/tor_project.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `tor_project`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `tor_project`
 
 Look up an IP address in the Tor Project's exit-address feed.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/tor_project.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/tor_project.md)
@@ -9084,7 +9084,7 @@ Look up an IP address in the Tor Project's exit-address feed.
 
 #### [Torq Observable Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/torq_observable_lookup.py)
 
-**Topic** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `torq_observable_lookup`
+**Topics** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `torq_observable_lookup`
 
 Look up a MISP observable in Torq and return verified matches with reputation and threat intelligence.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/torq_observable_lookup.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/torq_observable_lookup.md)
@@ -9121,7 +9121,7 @@ Look up a MISP observable in Torq and return verified matches with reputation an
 
 #### [Trellix EDR Investigation](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_edr_investigation.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `trellix_edr_investigation`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Case management](topics.md#case-management), [Endpoint security](topics.md#endpoint-security) · **Module** `trellix_edr_investigation`
 
 Look up a Trellix EDR investigation by UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_edr_investigation.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trellix_edr_investigation.md)
@@ -9152,7 +9152,7 @@ Look up a Trellix EDR investigation by UUID.
 
 #### [Trellix EDR Threat](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_edr_threat.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `trellix_edr_threat`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Endpoint security](topics.md#endpoint-security) · **Module** `trellix_edr_threat`
 
 Look up an EDR threat by numeric threat ID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_edr_threat.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trellix_edr_threat.md)
@@ -9183,7 +9183,7 @@ Look up an EDR threat by numeric threat ID.
 
 #### [Trellix ePO Device](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_epo_device.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `trellix_epo_device`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `trellix_epo_device`
 
 Look up ePO devices by computer name, IP, agent UUID or numeric device ID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_epo_device.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trellix_epo_device.md)
@@ -9214,7 +9214,7 @@ Look up ePO devices by computer name, IP, agent UUID or numeric device ID.
 
 #### [Trellix ePO Event](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_epo_event.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `trellix_epo_event`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Endpoint security](topics.md#endpoint-security) · **Module** `trellix_epo_event`
 
 Retrieve an ePO threat event by event UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_epo_event.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trellix_epo_event.md)
@@ -9245,7 +9245,7 @@ Retrieve an ePO threat event by event UUID.
 
 #### [Trellix Insights Campaign](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_insights_campaign.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `trellix_insights_campaign`
+**Topics** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `trellix_insights_campaign`
 
 Find an Insights campaign by UUID or exact name and retrieve its indicators.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_insights_campaign.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trellix_insights_campaign.md)
@@ -9277,7 +9277,7 @@ Find an Insights campaign by UUID or exact name and retrieve its indicators.
 
 #### [Trellix Insights Event](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_insights_event.py)
 
-**Topic** [Endpoint security](topics.md#endpoint-security) · **Module** `trellix_insights_event`
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `trellix_insights_event`
 
 Retrieve Insights executions by file hash or campaign UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_insights_event.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trellix_insights_event.md)
@@ -9309,7 +9309,7 @@ Retrieve Insights executions by file hash or campaign UUID.
 
 #### [Trellix Insights File](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_insights_file.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `trellix_insights_file`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `trellix_insights_file`
 
 Look up a file by MD5 or SHA-256 in Trellix Insights.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_insights_file.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trellix_insights_file.md)
@@ -9341,7 +9341,7 @@ Look up a file by MD5 or SHA-256 in Trellix Insights.
 
 #### [Trellix Real Protect Samples](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_real_protect.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `trellix_real_protect`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `trellix_real_protect`
 
 Find samples associated with a file MD5 in Real Protect.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_real_protect.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trellix_real_protect.md)
@@ -9372,7 +9372,7 @@ Find samples associated with a file MD5 in Real Protect.
 
 #### [Trellix XDR Alert](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_xdr_alert.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `trellix_xdr_alert`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `trellix_xdr_alert`
 
 Retrieve an XDR alert by UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_xdr_alert.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trellix_xdr_alert.md)
@@ -9403,7 +9403,7 @@ Retrieve an XDR alert by UUID.
 
 #### [Trellix XDR Case](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_xdr_case.py)
 
-**Topic** [Case management](topics.md#case-management) · **Module** `trellix_xdr_case`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Case management](topics.md#case-management) · **Module** `trellix_xdr_case`
 
 Look up an XDR case by numeric case ID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trellix_xdr_case.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trellix_xdr_case.md)
@@ -9434,7 +9434,7 @@ Look up an XDR case by numeric case ID.
 
 #### [Triage Report Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/triage_query.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `triage_query`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `triage_query`
 
 Retrieve Triage overview reports by trusted report link or search existing analyses by file hash. api_url defaults to https://tria.ge/api; configure https://private.tria.ge/api for private accounts. Overview reports preserve verdicts, signatures, extracted configuration and available analysis metadata. This module performs lookups only. It does not submit samples or poll unfinished tasks.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/triage_query.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/triage_query.md)
@@ -9467,7 +9467,7 @@ Retrieve Triage overview reports by trusted report link or search existing analy
 
 #### [Triage Submit](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/triage_submit.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `triage_submit`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `triage_submit`
 
 Module to submit samples to tria.ge
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/triage_submit.py)]
@@ -9480,7 +9480,7 @@ Module to submit samples to tria.ge
 
 #### [TruSTAR Enrich](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trustar_enrich.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `trustar_enrich`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `trustar_enrich`
 
 <img src=../logos/trustar.png height=60>
 
@@ -9521,7 +9521,7 @@ Module to get enrich indicators with TruSTAR.
 
 #### [TweetFeed Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/tweetfeed.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `tweetfeed`
+**Topics** [Identity and OSINT](topics.md#identity-and-osint), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `tweetfeed`
 
 Look up an IOC in TweetFeed (tweetfeed.live), the free CC0 feed of URLs, domains, IPs and hashes shared by the infosec community on X/Twitter: who reported it and when, the source tweets and hashtags, cross-feed corroboration, AI-generated context and campaign membership.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/tweetfeed.py)]
@@ -9547,7 +9547,7 @@ Look up an IOC in TweetFeed (tweetfeed.live), the free CC0 feed of URLs, domains
 
 #### [UnpacMe Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/unpac_me.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `unpac_me`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis), [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `unpac_me`
 
 Find existing UnpacMe unpacking results for a SHA-256 hash.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/unpac_me.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/unpac_me.md)
@@ -9575,7 +9575,7 @@ Find existing UnpacMe unpacking results for a SHA-256 hash.
 
 #### [URL DNS and ASN Expansion](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/url_dns.py)
 
-**Topic** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `url_dns`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Routing and ASN](topics.md#routing-and-asn), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `url_dns`
 
 Resolve URL hosts into IPv4/IPv6 IP-port objects and IPv4 ASN objects.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/url_dns.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/url_dns.json)
@@ -9603,7 +9603,7 @@ Resolve URL hosts into IPv4/IPv6 IP-port objects and IPv4 ASN objects.
 
 #### [URL Shortener Resolver](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/url_shortener.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `url_shortener`
+**Topics** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `url_shortener`
 
 Resolve known HTTP(S) URL shorteners into a shortened-link object.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/url_shortener.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/url_shortener.json)
@@ -9637,7 +9637,7 @@ Resolve known HTTP(S) URL shorteners into a shortened-link object.
 
 #### [URLhaus Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/urlhaus.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `urlhaus`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Malware and file reputation](topics.md#malware-and-file-reputation), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `urlhaus`
 
 <img src=../logos/urlhaus.png height=60>
 
@@ -9665,7 +9665,7 @@ Query of the URLhaus API to get additional information about the input attribute
 
 #### [URLScan Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/urlscan.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `urlscan`
+**Topics** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `urlscan`
 
 <img src=../logos/urlscan.jpg height=60>
 
@@ -9698,7 +9698,7 @@ An expansion module to query urlscan.io.
 
 #### [Validin DNS History](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/validin.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `validin`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [DNS and passive DNS](topics.md#dns-and-passive-dns), [Network infrastructure](topics.md#network-infrastructure), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `validin`
 
 <img src=../logos/validin.png height=60>
 
@@ -9727,7 +9727,7 @@ Validin internet dataset expansion. Returns dns-records, web crawls, registratio
 
 #### [VARIoT db Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/variotdbs.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `variotdbs`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `variotdbs`
 
 <img src=../logos/variot.png height=60>
 
@@ -9760,7 +9760,7 @@ An expansion module to query the VARIoT db API for more information about a vuln
 
 #### [VirusTotal v3 Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/virustotal.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `virustotal`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Malware and file reputation](topics.md#malware-and-file-reputation), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `virustotal`
 
 <img src=../logos/virustotal.png height=60>
 
@@ -9801,7 +9801,7 @@ Enrich observables with the VirusTotal v3 API
 
 #### [VirusTotal Sample Downloader](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/virustotal_downloader.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `virustotal_downloader`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `virustotal_downloader`
 
 Download an existing file from VirusTotal by hash.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/virustotal_downloader.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/virustotal_downloader.md)
@@ -9829,7 +9829,7 @@ Download an existing file from VirusTotal by hash.
 
 #### [VirusTotal Public API Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/virustotal_public.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `virustotal_public`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Malware and file reputation](topics.md#malware-and-file-reputation), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `virustotal_public`
 
 <img src=../logos/virustotal.png height=60>
 
@@ -9870,7 +9870,7 @@ Enrich observables with the VirusTotal v3 public API
 
 #### [VirusTotal Upload](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/virustotal_upload.py)
 
-**Topic** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `virustotal_upload`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation) · **Module** `virustotal_upload`
 
 <img src=../logos/virustotal.png height=60>
 
@@ -9887,7 +9887,7 @@ Module to push malware samples to VirusTotal
 
 #### [VMRay Analyzer Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/vmray_analyzer.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `vmray_analyzer`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `vmray_analyzer`
 
 Retrieve existing VMRay sample and analysis context by file hash.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/vmray_analyzer.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/vmray_analyzer.md)
@@ -9916,7 +9916,7 @@ Retrieve existing VMRay sample and analysis context by file hash.
 
 #### [VMRay Submit](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/vmray_submit.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `vmray_submit`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `vmray_submit`
 
 <img src=../logos/vmray.png height=60>
 
@@ -9956,7 +9956,7 @@ Module to submit a sample to VMRay.
 
 #### [VMware NSX Defender Enrich](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/vmware_nsx.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `vmware_nsx`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `vmware_nsx`
 
 <img src=../logos/vmware_nsx.png height=60>
 
@@ -9994,7 +9994,7 @@ Module to enrich a file or URL with VMware NSX Defender.
 
 #### [VPNDetection Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/vpndetection.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `vpndetection`
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `vpndetection`
 
 <img src=../logos/vpndetection.png height=60>
 
@@ -10026,7 +10026,7 @@ An expansion and hover module to check an IP address for VPN, privacy relay, Tor
 
 #### [VulDB](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/vuldb.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `vuldb`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `vuldb`
 
 Expand CVEs, VulDB identifiers and CPEs using the VulDB API.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/vuldb.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/vuldb.md)
@@ -10062,7 +10062,7 @@ Expand CVEs, VulDB identifiers and CPEs using the VulDB API.
 
 #### [VulnDB Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/vulndb.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `vulndb`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `vulndb`
 
 <img src=../logos/vulndb.png height=60>
 
@@ -10102,7 +10102,7 @@ Module to query VulnDB (Flashpoint).
 
 #### [Vulnerability Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/vulnerability_lookup.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `vulnerability_lookup`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `vulnerability_lookup`
 
 <img src=../logos/vulnerability_lookup.png height=60>
 
@@ -10149,7 +10149,7 @@ Expand vulnerabilities and CPEs with Vulnerability Lookup advisories and enrichm
 
 #### [Vulners Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/vulners.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `vulners`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `vulners`
 
 <img src=../logos/vulners.png height=60>
 
@@ -10181,7 +10181,7 @@ An expansion hover module to expand information about CVE id using Vulners API.
 
 #### [Vysion Enrich](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/vysion.py)
 
-**Topic** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `vysion`
+**Topics** [Data breaches and exposure](topics.md#data-breaches-and-exposure), [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `vysion`
 
 <img src=../logos/vysion.png height=60>
 
@@ -10218,7 +10218,7 @@ Module to enrich the information by making use of the Vysion API.
 
 #### [Webarchive (Wayback Machine)](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/webarchive.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `webarchive`
+**Topics** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `webarchive`
 
 Query the Internet Archive Wayback Machine for an existing web page snapshot.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/webarchive.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/webarchive.json)
@@ -10246,7 +10246,7 @@ Query the Internet Archive Wayback Machine for an existing web page snapshot.
 
 #### [Webarchive Save Page Now](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/webarchive_save.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `webarchive_save`
+**Topics** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `webarchive_save`
 
 Submit the supplied URL to Internet Archive Save Page Now for archiving.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/webarchive_save.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/webarchive_save.md)
@@ -10279,7 +10279,7 @@ Submit the supplied URL to Internet Archive Save Page Now for archiving.
 
 #### [Website tracker extract](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/website_tracker_extract.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `website_tracker_extract`
+**Topics** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `website_tracker_extract`
 
 Extract analytics, advertising, affiliate and publisher identifiers from HTML, scripts or HAR.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/website_tracker_extract.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/website_tracker_extract.md)
@@ -10303,7 +10303,7 @@ Extract analytics, advertising, affiliate and publisher identifiers from HTML, s
 
 #### [Whisper](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/whisper.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `whisper`
+**Topics** [Network infrastructure](topics.md#network-infrastructure), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `whisper`
 
 <img src=../logos/whisper.png height=60>
 
@@ -10335,7 +10335,7 @@ Enrich IPs, domains, and ASNs with threat intelligence and infrastructure contex
 
 #### [Whois Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/whois.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `whois`
+**Topics** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `whois`
 
 Module to query a local instance of uwhois (https://github.com/rafiot/uwhoisd). It returns the registration record as raw text; the rdap module answers the same question as a structured whois object, over an unauthenticated protocol and without a local server, and is the better choice wherever RDAP covers the registry.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/whois.py)]
@@ -10364,7 +10364,7 @@ Module to query a local instance of uwhois (https://github.com/rafiot/uwhoisd). 
 
 #### [WhoisFreaks Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/whoisfreaks.py)
 
-**Topic** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `whoisfreaks`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `whoisfreaks`
 
 <img src=../logos/whoisfreaks.png height=60>
 
@@ -10397,7 +10397,7 @@ An expansion module for https://whoisfreaks.com/ that enriches a domain or an IP
 
 #### [WiGLE Wi-Fi Geolocation](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/wigle.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `wigle`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `wigle`
 
 Look up the estimated location of a Wi-Fi access point by BSSID in WiGLE.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/wigle.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/wigle.md)
@@ -10428,7 +10428,7 @@ Look up the estimated location of a Wi-Fi access point by BSSID in WiGLE.
 
 #### [Wikidata Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/wiki.py)
 
-**Topic** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `wiki`
+**Topics** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `wiki`
 
 <img src=../logos/wikidata.png height=60>
 
@@ -10461,7 +10461,7 @@ Look up Wikidata labels and aliases and return related annotation objects.
 
 #### [WithSecure Elements Detections](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/withsecure_detections.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `withsecure_detections`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Endpoint security](topics.md#endpoint-security) · **Module** `withsecure_detections`
 
 List the detections of a Broad Context Detection (BCD) by incident UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/withsecure_detections.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/withsecure_detections.md)
@@ -10492,7 +10492,7 @@ List the detections of a Broad Context Detection (BCD) by incident UUID.
 
 #### [WithSecure Elements Incident](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/withsecure_incident.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `withsecure_incident`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Case management](topics.md#case-management), [Endpoint security](topics.md#endpoint-security) · **Module** `withsecure_incident`
 
 Look up a Broad Context Detection (BCD) by incident UUID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/withsecure_incident.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/withsecure_incident.md)
@@ -10523,7 +10523,7 @@ Look up a Broad Context Detection (BCD) by incident UUID.
 
 #### [WithSecure Elements Security Event](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/withsecure_security_event.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `withsecure_security_event`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Endpoint security](topics.md#endpoint-security) · **Module** `withsecure_security_event`
 
 Retrieve a security event by ID or recent events for a device UUID or email target.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/withsecure_security_event.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/withsecure_security_event.md)
@@ -10555,7 +10555,7 @@ Retrieve a security event by ID or recent events for a device UUID or email targ
 
 #### [IBM X-Force Exchange Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/xforceexchange.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `xforceexchange`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `xforceexchange`
 
 <img src=../logos/xforce.png height=60>
 
@@ -10591,7 +10591,7 @@ An expansion module for IBM X-Force Exchange.
 
 #### [XLXS Enrich](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/xlsx_enrich.py)
 
-**Topic** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `xlsx_enrich`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `xlsx_enrich`
 
 <img src=../logos/xlsx.png height=60>
 
@@ -10614,7 +10614,7 @@ Module to extract freetext from a .xlsx document.
 
 #### [XposedOrNot Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/xposedornot.py)
 
-**Topic** [Data breaches and exposure](topics.md#data-breaches-and-exposure) · **Module** `xposedornot`
+**Topics** [Data breaches and exposure](topics.md#data-breaches-and-exposure), [Identity and OSINT](topics.md#identity-and-osint) · **Module** `xposedornot`
 
 <img src=../logos/xposedornot.png height=60>
 
@@ -10644,7 +10644,7 @@ Query the XposedOrNot API to check whether an email address appears in known dat
 
 #### [YARA Rule Generator](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/yara_query.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `yara_query`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `yara_query`
 
 <img src=../logos/yara.png height=60>
 
@@ -10675,7 +10675,7 @@ The module takes a hash attribute (md5, sha1, sha256, imphash) as input, and is 
 
 #### [YARA Syntax Validator](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/yara_syntax_validator.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `yara_syntax_validator`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `yara_syntax_validator`
 
 <img src=../logos/yara.png height=60>
 
@@ -10701,7 +10701,7 @@ An expansion hover module to perform a syntax check on if yara rules are valid o
 
 #### [Yeti Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/yeti.py)
 
-**Topic** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `yeti`
+**Topics** [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `yeti`
 
 <img src=../logos/yeti.png height=60>
 
@@ -10733,7 +10733,7 @@ Module to process a query on Yeti.
 
 #### [YouTube Video Metadata](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/youtube_video.py)
 
-**Topic** [Identity and OSINT](topics.md#identity-and-osint) · **Module** `youtube_video`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis), [Identity and OSINT](topics.md#identity-and-osint) · **Module** `youtube_video`
 
 Look up a supplied YouTube video link using the YouTube Data API.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/youtube_video.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/youtube_video.md)
@@ -10762,7 +10762,7 @@ Look up a supplied YouTube video link using the YouTube Data API.
 
 #### [Zetalytics Passive DNS](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/zetalytics.py)
 
-**Topic** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `zetalytics`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `zetalytics`
 
 Look up passive DNS records in Zetalytics.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/zetalytics.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/zetalytics.md)
@@ -10791,7 +10791,7 @@ Look up passive DNS records in Zetalytics.
 
 #### [ZoomEye](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/zoomeye.py)
 
-**Topic** [Network infrastructure](topics.md#network-infrastructure) · **Module** `zoomeye`
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [Network infrastructure](topics.md#network-infrastructure) · **Module** `zoomeye`
 
 Search ZoomEye API v2 for IP addresses, domains, hostnames and SHA-1 certificate fingerprints.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/zoomeye.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/zoomeye.md)

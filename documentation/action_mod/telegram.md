@@ -1,6 +1,6 @@
 # Telegram Notification
 
-**Topic** [Messaging and notifications](../mkdocs/topics.md#messaging-and-notifications)
+**Topics** [Messaging and notifications](../mkdocs/topics.md#messaging-and-notifications)
 
 The workflow action posts a plain-text notification through the
 [Telegram Bot API](https://core.telegram.org/bots/api#sendmessage).

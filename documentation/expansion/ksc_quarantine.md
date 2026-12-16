@@ -1,6 +1,6 @@
 # Kaspersky Security Center Quarantine
 
-**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Look up KSC quarantine metadata by exact filename or numeric item ID. Run `ksc_quarantine` on `filename`, `counter` attributes.
 

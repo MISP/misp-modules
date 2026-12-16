@@ -1,6 +1,6 @@
 # ESET Connect Incident
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Case management](../mkdocs/topics.md#case-management), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Retrieve an ESET incident by UUID. Run `eset_connect_incident` on `uuid` attributes.
 

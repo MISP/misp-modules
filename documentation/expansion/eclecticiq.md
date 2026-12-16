@@ -1,6 +1,6 @@
 # EclecticIQ Observable Lookup
 
-**Topic** [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
+**Topics** [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
 
 Set `MISP_ECLECTICIQ_URL` to the HTTPS Intelligence Center instance root
 on the module server, and set `apikey` to an API token with permission

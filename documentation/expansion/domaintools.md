@@ -1,6 +1,6 @@
 # DomainTools Iris enrichment
 
-**Topic** [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois)
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois)
 
 The bundled Iris modules use the service selection, pivot filters and field conventions in the [DomainTools reference integration](https://github.com/DomainTools/domaintools_misp). They return MISP objects with references to the original attribute.
 

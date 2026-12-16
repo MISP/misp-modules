@@ -1,6 +1,6 @@
 # DuckDuckGo Instant Answer
 
-**Topic** [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
+**Topics** [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
 
 Retrieve a short public reference for a threat, campaign or organization name.
 

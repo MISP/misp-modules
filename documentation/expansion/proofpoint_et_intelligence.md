@@ -1,6 +1,6 @@
 # Proofpoint ET Intelligence
 
-**Topic** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
 
 Enrich domains, IPv4 addresses and MD5 hashes using Proofpoint ET Intelligence.
 

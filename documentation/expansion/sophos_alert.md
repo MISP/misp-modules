@@ -1,6 +1,6 @@
 # Sophos Central Alert
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
 
 Retrieve a Sophos Common API alert by its UUID. Run `sophos_alert` on `uuid` attributes.
 

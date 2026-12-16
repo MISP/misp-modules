@@ -1,6 +1,6 @@
 # Content fingerprint
 
-**Topic** [File and media analysis](../mkdocs/topics.md#file-and-media-analysis)
+**Topics** [File and media analysis](../mkdocs/topics.md#file-and-media-analysis)
 
 `content_fingerprint` fingerprints supplied text, raster images and video
 offline. It returns exact SHA-256 hashes, versioned approximate fingerprints

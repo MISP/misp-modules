@@ -1,6 +1,6 @@
 # Farsight DNSDB Passive DNS
 
-**Topic** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns)
+**Topics** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns)
 
 The module returns DNSDB results as `passive-dns` objects. SOA records also
 produce `dns-soa-email` attributes linked to those objects. The complete SOA

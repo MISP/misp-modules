@@ -1,6 +1,6 @@
 # Kaspersky Security Center Event
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Retrieve a KSC event by numeric event database ID or exact NetBIOS hostname. Run `ksc_event` on `counter`, `hostname` attributes.
 

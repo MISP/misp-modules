@@ -1,5 +1,5 @@
 {
-  "topic": "DNS and passive DNS",
+  "topics": ["DNS and passive DNS", "Routing and ASN", "URLs and web archives"],
   "name": "URL DNS and ASN Expansion",
   "module": "url_dns",
   "module-type": ["expansion"],

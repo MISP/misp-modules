@@ -1,6 +1,6 @@
 # ESET Connect Installed Applications
 
-**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 List applications reported by ESET for a device UUID. Run `eset_connect_applications` on `uuid` attributes.
 

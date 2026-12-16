@@ -1,6 +1,6 @@
 # Microsoft Graph TLS Certificate
 
-**Topic** [Certificates and keys](../mkdocs/topics.md#certificates-and-keys)
+**Topics** [Certificates and keys](../mkdocs/topics.md#certificates-and-keys)
 
 Enable `microsoft_graph_certificate` with **ThreatIntelligence.Read.All**. Provide a Microsoft Graph `token` or configure `tenant_id`, `client_id` and `client_secret` for the application credentials flow. The module uses the global Microsoft Graph v1.0 endpoint.
 

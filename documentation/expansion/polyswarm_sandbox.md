@@ -1,6 +1,6 @@
 # PolySwarm Sandbox
 
-**Topic** [Sandbox analysis](../mkdocs/topics.md#sandbox-analysis)
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation), [Sandbox analysis](../mkdocs/topics.md#sandbox-analysis)
 
 Retrieve PolySwarm sandbox tasks or submit an existing PolySwarm sample for sandbox analysis.
 

@@ -1,6 +1,6 @@
 # Microsoft identity and audit logs import
 
-**Topic** [Audit logs](../mkdocs/topics.md#audit-logs)
+**Topics** [Audit logs](../mkdocs/topics.md#audit-logs)
 
 Select **Microsoft Identity and Audit Logs Import** in the file import interface.
 API clients can submit a base64 file in `data` to `POST /query` with

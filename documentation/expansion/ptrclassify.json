@@ -1,5 +1,5 @@
 {
-  "topic": "DNS and passive DNS",
+  "topics": ["DNS and passive DNS"],
   "name": "PTR Classification",
   "module": "ptrclassify",
   "module-type": [

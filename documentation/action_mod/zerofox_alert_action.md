@@ -1,6 +1,6 @@
 # ZeroFox Alert Response
 
-**Topic** [Takedowns](../mkdocs/topics.md#takedowns)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Takedowns](../mkdocs/topics.md#takedowns)
 
 Set `ZEROFOX_API_TOKEN` on the module server. The optional `ZEROFOX_URL` sets the HTTPS API origin and defaults to `https://api.zerofox.com`.
 

@@ -1,6 +1,6 @@
 # Shuffle Datastore Lookup
 
-**Topic** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
+**Topics** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
 
 `shuffle_datastore_lookup` is an expansion and hover module that reads an
 enrichment record stored by a Shuffle workflow under an observable's key. It uses

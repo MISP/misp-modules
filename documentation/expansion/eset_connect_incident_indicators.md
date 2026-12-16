@@ -1,6 +1,6 @@
 # ESET Connect Incident Indicators
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Case management](../mkdocs/topics.md#case-management), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 List indicators associated with an ESET incident by incident UUID. Run `eset_connect_incident_indicators` on `uuid` attributes.
 

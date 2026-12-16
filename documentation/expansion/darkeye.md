@@ -1,6 +1,6 @@
 # DarkEye
 
-**Topic** [Data breaches and exposure](../mkdocs/topics.md#data-breaches-and-exposure)
+**Topics** [Data breaches and exposure](../mkdocs/topics.md#data-breaches-and-exposure)
 
 Look up a domain or hostname in [DarkEye](https://darkeye.io/), using
 [HaveIBeenRansom](https://haveibeenransom.com/) and

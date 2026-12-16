@@ -1,6 +1,6 @@
 # Kaspersky Security Center Execution
 
-**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Find endpoint execution history for a file hash or exact filename in KSC. Run `ksc_execution` on `md5`, `sha256`, `filename` attributes.
 

@@ -1,6 +1,6 @@
 # Palo Alto WildFire
 
-**Topic** [Sandbox analysis](../mkdocs/topics.md#sandbox-analysis)
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation), [Sandbox analysis](../mkdocs/topics.md#sandbox-analysis)
 
 Retrieve WildFire verdicts and XML reports, or submit an attachment for analysis.
 

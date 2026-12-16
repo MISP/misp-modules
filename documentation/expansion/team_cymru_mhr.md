@@ -1,6 +1,6 @@
 # Team Cymru Malware Hash Registry
 
-**Topic** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
 
 Look up an MD5, SHA-1 or SHA-256 hash using the DNS interface to
 [Team Cymru Malware Hash Registry](https://www.team-cymru.com/mhr). The

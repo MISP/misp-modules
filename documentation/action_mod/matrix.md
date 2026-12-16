@@ -1,6 +1,6 @@
 # Matrix action module
 
-**Topic** [Messaging and notifications](../mkdocs/topics.md#messaging-and-notifications)
+**Topics** [Messaging and notifications](../mkdocs/topics.md#messaging-and-notifications)
 
 Send a plain-text message from a MISP workflow to an **unencrypted** Matrix room.
 This action follows the Mattermost module's template and workflow data conventions.

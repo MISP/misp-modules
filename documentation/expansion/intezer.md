@@ -1,6 +1,6 @@
 # Intezer Sandbox
 
-**Topic** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+**Topics** [File and media analysis](../mkdocs/topics.md#file-and-media-analysis), [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
 
 Retrieve Intezer Analyze file reports or submit an attachment for analysis.
 

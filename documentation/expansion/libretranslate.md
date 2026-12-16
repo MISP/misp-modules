@@ -1,6 +1,6 @@
 # LibreTranslate
 
-**Topic** [Data conversion and reporting](../mkdocs/topics.md#data-conversion-and-reporting)
+**Topics** [Data conversion and reporting](../mkdocs/topics.md#data-conversion-and-reporting)
 
 Translate a `text`, `comment`, `email-subject`, or `email-body` attribute into a MISP `translation` object. The object records the original and translated text, the language codes when available, and LibreTranslate as the service. A `derived-from` reference links the result to the original attribute.
 

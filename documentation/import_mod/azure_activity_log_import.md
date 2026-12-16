@@ -1,6 +1,6 @@
 # Azure Activity Log Import
 
-**Topic** [Audit logs](../mkdocs/topics.md#audit-logs)
+**Topics** [Audit logs](../mkdocs/topics.md#audit-logs)
 
 Select **Azure Activity Log Import** (`azure_activity_log_import`) in MISP's
 file import interface. The importer reads saved UTF-8 JSON, with optional

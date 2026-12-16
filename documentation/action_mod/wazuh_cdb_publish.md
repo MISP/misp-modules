@@ -1,6 +1,6 @@
 # Wazuh CDB publish
 
-**Topic** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+**Topics** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
 
 `wazuh_cdb_publish` uploads a typed snapshot of IDS-marked MISP event and object
 indicators to the Wazuh **server API**, normally on HTTPS port 55000. It uses

@@ -1,6 +1,6 @@
 # Silent Push Enrichment
 
-**Topic** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
 
 Retrieve domain and IP risk and infrastructure context from Silent Push.
 

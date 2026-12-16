@@ -1,6 +1,6 @@
 # BeaconBeagle gathering
 
-**Topic** [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns)
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure), [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns)
 
 Collect the public [BeaconBeagle API](https://beaconbeagle.com/api/) into a
 standard MISP feed ZIP using gathering contract version 2. No API key is needed.

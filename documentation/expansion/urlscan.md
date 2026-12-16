@@ -1,6 +1,6 @@
 # URLScan Lookup
 
-**Topic** [URLs and web archives](../mkdocs/topics.md#urls-and-web-archives)
+**Topics** [URLs and web archives](../mkdocs/topics.md#urls-and-web-archives)
 
 Set `mode=search` to query the [urlscan.io scan archive](https://urlscan.io/docs/search/).
 Search accepts domains, hostnames, IP addresses, URLs and SHA-256 values.

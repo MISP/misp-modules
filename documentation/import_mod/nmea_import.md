@@ -1,6 +1,6 @@
 # NMEA 0183 import
 
-**Topic** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
+**Topics** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
 
 `nmea_import` accepts ASCII receiver logs containing bare NMEA 0183 sentences,
 one per line. It preserves the original bytes in an `nmea` object and extracts

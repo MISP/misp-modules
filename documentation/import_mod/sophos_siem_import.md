@@ -1,6 +1,6 @@
 # Sophos SIEM Import
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
 
 Configure `client_id` and `client_secret` for a [tenant service principal](https://developer.sophos.com/getting-started-tenant/) with SIEM read access. This import discovers the regional API host through Who-am-I.
 

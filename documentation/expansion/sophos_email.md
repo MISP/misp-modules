@@ -1,6 +1,6 @@
 # Sophos Email Quarantine
 
-**Topic** [Email and phishing](../mkdocs/topics.md#email-and-phishing)
+**Topics** [Email and phishing](../mkdocs/topics.md#email-and-phishing)
 
 Find quarantined email by sender, recipient, subject, attachment name or Sophos email UUID. Run `sophos_email` on `email-src`, `email-dst`, `email-subject`, `email-attachment`, `uuid` attributes.
 

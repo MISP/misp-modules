@@ -1,6 +1,6 @@
 # EclecticIQ Indicator Publish
 
-**Topic** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+**Topics** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
 
 Set `MISP_ECLECTICIQ_URL` to the HTTPS Intelligence Center instance root
 and `MISP_ECLECTICIQ_TOKEN` to a token with permission to modify entities.

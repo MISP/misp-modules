@@ -1,6 +1,6 @@
 # Sophos Fusion Event
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
 
 Retrieve a Sophos Fusion event by resource name. Run `sophos_event` on `text` attributes.
 

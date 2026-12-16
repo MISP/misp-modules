@@ -1,6 +1,6 @@
 # DomainTools History
 
-**Topic** [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois)
+**Topics** [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois)
 
 Use a DomainTools Enterprise API key entitled to the history endpoints.
 Set `api_key` and expand a domain or hostname. Set `username` to sign

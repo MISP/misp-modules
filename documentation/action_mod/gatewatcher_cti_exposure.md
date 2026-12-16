@@ -1,6 +1,6 @@
 # Gatewatcher CTI Exposure Summary
 
-**Topic** [Data breaches and exposure](../mkdocs/topics.md#data-breaches-and-exposure)
+**Topics** [Data breaches and exposure](../mkdocs/topics.md#data-breaches-and-exposure)
 
 Configure `GATEWATCHER_CTI_API_KEY` and `GATEWATCHER_CTI_DOMAIN` on the module server. The domain must belong to your organization. The optional `GATEWATCHER_CTI_URL` configures the HTTPS origin and defaults to `https://api.client.lastinfosec.com`.
 

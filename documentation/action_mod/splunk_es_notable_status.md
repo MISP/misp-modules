@@ -1,6 +1,6 @@
 # Splunk ES Notable Status
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
 
 Use this action to change the Incident Review status of explicitly
 identified Splunk Enterprise Security notable events from a MISP workflow.

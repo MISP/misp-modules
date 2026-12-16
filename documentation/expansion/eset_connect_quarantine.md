@@ -1,6 +1,6 @@
 # ESET Connect Quarantined Object
 
-**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Look up quarantined items by object UUID or exact email Message-ID. Run `eset_connect_quarantine` on `uuid`, `email-message-id` attributes.
 

@@ -1,6 +1,6 @@
 # SerpApi Threat References
 
-**Topic** [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
+**Topics** [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
 
 Find public references for a supplied malware, campaign or threat actor name.
 

@@ -1,6 +1,6 @@
 # CrowdStrike IOC Publish
 
-**Topic** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security), [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
 
 `crowdstrike_ioc_publish` is a **workflow action** that publishes selected MISP
 indicators to Falcon's custom IOC API. It creates new records and renews records

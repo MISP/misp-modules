@@ -1,6 +1,6 @@
 # YouTube Video Metadata
 
-**Topic** [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
+**Topics** [File and media analysis](../mkdocs/topics.md#file-and-media-analysis), [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
 
 Look up a supplied YouTube video link using the YouTube Data API.
 

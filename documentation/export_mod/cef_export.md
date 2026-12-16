@@ -1,6 +1,6 @@
 # CEF export
 
-**Topic** [Data conversion and reporting](../mkdocs/topics.md#data-conversion-and-reporting)
+**Topics** [Data conversion and reporting](../mkdocs/topics.md#data-conversion-and-reporting)
 
 The exporter follows the [OpenText ArcSight CEF Implementation Standard, version 27](https://www.microfocus.com/documentation/arcsight/arcsight-smartconnectors-24.3/pdfdoc/cef-implementation-standard/cef-implementation-standard.pdf), especially the header, file output, character encoding and extension dictionary sections (pages 5–10).
 

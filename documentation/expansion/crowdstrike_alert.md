@@ -1,6 +1,6 @@
 # CrowdStrike Falcon Alert
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Enable `crowdstrike_alert` and configure `api_id` with the OAuth2 client ID and `apikey` with the client secret. Grant **Alerts Read**. Use a `text` attribute containing one complete Falcon `composite_id`.
 

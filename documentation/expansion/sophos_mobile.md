@@ -1,6 +1,6 @@
 # Sophos Mobile Scan Results
 
-**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Look up a managed mobile device and its Intercept X scan results by Sophos device UUID. Run `sophos_mobile` on `uuid` attributes.
 

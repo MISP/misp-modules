@@ -1,6 +1,6 @@
 # Google Cloud Audit Logs Import
 
-**Topic** [Audit logs](../mkdocs/topics.md#audit-logs)
+**Topics** [Audit logs](../mkdocs/topics.md#audit-logs)
 
 Select **Google Cloud Audit Logs Import** (`google_cloud_audit_import`) in
 MISP's file import interface. The module reads an operator-supplied UTF-8

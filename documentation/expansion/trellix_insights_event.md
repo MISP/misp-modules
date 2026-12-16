@@ -1,6 +1,6 @@
 # Trellix Insights Event
 
-**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Retrieve Insights executions by file hash or campaign UUID. Run `trellix_insights_event` on `md5`, `sha256`, `uuid` attributes.
 

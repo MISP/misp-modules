@@ -1,6 +1,6 @@
 # Doppel Alert and Takedown
 
-**Topic** [Takedowns](../mkdocs/topics.md#takedowns)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Takedowns](../mkdocs/topics.md#takedowns)
 
 Create an alert for an explicit URL or request takedown for an existing alert through the Doppel V1 API.
 

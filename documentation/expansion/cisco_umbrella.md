@@ -1,6 +1,6 @@
 # Cisco Umbrella Investigate
 
-**Topic** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois)
 
 `cisco_umbrella` is an expansion and hover module for fully qualified `domain`
 and `hostname` attributes. It queries the current Umbrella Investigate v2 API for

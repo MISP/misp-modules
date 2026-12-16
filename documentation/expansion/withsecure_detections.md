@@ -1,6 +1,6 @@
 # WithSecure Elements Detections
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 List the detections of a Broad Context Detection (BCD) by incident UUID. Links each detection report to the reported process and executable when available.
 

@@ -1,5 +1,5 @@
 {
-  "topic": "Email and phishing",
+  "topics": ["DNS and passive DNS", "Email and phishing"],
   "name": "Email Authentication",
   "module": "email_authentication",
   "module-type": ["expansion"],

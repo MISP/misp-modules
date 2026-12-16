@@ -1,6 +1,6 @@
 # Watcher Domain Response
 
-**Topic** [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois)
+**Topics** [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois)
 
 Set `WATCHER_URL` to the HTTPS origin and configure `WATCHER_API_TOKEN` on the module server. Specify an exact `domain` and a `collection` of `legitimate` or `monitoring`. The action uses the MISP event UUID as the Watcher ticket ID. It changes only records carrying that ticket ID.
 

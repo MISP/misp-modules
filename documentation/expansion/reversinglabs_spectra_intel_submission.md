@@ -1,6 +1,6 @@
 # ReversingLabs Spectra Intelligence Submission
 
-**Topic** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
 
 Submit a file hash, URL or attachment to ReversingLabs Spectra Intelligence dynamic analysis.
 

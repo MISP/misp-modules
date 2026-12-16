@@ -1,6 +1,6 @@
 # Pandora Submit
 
-**Topic** [Sandbox analysis](../mkdocs/topics.md#sandbox-analysis)
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation), [Sandbox analysis](../mkdocs/topics.md#sandbox-analysis)
 
 The `pandora_submit` expansion module submits an `attachment` or `malware-sample`
 to [Pandora](https://github.com/pandora-analysis/pandora). It uses

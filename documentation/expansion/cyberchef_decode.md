@@ -1,6 +1,6 @@
 # CyberChef Decode
 
-**Topic** [Data conversion and reporting](../mkdocs/topics.md#data-conversion-and-reporting)
+**Topics** [Data conversion and reporting](../mkdocs/topics.md#data-conversion-and-reporting)
 
 Expand a text attribute with the three decoding operations available in
 the Cortex CyberChef analyzer. The conversion runs locally in the module

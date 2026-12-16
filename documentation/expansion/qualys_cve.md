@@ -1,6 +1,6 @@
 # Qualys CVE Enrichment
 
-**Topic** [Vulnerabilities and advisories](../mkdocs/topics.md#vulnerabilities-and-advisories)
+**Topics** [Vulnerabilities and advisories](../mkdocs/topics.md#vulnerabilities-and-advisories)
 
 Retrieve Qualys KnowledgeBase vulnerability details for a CVE identifier.
 

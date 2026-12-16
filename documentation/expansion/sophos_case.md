@@ -1,6 +1,6 @@
 # Sophos Fusion Case
 
-**Topic** [Case management](../mkdocs/topics.md#case-management)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Case management](../mkdocs/topics.md#case-management)
 
 Retrieve a Sophos Fusion case and evidence references by case UUID. Run `sophos_case` on `uuid` attributes.
 

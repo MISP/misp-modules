@@ -1,6 +1,6 @@
 # Trellix Insights Campaign
 
-**Topic** [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns)
+**Topics** [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
 
 Find an Insights campaign by UUID or exact name and retrieve its indicators. Run `trellix_insights_campaign` on `uuid`, `campaign-name` attributes.
 

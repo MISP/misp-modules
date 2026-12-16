@@ -1,6 +1,6 @@
 # QRadar Reference Set Export
 
-**Topic** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+**Topics** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
 
 `qradar_reference_set_export` produces a deduplicated list of one selected indicator
 type for a QRadar reference set. It exports values from supplied MISP events and

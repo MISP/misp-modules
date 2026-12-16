@@ -1,6 +1,6 @@
 # Kaspersky Threat Intelligence Portal
 
-**Topic** [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns)
+**Topics** [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
 
 Retrieve Kaspersky commercial Threat Intelligence Portal reports.
 

@@ -1,6 +1,6 @@
 # DomainTools Reverse WHOIS Report
 
-**Topic** [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois)
+**Topics** [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois)
 
 Use **DomainTools Reverse WHOIS Report** to retrieve matching domains
 through the DomainTools

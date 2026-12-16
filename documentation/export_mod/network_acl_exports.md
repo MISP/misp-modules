@@ -1,6 +1,6 @@
 # Network ACL exporters
 
-**Topic** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
+**Topics** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
 
 These exporters turn IDS-marked MISP event and object attributes into firewall
 configuration fragments. They require no additional dependencies, device access

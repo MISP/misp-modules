@@ -1,6 +1,6 @@
 # Qualys SSL Labs API v4
 
-**Topic** [Certificates and keys](../mkdocs/topics.md#certificates-and-keys)
+**Topics** [Certificates and keys](../mkdocs/topics.md#certificates-and-keys)
 
 Expand public `domain` and `hostname` attributes with TLS assessments.
 

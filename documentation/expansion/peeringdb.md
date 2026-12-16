@@ -1,6 +1,6 @@
 # PeeringDB Network
 
-**Topic** [Routing and ASN](../mkdocs/topics.md#routing-and-asn)
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure), [Routing and ASN](../mkdocs/topics.md#routing-and-asn)
 
 Look up a registered network name and type by autonomous system number.
 

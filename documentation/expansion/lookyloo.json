@@ -1,5 +1,5 @@
 {
-  "topic": "URLs and web archives",
+  "topics": ["URLs and web archives"],
   "version": "1.0",
   "author": "MISP Project",
   "name": "Lookyloo lookup",

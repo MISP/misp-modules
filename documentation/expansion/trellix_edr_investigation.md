@@ -1,6 +1,6 @@
 # Trellix EDR Investigation
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Case management](../mkdocs/topics.md#case-management), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Look up a Trellix EDR investigation by UUID. Run `trellix_edr_investigation` on `uuid` attributes.
 

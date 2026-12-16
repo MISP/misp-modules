@@ -1,6 +1,6 @@
 # Trellix Insights File
 
-**Topic** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
 
 Look up a file by MD5 or SHA-256 in Trellix Insights. Run `trellix_insights_file` on `md5`, `sha256` attributes.
 

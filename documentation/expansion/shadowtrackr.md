@@ -1,6 +1,6 @@
 # ShadowTrackr
 
-**Topic** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
 
 Enrich IP addresses with ShadowTrackr false-positive and infrastructure context.
 

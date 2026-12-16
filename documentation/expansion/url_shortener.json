@@ -1,5 +1,5 @@
 {
-  "topic": "URLs and web archives",
+  "topics": ["URLs and web archives"],
   "name": "URL Shortener Resolver",
   "module": "url_shortener",
   "module-type": ["expansion"],

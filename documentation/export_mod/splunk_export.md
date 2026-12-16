@@ -1,6 +1,6 @@
 # Splunk lookup export
 
-**Topic** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+**Topics** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
 
 `splunk_export` creates a UTF-8 CSV lookup from one or more MISP events. It includes
 both event attributes and attributes inside objects. It needs no Splunk credentials,

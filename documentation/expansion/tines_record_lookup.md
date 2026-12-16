@@ -1,6 +1,6 @@
 # Tines Record Lookup
 
-**Topic** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
+**Topics** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
 
 `tines_record_lookup` is an expansion and hover module for finding an observable
 in a selected Tines record type. It uses the read-only

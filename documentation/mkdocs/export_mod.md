@@ -4,7 +4,7 @@
 
 #### [BPF Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/bpf_export.py)
 
-**Topic** [Network traffic](topics.md#network-traffic) · **Module** `bpf_export`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries), [Network traffic](topics.md#network-traffic) · **Module** `bpf_export`
 
 Export IDS-marked event and object network attributes as a tcpdump/libpcap capture filter.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/bpf_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/bpf_export.md)
@@ -25,7 +25,7 @@ Export IDS-marked event and object network attributes as a tcpdump/libpcap captu
 
 #### [CEF Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/cef_export.py)
 
-**Topic** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `cef_export`
+**Topics** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `cef_export`
 
 Module to export a MISP event in CEF format.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/cef_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/cef_export.md)
@@ -52,7 +52,7 @@ Module to export a MISP event in CEF format.
 
 #### [Cisco IOS ACL Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/cisco_acl_export.py)
 
-**Topic** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `cisco_acl_export`
+**Topics** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `cisco_acl_export`
 
 <img src=../logos/cisco.png height=60>
 
@@ -81,7 +81,7 @@ Export IDS-marked network attributes as Cisco IOS/IOS-XE IPv4 and IPv6 ACL fragm
 
 #### [Cisco ASA ACL Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/cisco_asa_export.py)
 
-**Topic** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `cisco_asa_export`
+**Topics** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `cisco_asa_export`
 
 Export IDS-marked network attributes as Cisco ASA 9.x IPv4/IPv6 extended ACL entries.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/cisco_asa_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/cisco_asa_export.md)
@@ -107,7 +107,7 @@ Export IDS-marked network attributes as Cisco ASA 9.x IPv4/IPv6 extended ACL ent
 
 #### [Cisco fireSIGHT blockrule Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/cisco_firesight_manager_ACL_rule_export.py)
 
-**Topic** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `cisco_firesight_manager_ACL_rule_export`
+**Topics** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `cisco_firesight_manager_ACL_rule_export`
 
 <img src=../logos/cisco.png height=60>
 
@@ -137,7 +137,7 @@ Module to export malicious network activity attributes to Cisco fireSIGHT manage
 
 #### [CSV Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/csv_export.py)
 
-**Topic** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `csv_export`
+**Topics** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `csv_export`
 
 Export event and object attributes of any type as CSV.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/csv_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/csv_export.md)
@@ -155,7 +155,7 @@ Export event and object attributes of any type as CSV.
 
 #### [Microsoft Defender for Endpoint KQL Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/defender_endpoint_export.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `defender_endpoint_export`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries), [Endpoint security](topics.md#endpoint-security) · **Module** `defender_endpoint_export`
 
 <img src=../logos/defender_endpoing.png height=60>
 
@@ -187,7 +187,7 @@ Validated, table-specific Defender hunting queries with bounded indicator batche
 
 #### [Elastic ECS Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/elastic_ecs_export.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `elastic_ecs_export`
+**Topics** [Data conversion and reporting](topics.md#data-conversion-and-reporting), [Indicator sharing](topics.md#indicator-sharing) · **Module** `elastic_ecs_export`
 
 Export event and object indicators as ECS threat indicators in Elasticsearch Bulk NDJSON.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/elastic_ecs_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/elastic_ecs_export.md)
@@ -215,7 +215,7 @@ Export event and object indicators as ECS threat indicators in Elasticsearch Bul
 
 #### [Fortinet FortiOS ACL Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/fortios_export.py)
 
-**Topic** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `fortios_export`
+**Topics** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `fortios_export`
 
 Export IDS-marked network attributes as FortiOS 7.4+ address objects, services and firewall policies.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/fortios_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/fortios_export.md)
@@ -244,7 +244,7 @@ Export IDS-marked network attributes as FortiOS 7.4+ address objects, services a
 
 #### [GeoJSON Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/geojson_export.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `geojson_export`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `geojson_export`
 
 Export geojson attachments and geolocation objects as GeoJSON.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/geojson_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/geojson_export.md)
@@ -265,7 +265,7 @@ Export geojson attachments and geolocation objects as GeoJSON.
 
 #### [GoAML Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/goamlexport.py)
 
-**Topic** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `goamlexport`
+**Topics** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance), [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `goamlexport`
 
 <img src=../logos/goAML.jpg height=60>
 
@@ -315,7 +315,7 @@ This module is used to export MISP events containing transaction objects into Go
 
 #### [GPX Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/gpx_export.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `gpx_export`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `gpx_export`
 
 Export gpx attachments and geolocation objects as GPX.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/gpx_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/gpx_export.md)
@@ -336,7 +336,7 @@ Export gpx attachments and geolocation objects as GPX.
 
 #### [Cited Intelligence Briefing Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/intelligence_briefing_export.py)
 
-**Topic** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `intelligence_briefing_export`
+**Topics** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `intelligence_briefing_export`
 
 Export an intelligence briefing with key judgments, evidence citations and analyst review checks.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/intelligence_briefing_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/intelligence_briefing_export.md)
@@ -368,7 +368,7 @@ Export an intelligence briefing with key judgments, evidence citations and analy
 
 #### [Juniper Junos ACL Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/junos_export.py)
 
-**Topic** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `junos_export`
+**Topics** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `junos_export`
 
 Export IDS-marked network attributes as Junos inet/inet6 stateless firewall filter set commands.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/junos_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/junos_export.md)
@@ -394,7 +394,7 @@ Export IDS-marked network attributes as Junos inet/inet6 stateless firewall filt
 
 #### [KML Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/kml_export.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `kml_export`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `kml_export`
 
 Export geolocations as KML or return a single original KML attachment unchanged.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/kml_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/kml_export.md)
@@ -415,7 +415,7 @@ Export geolocations as KML or return a single original KML attachment unchanged.
 
 #### [KMZ Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/kmz_export.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `kmz_export`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `kmz_export`
 
 Export original KML/KMZ datasets and geolocations as a KMZ package.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/kmz_export.py)]
@@ -436,7 +436,7 @@ Export original KML/KMZ datasets and geolocations as a KMZ package.
 
 #### [Lite Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/liteexport.py)
 
-**Topic** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `liteexport`
+**Topics** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `liteexport`
 
 Lite export of a MISP event.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/liteexport.py)]
@@ -457,7 +457,7 @@ Lite export of a MISP event.
 
 #### [EQL Query Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/mass_eql_export.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `mass_eql_export`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `mass_eql_export`
 
 <img src=../logos/eql.png height=60>
 
@@ -480,7 +480,7 @@ Export MISP event in Event Query Language
 
 #### [MikroTik RouterOS ACL Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/mikrotik_export.py)
 
-**Topic** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `mikrotik_export`
+**Topics** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `mikrotik_export`
 
 Export IDS-marked network attributes as RouterOS IPv4/IPv6 firewall filter commands.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/mikrotik_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/mikrotik_export.md)
@@ -507,7 +507,7 @@ Export IDS-marked network attributes as RouterOS IPv4/IPv6 firewall filter comma
 
 #### [Netfilter nftables Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/netfilter_export.py)
 
-**Topic** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `netfilter_export`
+**Topics** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `netfilter_export`
 
 Export IDS-marked event and object network attributes as nftables block or logging rules.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/netfilter_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/netfilter_export.md)
@@ -533,7 +533,7 @@ Export IDS-marked event and object network attributes as nftables block or loggi
 
 #### [Nexthink NXQL Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/nexthinkexport.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `nexthinkexport`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `nexthinkexport`
 
 <img src=../logos/nexthink.svg height=60>
 
@@ -559,7 +559,7 @@ Nexthink NXQL query export module
 
 #### [NMEA 0183 Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/nmea_export.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `nmea_export`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `nmea_export`
 
 Export original NMEA 0183 log attachments in a ZIP archive.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/nmea_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/nmea_export.md)
@@ -580,7 +580,7 @@ Export original NMEA 0183 log attachments in a ZIP archive.
 
 #### [OSQuery Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/osqueryexport.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `osqueryexport`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries), [Endpoint security](topics.md#endpoint-security) · **Module** `osqueryexport`
 
 <img src=../logos/osquery.png height=60>
 
@@ -609,7 +609,7 @@ Export MISP event and object indicators as an osquery query pack.
 
 #### [OWASP CRS Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/owasp_crs_export.py)
 
-**Topic** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `owasp_crs_export`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries), [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `owasp_crs_export`
 
 Export IDS-marked proxy and HTTP indicators as custom ModSecurity rules alongside OWASP CRS.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/owasp_crs_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/owasp_crs_export.md)
@@ -634,7 +634,7 @@ Export IDS-marked proxy and HTTP indicators as custom ModSecurity rules alongsid
 
 #### [Palo Alto PAN-OS ACL Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/panos_export.py)
 
-**Topic** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `panos_export`
+**Topics** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `panos_export`
 
 Export IDS-marked network attributes as PAN-OS local security policy set commands.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/panos_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/panos_export.md)
@@ -662,7 +662,7 @@ Export IDS-marked network attributes as PAN-OS local security policy set command
 
 #### [Event to PDF Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/pdfexport.py)
 
-**Topic** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `pdfexport`
+**Topics** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `pdfexport`
 
 Simple export of a MISP event to PDF.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/pdfexport.py)]
@@ -705,7 +705,7 @@ Simple export of a MISP event to PDF.
 
 #### [OpenBSD PF Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/pf_export.py)
 
-**Topic** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `pf_export`
+**Topics** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `pf_export`
 
 Export IDS-marked event and object network attributes as OpenBSD PF block or logging rules.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/pf_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/pf_export.md)
@@ -730,7 +730,7 @@ Export IDS-marked event and object network attributes as OpenBSD PF block or log
 
 #### [QRadar Reference Set Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/qradar_reference_set_export.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `qradar_reference_set_export`
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `qradar_reference_set_export`
 
 Export deduplicated, typed MISP indicators as QRadar reference-set CSV or JSON values.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/qradar_reference_set_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/qradar_reference_set_export.md)
@@ -756,7 +756,7 @@ Export deduplicated, typed MISP indicators as QRadar reference-set CSV or JSON v
 
 #### [Sigma Rule Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/sigma_export.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `sigma_export`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `sigma_export`
 
 <img src=../logos/sigma.png height=60>
 
@@ -787,7 +787,7 @@ Export stored Sigma rules and optionally generate Windows IOC detections.
 
 #### [Splunk Lookup Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/splunk_export.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `splunk_export`
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `splunk_export`
 
 Export event and object indicators as a Splunk CSV lookup with CIM field mapping hints.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/splunk_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/splunk_export.md)
@@ -812,7 +812,7 @@ Export event and object indicators as a Splunk CSV lookup with CIM field mapping
 
 #### [Squid Proxy Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/squid_export.py)
 
-**Topic** [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `squid_export`
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `squid_export`
 
 Export IDS-marked event and object attributes as Squid proxy ACLs and deny rules.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/squid_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/squid_export.md)
@@ -834,7 +834,7 @@ Export IDS-marked event and object attributes as Squid proxy ACLs and deny rules
 
 #### [STIX2 Pattern Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/stix2_pattern_export.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `stix2_pattern_export`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries), [Indicator sharing](topics.md#indicator-sharing) · **Module** `stix2_pattern_export`
 
 <img src=../logos/stix.png height=60>
 
@@ -861,7 +861,7 @@ Export stored STIX patterns and generate patterns from IDS-marked MISP attribute
 
 #### [Test Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/testexport.py)
 
-**Topic** [Examples and testing](topics.md#examples-and-testing) · **Module** `testexport`
+**Topics** [Examples and testing](topics.md#examples-and-testing) · **Module** `testexport`
 
 Skeleton export module.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/testexport.py)]
@@ -873,7 +873,7 @@ Skeleton export module.
 
 #### [ThreatStream Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/threatStream_misp_export.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `threatStream_misp_export`
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `threatStream_misp_export`
 
 <img src=../logos/threatstream.png height=60>
 
@@ -900,7 +900,7 @@ Module to export a structured CSV file for uploading to threatStream.
 
 #### [ThreadConnect Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/threat_connect_export.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `threat_connect_export`
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `threat_connect_export`
 
 <img src=../logos/threatconnect.png height=60>
 
@@ -930,7 +930,7 @@ Module to export a structured CSV file for uploading to ThreatConnect.
 
 #### [Timesketch Observations Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/timesketch_export.py)
 
-**Topic** [Digital forensics](topics.md#digital-forensics) · **Module** `timesketch_export`
+**Topics** [Data conversion and reporting](topics.md#data-conversion-and-reporting), [Digital forensics](topics.md#digital-forensics) · **Module** `timesketch_export`
 
 Export supported timestamped observations as Timesketch JSONL with MISP and source references.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/timesketch_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/timesketch_export.md)
@@ -957,7 +957,7 @@ Export supported timestamped observations as Timesketch JSONL with MISP and sour
 
 #### [VirusTotal Collections Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/virustotal_collections.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `virustotal_collections`
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `virustotal_collections`
 
 <img src=../logos/virustotal.png height=60>
 
@@ -991,7 +991,7 @@ Creates a VT Collection from an event iocs.
 
 #### [VirusTotal Graph Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/vt_graph.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `vt_graph`
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `vt_graph`
 
 <img src=../logos/virustotal.png height=60>
 
@@ -1033,7 +1033,7 @@ This module is used to create a VirusTotal Graph from a MISP event.
 
 #### [Wazuh CDB Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/wazuh_cdb_export.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `wazuh_cdb_export`
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `wazuh_cdb_export`
 
 Export MISP event and object indicators as a typed Wazuh CDB source list.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/wazuh_cdb_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/wazuh_cdb_export.md)
@@ -1058,7 +1058,7 @@ Export MISP event and object indicators as a typed Wazuh CDB source list.
 
 #### [YARA Rule Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/yara_export.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `yara_export`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `yara_export`
 
 <img src=../logos/yara.png height=60>
 
@@ -1087,7 +1087,7 @@ Export stored YARA collections and optionally generate literal IOC content searc
 
 #### [Zeek Intel Export](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/zeek_intel_export.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `zeek_intel_export`
+**Topics** [Indicator sharing](topics.md#indicator-sharing), [Network traffic](topics.md#network-traffic) · **Module** `zeek_intel_export`
 
 Export validated MISP event and object indicators as a Zeek Intel Framework feed.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/export_mod/zeek_intel_export.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/export_mod/zeek_intel_export.md)

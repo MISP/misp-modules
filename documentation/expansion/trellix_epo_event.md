@@ -1,6 +1,6 @@
 # Trellix ePO Event
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Retrieve an ePO threat event by event UUID. Run `trellix_epo_event` on `uuid` attributes.
 

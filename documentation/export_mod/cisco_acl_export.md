@@ -1,6 +1,6 @@
 # Cisco IOS ACL export
 
-**Topic** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
+**Topics** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
 
 `cisco_acl_export` generates Cisco IOS/IOS-XE named IPv4 extended and IPv6 ACL
 configuration fragments from IDS-marked MISP event and object attributes. It

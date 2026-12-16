@@ -1,6 +1,6 @@
 # Netcraft Takedown Request
 
-**Topic** [Takedowns](../mkdocs/topics.md#takedowns)
+**Topics** [Email and phishing](../mkdocs/topics.md#email-and-phishing), [Takedowns](../mkdocs/topics.md#takedowns), [URLs and web archives](../mkdocs/topics.md#urls-and-web-archives)
 
 Set `NETCRAFT_TAKEDOWN_URL` to the exact HTTPS submission endpoint supplied by Netcraft. Configure `NETCRAFT_TAKEDOWN_API_TOKEN` for bearer authentication, or set both `NETCRAFT_TAKEDOWN_USERNAME` and `NETCRAFT_TAKEDOWN_PASSWORD` for an installation using Basic authentication.
 

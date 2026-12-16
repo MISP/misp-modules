@@ -1,6 +1,6 @@
 # Sophos Audit Events
 
-**Topic** [Audit logs](../mkdocs/topics.md#audit-logs)
+**Topics** [Audit logs](../mkdocs/topics.md#audit-logs)
 
 Find Sophos audit activity by origin IP or actor email. Run `sophos_audit` on `ip-src`, `ip-dst`, `email`, `email-src`, `email-dst`, `target-email` attributes.
 

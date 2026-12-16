@@ -1,6 +1,6 @@
 # OPSWAT MetaDefender
 
-**Topic** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+**Topics** [File and media analysis](../mkdocs/topics.md#file-and-media-analysis), [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
 
 Use the [Cloud API](https://www.opswat.com/docs/mdcloud/metadefender-cloud-api-v4/ref)
 or [Core API](https://www.opswat.com/docs/mdcore/operating) to retrieve scan

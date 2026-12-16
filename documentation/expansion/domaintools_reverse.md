@@ -1,6 +1,6 @@
 # DomainTools Reverse Lookups
 
-**Topic** [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois)
+**Topics** [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois)
 
 Configure an Enterprise `api_key` for the
 [DomainTools Lookups API](https://docs.domaintools.com/api/lookups/). Add

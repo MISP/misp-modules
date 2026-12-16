@@ -1,6 +1,6 @@
 # Volatility 3 results import
 
-**Topic** [Digital forensics](../mkdocs/topics.md#digital-forensics)
+**Topics** [Digital forensics](../mkdocs/topics.md#digital-forensics)
 
 `volatility3_import` ingests already produced memory-analysis results. It accepts
 native Volatility 3 JSON and JSONL, including nested renderer `__children` rows.

@@ -1,6 +1,6 @@
 # Manalyze
 
-**Topic** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+**Topics** [File and media analysis](../mkdocs/topics.md#file-and-media-analysis), [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
 
 Analyze a PE attachment or malware sample using [Manalyze](https://github.com/JusticeRage/Manalyze) installed on the misp-modules server. Analysis is local and static. The module does not upload samples to Manalyzer.org or execute them.
 

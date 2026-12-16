@@ -1,6 +1,6 @@
 # Redmine Issue Create
 
-**Topic** [Case management](../mkdocs/topics.md#case-management)
+**Topics** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows), [Case management](../mkdocs/topics.md#case-management)
 
 Create an issue for one selected MISP event through the
 [Redmine REST API](https://www.redmine.org/projects/redmine/wiki/Rest_Issues#Creating-an-issue).

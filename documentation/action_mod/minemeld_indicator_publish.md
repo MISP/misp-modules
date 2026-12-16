@@ -1,6 +1,6 @@
 # MineMeld LocalDB Indicator Publish
 
-**Topic** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
 
 Use this action with an existing self-hosted MineMeld deployment. In a MISP
 event workflow, set `operation` to the indicator type `ip`, `domain`, or

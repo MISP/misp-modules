@@ -1,6 +1,6 @@
 # Kaspersky Security Center Host
 
-**Topic** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Look up a KSC host by exact DNS name, NetBIOS name or IPv4 address. Run `ksc_host` on `hostname`, `ip-src`, `ip-dst` attributes.
 

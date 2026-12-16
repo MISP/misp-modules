@@ -1,6 +1,6 @@
 # n8n Webhook
 
-**Topic** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
+**Topics** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
 
 `n8n_webhook` delivers one selected MISP event to a POST
 [Webhook trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/).

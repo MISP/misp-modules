@@ -1,6 +1,6 @@
 # mnemonic PassiveDNS
 
-**Topic** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns)
+**Topics** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns)
 
 Expand a domain, hostname or IP address with historical DNS records from the
 [mnemonic PassiveDNS REST API](https://docs.mnemonic.no/service-integration-guides/passivedns/docs/public/01-public_api.html).

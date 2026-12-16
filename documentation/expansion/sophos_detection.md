@@ -1,6 +1,6 @@
 # Sophos Fusion Detection
 
-**Topic** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Endpoint security](../mkdocs/topics.md#endpoint-security)
 
 Retrieve a Sophos Fusion detection by ID. Run `sophos_detection` on `uuid`, `text` attributes.
 

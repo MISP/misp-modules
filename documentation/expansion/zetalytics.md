@@ -1,6 +1,6 @@
 # Zetalytics Passive DNS
 
-**Topic** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns)
+**Topics** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns)
 
 Look up passive DNS records in Zetalytics.
 

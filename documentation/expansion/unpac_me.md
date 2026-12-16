@@ -1,6 +1,6 @@
 # UnpacMe Lookup
 
-**Topic** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+**Topics** [File and media analysis](../mkdocs/topics.md#file-and-media-analysis), [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
 
 Find existing UnpacMe unpacking results for a SHA-256 hash.
 

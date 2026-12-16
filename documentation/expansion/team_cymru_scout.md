@@ -1,6 +1,6 @@
 # Team Cymru Scout
 
-**Topic** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
 
 Retrieve Scout foundation intelligence for an IP address or search for a domain.
 

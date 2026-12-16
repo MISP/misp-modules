@@ -1,6 +1,6 @@
 # CrowdStrike Falcon Intelligence enrichment
 
-**Topic** [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
+**Topics** [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
 
 `crowdstrike_falcon` queries **Falcon Intelligence indicators** when you run
 enrichment on an attribute or use its enabled hover lookup. Publishing a MISP

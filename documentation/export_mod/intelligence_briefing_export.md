@@ -1,6 +1,6 @@
 # Cited intelligence briefing export
 
-**Topic** [Data conversion and reporting](../mkdocs/topics.md#data-conversion-and-reporting)
+**Topics** [Data conversion and reporting](../mkdocs/topics.md#data-conversion-and-reporting)
 
 Export an event through **Cited Intelligence Briefing Export** in MISP, or call
 `POST /query` with `module` set to `intelligence_briefing_export` and one event

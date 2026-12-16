@@ -1,6 +1,6 @@
 # FDIC BankFind Institutions
 
-**Topic** [Cryptocurrency and finance](../mkdocs/topics.md#cryptocurrency-and-finance)
+**Topics** [Cryptocurrency and finance](../mkdocs/topics.md#cryptocurrency-and-finance), [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
 
 Run `fdic_institution` on a `target-org` or `whois-registrant-org` attribute
 containing a bank's registered name, such as `Bank of America, National Association`.

@@ -1,6 +1,6 @@
 # Orange Cyberdefense Datalake
 
-**Topic** [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
+**Topics** [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
 
 Look up indicators in the Orange Cyberdefense Datalake API.
 

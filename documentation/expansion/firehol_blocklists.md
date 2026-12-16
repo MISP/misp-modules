@@ -1,6 +1,6 @@
 # FireHOL Blocklist Check
 
-**Topic** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
 
 Set `MISP_FIREHOL_LISTS` on the module server to an absolute directory of
 locally maintained [FireHOL](https://github.com/firehol/blocklist-ipsets)

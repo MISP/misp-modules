@@ -4,7 +4,7 @@
 
 #### [ADTimeline Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/adtimeline_import.py)
 
-**Topic** [Digital forensics](topics.md#digital-forensics) · **Module** `adtimeline_import`
+**Topics** [Audit logs](topics.md#audit-logs), [Digital forensics](topics.md#digital-forensics) · **Module** `adtimeline_import`
 
 Import ADTimeline CSV replication metadata with linked-value times, server-scoped counters and source provenance.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/adtimeline_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/adtimeline_import.md)
@@ -29,7 +29,7 @@ Import ADTimeline CSV replication metadata with linked-value times, server-scope
 
 #### [ANYRUN Sandbox Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/anyrun_sandbox_import.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `anyrun_sandbox_import`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `anyrun_sandbox_import`
 
 <img src=../logos/anyrun.png height=60>
 
@@ -63,7 +63,7 @@ A module designed to retrieve an analysis report from the ANY.RUN Sandbox by its
 
 #### [Atlassian Cloud Audit Logs Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/atlassian_cloud_audit_import.py)
 
-**Topic** [Audit logs](topics.md#audit-logs) · **Module** `atlassian_cloud_audit_import`
+**Topics** [Audit logs](topics.md#audit-logs) · **Module** `atlassian_cloud_audit_import`
 
 Import Atlassian Administration audit CSV and Organizations Events API JSON.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/atlassian_cloud_audit_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/atlassian_cloud_audit_import.md)
@@ -92,7 +92,7 @@ Import Atlassian Administration audit CSV and Organizations Events API JSON.
 
 #### [Autopsy and Mobile Forensic Selected Results Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/autopsy_import.py)
 
-**Topic** [Digital forensics](topics.md#digital-forensics) · **Module** `autopsy_import`
+**Topics** [Digital forensics](topics.md#digital-forensics) · **Module** `autopsy_import`
 
 Import selected browser, download, communication and application artifacts with forensic provenance.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/autopsy_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/autopsy_import.md)
@@ -129,7 +129,7 @@ Import selected browser, download, communication and application artifacts with 
 
 #### [AWS CloudTrail Audit Logs Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/aws_cloudtrail_import.py)
 
-**Topic** [Audit logs](topics.md#audit-logs) · **Module** `aws_cloudtrail_import`
+**Topics** [Audit logs](topics.md#audit-logs) · **Module** `aws_cloudtrail_import`
 
 Import AWS CloudTrail JSON or JSON.gz audit records with source provenance.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/aws_cloudtrail_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/aws_cloudtrail_import.md)
@@ -154,7 +154,7 @@ Import AWS CloudTrail JSON or JSON.gz audit records with source provenance.
 
 #### [Azure Activity Log Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/azure_activity_log_import.py)
 
-**Topic** [Audit logs](topics.md#audit-logs) · **Module** `azure_activity_log_import`
+**Topics** [Audit logs](topics.md#audit-logs) · **Module** `azure_activity_log_import`
 
 Import Azure Resource Manager Activity Log evidence from local JSON exports.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/azure_activity_log_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/azure_activity_log_import.md)
@@ -183,7 +183,7 @@ Import Azure Resource Manager Activity Log evidence from local JSON exports.
 
 #### [PDNS COF Importer](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/cof2misp.py)
 
-**Topic** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `cof2misp`
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns) · **Module** `cof2misp`
 
 Passive DNS Common Output Format (COF) MISP importer
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/cof2misp.py)]
@@ -207,7 +207,7 @@ Passive DNS Common Output Format (COF) MISP importer
 
 #### [Cortex Job Report Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/cortex_job_import.py)
 
-**Topic** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `cortex_job_import`
+**Topics** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `cortex_job_import`
 
 Import a saved TheHive Cortex job report into MISP.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/cortex_job_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/cortex_job_import.md)
@@ -234,7 +234,7 @@ Import a saved TheHive Cortex job report into MISP.
 
 #### [CSV Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/csvimport.py)
 
-**Topic** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `csvimport`
+**Topics** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `csvimport`
 
 Import MISP attributes from base64-encoded UTF-8 CSV contents.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/csvimport.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/csvimport.md)
@@ -265,7 +265,7 @@ Import MISP attributes from base64-encoded UTF-8 CSV contents.
 
 #### [Cuckoo Sandbox Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/cuckooimport.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `cuckooimport`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `cuckooimport`
 
 <img src=../logos/cuckoo.png height=60>
 
@@ -290,7 +290,7 @@ Module to import Cuckoo and CAPE JSON reports or analysis archives.
 
 #### [Darkmoon Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/darkmoon_import.py)
 
-**Topic** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `darkmoon_import`
+**Topics** [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `darkmoon_import`
 
 Module to import the JSON findings of the Darkmoon autonomous AI penetration testing platform.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/darkmoon_import.py)]
@@ -314,7 +314,7 @@ Module to import the JSON findings of the Darkmoon autonomous AI penetration tes
 
 #### [DMARC Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/dmarc_import.py)
 
-**Topic** [Email and phishing](topics.md#email-and-phishing) · **Module** `dmarc_import`
+**Topics** [Email and phishing](topics.md#email-and-phishing) · **Module** `dmarc_import`
 
 Import DMARC aggregate XML reports, including gzip and ZIP files.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/dmarc_import.py)]
@@ -339,7 +339,7 @@ Import DMARC aggregate XML reports, including gzip and ZIP files.
 
 #### [Email Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/email_import.py)
 
-**Topic** [Email and phishing](topics.md#email-and-phishing) · **Module** `email_import`
+**Topics** [Digital forensics](topics.md#digital-forensics), [Email and phishing](topics.md#email-and-phishing) · **Module** `email_import`
 
 Email import module for MISP
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/email_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/email_import.md)
@@ -369,7 +369,7 @@ Email import module for MISP
 
 #### [Hayabusa and Chainsaw Findings Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/evtx_findings_import.py)
 
-**Topic** [Digital forensics](topics.md#digital-forensics) · **Module** `evtx_findings_import`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Audit logs](topics.md#audit-logs), [Digital forensics](topics.md#digital-forensics) · **Module** `evtx_findings_import`
 
 Import Hayabusa timelines and Chainsaw hunt results as unreviewed detections with linked Windows event context.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/evtx_findings_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/evtx_findings_import.md)
@@ -394,7 +394,7 @@ Import Hayabusa timelines and Chainsaw hunt results as unreviewed detections wit
 
 #### [File and Media Metadata Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/file_metadata_import.py)
 
-**Topic** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `file_metadata_import`
+**Topics** [Digital forensics](topics.md#digital-forensics), [File and media analysis](topics.md#file-and-media-analysis) · **Module** `file_metadata_import`
 
 Import metadata from an uploaded file without an external service.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/file_metadata_import.py)]
@@ -424,7 +424,7 @@ Import metadata from an uploaded file without an external service.
 
 #### [GeoJSON Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/geojson_import.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `geojson_import`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `geojson_import`
 
 Import GeoJSON datasets with linked geolocation objects for point features.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/geojson_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/geojson_import.md)
@@ -448,7 +448,7 @@ Import GeoJSON datasets with linked geolocation objects for point features.
 
 #### [GitHub Enterprise Audit Logs Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/github_enterprise_audit_import.py)
 
-**Topic** [Audit logs](topics.md#audit-logs) · **Module** `github_enterprise_audit_import`
+**Topics** [Audit logs](topics.md#audit-logs) · **Module** `github_enterprise_audit_import`
 
 Import saved GitHub organization and enterprise audit logs and Git events.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/github_enterprise_audit_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/github_enterprise_audit_import.md)
@@ -476,7 +476,7 @@ Import saved GitHub organization and enterprise audit logs and Git events.
 
 #### [GoAML Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/goamlimport.py)
 
-**Topic** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) · **Module** `goamlimport`
+**Topics** [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance), [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `goamlimport`
 
 <img src=../logos/goAML.jpg height=60>
 
@@ -502,7 +502,7 @@ Module to import MISP objects about financial transactions from GoAML files.
 
 #### [Google Cloud Audit Logs Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/google_cloud_audit_import.py)
 
-**Topic** [Audit logs](topics.md#audit-logs) · **Module** `google_cloud_audit_import`
+**Topics** [Audit logs](topics.md#audit-logs) · **Module** `google_cloud_audit_import`
 
 Import native Google Cloud Audit Logs with authorization decisions and IAM binding changes.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/google_cloud_audit_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/google_cloud_audit_import.md)
@@ -531,7 +531,7 @@ Import native Google Cloud Audit Logs with authorization decisions and IAM bindi
 
 #### [Google Workspace Audit Logs Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/google_workspace_audit_import.py)
 
-**Topic** [Audit logs](topics.md#audit-logs) · **Module** `google_workspace_audit_import`
+**Topics** [Audit logs](topics.md#audit-logs) · **Module** `google_workspace_audit_import`
 
 Import saved Google Workspace login, admin, Drive and OAuth token activity.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/google_workspace_audit_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/google_workspace_audit_import.md)
@@ -561,7 +561,7 @@ Import saved Google Workspace login, admin, Drive and OAuth token activity.
 
 #### [GPX Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/gpx_import.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `gpx_import`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `gpx_import`
 
 Import GPX files as a gpx object with linked geolocation objects.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/gpx_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/gpx_import.md)
@@ -585,7 +585,7 @@ Import GPX files as a gpx object with linked geolocation objects.
 
 #### [Import Blueprint](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/import_blueprint.py)
 
-**Topic** [Examples and testing](topics.md#examples-and-testing) · **Module** `import_blueprint`
+**Topics** [Examples and testing](topics.md#examples-and-testing) · **Module** `import_blueprint`
 
 Generic blueprint to be copy-pasted to quickly boostrap creation of import module.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/import_blueprint.py)]
@@ -597,7 +597,7 @@ Generic blueprint to be copy-pasted to quickly boostrap creation of import modul
 
 #### [Joe Sandbox Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/joe_import.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `joe_import`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `joe_import`
 
 <img src=../logos/joesandbox.png height=60>
 
@@ -623,7 +623,7 @@ A module to import data from a Joe Sandbox analysis json report.
 
 #### [KML/KMZ Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/kml_import.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `kml_import`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `kml_import`
 
 Import KML documents and KMZ packages with linked Point and gx:Track geolocations.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/kml_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/kml_import.md)
@@ -648,7 +648,7 @@ Import KML documents and KMZ packages with linked Point and gx:Track geolocation
 
 #### [Kubernetes API Audit Logs Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/kubernetes_audit_import.py)
 
-**Topic** [Audit logs](topics.md#audit-logs) · **Module** `kubernetes_audit_import`
+**Topics** [Audit logs](topics.md#audit-logs) · **Module** `kubernetes_audit_import`
 
 Import Kubernetes API audit events and group stages by cluster and audit ID.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/kubernetes_audit_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/kubernetes_audit_import.md)
@@ -678,7 +678,7 @@ Import Kubernetes API audit events and group stages by cluster and audit ID.
 
 #### [Lastline Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/lastline_import.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `lastline_import`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `lastline_import`
 
 <img src=../logos/lastline.png height=60>
 
@@ -710,7 +710,7 @@ Module to import and parse reports from Lastline analysis links.
 
 #### [Microsoft Identity and Audit Logs Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/microsoft_audit_import.py)
 
-**Topic** [Audit logs](topics.md#audit-logs) · **Module** `microsoft_audit_import`
+**Topics** [Audit logs](topics.md#audit-logs) · **Module** `microsoft_audit_import`
 
 Import Entra sign-in and directory audit logs and Microsoft Purview Unified Audit Log exports.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/microsoft_audit_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/microsoft_audit_import.md)
@@ -737,7 +737,7 @@ Import Entra sign-in and directory audit logs and Microsoft Purview Unified Audi
 
 #### [MISP JSON Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/mispjson.py)
 
-**Topic** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `mispjson`
+**Topics** [Data conversion and reporting](topics.md#data-conversion-and-reporting) · **Module** `mispjson`
 
 Module to import MISP JSON format for merging MISP events.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/mispjson.py)]
@@ -755,7 +755,7 @@ Module to import MISP JSON format for merging MISP events.
 
 #### [NMEA 0183 Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/nmea_import.py)
 
-**Topic** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `nmea_import`
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping) · **Module** `nmea_import`
 
 Import NMEA 0183 receiver logs with linked geolocation observations.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/nmea_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/nmea_import.md)
@@ -779,7 +779,7 @@ Import NMEA 0183 receiver logs with linked geolocation observations.
 
 #### [OCR Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/ocr.py)
 
-**Topic** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `ocr`
+**Topics** [File and media analysis](topics.md#file-and-media-analysis) · **Module** `ocr`
 
 Optical Character Recognition (OCR) module for MISP.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/ocr.py)]
@@ -797,7 +797,7 @@ Optical Character Recognition (OCR) module for MISP.
 
 #### [OCSF Event Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/ocsf_import.py)
 
-**Topic** [Audit logs](topics.md#audit-logs) · **Module** `ocsf_import`
+**Topics** [Audit logs](topics.md#audit-logs) · **Module** `ocsf_import`
 
 Import OCSF events and selected observables from a local JSON or JSON Lines export.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/ocsf_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/ocsf_import.md)
@@ -826,7 +826,7 @@ Import OCSF events and selected observables from a local JSON or JSON Lines expo
 
 #### [Okta System Log Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/okta_system_log_import.py)
 
-**Topic** [Audit logs](topics.md#audit-logs) · **Module** `okta_system_log_import`
+**Topics** [Audit logs](topics.md#audit-logs) · **Module** `okta_system_log_import`
 
 Import saved Okta System Log events with typed targets and investigation links.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/okta_system_log_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/okta_system_log_import.md)
@@ -854,7 +854,7 @@ Import saved Okta System Log events with typed targets and investigation links.
 
 #### [OpenIOC Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/openiocimport.py)
 
-**Topic** [Detection rules and queries](topics.md#detection-rules-and-queries) · **Module** `openiocimport`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries), [Indicator sharing](topics.md#indicator-sharing) · **Module** `openiocimport`
 
 Import legacy OpenIOC 1.0 and 1.1 files into MISP.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/openiocimport.py)]
@@ -878,7 +878,7 @@ Import legacy OpenIOC 1.0 and 1.1 files into MISP.
 
 #### [OSQuery Results Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/osquery_import.py)
 
-**Topic** [Digital forensics](topics.md#digital-forensics) · **Module** `osquery_import`
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries), [Digital forensics](topics.md#digital-forensics), [Endpoint security](topics.md#endpoint-security) · **Module** `osquery_import`
 
 <img src=../logos/osquery.png height=60>
 
@@ -904,7 +904,7 @@ Import osquery snapshots and differential results with host, query/pack and sour
 
 #### [PCAP Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/pcap_import.py)
 
-**Topic** [Network traffic](topics.md#network-traffic) · **Module** `pcap_import`
+**Topics** [Digital forensics](topics.md#digital-forensics), [Network traffic](topics.md#network-traffic) · **Module** `pcap_import`
 
 Import a PCAP or PCAPNG capture, including reassembled files, emails and network indicators.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/pcap_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/pcap_import.md)
@@ -933,7 +933,7 @@ Import a PCAP or PCAPNG capture, including reassembled files, emails and network
 
 #### [SOCRadar TAXII Feed Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/socradar_taxii_feed.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `socradar_taxii_feed`
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `socradar_taxii_feed`
 
 <img src=../logos/socradar.png height=60>
 
@@ -966,7 +966,7 @@ Import threat indicators from SOCRadar TAXII 2.1 feed with MITRE ATT&CK, malware
 
 #### [Sophos SIEM Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/sophos_siem_import.py)
 
-**Topic** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `sophos_siem_import`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents) · **Module** `sophos_siem_import`
 
 Import a time interval of alerts or events from the Sophos SIEM Integration API.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/sophos_siem_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/sophos_siem_import.md)
@@ -996,7 +996,7 @@ Import a time interval of alerts or events from the Sophos SIEM Integration API.
 
 #### [Suricata EVE Observations Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/suricata_import.py)
 
-**Topic** [Network traffic](topics.md#network-traffic) · **Module** `suricata_import`
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Network traffic](topics.md#network-traffic) · **Module** `suricata_import`
 
 Import selected Suricata EVE findings with timestamps, flow/Community IDs, signatures and capture references.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/suricata_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/suricata_import.md)
@@ -1020,7 +1020,7 @@ Import selected Suricata EVE findings with timestamps, flow/Community IDs, signa
 
 #### [TAXII 2.1 Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/taxii21.py)
 
-**Topic** [Indicator sharing](topics.md#indicator-sharing) · **Module** `taxii21`
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `taxii21`
 
 Import content from a TAXII 2.1 server
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/taxii21.py)]
@@ -1039,7 +1039,7 @@ Import content from a TAXII 2.1 server
 
 #### [CSV Test Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/testimport.py)
 
-**Topic** [Examples and testing](topics.md#examples-and-testing) · **Module** `testimport`
+**Topics** [Examples and testing](topics.md#examples-and-testing) · **Module** `testimport`
 
 Simple CSV import tool with mapable columns
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/testimport.py)]
@@ -1051,7 +1051,7 @@ Simple CSV import tool with mapable columns
 
 #### [ThreadAnalyzer Sandbox Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/threatanalyzer_import.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `threatanalyzer_import`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `threatanalyzer_import`
 
 Module to import ThreatAnalyzer archive.zip / analysis.json files.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/threatanalyzer_import.py)]
@@ -1073,7 +1073,7 @@ Module to import ThreatAnalyzer archive.zip / analysis.json files.
 
 #### [Timesketch and Plaso Findings Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/timesketch_import.py)
 
-**Topic** [Digital forensics](topics.md#digital-forensics) · **Module** `timesketch_import`
+**Topics** [Digital forensics](topics.md#digital-forensics) · **Module** `timesketch_import`
 
 Import selected or annotated Timesketch/Plaso entries with source references and annotation context.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/timesketch_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/timesketch_import.md)
@@ -1098,7 +1098,7 @@ Import selected or annotated Timesketch/Plaso entries with source references and
 
 #### [URL Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/url_import.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `url_import`
+**Topics** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `url_import`
 
 Simple URL import tool with Faup
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/url_import.py)]
@@ -1110,7 +1110,7 @@ Simple URL import tool with Faup
 
 #### [Velociraptor Results Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/velociraptor_import.py)
 
-**Topic** [Digital forensics](topics.md#digital-forensics) · **Module** `velociraptor_import`
+**Topics** [Digital forensics](topics.md#digital-forensics), [Endpoint security](topics.md#endpoint-security) · **Module** `velociraptor_import`
 
 Import Velociraptor JSON, JSONL or CSV results with linked forensic observations and provenance.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/velociraptor_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/velociraptor_import.md)
@@ -1135,7 +1135,7 @@ Import Velociraptor JSON, JSONL or CSV results with linked forensic observations
 
 #### [VMRay API Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/vmray_import.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `vmray_import`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `vmray_import`
 
 <img src=../logos/vmray.png height=60>
 
@@ -1169,7 +1169,7 @@ Module to import VMRay (VTI) results.
 
 #### [VMRay Summary JSON Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/vmray_summary_json_import.py)
 
-**Topic** [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `vmray_summary_json_import`
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `vmray_summary_json_import`
 
 Import a VMRay Summary JSON report.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/vmray_summary_json_import.py)]
@@ -1184,7 +1184,7 @@ Import a VMRay Summary JSON report.
 
 #### [Volatility 3 Results Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/volatility3_import.py)
 
-**Topic** [Digital forensics](topics.md#digital-forensics) · **Module** `volatility3_import`
+**Topics** [Digital forensics](topics.md#digital-forensics) · **Module** `volatility3_import`
 
 Import Volatility 3 process, network, suspicious-memory and YARA results with memory-image provenance.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/volatility3_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/volatility3_import.md)
@@ -1209,7 +1209,7 @@ Import Volatility 3 process, network, suspicious-memory and YARA results with me
 
 #### [Portable Web Archive Evidence Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/web_archive_import.py)
 
-**Topic** [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `web_archive_import`
+**Topics** [Digital forensics](topics.md#digital-forensics), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `web_archive_import`
 
 Import local HAR, WARC and WACZ captures with HTTP metadata and WACZ digest verification.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/web_archive_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/web_archive_import.md)
@@ -1236,7 +1236,7 @@ Import local HAR, WARC and WACZ captures with HTTP metadata and WACZ digest veri
 
 #### [Zeek Observations Import](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/zeek_import.py)
 
-**Topic** [Network traffic](topics.md#network-traffic) · **Module** `zeek_import`
+**Topics** [Network traffic](topics.md#network-traffic) · **Module** `zeek_import`
 
 Import selected Zeek records with timestamps, connection/Community IDs and capture provenance.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/import_mod/zeek_import.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/import_mod/zeek_import.md)

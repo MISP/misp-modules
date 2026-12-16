@@ -1,6 +1,6 @@
 # YARA Rule Export
 
-**Topic** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries)
+**Topics** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries)
 
 The exporter now returns a base64-encoded **ZIP**, with MIME type
 application/zip, containing rules/*.yara and manifest.json. This replaces
