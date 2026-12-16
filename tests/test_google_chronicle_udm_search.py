@@ -12,7 +12,7 @@ def test_search():
         report, device, file, note = module.handler(query("sha256", SHA))["results"]["Object"]
     assert get.call_args.args == (BASE + ":udmSearch",)
     params = get.call_args.kwargs["params"]
-    assert f'target.file.sha256 = "{SHA}"' in params["query"] and params["limit"] == 50
+    assert f'target.file.sha256 = "{SHA}" nocase' in params["query"] and params["limit"] == 50
     assert "private" not in str(device) and "incomplete" in fields(note)["text"]
     assert file["ObjectReference"][0]["referenced_uuid"] == report["uuid"]
     check(file, START, START)
@@ -24,7 +24,7 @@ def test_email():
         assert "error" in module.handler(query("email-src", 'a"@example.org'))
         get.assert_not_called()
         module.handler(query("email-dst", "a@example.org"))
-        assert get.call_args.kwargs["params"]["query"] == 'network.email.to = "a@example.org"'
+        assert get.call_args.kwargs["params"]["query"] == 'network.email.to = "a@example.org" nocase'
 
 
 def test_domain_in_remote_hostname():
@@ -33,7 +33,7 @@ def test_domain_in_remote_hostname():
         report, host = module.handler(query("domain", "EXAMPLE.org"))["results"]["Object"]
     predicates = get.call_args.kwargs["params"]["query"].split(" OR ")
     assert set(predicates) == {
-        f'{role}.{path} = "example.org"'
+        f'{role}.{path} = "example.org" nocase'
         for role in ("principal", "src", "target")
         for path in ("domain.name", "hostname")
     }
