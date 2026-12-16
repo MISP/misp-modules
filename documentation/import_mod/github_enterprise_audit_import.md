@@ -1,5 +1,7 @@
 # GitHub Enterprise Audit Logs Import
 
+**Topics** [Audit logs](../mkdocs/topics.md#audit-logs)
+
 Import saved GitHub organization or enterprise audit log JSON or CSV, or the separate Git events export when available. The importer processes the uploaded file locally.
 
 1. From the organization or enterprise audit log, export the relevant time range as JSON or CSV. To review Git operations such as clone, fetch, and push, save the separate Git events export when GitHub offers it. Its gzip-compressed JSON Lines file can be uploaded directly.

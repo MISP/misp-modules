@@ -32,6 +32,7 @@ MODES = {
     "reverse_whois_quote": CONTACT_TYPES,
 }
 mispattributes = {
+    "topics": ["Domains and WHOIS"],
     "input": [*IP_TYPES, *DNS_TYPES, *CONTACT_TYPES],
     "format": "misp_standard",
     "output": [],

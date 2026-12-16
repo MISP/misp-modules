@@ -17,7 +17,12 @@ from pymisp import MISPEvent, MISPObject
 from pymisp.exceptions import PyMISPError
 
 moduleconfig = []
-mispattributes = {"inputSource": ["file"], "output": ["MISP objects"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Alerts and incidents", "Audit logs", "Digital forensics"],
+    "inputSource": ["file"],
+    "output": ["MISP objects"],
+    "format": "misp_standard",
+}
 moduleinfo = {
     "version": "1.0",
     "author": "MISP Project",

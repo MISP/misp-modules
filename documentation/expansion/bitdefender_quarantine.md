@@ -1,5 +1,7 @@
 # Bitdefender GravityZone Computer Quarantine
 
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security), [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+
 Look up files quarantined by GravityZone on computers and virtual machines. Run `bitdefender_quarantine` on `sha256`, `filename`, `ip-src`, `ip-dst`, `text` attributes.
 
 Search by SHA-256, filename without a directory, endpoint IP or exact threat name as text. The module checks partial API matches locally and links files to endpoint devices and detection signatures. It ignores malformed SHA-256 values.

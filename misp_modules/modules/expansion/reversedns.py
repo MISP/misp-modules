@@ -7,6 +7,7 @@ from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["DNS and passive DNS"],
     "input": ["ip-src", "ip-dst", "domain|ip"],
     "format": "misp_standard",
     "output": [],

@@ -1,5 +1,7 @@
 # ShadowTrackr
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+
 Enrich IP addresses with ShadowTrackr false-positive and infrastructure context.
 
 Posts JSON to /api/v3/ip_info for IPv4 or IPv6. The API key, IP and labels are sent in the JSON body, so the API key does not appear in the request URL. Existing attribute tags are sent as labels. Returns the false_positive_estimate, provider details and VPN/CDN/cloud/bogon/Tor/public-DNS flags in a referenced annotation. Scores are reported without changing MISP decay scores or IDS flags.

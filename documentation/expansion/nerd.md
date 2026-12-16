@@ -1,5 +1,7 @@
 # NERD IP Reputation
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
+
 Check an IPv4 address in the [Network Entity Reputation Database](https://github.com/CESNET/NERD).
 Configure `apikey` with a NERD token. The default service is CESNET NERD.
 Administrators can select a different HTTPS installation by setting

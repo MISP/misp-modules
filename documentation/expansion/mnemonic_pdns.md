@@ -1,5 +1,7 @@
 # mnemonic PassiveDNS
 
+**Topics** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns)
+
 Expand a domain, hostname or IP address with historical DNS records from the
 [mnemonic PassiveDNS REST API](https://docs.mnemonic.no/service-integration-guides/passivedns/docs/public/01-public_api.html).
 Records become `passive-dns` objects linked to the source attribute. The

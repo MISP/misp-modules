@@ -1,5 +1,7 @@
 # Symantec Threat Intel Related Indicators
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
+
 Find indicators that Symantec associates with a file or network indicator. Run `symantec_related` on `sha256`, `domain`, `hostname`, `ip-src`, `ip-dst`, `url` attributes.
 
 ## Configuration

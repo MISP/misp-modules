@@ -371,6 +371,7 @@ def test_sessions_and_responses_are_closed(api):
 def test_discovery_does_not_change_metadata():
     assert module.handler(False) is False
     assert module.introspection() == {
+        "topics": ["Blocklists and reputation", "Domains and WHOIS"],
         "input": ["domain", "hostname"],
         "format": "misp_standard",
         "output": [],

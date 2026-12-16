@@ -1,5 +1,7 @@
 # BGP Ranking
 
+**Topics** [Routing and ASN](../mkdocs/topics.md#routing-and-asn)
+
 Enrich an `AS` attribute with the public [CIRCL BGP Ranking](https://bgpranking.circl.lu/)
 service. No API key or additional dependency is required beyond `requests` and
 PyMISP. Both `AS13335` and `13335` are accepted, including lowercase `as` prefixes.

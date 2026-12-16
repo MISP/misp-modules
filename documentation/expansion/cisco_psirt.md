@@ -1,5 +1,7 @@
 # Cisco PSIRT openVuln
 
+**Topics** [Vulnerabilities and advisories](../mkdocs/topics.md#vulnerabilities-and-advisories)
+
 `cisco_psirt` is an expansion and hover module for Cisco security advisories. It
 uses the current openVuln v2 API and the OAuth flow documented by Cisco PSIRT.
 

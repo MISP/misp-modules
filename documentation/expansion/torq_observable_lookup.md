@@ -1,5 +1,7 @@
 # Torq Observable Lookup
 
+**Topics** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
+
 `torq_observable_lookup` is an expansion and hover module for retrieving Torq
 observable reputation, enrichment and threat intelligence. It uses the read-only
 [`POST /v1alpha/observables/query`](https://developers.torq.io/apidocs/query-observables)

@@ -18,6 +18,7 @@ _SYMBOLS = {
 }
 
 mispattributes = {
+    "topics": ["Cryptocurrency and finance", "Threat actors and campaigns"],
     "input": list(_INPUT_TYPES),
     "format": "misp_standard",
     "output": [],

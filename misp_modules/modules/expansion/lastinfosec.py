@@ -9,6 +9,7 @@ from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Indicator sharing", "Threat intelligence lookups"],
     "input": ["md5", "sha1", "sha256", "ip-src", "ip-dst", "domain", "hostname", "url"],
     "format": "misp_standard",
     "output": ["domain", "ip-dst", "text"],

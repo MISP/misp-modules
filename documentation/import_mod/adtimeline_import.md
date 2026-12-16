@@ -1,5 +1,7 @@
 # ADTimeline import
 
+**Topics** [Audit logs](../mkdocs/topics.md#audit-logs), [Digital forensics](../mkdocs/topics.md#digital-forensics)
+
 Import native `timeline_*.csv` produced by [ANSSI-FR/ADTimeline](https://github.com/ANSSI-FR/ADTimeline), using the file import UI or `/query` with module `adtimeline_import` and base64 `data`. The file remains attached verbatim, with its SHA-256, size and sanitized basename. No Active Directory connection, PowerShell execution or remote resource access occurs during import.
 
 The native format is semicolon-delimited CSV (`Export-Csv -Delimiter ';' -NoTypeInformation -Encoding UTF8`). UTF-8 with/without BOM and BOM-marked UTF-16 are accepted, with normal CSV quoting, multiline values and Unicode. Required columns and row values: `DN`, `pszAttributeName`, `ftimeLastOriginatingChange`. Other native columns are optional; unknown columns are retained in `raw-record`. The separate `ADobjects_*.xml` and `gcADobjects_*.xml` inventories and Splunk search exports are not supported by this importer.

@@ -1,5 +1,7 @@
 # Symantec Threat Intel Process Chain
 
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Retrieve ranked process lineages from Symantec telemetry for a SHA-256 hash. Run `symantec_process_chain` on `sha256` attributes.
 
 ## Configuration

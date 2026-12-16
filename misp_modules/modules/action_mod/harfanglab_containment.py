@@ -154,7 +154,7 @@ def handler(q=False):
 
 
 def introspection():
-    return {"config": moduleconfig}
+    return {"topics": ["Endpoint security"], "config": moduleconfig}
 
 
 def version():

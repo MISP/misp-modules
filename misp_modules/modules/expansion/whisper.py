@@ -45,6 +45,7 @@ _DOMAIN_ATTRIBUTE_TYPES = {"domain", "hostname"}
 _ASN_ATTRIBUTE_TYPES = {"AS"}
 
 mispattributes = {
+    "topics": ["Network infrastructure", "Threat intelligence lookups"],
     "input": ["ip-src", "ip-dst", "domain", "hostname", "AS"],
     "format": "misp_standard",
     "output": ["domain", "ip-dst", "text", "whois-registrant-email", "whois-registrant-org", "whois-registrar"],

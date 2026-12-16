@@ -147,6 +147,7 @@ moduleinfo = {
     "output": "MISP objects linked to the original attribute.",
 }
 mispattributes = {
+    "topics": ["Vulnerabilities and advisories"],
     "input": ["vulnerability"],
     "format": "misp_standard",
     "output": [],

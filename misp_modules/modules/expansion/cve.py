@@ -7,6 +7,7 @@ from ._vulnerability_parser.vulnerability_parser import VulnerabilityLookupParse
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Vulnerabilities and advisories"],
     "input": ["vulnerability"],
     "format": "misp_standard",
     "output": ["weakness"],

@@ -143,7 +143,7 @@ def handler(q=False):
 
 
 def introspection():
-    modulesetup = {}
+    modulesetup = {"topics": ["Firewalls and access control"]}
     try:
         responseType
         modulesetup["responseType"] = responseType

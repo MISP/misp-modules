@@ -6,6 +6,7 @@ import requests
 from pymisp import MISPEvent, MISPObject
 
 mispattributes = {
+    "topics": ["Network infrastructure", "Routing and ASN"],
     "input": ["ip-src", "ip-dst", "AS"],
     "format": "misp_standard",
     "output": [],

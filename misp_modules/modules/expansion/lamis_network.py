@@ -8,6 +8,7 @@ from requests.exceptions import RequestException, Timeout
 from . import check_input_attribute, standard_error_message
 
 mispattributes = {
+    "topics": ["Blocklists and reputation"],
     "input": ["ip-src", "ip-dst"],
     "format": "misp_standard",
     "output": ["comment"],

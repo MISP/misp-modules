@@ -140,6 +140,7 @@ def handler(q=False):
 
 def introspection():
     modulesetup = {
+        "topics": ["Indicator sharing"],
         "responseType": "application/txt",
         "outputFileExtension": "txt",
         "userConfig": {},

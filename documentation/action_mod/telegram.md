@@ -1,5 +1,7 @@
 # Telegram Notification
 
+**Topics** [Messaging and notifications](../mkdocs/topics.md#messaging-and-notifications)
+
 The workflow action posts a plain-text notification through the
 [Telegram Bot API](https://core.telegram.org/bots/api#sendmessage).
 Set `TELEGRAM_BOT_TOKEN` and the numeric `TELEGRAM_CHAT_ID` on the module

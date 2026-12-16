@@ -6,6 +6,7 @@ from misp_modules.lib import symantec
 
 moduleconfig = symantec.CONFIG
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Malware and file reputation"],
     "input": ["sha256", "domain", "hostname", "ip-src", "ip-dst", "url"],
     "format": "misp_standard",
     "output": [],

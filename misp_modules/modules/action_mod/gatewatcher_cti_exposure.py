@@ -172,7 +172,7 @@ def handler(q=False):
 
 
 def introspection():
-    return {"config": moduleconfig}
+    return {"topics": ["Data breaches and exposure"], "config": moduleconfig}
 
 
 def version():

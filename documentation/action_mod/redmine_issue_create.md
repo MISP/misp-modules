@@ -1,5 +1,7 @@
 # Redmine Issue Create
 
+**Topics** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows), [Case management](../mkdocs/topics.md#case-management)
+
 Create an issue for one selected MISP event through the
 [Redmine REST API](https://www.redmine.org/projects/redmine/wiki/Rest_Issues#Creating-an-issue).
 Set `REDMINE_URL` to the HTTPS instance root (including its path prefix, if

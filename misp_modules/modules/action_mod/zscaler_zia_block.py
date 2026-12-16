@@ -205,7 +205,7 @@ def handler(q=False):
 
 
 def introspection():
-    return {"config": moduleconfig}
+    return {"topics": ["Blocklists and reputation", "Firewalls and access control"], "config": moduleconfig}
 
 
 def version():

@@ -1,5 +1,7 @@
 # OSINT Industries
 
+**Topics** [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
+
 Find OSINT Industries account and identity context for an email, phone, username or wallet.
 
 Uses POST /v2/request with api-key header authentication, exact_match=true and premium lookups disabled. Username attributes query the username selector; BTC addresses query wallet. max_results defaults to 25 (1-100). Module-level results retain provenance in annotations; registered accounts become user-account objects and valid profile URLs become links. Lookups can consume API credits.

@@ -352,7 +352,17 @@ def build_document(
                             "type": "string",
                             "enum": [module_type.value for module_type in ModuleType],
                         },
-                        "mispattributes": {"type": "object"},
+                        "mispattributes": {
+                            "type": "object",
+                            "properties": {
+                                "topics": {
+                                    "type": "array",
+                                    "description": "Topics covered by this module, as listed in the module catalog.",
+                                    "items": {"type": "string", "minLength": 1},
+                                    "uniqueItems": True,
+                                },
+                            },
+                        },
                         "meta": {"type": "object"},
                     },
                     "required": ["name", "type"],

@@ -1,5 +1,7 @@
 # Shuffle Workflow Execute
 
+**Topics** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
+
 `shuffle_workflow_execute` submits one selected MISP event to the documented
 `POST /api/v1/workflows/<workflow_id>/execute` endpoint. It sends the selected data
 as a JSON-encoded **string** in `execution_argument` and uses the workflow's

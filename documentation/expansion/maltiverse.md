@@ -1,5 +1,7 @@
 # Maltiverse Lookup
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
+
 Look up IP addresses, domains, hostnames, URLs and sample hashes in
 [Maltiverse](https://github.com/maltiverse/python-maltiverse). `apikey` is an
 optional bearer token for entitled access. URL lookups send the SHA-256

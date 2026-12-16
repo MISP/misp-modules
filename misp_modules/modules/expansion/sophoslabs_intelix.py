@@ -35,6 +35,7 @@ misperrors = {"error": "Error"}
 misp_types_in = ["sha256", "ip", "ip-src", "ip-dst", "uri", "url", "domain", "hostname"]
 
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Malware and file reputation", "Threat intelligence lookups"],
     "input": misp_types_in,
     "format": "misp_standard",
     "output": ["text"],

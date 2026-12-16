@@ -1,5 +1,7 @@
 # ESET Connect Detection
 
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Retrieve an ESET detection by UUID. Run `eset_connect_detection` on `uuid` attributes.
 
 Links the detection report to the scanned file and URL when available. Returns edr-report, file and url objects.

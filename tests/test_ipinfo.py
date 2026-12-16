@@ -345,6 +345,7 @@ def test_invalid_inputs_do_not_call_api(kwargs, error):
 def test_introspection():
     assert ipinfo.handler(False) is False
     assert ipinfo.introspection() == {
+        "topics": ["Geolocation and mapping", "Network infrastructure", "Routing and ASN"],
         "input": ["ip-src", "ip-dst"],
         "format": "misp_standard",
         "output": [],

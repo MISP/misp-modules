@@ -1,5 +1,7 @@
 # DNSlytics Domain Search
 
+**Topics** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns), [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois)
+
 Run an explicit DNSlytics domain dataset query supplied as a text attribute. One request retrieves page 1; at most max_results domains are imported. Domain metadata preserves active or dropped status when supplied. The premium endpoint consumes credits; a local cap does not reduce the provider charge. This initial module does not perform additional DNS or IP2ASN requests.
 
 Input: text.

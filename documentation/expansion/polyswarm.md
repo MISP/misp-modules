@@ -1,5 +1,7 @@
 # PolySwarm Enrichment
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+
 Retrieve PolySwarm sample reputation, engine verdicts and file metadata.
 
 Queries the v3 search/hash endpoint using the Authorization header. community defaults to default; max_results defaults to 25 (1-100). Validates the requested hash against each result, returns file objects and full scan context, and reports truncation. PolyScore zero and benign engine results are retained. No samples are uploaded or rescanned.

@@ -1,6 +1,7 @@
 from . import _ransomlook
 
 mispattributes = {
+    "topics": ["Threat actors and campaigns"],
     "input": list(_ransomlook.NAME_TYPES),
     "format": "misp_standard",
     "output": [],

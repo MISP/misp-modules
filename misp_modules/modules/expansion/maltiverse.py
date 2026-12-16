@@ -16,6 +16,7 @@ HASH_LENGTHS = {"md5": 32, "sha1": 40, "sha256": 64, "sha512": 128}
 IP_TYPES = ("ip-src", "ip-dst")
 DNS_TYPES = ("domain", "hostname")
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Threat intelligence lookups"],
     "input": [*IP_TYPES, *DNS_TYPES, "url", *HASH_LENGTHS],
     "format": "misp_standard",
     "output": [],

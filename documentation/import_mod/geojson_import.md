@@ -1,5 +1,7 @@
 # GeoJSON import
 
+**Topics** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
+
 `geojson_import` accepts UTF-8 GeoJSON geometries, Features and FeatureCollections
 using WGS84 coordinates as defined by RFC 7946. Upload a file or paste JSON in
 MISP's import interface. For `/query`, base64-encode the original bytes:

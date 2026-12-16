@@ -17,7 +17,12 @@ from uuid import UUID, uuid5
 from pymisp import MISPEvent, MISPObject
 from pymisp.exceptions import PyMISPError
 
-mispattributes = {"inputSource": ["file"], "output": ["MISP objects"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Digital forensics"],
+    "inputSource": ["file"],
+    "output": ["MISP objects"],
+    "format": "misp_standard",
+}
 USER_CONFIG = {
     "format": {"type": "String", "message": "auto (default), autopsy-csv or selected-json"},
     "artifact_type": {"type": "String", "message": "Required for CSV, for example TSK_WEB_HISTORY or TSK_WEB_COOKIE"},

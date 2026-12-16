@@ -1,5 +1,7 @@
 # Splunk ES Notable Status
 
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
+
 Use this action to change the Incident Review status of explicitly
 identified Splunk Enterprise Security notable events from a MISP workflow.
 Use the Splunk management port, typically 8089. Set `MISP_SPLUNK_ES_URL`

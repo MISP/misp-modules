@@ -181,6 +181,7 @@ def test_missing_optional_fields(transport):
 def test_module_contract():
     assert vulndb.handler() is False
     assert vulndb.introspection() == {
+        "topics": ["Vulnerabilities and advisories"],
         "input": ["vulnerability"],
         "output": ["text", "link", "cpe"],
         "objects": [],

@@ -29,6 +29,7 @@ misperrors = {
 }
 
 mispattributes = {
+    "topics": ["Malware and file reputation", "Sandbox analysis"],
     "input": [
         "attachment",
         "malware-sample",

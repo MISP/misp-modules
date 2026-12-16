@@ -224,6 +224,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Blocklists and reputation", "Firewalls and access control"],
         "input": sorted(SUPPORTED_TYPES),
         "inputSource": ["event", "event-collection"],
         "outputFileExtension": "conf",

@@ -1,5 +1,7 @@
 # PCAP Import
 
+**Topics** [Digital forensics](../mkdocs/topics.md#digital-forensics), [Network traffic](../mkdocs/topics.md#network-traffic)
+
 Imports base64-encoded PCAP or PCAPNG captures using offline TShark dissection.
 The module retains HTTP file and SMTP message reconstruction, email attachments
 and body URLs, DNS observations, IPv4/IPv6 addresses, HTTP metadata and TLS SNI.

@@ -14,6 +14,7 @@ from . import check_input_attribute
 DEFAULT_URL = "https://nerd.cesnet.cz/nerd"
 REFERENCE = "https://github.com/CESNET/NERD"
 mispattributes = {
+    "topics": ["Blocklists and reputation"],
     "input": ["ip-src", "ip-dst"],
     "format": "misp_standard",
     "output": [],

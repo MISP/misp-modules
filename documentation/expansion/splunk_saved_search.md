@@ -1,5 +1,7 @@
 # Splunk Saved Search Results
 
+**Topics** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries)
+
 Set `MISP_SPLUNK_ES_URL` to the HTTPS Splunk management origin and set
 `MISP_SPLUNK_ES_TOKEN` or both `MISP_SPLUNK_ES_USERNAME` and
 `MISP_SPLUNK_ES_PASSWORD`. Grant the account read access to the chosen saved

@@ -1,5 +1,7 @@
 # OSQuery Export
 
+**Topics** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries), [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Reviewed against [osquery 5.24.0](https://github.com/osquery/osquery/releases/tag/5.24.0),
 the latest stable release returned by the upstream release API on 25 October 2026.
 The module generates queries; exporting does not contact or execute anything on endpoints.

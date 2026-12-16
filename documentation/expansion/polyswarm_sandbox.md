@@ -1,5 +1,7 @@
 # PolySwarm Sandbox
 
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation), [Sandbox analysis](../mkdocs/topics.md#sandbox-analysis)
+
 Retrieve PolySwarm sandbox tasks or submit an existing PolySwarm sample for sandbox analysis.
 
 mode defaults to lookup: SHA-256 inputs retrieve the latest sandbox task; text inputs retrieve a task by ID. provider defaults to triage. mode=submit submits a SHA-256 already present in PolySwarm using its scan instance ID and requires provider and vm. community defaults to default. Task status, report and provenance are returned without polling. Submission can consume service credits; no file is downloaded or uploaded.

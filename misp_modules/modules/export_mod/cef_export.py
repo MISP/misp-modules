@@ -165,6 +165,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Data conversion and reporting"],
         **mispattributes,
         "responseType": responseType,
         "outputFileExtension": outputFileExtension,

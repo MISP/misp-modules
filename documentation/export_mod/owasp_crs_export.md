@@ -1,5 +1,7 @@
 # OWASP CRS export
 
+**Topics** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries), [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
+
 `owasp_crs_export` converts IDS-marked MISP event and object attributes into a
 ModSecurity `.conf` fragment to include alongside OWASP CRS. It generates custom
 phase 1 rules that log and deny matching requests with HTTP 403. These rules act

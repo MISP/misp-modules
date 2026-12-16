@@ -19,6 +19,7 @@ from misp_modules.lib.observation_times import set_observation_window
 
 misperrors = {'error': 'Error'}
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Network traffic"],
     "input": ["ip-src", "ip-dst"],
     "format": "misp_standard",
     "output": ["AS", "datetime", "ip-src", "text"],

@@ -17,6 +17,7 @@ misperrors = {"error": "Error"}
 IP_TYPES = ("ip-src", "ip-dst")
 DNS_TYPES = ("domain", "hostname")
 mispattributes = {
+    "topics": ["Network infrastructure"],
     "input": [*IP_TYPES, *DNS_TYPES],
     "format": "misp_standard",
     "output": [],

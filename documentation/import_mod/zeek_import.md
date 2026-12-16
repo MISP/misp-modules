@@ -1,5 +1,7 @@
 # Zeek observation import
 
+**Topics** [Network traffic](../mkdocs/topics.md#network-traffic)
+
 `zeek_import` imports already selected Zeek records. It complements outbound
 [Zeek intelligence export](../export_mod/zeek_intel_export.md) with inbound evidence
 mapping; it does not run Zeek, match intelligence, access a sensor or open captures.

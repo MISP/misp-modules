@@ -2,6 +2,7 @@ from misp_modules.lib import trellix
 
 moduleconfig = trellix.CONFIG
 mispattributes = {
+    "topics": ["Alerts and incidents", "Case management"],
     "input": ["counter"],
     "format": "misp_standard",
     "output": [],

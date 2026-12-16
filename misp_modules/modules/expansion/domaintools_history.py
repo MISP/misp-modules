@@ -19,6 +19,7 @@ HOSTING_DOC = "https://docs.domaintools.com/api/lookups/hosting-history/"
 # WHOIS registration follows registry suffixes, including those with multiple labels.
 _PSL = PublicSuffixList(only_icann=True)
 mispattributes = {
+    "topics": ["Domains and WHOIS"],
     "input": ["domain", "hostname"],
     "format": "misp_standard",
     "output": [],

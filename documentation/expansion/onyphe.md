@@ -1,5 +1,7 @@
 # ONYPHE enrichment
 
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+
 The `onyphe` and `onyphe_full` expansion modules follow the [ONYPHE OpenAPI reference](https://github.com/onyphe/material/tree/master/openapi), version 2026-10-21.
 
 `onyphe` uses Search by default: `ctiscan` for IPs, hostnames, CPEs and certificate fingerprints; `ctiurl` for URLs; `riskscan` and `vulnscan` for registrable domains. Set `mode=summary` to retain the previous Summary lookup for IPs, domains and hostnames. Summary does not return ctiscan/ctiurl data.

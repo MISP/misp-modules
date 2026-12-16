@@ -1,5 +1,7 @@
 # Kaspersky Security Center Quarantine
 
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Look up KSC quarantine metadata by exact filename or numeric item ID. Run `ksc_quarantine` on `filename`, `counter` attributes.
 
 Queries the Quarantine view for file metadata, the associated endpoint and the reported signature. The module never requests file contents. Returns file, av-signature and device objects.

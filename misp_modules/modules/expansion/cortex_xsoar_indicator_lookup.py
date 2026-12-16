@@ -29,6 +29,7 @@ TYPE_MAP = {
 }
 HASH_TYPES = {"md5": "File MD5", "sha1": "File SHA-1", "sha256": "File SHA-256", "sha512": "File SHA-512"}
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": list(TYPE_MAP),
     "format": "misp_standard",
     "output": [],

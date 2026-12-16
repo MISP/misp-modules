@@ -3,7 +3,13 @@ import json
 import requests
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["hostname", "domain"], "output": ["text"], "objects": [], "analyst_data": False}
+mispattributes = {
+    "topics": ["Geolocation and mapping"],
+    "input": ["hostname", "domain"],
+    "output": ["text"],
+    "objects": [],
+    "analyst_data": False,
+}
 
 # possible module-types: 'expansion', 'hover' or both
 moduleinfo = {

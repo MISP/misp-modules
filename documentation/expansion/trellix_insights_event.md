@@ -1,5 +1,7 @@
 # Trellix Insights Event
 
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Retrieve Insights executions by file hash or campaign UUID. Run `trellix_insights_event` on `md5`, `sha256`, `uuid` attributes.
 
 Configure `client_id`, `client_secret` and `api_key` for the same Trellix tenant. The default scope is `ins.user`. Set `insights_scope` to `ins.suser` or `ins.ms.r` if required by your subscription.

@@ -1,5 +1,7 @@
 # ESET Connect Installed Applications
 
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 List applications reported by ESET for a device UUID. Run `eset_connect_applications` on `uuid` attributes.
 
 Returns one software object per reported application with its publisher and version. Coverage depends on what the device reports. Returns software objects.

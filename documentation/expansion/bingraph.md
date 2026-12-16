@@ -1,5 +1,7 @@
 # binGraph
 
+**Topics** [File and media analysis](../mkdocs/topics.md#file-and-media-analysis)
+
 Create a PNG visualization from an `attachment` or `malware-sample` attribute. The
 default image combines Shannon entropy over file offsets, the percentages of
 `0x00` and `0xFF` bytes in each window, a byte histogram, and a count-ranked

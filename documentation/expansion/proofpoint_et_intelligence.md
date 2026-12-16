@@ -1,5 +1,7 @@
 # Proofpoint ET Intelligence
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
+
 Enrich domains, IPv4 addresses and MD5 hashes using Proofpoint ET Intelligence.
 
 Uses the v1 API with Authorization header authentication. IP and domain queries return reputation plus passive DNS pivots; MD5 queries return sample details. IPv6 is rejected before querying because the service contract is IPv4. max_results defaults to 25 (1-100). Reputation scores are retained as context, including score zero, and do not change source IDS flags.

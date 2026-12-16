@@ -1,5 +1,7 @@
 # IVRE
 
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+
 Retrieve active scan observations from an IVRE web API.
 
 url is the complete HTTPS view endpoint, for example https://ivre.example/cgi/view. Sends a structured f filter (host or domain) and q=limit:N, with JSON output and string dates. Optional username/password use HTTP Basic authentication. max_results defaults to 25 (1-100). Returns domain-ip and ip-port objects for open ports, with scan context in annotations. This module performs no scans and requires the IVRE view API to be exposed.

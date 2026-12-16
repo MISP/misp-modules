@@ -9,6 +9,7 @@ from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Identity and OSINT"],
     "input": ["email-src", "email-dst", "phone-number", "github-username", "btc"],
     "format": "misp_standard",
     "output": ["link"],

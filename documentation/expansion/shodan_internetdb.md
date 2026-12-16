@@ -1,5 +1,7 @@
 # Shodan InternetDB
 
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure), [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups), [Vulnerabilities and advisories](../mkdocs/topics.md#vulnerabilities-and-advisories)
+
 Look up exposed services, hostnames, CPEs and vulnerabilities in the free Shodan InternetDB API.
 
 No API key is required. Supports IPv4 and IPv6. A 404 means no information is available. Hostnames and vulnerabilities are pivotable attributes; ports are grouped in an ip-port object. Service tags are retained as context, without automatically tagging the source as malicious.

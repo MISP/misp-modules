@@ -1,5 +1,7 @@
 # Zetalytics Passive DNS
 
+**Topics** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns)
+
 Look up passive DNS records in Zetalytics.
 
 Uses the Zonecruncher v2 domain2rrtypes or ip endpoint with token authentication. max_results defaults to 25 (1-100). Returns DNS record objects for A, AAAA, CNAME, MX, NS, PTR and TXT, with first/last observation times when available. Duplicate records are suppressed and unsupported record types remain in annotations. No additional SDK is required.

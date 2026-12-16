@@ -1,5 +1,7 @@
 # Kaspersky Security Center Certificate
 
+**Topics** [Certificates and keys](../mkdocs/topics.md#certificates-and-keys), [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Look up a signing certificate in the KSC Application Control inventory by thumbprint. Run `ksc_certificate` on `x509-fingerprint-sha1`, `x509-fingerprint-sha256` attributes.
 
 Matches the exact binary thumbprint stored in ACExeFileCertificatesSrvViewName and returns the issuer, subject, serial number and validity dates. Returns x509 objects.

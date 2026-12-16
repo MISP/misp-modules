@@ -12,6 +12,7 @@ EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 TIMESTAMP_FIELDS = ("time_first", "time_last", "time_first_ms", "time_last_ms", "zone_time_first", "zone_time_last")
 
 mispattributes = {
+    "topics": ["DNS and passive DNS"],
     "input": ["hostname", "domain", "ip-src", "ip-dst", "ip-src|port", "ip-dst|port"],
     "format": "misp_standard",
     "output": [],

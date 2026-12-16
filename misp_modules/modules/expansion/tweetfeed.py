@@ -45,6 +45,7 @@ from . import check_input_attribute, standard_error_message
 misperrors = {"error": "Error"}
 
 mispattributes = {
+    "topics": ["Identity and OSINT", "Threat intelligence lookups"],
     "input": ["ip-src", "ip-dst", "domain", "hostname", "url", "md5", "sha256"],
     "format": "misp_standard",
     "output": ["domain", "ip-dst", "link", "md5", "sha256", "text", "url"],

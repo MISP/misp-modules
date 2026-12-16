@@ -1,5 +1,7 @@
 # Cortex XDR IOC Lookup
 
+**Topics** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries), [Endpoint security](../mkdocs/topics.md#endpoint-security), [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
+
 `cortex_xdr_ioc_lookup` is an expansion/hover module that looks for a supplied
 observable in a tenant's configured Cortex XDR IOC rules. It uses the public
 `POST /public_api/v1/indicators/get` API with exact indicator and type filters.

@@ -1,5 +1,7 @@
 # OPSWAT MetaDefender
 
+**Topics** [File and media analysis](../mkdocs/topics.md#file-and-media-analysis), [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+
 Use the [Cloud API](https://www.opswat.com/docs/mdcloud/metadefender-cloud-api-v4/ref)
 or [Core API](https://www.opswat.com/docs/mdcore/operating) to retrieve scan
 reports by MD5, SHA-1, SHA-256 or a data ID supplied in a `text` attribute.

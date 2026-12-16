@@ -258,6 +258,7 @@ def test_handler_without_query():
 def test_version_and_introspection():
     assert vpndetection.version()["config"] == ["api_key"]
     assert vpndetection.introspection() == {
+        "topics": ["Network infrastructure"],
         "input": ["ip-src", "ip-dst"],
         "format": "misp_standard",
         "output": [],

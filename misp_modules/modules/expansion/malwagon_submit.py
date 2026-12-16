@@ -10,6 +10,7 @@ import zipfile
 from ._malwagon_api import DEFAULT_TIMEOUT, MalwagonClient, MalwagonError, MalwagonResults, is_finished
 
 mispattributes = {
+    "topics": ["Malware and file reputation", "Sandbox analysis"],
     "input": ["attachment", "malware-sample", "url"],
     "format": "misp_standard",
     "output": [],

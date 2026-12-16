@@ -471,6 +471,7 @@ def test_sessions_and_responses_close_on_success(api):
 def test_discovery_contract():
     assert module.handler(False) is False
     assert module.introspection() == {
+        "topics": ["Vulnerabilities and advisories"],
         "input": ["vulnerability", "text"],
         "format": "misp_standard",
         "output": [],

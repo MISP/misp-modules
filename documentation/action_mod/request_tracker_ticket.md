@@ -1,5 +1,7 @@
 # Request Tracker Ticket
 
+**Topics** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows), [Case management](../mkdocs/topics.md#case-management)
+
 Use this action in a MISP workflow to create or find a Request Tracker ticket
 for one selected event. It uses [Request Tracker REST2](https://docs.bestpractical.com/rt/5.0.7/RT/REST2.html#Creating-Tickets),
 available through the REST2 and token authentication extensions on RT 4.4

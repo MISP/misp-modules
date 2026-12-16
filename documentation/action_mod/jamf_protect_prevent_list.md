@@ -1,5 +1,7 @@
 # Jamf Protect Prevent List
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Select one MISP event and supply a `sha256` digest. Use `operation=block_hash`
 to create a single-hash prevent list, or `operation=unblock_hash` to remove
 that MISP-managed list. The default `dry_run=true` previews locally. Set it

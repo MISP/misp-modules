@@ -1,5 +1,7 @@
 # Watcher Domain Response
 
+**Topics** [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois)
+
 Set `WATCHER_URL` to the HTTPS origin and configure `WATCHER_API_TOKEN` on the module server. Specify an exact `domain` and a `collection` of `legitimate` or `monitoring`. The action uses the MISP event UUID as the Watcher ticket ID. It changes only records carrying that ticket ID.
 
 Use `upsert` to add or update an entry, and `remove` to remove it. For `upsert` and `transfer`, set `repurchased` to `true` or `false` for the legitimate collection, or set `legitimacy` to an integer from 2 through 6 for the monitoring collection.

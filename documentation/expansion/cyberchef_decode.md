@@ -1,5 +1,7 @@
 # CyberChef Decode
 
+**Topics** [Data conversion and reporting](../mkdocs/topics.md#data-conversion-and-reporting)
+
 Expand a text attribute with the three decoding operations available in
 the Cortex CyberChef analyzer. The conversion runs locally in the module
 server and returns an existing `annotation` object linked to the source.

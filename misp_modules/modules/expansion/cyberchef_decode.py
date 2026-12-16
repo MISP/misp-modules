@@ -11,6 +11,7 @@ from . import check_input_attribute
 
 MAX_INPUT = 65536
 mispattributes = {
+    "topics": ["Data conversion and reporting"],
     "input": ["text"],
     "format": "misp_standard",
     "output": [],

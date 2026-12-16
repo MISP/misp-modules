@@ -6,6 +6,7 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 from . import check_input_attribute, standard_error_message
 
 mispattributes = {
+    "topics": ["Geolocation and mapping"],
     "input": ["ip-src", "ip-dst"],
     "format": "misp_standard",
     "output": [],

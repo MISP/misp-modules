@@ -1,5 +1,7 @@
 # Tines Case Create
 
+**Topics** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows), [Case management](../mkdocs/topics.md#case-management)
+
 `tines_case_create` creates one Tines case referencing one selected MISP event.
 It uses the current [`POST /api/v2/cases`](https://www.tines.com/stories/docs/api/cases/create/)
 API. The older Cases v1 create API is deprecated and scheduled for removal on

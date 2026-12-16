@@ -1,5 +1,7 @@
 # osquery results import
 
+**Topics** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries), [Digital forensics](../mkdocs/topics.md#digital-forensics), [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 `osquery_import` completes the return path from [OSQuery Export](../export_mod/osqueryexport.md)
 and [OSQuery Pack Publish](../action_mod/osquery_pack_publish.md). It imports
 already collected results without executing SQL or contacting endpoints. Save the

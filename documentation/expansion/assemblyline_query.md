@@ -1,5 +1,7 @@
 # AssemblyLine Query
 
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation), [Sandbox analysis](../mkdocs/topics.md#sandbox-analysis)
+
 Query an AssemblyLine submission link and return the parsed MISP attributes,
 objects and tags. Configure `apiurl`, `user_id` and either `apikey` or `password`.
 The optional `verifyssl` flag defaults to `true`.

@@ -1,5 +1,7 @@
 # UnpacMe Lookup
 
+**Topics** [File and media analysis](../mkdocs/topics.md#file-and-media-analysis), [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+
 Find existing UnpacMe unpacking results for a SHA-256 hash.
 
 Queries /api/v1/private/search/hash using Key authentication. max_results defaults to 25 (1-100). Each matching submission becomes a referenced annotation with its status, submission ID and timestamps. Unpacked child hashes become file objects linked to the original hash. Does not upload or download samples or wait for incomplete jobs. Result truncation is explicitly reported.

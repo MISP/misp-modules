@@ -9,6 +9,7 @@ from misp_modules.lib import crowdstrike as falcon
 
 moduleconfig = falcon.CONFIG
 mispattributes = {
+    "topics": ["Alerts and incidents", "Endpoint security"],
     "input": ["text"],
     "format": "misp_standard",
     "objects": ["edr-report", "crowdstrike-report", "device"],

@@ -10,6 +10,7 @@ from pymisp.exceptions import PyMISPError
 from . import check_input_attribute, standard_error_message
 
 mispattributes = {
+    "topics": ["Identity and OSINT"],
     "input": ["phone-number", "whois-registrant-phone"],
     "format": "misp_standard",
     "output": ["text"],

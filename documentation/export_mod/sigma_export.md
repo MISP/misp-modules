@@ -1,5 +1,7 @@
 # Sigma Rule Export
 
+**Topics** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries)
+
 `sigma_export` exports a MISP event or collection as a ZIP containing Sigma YAML
 files under `rules/` and a `manifest.json` recording source event, object and
 attribute identifiers. It operates locally and does not contact a SIEM or deploy

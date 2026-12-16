@@ -43,6 +43,7 @@ moduleinfo = {
 }
 
 mispattributes = {
+    "topics": ["Indicator sharing"],
     "inputSource": [],
     "output": ["MISP objects"],
     "format": "misp_standard",

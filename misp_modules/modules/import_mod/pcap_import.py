@@ -24,7 +24,12 @@ from pymisp.tools import FileObject
 from . import email_import
 
 misperrors = {"error": "Error"}
-mispattributes = {"inputSource": ["file"], "output": ["MISP attributes", "MISP objects"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Digital forensics", "Network traffic"],
+    "inputSource": ["file"],
+    "output": ["MISP attributes", "MISP objects"],
+    "format": "misp_standard",
+}
 moduleconfig = ["timeout"]
 moduleinfo = {
     "version": "1.1",

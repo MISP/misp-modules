@@ -169,6 +169,7 @@ moduleinfo = {
     "output": "MISP objects linked to the original attribute.",
 }
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": ["domain", "hostname", "ip-src", "ip-dst", "url", "md5", "sha1", "sha256"],
     "format": "misp_standard",
     "output": [],

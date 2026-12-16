@@ -8,6 +8,7 @@ from . import standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Data breaches and exposure", "Threat actors and campaigns", "Threat intelligence lookups"],
     "input": [
         "email",
         "domain",

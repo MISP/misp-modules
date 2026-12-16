@@ -5,6 +5,7 @@ from misp_modules.lib import gravityzone as gz
 
 moduleconfig = gz.CONFIG
 mispattributes = {
+    "topics": ["Endpoint security", "Malware and file reputation"],
     "input": ["sha256", "filename", "ip-src", "ip-dst", "text"],
     "format": "misp_standard",
     "output": [],

@@ -17,6 +17,7 @@ userConfig = {
 }
 
 mispattributes = {
+    "topics": ["Examples and testing"],
     "inputSource": ["file", "paste"],
     "output": ["MISP Format"],
     "format": "misp_standard",

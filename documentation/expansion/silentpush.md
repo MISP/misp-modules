@@ -1,5 +1,7 @@
 # Silent Push Enrichment
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+
 Retrieve domain and IP risk and infrastructure context from Silent Push.
 
 Uses the documented enrich endpoint with x-api-key authentication. URL inputs query only the hostname. IPv4 and IPv6 use their respective endpoints. Risk scores and flags remain in a referenced annotation; AS numbers, reverse DNS and nameservers become pivotable attributes. Does not submit or scan URLs.

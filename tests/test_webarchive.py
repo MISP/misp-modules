@@ -186,6 +186,7 @@ def test_unsupported_type_or_invalid_uuid(get, attribute):
 def test_metadata():
     assert webarchive.handler() is False
     assert webarchive.introspection() == {
+        "topics": ["URLs and web archives"],
         "input": ["url", "link", "domain", "hostname"],
         "format": "misp_standard",
         "output": [],

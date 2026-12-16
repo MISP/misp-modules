@@ -12,6 +12,7 @@ from . import check_input_attribute
 
 API_URL = "https://api.wigle.net/api/v2/network/search"
 mispattributes = {
+    "topics": ["Geolocation and mapping"],
     "input": ["mac-address"],
     "format": "misp_standard",
     "output": [],

@@ -10,6 +10,7 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Threat actors and campaigns", "Threat intelligence lookups"],
     "input": ["md5", "sha1", "sha256"],
     "format": "misp_standard",
     "output": [],

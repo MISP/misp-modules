@@ -1,5 +1,7 @@
 # n8n Webhook
 
+**Topics** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
+
 `n8n_webhook` delivers one selected MISP event to a POST
 [Webhook trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/).
 This starts your published n8n workflow using the selected data. The public

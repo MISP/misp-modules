@@ -5,6 +5,7 @@ from misp_modules.lib.observation_times import observation_datetime
 
 moduleconfig = ksc.CONFIG
 mispattributes = {
+    "topics": ["Endpoint security"],
     "input": ["hostname", "ip-src", "ip-dst"],
     "format": "misp_standard",
     "output": [],

@@ -4,6 +4,7 @@ from misp_modules.lib import sophos
 
 moduleconfig = sophos.CONFIG
 mispattributes = {
+    "topics": ["Email and phishing"],
     "input": ["email-src", "email-dst", "email-subject", "email-attachment", "uuid"],
     "format": "misp_standard",
     "output": [],

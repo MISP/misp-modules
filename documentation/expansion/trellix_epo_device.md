@@ -1,5 +1,7 @@
 # Trellix ePO Device
 
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Look up ePO devices by computer name, IP, agent UUID or numeric device ID. Run `trellix_epo_device` on `hostname`, `ip-src`, `ip-dst`, `uuid`, `counter` attributes.
 
 Configure `client_id`, `client_secret` and `api_key` for the same Trellix tenant. Grant the client `epo.device.r`.

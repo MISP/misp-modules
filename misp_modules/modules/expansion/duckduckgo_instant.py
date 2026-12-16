@@ -12,6 +12,7 @@ from . import check_input_attribute
 
 API_URL = "https://api.duckduckgo.com/"
 mispattributes = {
+    "topics": ["Identity and OSINT"],
     "input": ["malware-type", "threat-actor", "campaign-name", "target-org"],
     "format": "misp_standard",
     "output": [],

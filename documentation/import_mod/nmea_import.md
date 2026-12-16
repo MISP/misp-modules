@@ -1,5 +1,7 @@
 # NMEA 0183 import
 
+**Topics** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
+
 `nmea_import` accepts ASCII receiver logs containing bare NMEA 0183 sentences,
 one per line. It preserves the original bytes in an `nmea` object and extracts
 GGA, RMC and GLL positions as linked `geolocation` objects. All generated

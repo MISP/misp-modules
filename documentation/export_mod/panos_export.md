@@ -1,5 +1,7 @@
 # Palo Alto PAN-OS ACL export
 
+**Topics** [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
+
 `panos_export` produces local PAN-OS security policy `set` commands and the custom
 TCP/UDP services needed for port constraints. See the [shared ACL guide](network_acl_exports.md)
 for supported attributes, DNS behavior, API requests, name validation and refresh semantics.

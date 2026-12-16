@@ -1,5 +1,7 @@
 # Sophos Email Quarantine
 
+**Topics** [Email and phishing](../mkdocs/topics.md#email-and-phishing)
+
 Find quarantined email by sender, recipient, subject, attachment name or Sophos email UUID. Run `sophos_email` on `email-src`, `email-dst`, `email-subject`, `email-attachment`, `uuid` attributes.
 
 Configure `client_id` and `client_secret` for a [tenant service principal](https://developer.sophos.com/getting-started-tenant/) with read access to this API. The module discovers the tenant through Who-am-I. Partner and organization credentials are unsupported.

@@ -66,6 +66,7 @@ def post():
 def test_discovery():
     assert bgpranking.handler(False) is False
     assert bgpranking.introspection() == {
+        "topics": ["Routing and ASN"],
         "input": ["AS"],
         "format": "misp_standard",
         "output": [],

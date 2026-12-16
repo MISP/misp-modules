@@ -1,4 +1,5 @@
 {
+  "topics": ["Identity and OSINT"],
   "name": "Wikidata Lookup",
   "module": "wiki",
   "module-type": ["expansion", "hover"],

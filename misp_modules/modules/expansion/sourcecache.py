@@ -14,6 +14,7 @@ from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["URLs and web archives"],
     "input": ["link", "url"],
     "format": "misp_standard",
     "output": [],

@@ -7,6 +7,7 @@ import requests
 from pymisp import MISPEvent, MISPObject
 
 mispattributes = {
+    "topics": ["Routing and ASN"],
     "input": ["AS"],
     "format": "misp_standard",
     "output": [],

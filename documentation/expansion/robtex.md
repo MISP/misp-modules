@@ -1,5 +1,7 @@
 # Robtex
 
+**Topics** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns), [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+
 Query the [Robtex API](https://freeapi.robtex.com/api/) for a domain, hostname
 or IP address. Domain and hostname attributes default to forward passive DNS.
 IP attributes default to reverse passive DNS. Set `mode` to `ip_info` for

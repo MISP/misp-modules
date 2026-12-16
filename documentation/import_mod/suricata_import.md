@@ -1,5 +1,7 @@
 # Suricata EVE observation import
 
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Network traffic](../mkdocs/topics.md#network-traffic)
+
 `suricata_import` imports selected EVE JSON/JSONL findings and protocol observations.
 It supplies inbound evidence mapping rather than an outbound IDS rule/intelligence
 export. It does not execute Suricata, read a packet capture, fetch rules or contact

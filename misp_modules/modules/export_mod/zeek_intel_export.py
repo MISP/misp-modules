@@ -338,6 +338,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Indicator sharing", "Network traffic"],
         "input": sorted(SUPPORTED_TYPES),
         "inputSource": ["event", "event-collection"],
         "outputFileExtension": "intel",

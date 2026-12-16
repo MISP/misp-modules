@@ -1,5 +1,7 @@
 # Signal action module
 
+**Topics** [Messaging and notifications](../mkdocs/topics.md#messaging-and-notifications)
+
 Send a plain-text message from a MISP workflow to Signal phone numbers or a group.
 The action follows the Mattermost module's template and workflow data conventions.
 It uses the existing `requests` dependency with

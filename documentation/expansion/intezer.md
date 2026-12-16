@@ -1,5 +1,7 @@
 # Intezer Sandbox
 
+**Topics** [File and media analysis](../mkdocs/topics.md#file-and-media-analysis), [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+
 Retrieve Intezer Analyze file reports or submit an attachment for analysis.
 
 Exchanges the API key through POST /get-access-token, then authenticates with a Bearer token. Hashes retrieve an existing report via GET /files/{hash}; text accepts an analysis UUID for GET /analyses/{id}. Attachments use POST /analyze once and return the receipt, without polling. max_size_mb defaults to 25 (1-100). Report status, verdict, family and privacy remain in sandbox-report objects. Attachment submissions send content to your Intezer account.

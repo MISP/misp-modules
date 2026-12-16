@@ -1,5 +1,7 @@
 # Webarchive Save Page Now
 
+**Topics** [URLs and web archives](../mkdocs/topics.md#urls-and-web-archives)
+
 `webarchive_save` **submits a URL for archiving** using Internet Archive's
 Save Page Now API. The existing `webarchive` module looks up existing snapshots;
 this module sends one `POST https://web.archive.org/save` per invocation.

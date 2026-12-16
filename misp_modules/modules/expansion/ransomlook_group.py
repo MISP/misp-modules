@@ -5,6 +5,7 @@ from misp_modules.lib.observation_times import set_observation_window
 from . import _ransomlook
 
 mispattributes = {
+    "topics": ["Threat actors and campaigns", "Threat intelligence lookups"],
     "input": list(_ransomlook.NAME_TYPES),
     "format": "misp_standard",
     "output": [],

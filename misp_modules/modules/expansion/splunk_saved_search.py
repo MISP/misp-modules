@@ -20,6 +20,7 @@ HASH_TYPES = {"md5": 32, "sha1": 40, "sha256": 64, "sha512": 128}
 RESULT_FIELDS = ("count", "event_id", "source", "sourcetype", "level")
 MAX_BODY = 4 * 1024 * 1024
 mispattributes = {
+    "topics": ["Detection rules and queries"],
     "input": [*IP_TYPES, *DNS_TYPES, "url", *HASH_TYPES],
     "format": "misp_standard",
     "output": [],

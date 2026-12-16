@@ -1,5 +1,7 @@
 # Microsoft Graph Defender Incident
 
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Case management](../mkdocs/topics.md#case-management)
+
 Enable `microsoft_graph_incident` with **SecurityIncident.Read.All**. Provide a Microsoft Graph `token` or configure `tenant_id`, `client_id` and `client_secret` for the application credentials flow. The module uses the global Microsoft Graph v1.0 endpoint.
 
 Run the expansion on a `text` attribute containing a Graph incident ID. The module requests `$expand=alerts` and links the `incident` to up to 100 returned `edr-report` objects. Each report includes its Graph alert ID. A comment flags additional results. No further pages or alert evidence are fetched.

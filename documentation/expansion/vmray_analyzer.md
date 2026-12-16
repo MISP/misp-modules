@@ -1,5 +1,7 @@
 # VMRay Analyzer Lookup
 
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation), [Sandbox analysis](../mkdocs/topics.md#sandbox-analysis)
+
 Retrieve existing VMRay sample and analysis context by file hash.
 
 Set url to the HTTPS VMRay server URL and apikey to its API key. Queries /rest/sample/{hash-type}/{hash}, followed by /rest/analysis/sample/{sample_id}. Returns sample hashes, names, classifications, threat names, score, analysis status and report links. max_results defaults to 25 (1-100) for samples and analyses; continuation pages are reported as truncated. This lookup does not submit samples or wait for pending analyses. For full artifact import, use the VMRay import module.

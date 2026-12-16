@@ -1,5 +1,7 @@
 # Intel 471 Hunter
 
+**Topics** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries)
+
 Retrieve Intel 471 Hunter hunt packages, Sigma rules and analyst guidance.
 
 Uses GET /es/query with Authorization: API-Key and indexes=cyborg_usecases. CVEs use exploit_or_vulns; text uses search_type, default mitre_technique_ids, with actors, threat_names, mitre_technique_names and mitre_tactic_names also supported. max_results defaults to 25 (1-100). Sigma rules become sigma objects; package metadata and runbooks are preserved in annotations. Requires a Hunter subscription, separate from Titan IOC access.

@@ -9,6 +9,7 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 from . import check_input_attribute, standard_error_message
 
 mispattributes = {
+    "topics": ["Vulnerabilities and advisories"],
     "input": ["cpe", "vulnerability"],
     "format": "misp_standard",
     "output": [],

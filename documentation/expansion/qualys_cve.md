@@ -1,5 +1,7 @@
 # Qualys CVE Enrichment
 
+**Topics** [Vulnerabilities and advisories](../mkdocs/topics.md#vulnerabilities-and-advisories)
+
 Retrieve Qualys KnowledgeBase vulnerability details for a CVE identifier.
 
 Set url to the HTTPS API URL for your Qualys platform. Uses Basic authentication and GET /api/4.0/fo/knowledge_base/vuln/ with action=list, details=All and the cve filter. max_results defaults to 25 (1-100). All matching QIDs retain title, diagnosis, solution, severity and CVSS data. Only entries explicitly containing the requested CVE are imported. Does not query customer host inventories.

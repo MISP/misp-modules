@@ -14,6 +14,12 @@ logger.setLevel(logging.INFO)
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": [
+        "Blocklists and reputation",
+        "Network infrastructure",
+        "Threat intelligence lookups",
+        "Vulnerabilities and advisories",
+    ],
     "input": ["ip-src", "ip-dst", "vulnerability"],
     "format": "misp_standard",
     "output": [],

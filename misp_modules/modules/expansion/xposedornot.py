@@ -9,6 +9,7 @@ from . import check_input_attribute, standard_error_message
 misperrors = {"error": "Error"}
 
 mispattributes = {
+    "topics": ["Data breaches and exposure", "Identity and OSINT"],
     "input": ["email", "email-src", "email-dst", "target-email", "whois-registrant-email"],
     "format": "misp_standard",
     "output": [],

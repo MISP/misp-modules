@@ -10,6 +10,7 @@ from misp_modules.lib.gathering import stable_uuid
 from misp_modules.lib.offensive_agency import SOURCE, fetch, host_ip, host_objects, reference
 
 mispattributes = {
+    "topics": ["Network infrastructure"],
     "input": ["ip-src", "ip-dst"],
     "format": "misp_standard",
     "output": [],

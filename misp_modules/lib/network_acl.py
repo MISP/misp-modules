@@ -257,6 +257,7 @@ def handle(q, title, configure, render, policy_warnings, comment="#", supports_z
 
 def introspection(extra=None):
     return {
+        "topics": ["Firewalls and access control"],
         "input": sorted(SUPPORTED_TYPES),
         "inputSource": ["event", "event-collection"],
         "outputFileExtension": "cfg",

@@ -3,6 +3,7 @@ from misp_modules.lib.observation_times import observation_datetime
 
 moduleconfig = sophos.CONFIG
 mispattributes = {
+    "topics": ["Alerts and incidents", "Endpoint security"],
     "input": ["uuid", "text"],
     "format": "misp_standard",
     "output": [],

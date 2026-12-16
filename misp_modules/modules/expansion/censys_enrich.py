@@ -24,6 +24,7 @@ from censys.search import CensysCertificates, CensysHosts
 misperrors = {"error": "Error"}
 moduleconfig = ["api_id", "api_secret"]
 mispattributes = {
+    "topics": ["Certificates and keys", "Geolocation and mapping", "Network infrastructure"],
     "input": [
         "ip-src",
         "ip-dst",

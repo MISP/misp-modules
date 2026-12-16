@@ -1,5 +1,7 @@
 # Squid proxy export
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
+
 `squid_export` converts IDS-marked MISP event and object attributes into a Squid
 `.conf` fragment containing `acl` definitions and `http_access deny` rules.
 It requires no additional Python packages, performs no network requests and does

@@ -13,6 +13,7 @@ DNS_ZONE = "malware.hash.cymru.com."
 REFERENCE = "https://www.team-cymru.com/mhr"
 HASH_LENGTHS = {"md5": 32, "sha1": 40, "sha256": 64}
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Malware and file reputation"],
     "input": list(HASH_LENGTHS),
     "format": "misp_standard",
     "output": [],

@@ -304,6 +304,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Detection rules and queries", "Endpoint security"],
         "responseType": responseType,
         "userConfig": userConfig,
         "outputFileExtension": outputFileExtension,

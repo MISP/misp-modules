@@ -1,4 +1,5 @@
 {
+  "topics": ["Detection rules and queries", "Malware and file reputation", "Threat actors and campaigns", "Threat intelligence lookups"],
   "module": "malpedia",
   "name": "Malpedia lookup",
   "description": "Search and expand Malpedia family, actor and sample metadata using existing MISP objects.",

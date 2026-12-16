@@ -414,6 +414,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Detection rules and queries", "Digital forensics", "Endpoint security"],
         "inputSource": ["file"],
         "output": ["MISP objects"],
         "format": "misp_standard",

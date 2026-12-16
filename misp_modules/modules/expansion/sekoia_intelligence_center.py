@@ -16,6 +16,7 @@ IP_TYPES = ("ip-src", "ip-dst")
 DNS_TYPES = ("domain", "hostname")
 HASH_TYPES = {"md5": ("MD5", 32), "sha1": ("SHA-1", 40), "sha256": ("SHA-256", 64), "sha512": ("SHA-512", 128)}
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": [*IP_TYPES, *DNS_TYPES, "url", *HASH_TYPES],
     "format": "misp_standard",
     "output": [],

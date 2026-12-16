@@ -160,6 +160,7 @@ moduleinfo = {
     "output": "MISP objects linked to the original attribute.",
 }
 mispattributes = {
+    "topics": ["DNS and passive DNS", "Domains and WHOIS"],
     "input": ["text"],
     "format": "misp_standard",
     "output": [],

@@ -1,5 +1,7 @@
 # GPX import
 
+**Topics** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
+
 `gpx_import` accepts GPX 1.0 and 1.1 XML, with the official GPX namespace or
 without a namespace. Upload a file or paste XML through MISP's import interface.
 For `/query`, base64-encode the XML bytes in `data`:

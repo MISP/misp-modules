@@ -31,6 +31,7 @@ userConfig = {}
 inputSource = ["file"]
 
 mispattributes = {
+    "topics": ["DNS and passive DNS"],
     "inputSource": ["file"],
     "output": ["MISP objects"],
     "format": "misp_standard",

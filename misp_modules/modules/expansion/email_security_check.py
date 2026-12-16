@@ -13,6 +13,7 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["DNS and passive DNS", "Email and phishing"],
     "input": ["domain", "hostname"],
     "format": "misp_standard",
     "output": [],

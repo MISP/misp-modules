@@ -1,5 +1,7 @@
 # Microsoft Graph Threat Intelligence Article
 
+**Topics** [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
+
 Enable `microsoft_graph_article` with **ThreatIntelligence.Read.All**. Provide a Microsoft Graph `token` or configure `tenant_id`, `client_id` and `client_secret` for the application credentials flow. The module uses the global Microsoft Graph v1.0 endpoint.
 
 Use a `text` attribute containing the Graph article ID for a report and up to 50 indicators from the first page. A `malware-type`, `domain` or `hostname` attribute runs a single-term search and returns up to ten report summaries. The report comment includes the ID for a subsequent lookup.

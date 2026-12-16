@@ -1,5 +1,7 @@
 # Splunk lookup export
 
+**Topics** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+
 `splunk_export` creates a UTF-8 CSV lookup from one or more MISP events. It includes
 both event attributes and attributes inside objects. It needs no Splunk credentials,
 network access or extra Python packages. Existing MISP objects such as `domain-ip`,

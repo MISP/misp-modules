@@ -28,6 +28,7 @@ moduleinfo = {
 moduleconfig = []
 
 mispattributes = {
+    "topics": ["Vulnerabilities and advisories"],
     "inputSource": ["file"],
     "output": ["MISP objects"],
     "format": "misp_standard",

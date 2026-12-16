@@ -1,5 +1,7 @@
 # CCCS YARA Metadata Validator
 
+**Topics** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries)
+
 `cccs_yara` checks every rule in a `yara` attribute against the
 [Canadian Centre for Cyber Security YARA specification](https://github.com/CybercentreCanada/CCCS-Yara).
 It is available for hover and enrichment, and returns a text report with each

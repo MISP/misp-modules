@@ -34,6 +34,7 @@ flex_query_input = [
     "whois-registrant-email",
 ]
 mispattributes = {
+    "topics": ["DNS and passive DNS"],
     "input": standard_query_input + flex_query_input,
     "format": "misp_standard",
     "output": ["dns-soa-email"],

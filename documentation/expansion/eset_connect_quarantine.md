@@ -1,5 +1,7 @@
 # ESET Connect Quarantined Object
 
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Look up quarantined items by object UUID or exact email Message-ID. Run `eset_connect_quarantine` on `uuid`, `email-message-id` attributes.
 
 Reads email metadata and file or attachment hashes. It excludes message bodies and headers and never downloads or releases content. Returns email and file objects.

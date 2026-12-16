@@ -1,5 +1,7 @@
 # BotsArchive Telegram Bot
 
+**Topics** [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
+
 Check a public Telegram bot link against the BotsArchive directory.
 
 Run the `botsarchive` expansion on `url`, `link` attributes. Only the public handle from a t.me or telegram.me link is sent. Start parameters and fragments are discarded. The module does not contact the bot. A directory listing does not establish trust.

@@ -1,8 +1,146 @@
+# Action Modules
+
+[Browse by topic](topics.md)
+
+#### [AbuseIPDB IP Report](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/abuseipdb_report.py)
+
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Indicator sharing](topics.md#indicator-sharing) · **Module** `abuseipdb_report`
+
+Submit one public IP abuse report with selected categories.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/abuseipdb_report.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/abuseipdb_report.md)
+
+- **config**:
+>{'params': {'ip': {'type': 'string', 'description': 'Public IPv4 or IPv6 address'}, 'categories': {'type': 'string', 'description': 'Comma-separated AbuseIPDB category IDs'}, 'comment': {'type': 'string', 'description': 'Optional explicitly reviewed public comment'}, 'dry_run': {'type': 'string', 'description': 'true previews locally, false calls the API', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One active MISP event and the workflow parameters for the selected operation.
+
+- **output**:
+>A local dry run or a dated MISP annotation and the vendor outcome in workflow data.
+
+- **references**:
+>https://docs.abuseipdb.com/#report-endpoint
+
+- **requirements**:
+> - requests
+> - pymisp
+> - AbuseIPDB API credentials on the module server
+
+-----
+
+#### [AWS Lambda Reporting Job](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/aws_lambda_report.py)
+
+**Topics** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `aws_lambda_report`
+
+Queue a preconfigured AWS Lambda event reporting function.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/aws_lambda_report.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/aws_lambda_report.md)
+
+- **config**:
+>{'params': {'dry_run': {'type': 'string', 'description': 'true previews locally, false calls the API', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One active MISP event and the workflow parameters for the selected operation.
+
+- **output**:
+>A local dry run or a dated MISP annotation and the vendor outcome in workflow data.
+
+- **references**:
+>https://docs.aws.amazon.com/lambda/latest/api/API_Invoke.html
+
+- **requirements**:
+> - pymisp
+> - boto3 on the module server
+> - An AWS role with lambda:InvokeFunction for the reporting function
+
+-----
+
+#### [Binalyze AIR Endpoint Response](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/binalyze_air_response.py)
+
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `binalyze_air_response`
+
+Request containment or approved event-log collection for a single Binalyze AIR asset.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/binalyze_air_response.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/binalyze_air_response.md)
+
+- **config**:
+>{'params': {'operation': {'type': 'string', 'description': 'isolate, release or collect_event_logs'}, 'asset_id': {'type': 'string', 'description': 'Exact AIR asset ID'}, 'dry_run': {'type': 'string', 'description': 'true previews locally, false calls the API', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One active MISP event and the workflow parameters for the selected operation.
+
+- **output**:
+>A local dry run or a dated MISP annotation and the vendor outcome in workflow data.
+
+- **references**:
+> - https://docs.binalyze.com/
+> - https://kb.binalyze.ai/air/features/api/assertions-field-required-for-filter-based-api-endpoints.html
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Binalyze AIR API credentials on the module server
+
+-----
+
+#### [Cisco Secure Endpoint Response](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cisco_secure_endpoint_response.py)
+
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `cisco_secure_endpoint_response`
+
+Manage connector isolation, configured group assignment and simple custom detections.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cisco_secure_endpoint_response.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/cisco_secure_endpoint_response.md)
+
+- **config**:
+>{'params': {'operation': {'type': 'string', 'description': 'isolate, release, status, move_group, block_hash or unblock_hash'}, 'target': {'type': 'string', 'description': 'Connector GUID or SHA-256 for a hash operation'}, 'dry_run': {'type': 'string', 'description': 'true previews locally, false calls the API', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One active MISP event and the workflow parameters for the selected operation.
+
+- **output**:
+>A local dry run or a dated MISP annotation and the vendor outcome in workflow data.
+
+- **references**:
+> - https://developer.cisco.com/docs/secure-endpoint/
+> - https://github.com/CiscoSecurity/amp-01-isolation
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Cisco Secure Endpoint API credentials on the module server
+
+-----
+
+#### [Cisco Umbrella Destination Enforcement](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cisco_umbrella_enforcement.py)
+
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Domains and WHOIS](topics.md#domains-and-whois), [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `cisco_umbrella_enforcement`
+
+Add a hostname to a Cisco Umbrella block list or remove a MISP-managed entry.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cisco_umbrella_enforcement.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/cisco_umbrella_enforcement.md)
+
+- **config**:
+>{'params': {'operation': {'type': 'string', 'description': 'block or unblock'}, 'value': {'type': 'string', 'description': 'Domain, hostname or HTTP(S) URL'}, 'dry_run': {'type': 'string', 'description': 'true previews locally, false calls the API', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One active MISP event and the workflow parameters for the selected operation.
+
+- **output**:
+>A local dry run or a dated MISP annotation and the vendor outcome in workflow data.
+
+- **references**:
+> - https://developer.cisco.com/docs/cloud-security/umbrella-api-authentication/
+> - https://github.com/fortinet-fortisoar/connector-cisco-umbrella-enforcement
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Cisco Umbrella API credentials on the module server
+
+-----
 
 #### [Cortex XDR IOC Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cortex_xdr_ioc_publish.py)
 
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries), [Endpoint security](topics.md#endpoint-security), [Indicator sharing](topics.md#indicator-sharing) · **Module** `cortex_xdr_ioc_publish`
+
 Upload missing Cortex XDR IOC rules from IDS-marked MISP event and object attributes.
-[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cortex_xdr_ioc_publish.py)]
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cortex_xdr_ioc_publish.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/cortex_xdr_ioc_publish.md)
 
 - **features**:
 >Publishes MD5/SHA-256, domain and IP indicators through indicators/insert_jsons with validation. Skips observed existing rules, supports Standard/Advanced API keys and defaults to a credential-free dry run. Explicit expiry and per-indicator outcomes are reported. See https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/cortex_xdr_ioc_publish.md.
@@ -28,8 +166,10 @@ Upload missing Cortex XDR IOC rules from IDS-marked MISP event and object attrib
 
 #### [Cortex XSOAR Incident Create](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cortex_xsoar_incident_create.py)
 
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Automation and workflows](topics.md#automation-and-workflows), [Case management](topics.md#case-management) · **Module** `cortex_xsoar_incident_create`
+
 Create a Cortex XSOAR 8 incident with a MISP event reference and selected-data counts.
-[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cortex_xsoar_incident_create.py)]
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/cortex_xsoar_incident_create.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/cortex_xsoar_incident_create.md)
 
 - **features**:
 >Creates a new incident through /xsoar/public/v1/incident, with dry run enabled by default. Distinguishes HTTP 201 creation from HTTP 200 processing without creation. Supports Standard/Advanced keys and an explicit investigation opt-in. Sends source UUID/counts rather than event contents. See https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/cortex_xsoar_incident_create.md.
@@ -55,10 +195,12 @@ Create a Cortex XSOAR 8 incident with a MISP event reference and selected-data c
 
 #### [CrowdStrike IOC Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/crowdstrike_ioc_publish.py)
 
+**Topics** [Endpoint security](topics.md#endpoint-security), [Indicator sharing](topics.md#indicator-sharing) · **Module** `crowdstrike_ioc_publish`
+
 <img src=../logos/crowdstrike.png height=60>
 
 Create and renew module-owned Falcon custom IOCs from MISP event and object attributes.
-[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/crowdstrike_ioc_publish.py)]
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/crowdstrike_ioc_publish.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/crowdstrike_ioc_publish.md)
 
 - **features**:
 >Publishes to_ids MD5, SHA-256, domain and IP attributes, including attributes in objects. Requires explicit host-group or global scope. Existing IOCs are updated only when both their source and module ownership tag match; foreign IOCs are left unchanged. Credentials come from server-side CROWDSTRIKE_CLIENT_ID and CROWDSTRIKE_CLIENT_SECRET environment variables. Supports expiration, dry runs and per-indicator outcomes. See the [usage guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/crowdstrike_ioc_publish.md).
@@ -81,10 +223,191 @@ Create and renew module-owned Falcon custom IOCs from MISP event and object attr
 
 -----
 
+#### [DNS RPZ Update](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/dns_rpz_update.py)
+
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [DNS and passive DNS](topics.md#dns-and-passive-dns), [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `dns_rpz_update`
+
+Add or remove one NXDOMAIN policy in an administrator-configured DNS Response Policy Zone.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/dns_rpz_update.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/dns_rpz_update.md)
+
+- **config**:
+>{'params': {'operation': {'type': 'string', 'description': 'block or unblock'}, 'value': {'type': 'string', 'description': 'Exact domain or fully qualified hostname'}, 'dry_run': {'type': 'string', 'description': 'true previews locally, false calls the API', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One active MISP event and the workflow parameters for the selected operation.
+
+- **output**:
+>A local dry run or a dated MISP annotation and the vendor outcome in workflow data.
+
+- **references**:
+>https://www.rfc-editor.org/rfc/rfc2136
+
+- **requirements**:
+> - dnspython
+> - pymisp
+> - A TSIG key for the configured response policy zone
+
+-----
+
+#### [Doppel Alert and Takedown](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/doppel_alert_takedown.py)
+
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Takedowns](topics.md#takedowns) · **Module** `doppel_alert_takedown`
+
+Create Doppel alerts or explicitly request takedown for an existing alert.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/doppel_alert_takedown.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/doppel_alert_takedown.md)
+
+- **features**:
+>Actions use the Doppel V1 API. Existing actioned or resolved alerts are not actioned again.
+
+- **config**:
+>{'params': {'action': {'type': 'string', 'value': 'create_alert', 'description': 'create_alert or request_takedown'}, 'entity': {'type': 'string', 'description': 'HTTP(S) URL; exactly one of entity or alert_id for takedown'}, 'alert_id': {'type': 'string', 'description': 'Existing Doppel alert ID, such as ACM-1234'}, 'comment': {'type': 'large_string', 'description': 'Optional rationale, sent with a takedown request'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': False}
+
+- **data-source**:
+>external
+
+- **input**:
+>Explicit entity URL or alert ID and action parameters.
+
+- **output**:
+>Alert ID, workflow state, link and whether a request was performed.
+
+- **references**:
+>https://doppel.readme.io/docs/request-takedown
+
+- **requirements**:
+> - requests
+> - DOPPEL_API_KEY in the module server environment
+
+-----
+
+#### [EclecticIQ Indicator Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/eclecticiq_indicator_publish.py)
+
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `eclecticiq_indicator_publish`
+
+Publish marked indicators from one MISP event to EclecticIQ Intelligence Center.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/eclecticiq_indicator_publish.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/eclecticiq_indicator_publish.md)
+
+- **features**:
+>Previews by default. Uses one EclecticIQ v2 entity upsert and stable external IDs for selected indicators. Carries forward source observation dates and TLP in the publication context.
+
+- **config**:
+>{'params': {'source_id': {'type': 'string', 'description': 'EclecticIQ group source UUID'}, 'dry_run': {'type': 'string', 'description': 'true previews; false publishes indicators', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>A MISP event with eligible IDS-marked attributes and a target group source UUID.
+
+- **output**:
+>A preview or confirmed entity IDs and linked annotations in workflow data.
+
+- **references**:
+>https://developers.eclecticiq.com/reference/put_entities
+
+- **requirements**:
+> - pymisp
+> - requests
+> - EclecticIQ API token and group source UUID
+
+-----
+
+#### [Elastic Security Alert Status](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/elastic_security_alert_status.py)
+
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Automation and workflows](topics.md#automation-and-workflows) · **Module** `elastic_security_alert_status`
+
+Set an explicit set of Elastic Security detection alerts to a workflow status.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/elastic_security_alert_status.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/elastic_security_alert_status.md)
+
+- **config**:
+>{'params': {'alert_ids': {'type': 'string', 'description': 'Comma-separated Elastic alert IDs'}, 'status': {'type': 'string', 'description': 'open, acknowledged, in-progress or closed'}, 'reason': {'type': 'string', 'description': 'Optional Elastic reason for closing the alerts'}, 'dry_run': {'type': 'string', 'description': 'true previews locally, false calls the API', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One active MISP event and the workflow parameters for the selected operation.
+
+- **output**:
+>A local dry run or a dated MISP annotation and the vendor outcome in workflow data.
+
+- **references**:
+>https://www.elastic.co/docs/api/doc/kibana/operation/operation-setalertsstatus
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Elastic Security API credentials on the module server
+
+-----
+
+#### [Export to Sentinel or Defender](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/export_sentinel.py)
+
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `export_sentinel`
+
+Export indicators to Microsoft Sentinel or Microsoft Defender. Requires an existing installation of MISP2Sentinel or MISP2Defender.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/export_sentinel.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/export_sentinel.md)
+
+- **features**:
+>The module server must set EXPORT_SENTINEL_VENV and EXPORT_SENTINEL_SCRIPT. Workflow paths are not accepted.
+
+- **config**:
+>{'params': {}, 'blocking': False, 'support_filters': True, 'expect_misp_core_format': False}
+
+-----
+
+#### [Gatewatcher CTI Exposure Summary](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/gatewatcher_cti_exposure.py)
+
+**Topics** [Data breaches and exposure](topics.md#data-breaches-and-exposure) · **Module** `gatewatcher_cti_exposure`
+
+Summarize Gatewatcher CTI Identity exposure for one configured organization domain.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/gatewatcher_cti_exposure.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/gatewatcher_cti_exposure.md)
+
+- **config**:
+>{'params': {'domain': {'type': 'string', 'description': 'Configured organization domain'}, 'minutes': {'type': 'string', 'description': 'Lookback in minutes, defaults to 60 and accepts up to 10080'}, 'dry_run': {'type': 'string', 'description': 'true previews locally, false calls the API', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One active MISP event and the workflow parameters for the selected operation.
+
+- **output**:
+>A local dry run or a dated MISP annotation and the vendor outcome in workflow data.
+
+- **references**:
+>https://github.com/TheHive-Project/Cortex-Analyzers/tree/master/responders/Gatewatcher_CTI
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Gatewatcher CTI API credentials on the module server
+
+-----
+
+#### [HarfangLab Endpoint Containment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/harfanglab_containment.py)
+
+**Topics** [Endpoint security](topics.md#endpoint-security) · **Module** `harfanglab_containment`
+
+Request isolation or release and read the reported isolation state for one HarfangLab agent.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/harfanglab_containment.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/harfanglab_containment.md)
+
+- **config**:
+>{'params': {'operation': {'type': 'string', 'description': 'isolate, release or status'}, 'agent_id': {'type': 'string', 'description': 'Exact HarfangLab agent ID'}, 'dry_run': {'type': 'string', 'description': 'true previews locally, false calls the API', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One active MISP event and the workflow parameters for the selected operation.
+
+- **output**:
+>A local dry run or a dated MISP annotation and the vendor outcome in workflow data.
+
+- **references**:
+>https://github.com/TheHive-Project/Cortex-Analyzers/tree/master/responders/HarfangLab
+
+- **requirements**:
+> - requests
+> - pymisp
+> - HarfangLab API credentials on the module server
+
+-----
+
 #### [IRC](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/irc.py)
 
+**Topics** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `irc`
+
 Send a message to an IRC channel.
-[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/irc.py)]
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/irc.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/irc.md)
 
 - **features**:
 >Renders Jinja2 templates using matchingData when present, otherwise data, with a JSON fallback. Supports verified TLS, server passwords and channel keys. Splits multiline and long UTF-8 messages into IRC PRIVMSG lines. See the [usage guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/irc.md).
@@ -103,10 +426,39 @@ Send a message to an IRC channel.
 
 -----
 
+#### [Jamf Protect Prevent List](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/jamf_protect_prevent_list.py)
+
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Endpoint security](topics.md#endpoint-security) · **Module** `jamf_protect_prevent_list`
+
+Create or remove a MISP-managed single-hash prevent list in Jamf Protect.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/jamf_protect_prevent_list.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/jamf_protect_prevent_list.md)
+
+- **config**:
+>{'params': {'operation': {'type': 'string', 'description': 'block_hash or unblock_hash'}, 'sha256': {'type': 'string', 'description': 'Exact SHA-256 digest'}, 'dry_run': {'type': 'string', 'description': 'true previews locally, false calls the API', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One active MISP event and the workflow parameters for the selected operation.
+
+- **output**:
+>A local dry run or a dated MISP annotation and the vendor outcome in workflow data.
+
+- **references**:
+> - https://docs.jamf.com/jamf-protect/documentation/Jamf_Protect_API.html
+> - https://github.com/TheHive-Project/Cortex-Analyzers/tree/master/responders/JAMFProtect
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Jamf Protect API credentials on the module server
+
+-----
+
 #### [Matrix](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/matrix.py)
 
+**Topics** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `matrix`
+
 Send a message to an unencrypted Matrix room.
-[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/matrix.py)]
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/matrix.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/matrix.md)
 
 - **features**:
 >Renders Jinja2 templates using matchingData when present, otherwise data, with a JSON fallback. Sends plain-text m.room.message events using a bot access token. The bot must already be a room member with permission to send messages. End-to-end encrypted rooms and HTML/Markdown formatting are unsupported. See the [usage guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/matrix.md).
@@ -130,6 +482,8 @@ Send a message to an unencrypted Matrix room.
 
 #### [Mattermost](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/mattermost.py)
 
+**Topics** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `mattermost`
+
 Simplistic module to send message to a Mattermost channel.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/mattermost.py)]
 
@@ -141,10 +495,38 @@ Simplistic module to send message to a Mattermost channel.
 
 -----
 
+#### [MineMeld LocalDB Indicator Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/minemeld_indicator_publish.py)
+
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Indicator sharing](topics.md#indicator-sharing) · **Module** `minemeld_indicator_publish`
+
+Publish one IP, domain or URL indicator to an existing self-hosted MineMeld LocalDB node.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/minemeld_indicator_publish.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/minemeld_indicator_publish.md)
+
+- **config**:
+>{'params': {'operation': {'type': 'string', 'description': 'ip, domain or url as the indicator type'}, 'value': {'type': 'string', 'description': 'One IP address, domain or HTTP(S) URL'}, 'dry_run': {'type': 'string', 'description': 'true previews locally, false calls the API', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One active MISP event and the workflow parameters for the selected operation.
+
+- **output**:
+>A local dry run or a dated MISP annotation and the vendor outcome in workflow data.
+
+- **references**:
+>https://github.com/PaloAltoNetworks/minemeld-core/blob/master/minemeld/flask/configdataapi.py
+
+- **requirements**:
+> - requests
+> - pymisp
+> - MineMeld API credentials on the module server
+
+-----
+
 #### [n8n Webhook](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/n8n_webhook.py)
 
+**Topics** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `n8n_webhook`
+
 Send selected MISP event attributes to an authenticated n8n Webhook trigger.
-[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/n8n_webhook.py)]
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/n8n_webhook.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/n8n_webhook.md)
 
 - **features**:
 >Delivers one selected MISP event as bounded JSON to a server-configured webhook. Includes a credential-free dry run, optional IDS-only selection, source UUIDs and a deterministic payload digest. Excludes deleted data and binary attachments. HTTP delivery does not confirm downstream workflow execution. See https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/n8n_webhook.md.
@@ -167,7 +549,35 @@ Send selected MISP event attributes to an authenticated n8n Webhook trigger.
 
 -----
 
+#### [Netcraft Takedown Request](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/netcraft_takedown.py)
+
+**Topics** [Email and phishing](topics.md#email-and-phishing), [Takedowns](topics.md#takedowns), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `netcraft_takedown`
+
+Submit a reviewed phishing URL to a contracted Netcraft takedown endpoint.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/netcraft_takedown.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/netcraft_takedown.md)
+
+- **config**:
+>{'params': {'value': {'type': 'string', 'description': 'Exact public HTTP(S) URL or hostname'}, 'dry_run': {'type': 'string', 'description': 'true previews locally, false calls the API', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One active MISP event and the workflow parameters for the selected operation.
+
+- **output**:
+>A local dry run or a dated MISP annotation and the vendor outcome in workflow data.
+
+- **references**:
+>https://github.com/TheHive-Project/Cortex-Analyzers/tree/master/responders/Netcraft
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Netcraft API credentials on the module server
+
+-----
+
 #### [Nextcloud talk](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/nextcloud_talk.py)
+
+**Topics** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `nextcloud_talk`
 
 Simplistic module to send a message to a Nextcloud talk conversation.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/nextcloud_talk.py)]
@@ -182,10 +592,12 @@ Simplistic module to send a message to a Nextcloud talk conversation.
 
 #### [OSQuery Pack Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/osquery_pack_publish.py)
 
+**Topics** [Detection rules and queries](topics.md#detection-rules-and-queries), [Endpoint security](topics.md#endpoint-security) · **Module** `osquery_pack_publish`
+
 <img src=../logos/osquery.png height=60>
 
 Publish a MISP query pack to a configured local osquery pack directory.
-[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/osquery_pack_publish.py)]
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/osquery_pack_publish.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/osquery_pack_publish.md)
 
 - **features**:
 >Atomically publishes a named pack under OSQUERY_PACK_DIRECTORY. Defaults to dry run; existing packs require explicit overwrite. Reuses the export's platform selectors, IDS filtering and bounded scan paths. Publication does not execute queries or reload osquery. See the [usage guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/osquery_pack_publish.md).
@@ -209,8 +621,10 @@ Publish a MISP query pack to a configured local osquery pack directory.
 
 #### [QRadar Reference Set Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/qradar_reference_set_publish.py)
 
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `qradar_reference_set_publish`
+
 Publish typed MISP indicators to an existing QRadar reference set and explicit domain.
-[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/qradar_reference_set_publish.py)]
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/qradar_reference_set_publish.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/qradar_reference_set_publish.md)
 
 - **features**:
 >Adds or refreshes IDS-marked event and object indicators through reference_data_collections/set_entries. Requires an existing reference-set ID and explicit domain ID, validates the target entry type and checks each write acknowledgement. Supports credential-free dry runs and reports partial failures. Set expiry remains controlled by QRadar. Credentials come from the module server environment. See the [usage guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/qradar_reference_set_publish.md).
@@ -234,10 +648,69 @@ Publish typed MISP indicators to an existing QRadar reference set and explicit d
 
 -----
 
+#### [Redmine Issue Create](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/redmine_issue_create.py)
+
+**Topics** [Automation and workflows](topics.md#automation-and-workflows), [Case management](topics.md#case-management) · **Module** `redmine_issue_create`
+
+Create a Redmine issue from the selected MISP event.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/redmine_issue_create.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/redmine_issue_create.md)
+
+- **features**:
+>Uses the server-configured REDMINE_URL and REDMINE_API_KEY. Sends the event title and UUID to the configured project and returns the issue ID. The default dry run previews the issue payload locally.
+
+- **config**:
+>{'params': {'project_id': {'type': 'string', 'description': 'Numeric Redmine project ID'}, 'tracker_id': {'type': 'string', 'description': 'Optional numeric Redmine tracker ID'}, 'dry_run': {'type': 'string', 'description': 'true previews; false creates an issue', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One MISP event with UUID and title in workflow data.
+
+- **output**:
+>Planned Redmine issue payload or an acknowledged issue ID and link.
+
+- **references**:
+>https://www.redmine.org/projects/redmine/wiki/Rest_Issues#Creating-an-issue
+
+- **requirements**:
+> - requests
+> - A Redmine API key with issue creation permission in the selected project
+
+-----
+
+#### [Request Tracker Ticket](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/request_tracker_ticket.py)
+
+**Topics** [Automation and workflows](topics.md#automation-and-workflows), [Case management](topics.md#case-management) · **Module** `request_tracker_ticket`
+
+Find or create a Request Tracker ticket for the selected MISP event.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/request_tracker_ticket.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/request_tracker_ticket.md)
+
+- **features**:
+>Uses the administrator-set REQUEST_TRACKER_URL and REQUEST_TRACKER_TOKEN. Preview is local by default. Live runs reuse a ticket with the same event UUID in the selected queue, or create one ticket.
+
+- **config**:
+>{'params': {'queue_id': {'type': 'string', 'description': 'Numeric Request Tracker queue ID'}, 'dry_run': {'type': 'string', 'description': 'true previews; false finds or creates a ticket', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>A selected MISP event and a Request Tracker queue ID.
+
+- **output**:
+>A planned ticket payload or an annotation describing the confirmed ticket.
+
+- **references**:
+>https://docs.bestpractical.com/rt/5.0.7/RT/REST2.html#Creating-Tickets
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Request Tracker with REST2 and an API token
+
+-----
+
 #### [SentinelOne IOC Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/sentinelone_ioc_publish.py)
 
+**Topics** [Endpoint security](topics.md#endpoint-security), [Indicator sharing](topics.md#indicator-sharing) · **Module** `sentinelone_ioc_publish`
+
 Publish MISP event and object indicators to SentinelOne Threat Intelligence with explicit scope.
-[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/sentinelone_ioc_publish.py)]
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/sentinelone_ioc_publish.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/sentinelone_ioc_publish.md)
 
 - **features**:
 >Publishes IDS-marked hashes, domains, URLs and IP addresses from supplied events and objects. Requires account or site scope, uses stable external IDs, checks existing records, and supports expiry and dry runs. Existing records are not changed or deleted. Credentials and console URL come from the module server environment. See the [usage guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/sentinelone_ioc_publish.md).
@@ -262,8 +735,10 @@ Publish MISP event and object indicators to SentinelOne Threat Intelligence with
 
 #### [Shuffle Workflow Execute](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/shuffle_workflow_execute.py)
 
+**Topics** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `shuffle_workflow_execute`
+
 Start a Shuffle workflow with selected MISP event and object attributes as its JSON execution argument.
-[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/shuffle_workflow_execute.py)]
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/shuffle_workflow_execute.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/shuffle_workflow_execute.md)
 
 - **features**:
 >Submits one selected event to the documented workflow execution API. Supports a credential-free dry run by default and optional IDS-only selection. Excludes deleted data and binary attachments, validates the execution acknowledgement, and returns the execution ID without its authorization token. See https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/shuffle_workflow_execute.md.
@@ -288,8 +763,10 @@ Start a Shuffle workflow with selected MISP event and object attributes as its J
 
 #### [Signal](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/signal.py)
 
+**Topics** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `signal`
+
 Send a message to Signal recipients or a group through signal-cli-rest-api.
-[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/signal.py)]
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/signal.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/signal.md)
 
 - **features**:
 >Renders Jinja2 templates using matchingData when present, otherwise data, with a JSON fallback. Sends plain-text messages through POST /v2/send. See the [usage guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/signal.md).
@@ -314,6 +791,8 @@ Send a message to Signal recipients or a group through signal-cli-rest-api.
 
 #### [Slack](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/slack.py)
 
+**Topics** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `slack`
+
 Simplistic module to send messages to a Slack channel.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/slack.py)]
 
@@ -325,7 +804,66 @@ Simplistic module to send messages to a Slack channel.
 
 -----
 
+#### [Splunk ES Notable Status](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/splunk_es_notable_status.py)
+
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Automation and workflows](topics.md#automation-and-workflows) · **Module** `splunk_es_notable_status`
+
+Set the Incident Review status of explicitly identified Splunk ES notable events.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/splunk_es_notable_status.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/splunk_es_notable_status.md)
+
+- **features**:
+>Preview by default. Change the status of explicitly supplied notable IDs and optionally set their owner. Add a MISP event UUID to the Splunk audit comment and report independent per-notable results.
+
+- **config**:
+>{'params': {'rule_uids': {'type': 'string', 'description': 'One or more exact Splunk ES ruleUIDs separated by commas'}, 'status_id': {'type': 'string', 'description': 'Numeric ID from the Splunk ES reviewstatuses.conf'}, 'new_owner': {'type': 'string', 'description': 'Optional Splunk username for explicit reassignment'}, 'dry_run': {'type': 'string', 'description': 'true previews; false updates selected notables', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>A selected MISP event, Splunk notable ruleUIDs and the desired status ID.
+
+- **output**:
+>A local preview, or per-notable confirmation and annotation objects in workflow data.
+
+- **references**:
+>https://help.splunk.com/en/splunk-enterprise-security-7/api-reference/7.3/notable-event-endpoints/notable-event-api-reference
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Splunk Enterprise Security with edit_notable_events access
+
+-----
+
+#### [Telegram Notification](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/telegram.py)
+
+**Topics** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `telegram`
+
+Send a plain-text event notification to a configured Telegram chat.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/telegram.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/telegram.md)
+
+- **features**:
+>Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID on the module server. The action renders an optional Jinja2 message from selected event metadata, posts it once and checks the Telegram message acknowledgement.
+
+- **config**:
+>{'params': {'message_template': {'type': 'large_string', 'description': 'Plain-text Jinja2 message using the event info, UUID, date and ID', 'value': 'MISP event: {{ Event.info }}\nEvent UUID: {{ Event.uuid }}', 'jinja_supported': True}}, 'blocking': False, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One MISP event in workflow data.
+
+- **output**:
+>Boolean success from the Telegram send acknowledgement.
+
+- **references**:
+>https://core.telegram.org/bots/api#sendmessage
+
+- **requirements**:
+> - requests
+> - A Telegram bot with permission to post in the configured chat
+
+-----
+
 #### [Test action](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/testaction.py)
+
+**Topics** [Examples and testing](topics.md#examples-and-testing) · **Module** `testaction`
 
 This module is merely a test, always returning true. Triggers on event publishing.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/testaction.py)]
@@ -340,8 +878,10 @@ This module is merely a test, always returning true. Triggers on event publishin
 
 #### [Tines Case Create](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/tines_case_create.py)
 
+**Topics** [Automation and workflows](topics.md#automation-and-workflows), [Case management](topics.md#case-management) · **Module** `tines_case_create`
+
 Create a Tines Cases v2 case with a MISP event reference and selected-data counts.
-[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/tines_case_create.py)]
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/tines_case_create.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/tines_case_create.md)
 
 - **features**:
 >Creates one OPEN case with POST /api/v2/cases. Sends the selected event UUID, active attribute/object counts and an optional MISP link, without copying observable values or attachments. Supports a credential-free dry run (default), explicit team/priority and server-side connection settings. Each live invocation creates a new case; no automatic retries or duplicate suppression. See https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/tines_case_create.md.
@@ -366,8 +906,10 @@ Create a Tines Cases v2 case with a MISP event reference and selected-data count
 
 #### [Torq Case Create](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/torq_case_create.py)
 
+**Topics** [Automation and workflows](topics.md#automation-and-workflows), [Case management](topics.md#case-management) · **Module** `torq_case_create`
+
 Create a Torq case with a MISP event reference, provenance tags and selected-data counts.
-[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/torq_case_create.py)]
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/torq_case_create.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/torq_case_create.md)
 
 - **features**:
 >Creates one new case using POST /public/v1alpha/cases. Includes a credential-free dry run by default, explicit reporter/severity and server-side credentials. Sends source UUID and counts rather than event contents. Repeated live invocations create new cases; no automatic retries. See https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/torq_case_create.md.
@@ -391,10 +933,38 @@ Create a Torq case with a MISP event reference, provenance tags and selected-dat
 
 -----
 
+#### [Watcher Domain Response](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/watcher_domain.py)
+
+**Topics** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `watcher_domain`
+
+Manage event-owned entries in Watcher Legitimate Domains and Website Monitoring.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/watcher_domain.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/watcher_domain.md)
+
+- **config**:
+>{'params': {'domain': {'type': 'string', 'description': 'Exact domain name'}, 'operation': {'type': 'string', 'description': 'upsert, remove or transfer'}, 'collection': {'type': 'string', 'description': 'legitimate or monitoring'}, 'repurchased': {'type': 'string', 'description': 'true or false for the legitimate collection'}, 'legitimacy': {'type': 'string', 'description': '2 through 6 for the monitoring collection'}, 'dry_run': {'type': 'string', 'description': 'true previews locally, false calls the API', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One active MISP event and the workflow parameters for the selected operation.
+
+- **output**:
+>A local dry run or a dated MISP annotation and the vendor outcome in workflow data.
+
+- **references**:
+>https://github.com/TheHive-Project/Cortex-Analyzers/tree/master/responders/Watcher
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Watcher API credentials on the module server
+
+-----
+
 #### [Wazuh CDB Publish](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/wazuh_cdb_publish.py)
 
+**Topics** [Indicator sharing](topics.md#indicator-sharing) · **Module** `wazuh_cdb_publish`
+
 Upload MISP event and object indicators to an explicitly named Wazuh CDB source list.
-[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/wazuh_cdb_publish.py)]
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/wazuh_cdb_publish.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/wazuh_cdb_publish.md)
 
 - **features**:
 >Uploads one typed, deduplicated list of to_ids indicators using PUT /lists/files/{filename}. Credentials come from the module server environment. Supports a credential-free dry run and explicit overwrite; overwrite replaces the entire list with the supplied snapshot. Checks the Wazuh acknowledgement, refuses empty lists and optionally requests an analysisd reload on the manager or cluster without a full manager restart. See the [usage guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/wazuh_cdb_publish.md).
@@ -418,5 +988,58 @@ Upload MISP event and object indicators to an explicitly named Wazuh CDB source 
 > - requests
 > - Wazuh server API credentials with lists:update and lists:delete permissions
 > - Optional reload: manager:read/manager:restart or cluster:read/cluster:restart permissions
+
+-----
+
+#### [ZeroFox Alert Response](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/zerofox_alert_action.py)
+
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Takedowns](topics.md#takedowns) · **Module** `zerofox_alert_action`
+
+Close a ZeroFox alert or request a takedown for an existing alert.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/zerofox_alert_action.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/zerofox_alert_action.md)
+
+- **config**:
+>{'params': {'alert_id': {'type': 'string', 'description': 'Positive ZeroFox alert ID'}, 'operation': {'type': 'string', 'description': 'close or request_takedown'}, 'dry_run': {'type': 'string', 'description': 'true previews locally, false calls the API', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One active MISP event and the workflow parameters for the selected operation.
+
+- **output**:
+>A local dry run or a dated MISP annotation and the vendor outcome in workflow data.
+
+- **references**:
+>https://api.zerofox.com/1.0/docs/
+
+- **requirements**:
+> - requests
+> - pymisp
+> - ZeroFox API credentials on the module server
+
+-----
+
+#### [Zscaler ZIA Block List Update](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/zscaler_zia_block.py)
+
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Firewalls and access control](topics.md#firewalls-and-access-control) · **Module** `zscaler_zia_block`
+
+Stage one incremental ZIA ATP denylist or custom block-category change using OneAPI.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/zscaler_zia_block.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/zscaler_zia_block.md)
+
+- **config**:
+>{'params': {'operation': {'type': 'string', 'description': 'block, unblock, add_to_category or remove_from_category'}, 'value': {'type': 'string', 'description': 'Domain, hostname or HTTP(S) URL'}, 'include_subdomains': {'type': 'string', 'description': 'Include subdomains of an exact registered domain', 'value': 'false'}, 'dry_run': {'type': 'string', 'description': 'true previews locally, false calls the API', 'value': 'true'}}, 'blocking': True, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One active MISP event and the workflow parameters for the selected operation.
+
+- **output**:
+>A local dry run or a dated MISP annotation and the vendor outcome in workflow data.
+
+- **references**:
+> - https://help.zscaler.com/oneapi
+> - https://github.com/zscaler/zscaler-sdk-python/tree/master/zscaler/zia
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Zscaler ZIA API credentials on the module server
 
 -----

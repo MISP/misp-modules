@@ -1,5 +1,7 @@
 # Doppel Alert and Takedown
 
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Takedowns](../mkdocs/topics.md#takedowns)
+
 Create an alert for an explicit URL or request takedown for an existing alert through the Doppel V1 API.
 
 Configure `DOPPEL_API_KEY` on the module server. Optional `DOPPEL_USER_API_KEY` selects a user-specific identity, and `DOPPEL_ORGANIZATION_CODE` selects the organization for users belonging to several organizations. Credentials are not workflow parameters.

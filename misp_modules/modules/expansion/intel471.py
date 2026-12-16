@@ -6,6 +6,7 @@ from requests.exceptions import RequestException
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": [
         "hostname",
         "domain",

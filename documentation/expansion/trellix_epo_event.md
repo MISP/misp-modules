@@ -1,5 +1,7 @@
 # Trellix ePO Event
 
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Retrieve an ePO threat event by event UUID. Run `trellix_epo_event` on `uuid` attributes.
 
 Configure `client_id`, `client_secret` and `api_key` for the same Trellix tenant. Grant the client `epo.evt.r`.

@@ -12,6 +12,7 @@ sys.path.append("./")
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": [
         "ip-src",
         "ip-dst",

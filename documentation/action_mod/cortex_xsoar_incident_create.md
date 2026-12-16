@@ -1,5 +1,7 @@
 # Cortex XSOAR Incident Create
 
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Automation and workflows](../mkdocs/topics.md#automation-and-workflows), [Case management](../mkdocs/topics.md#case-management)
+
 `cortex_xsoar_incident_create` creates a Cortex XSOAR 8 incident referencing one
 selected MISP event using `POST /xsoar/public/v1/incident`. It sends the source
 UUID, selected-data counts and provenance labels. It does not export the full

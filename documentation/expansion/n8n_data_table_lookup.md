@@ -1,5 +1,7 @@
 # n8n Data Table Lookup
 
+**Topics** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows)
+
 `n8n_data_table_lookup` is an expansion and hover module for finding a MISP
 observable in a selected string column of an n8n Data Table. Use it for IOC lists,
 triage results or enrichment data maintained by your n8n workflows. It uses only

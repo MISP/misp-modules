@@ -79,6 +79,7 @@ def test_file_input_and_cache_refresh(catalog):
 def test_discovery_and_invalid_requests(catalog, monkeypatch):
     assert module.handler() is False
     assert module.introspection() == {
+        "topics": ["Endpoint security", "Malware and file reputation", "Vulnerabilities and advisories"],
         "input": ["sha256", "file"],
         "format": "misp_standard",
         "output": [],

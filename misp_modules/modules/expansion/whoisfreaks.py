@@ -7,6 +7,7 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["DNS and passive DNS", "Domains and WHOIS"],
     "input": ["domain", "ip-src", "ip-dst", "ip"],
     "format": "misp_standard",
     "output": [

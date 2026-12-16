@@ -139,6 +139,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Data conversion and reporting"],
         "inputSource": ["event", "event-collection"],
         "outputFileExtension": "csv",
         "responseType": "text/csv",

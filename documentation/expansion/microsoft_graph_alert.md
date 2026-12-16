@@ -1,5 +1,7 @@
 # Microsoft Graph Defender Alert
 
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents)
+
 Enable `microsoft_graph_alert` with **SecurityAlert.Read.All**. Provide a Microsoft Graph `token` or configure `tenant_id`, `client_id` and `client_secret` for the application credentials flow. The module uses the global Microsoft Graph v1.0 endpoint.
 
 Run the expansion on a `text` attribute containing the Graph alert ID from `alerts_v2`. The ID can come from an incident’s linked `edr-report`. The result links the alert to up to 100 evidence entries. Supported evidence covers devices, files, processes, IPs, DNS, URLs, accounts, mailboxes, messages and registry keys or values.

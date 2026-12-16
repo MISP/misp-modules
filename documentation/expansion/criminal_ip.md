@@ -1,5 +1,7 @@
 # Criminal IP Enrichment
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+
 Retrieve IPv4 risk and infrastructure reports, existing domain scan listings, or a completed domain scan by numeric text ID. Provider JSON retains risk scores, flags and available vulnerability data. submit_unknown defaults to false; true submits a domain only when its report listing is empty. Submission returns a scan receipt without polling. Use its scan_id as text input to retrieve the full report.
 
 Input: ip-src, ip-dst, domain, hostname, text.

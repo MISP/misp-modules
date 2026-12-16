@@ -1,5 +1,7 @@
 # ESET Connect Incident Indicators
 
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Case management](../mkdocs/topics.md#case-management), [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 List indicators associated with an ESET incident by incident UUID. Run `eset_connect_incident_indicators` on `uuid` attributes.
 
 Requests the full indicator view and links event reports to file, URL, network and threat intelligence evidence. Returns edr-report, file, url and ip-port objects.

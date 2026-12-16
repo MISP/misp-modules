@@ -17,6 +17,7 @@ ch.setFormatter(formatter)
 log.addHandler(ch)
 
 mispattributes = {
+    "topics": ["Network infrastructure", "Routing and ASN"],
     "input": ["ip-src", "ip-dst", "domain|ip"],
     "format": "misp_standard",
     "output": [],

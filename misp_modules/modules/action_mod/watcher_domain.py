@@ -238,7 +238,7 @@ def handler(q=False):
 
 
 def introspection():
-    return {"config": moduleconfig}
+    return {"topics": ["Domains and WHOIS"], "config": moduleconfig}
 
 
 def version():

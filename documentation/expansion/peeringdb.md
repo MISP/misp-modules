@@ -1,5 +1,7 @@
 # PeeringDB Network
 
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure), [Routing and ASN](../mkdocs/topics.md#routing-and-asn)
+
 Look up a registered network name and type by autonomous system number.
 
 Run the `peeringdb` expansion on `AS` attributes. Accepts a single AS number with or without the AS prefix. Queries the public network directory at depth zero. An unlisted ASN returns an annotation. PeeringDB entries are self-reported.

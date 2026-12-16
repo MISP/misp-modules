@@ -1,5 +1,7 @@
 # Hunt.io Enrichment
 
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+
 Enable the `hunt_io` expansion module and set `api_key` to a Hunt.io v3 API key.
 If the key has an IP allowlist, include the outbound IP of the misp-modules service.
 

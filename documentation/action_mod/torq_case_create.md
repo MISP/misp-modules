@@ -1,5 +1,7 @@
 # Torq Case Create
 
+**Topics** [Automation and workflows](../mkdocs/topics.md#automation-and-workflows), [Case management](../mkdocs/topics.md#case-management)
+
 `torq_case_create` creates one Torq case referencing one selected MISP event using
 [`POST /public/v1alpha/cases`](https://developers.torq.io/apidocs/create-a-case).
 It sends an event UUID, selected-data counts and provenance tags. It does not

@@ -14,6 +14,7 @@ from . import check_input_attribute
 API_URL = "https://serpapi.com/search.json"
 NO_RESULTS_MESSAGE = "Google hasn't returned any results for this query."
 mispattributes = {
+    "topics": ["Identity and OSINT"],
     "input": ["malware-type", "threat-actor", "campaign-name"],
     "format": "misp_standard",
     "output": [],

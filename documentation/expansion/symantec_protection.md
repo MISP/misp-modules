@@ -1,5 +1,7 @@
 # Symantec Threat Intel Protection
 
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Retrieve Symantec protection records for a file hash, domain or CVE identifier. Run `symantec_protection` on `sha256`, `domain`, `hostname`, `vulnerability` attributes.
 
 ## Configuration

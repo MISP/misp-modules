@@ -1,5 +1,7 @@
 # CERT.at Passive DNS
 
+**Topics** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns)
+
 Use this module from a network authorized by CERT.at to query its passive
 DNS WHOIS service at `pdns.cert.at:43`. Access is restricted to eligible
 CERT teams. The module uses the same service as the

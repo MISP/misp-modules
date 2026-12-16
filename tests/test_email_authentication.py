@@ -280,6 +280,7 @@ def test_settings_and_metadata():
     assert module._settings({k: "" for k in module.moduleconfig}, "example.org") == module._settings({}, "example.org")
     assert module.handler() is False
     assert module.introspection() == {
+        "topics": ["DNS and passive DNS", "Email and phishing"],
         "input": ["hostname", "domain", "attachment"],
         "format": "misp_standard",
         "output": [],

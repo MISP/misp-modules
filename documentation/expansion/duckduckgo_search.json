@@ -1,4 +1,5 @@
 {
+  "topics": ["Identity and OSINT"],
   "name": "DuckDuckGo Search",
   "description": "Search DuckDuckGo for web references to an attribute without an API key.",
   "module-type": [

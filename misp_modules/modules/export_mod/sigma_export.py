@@ -287,6 +287,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Detection rules and queries"],
         "input": sorted(INDICATOR_TYPES | {"sigma"}),
         "inputSource": ["event", "event-collection"],
         "outputFileExtension": "zip",

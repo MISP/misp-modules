@@ -6,6 +6,7 @@ from misp_modules.lib.gravityzone_incident import summary
 
 moduleconfig = gz.CONFIG
 mispattributes = {
+    "topics": ["Alerts and incidents", "Endpoint security"],
     "input": ["text", "link", "url"],
     "format": "misp_standard",
     "output": [],

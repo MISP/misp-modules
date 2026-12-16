@@ -1,4 +1,5 @@
 {
+  "topics": ["Cryptocurrency and finance"],
   "name": "SoChain",
   "module": "sochain",
   "module-type": ["expansion", "hover"],

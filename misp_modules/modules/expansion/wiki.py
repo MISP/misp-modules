@@ -11,6 +11,7 @@ from SPARQLWrapper import JSON, POST, SPARQLWrapper
 from SPARQLWrapper.SPARQLExceptions import SPARQLWrapperException
 
 mispattributes = {
+    "topics": ["Identity and OSINT"],
     "input": ["text"],
     "format": "misp_standard",
     "output": [],

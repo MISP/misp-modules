@@ -1,5 +1,7 @@
 # Trellix Insights File
 
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+
 Look up a file by MD5 or SHA-256 in Trellix Insights. Run `trellix_insights_file` on `md5`, `sha256` attributes.
 
 Configure `client_id`, `client_secret` and `api_key` for the same Trellix tenant. The default scope is `ins.user`. Set `insights_scope` to `ins.suser` or `ins.ms.r` if required by your subscription.

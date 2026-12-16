@@ -3,6 +3,7 @@
 from ._lookyloo import CAPTURE_CONFIG, CONFIG, Client, LookylooError, Parser, capture_uuid, parse_request
 
 mispattributes = {
+    "topics": ["URLs and web archives"],
     "input": ["link", "url", "text", "uuid"],
     "format": "misp_standard",
     "output": ["cookie", "email"],

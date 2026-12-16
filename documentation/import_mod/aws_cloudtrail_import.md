@@ -1,5 +1,7 @@
 # AWS CloudTrail audit logs import
 
+**Topics** [Audit logs](../mkdocs/topics.md#audit-logs)
+
 Use **AWS CloudTrail Audit Logs Import** with a local CloudTrail log file, or send the
 base64-encoded upload to `POST /query` with the module name `aws_cloudtrail_import`.
 The module accepts native CloudTrail JSON with a `Records` array and individual

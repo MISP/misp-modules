@@ -21,6 +21,7 @@ DEFAULT_KEYSERVER = "https://pgp.circl.lu"
 INDEX_LIMIT = 1024 * 1024
 KEY_LIMIT = 5 * 1024 * 1024
 mispattributes = {
+    "topics": ["Certificates and keys", "Identity and OSINT"],
     "input": ["text", "email", "email-src", "email-dst", "target-email", "whois-registrant-email"],
     "format": "misp_standard",
     "output": [],

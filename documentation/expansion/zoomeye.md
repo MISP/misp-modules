@@ -1,5 +1,7 @@
 # ZoomEye API v2
 
+**Topics** [Certificates and keys](../mkdocs/topics.md#certificates-and-keys), [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+
 Expand IP addresses, domains, hostnames and SHA-1 certificate fingerprints.
 The module uses `https://api.zoomeye.ai/v2/search` with an API-KEY header and
 a Base64-encoded query. It does not use the legacy host-search endpoint.

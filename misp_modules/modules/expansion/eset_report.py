@@ -140,6 +140,7 @@ moduleinfo = {
     "output": "A report object with title, type, source links and PDF attachment, linked to the original attribute.",
 }
 mispattributes = {
+    "topics": ["Threat actors and campaigns", "Threat intelligence lookups"],
     "input": ["link"],
     "format": "misp_standard",
     "output": [],

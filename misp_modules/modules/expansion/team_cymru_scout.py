@@ -7,6 +7,7 @@ from pymisp import MISPEvent
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Network infrastructure"],
     "input": ["domain", "hostname", "ip-src", "ip-dst"],
     "format": "misp_standard",
     "output": ["ip-dst", "text"],

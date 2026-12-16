@@ -1,5 +1,7 @@
 # YouTube Video Metadata
 
+**Topics** [File and media analysis](../mkdocs/topics.md#file-and-media-analysis), [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
+
 Look up a supplied YouTube video link using the YouTube Data API.
 
 Run the `youtube_video` expansion on `url`, `link` attributes. Configure `apikey` before use. Extracts one video ID from a watch or youtu.be URL. No tracking parameters, video files or viewer information are requested. Publication is recorded as creation-date, separate from observations. Follow the YouTube API retention and refresh rules when storing results.

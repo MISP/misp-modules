@@ -1,5 +1,7 @@
 # Team Cymru Malware Hash Registry
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+
 Look up an MD5, SHA-1 or SHA-256 hash using the DNS interface to
 [Team Cymru Malware Hash Registry](https://www.team-cymru.com/mhr). The
 configured recursive resolver receives the hash in the DNS query name.

@@ -1,5 +1,7 @@
 # ReversingLabs Spectra Intelligence Submission
 
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+
 Submit a file hash, URL or attachment to ReversingLabs Spectra Intelligence dynamic analysis.
 
 url defaults to https://data.reversinglabs.com; platform defaults to windows10. Uses Basic authentication. mode=submit (default) submits an existing cloud sample by hash or a URL; attachments are uploaded to /api/spex/upload/{sha1} before detonation. max_size_mb defaults to 25 (1-100). mode=report retrieves the latest completed report by hash or URL. The returned analysis receipt can be pending; no polling or retries create duplicate submissions. Submission may consume service credits.

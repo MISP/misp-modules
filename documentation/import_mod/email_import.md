@@ -1,5 +1,7 @@
 # Email Import
 
+**Topics** [Digital forensics](../mkdocs/topics.md#digital-forensics), [Email and phishing](../mkdocs/topics.md#email-and-phishing)
+
 Imports EML and Outlook MSG messages as email, file and optional URL objects.
 The module works locally; it does not fetch URLs or write ZIP member paths to disk.
 

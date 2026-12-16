@@ -1,5 +1,7 @@
 # Import CSV through the REST API
 
+**Topics** [Data conversion and reporting](../mkdocs/topics.md#data-conversion-and-reporting)
+
 Send `csvimport` requests to misp-modules' `/query` endpoint with the
 **base64-encoded UTF-8 CSV contents in `data`**. A `file` field does not tell the
 server to open that path. Read and encode the file on the client that sends the

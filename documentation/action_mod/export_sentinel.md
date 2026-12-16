@@ -1,5 +1,7 @@
 # Export to Microsoft Sentinel or Defender
 
+**Topics** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+
 This action invokes an existing MISP2Sentinel or MISP2Defender installation with
 the event UUID. The module server operator chooses the installation; workflow
 requests cannot select an interpreter or script.

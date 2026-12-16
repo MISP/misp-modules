@@ -1,5 +1,7 @@
 # Kickbox Disposable Email
 
+**Topics** [Email and phishing](../mkdocs/topics.md#email-and-phishing)
+
 Check whether Kickbox classifies an email domain as disposable.
 
 Run the `kickbox_disposable` expansion on `email-src`, `email-dst`, `email`, `domain` attributes. Only the normalized domain is sent to the free disposable domain endpoint. The mailbox name stays local. A negative flag does not establish mailbox validity or trustworthiness.

@@ -1,5 +1,7 @@
 # EclecticIQ Indicator Publish
 
+**Topics** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+
 Set `MISP_ECLECTICIQ_URL` to the HTTPS Intelligence Center instance root
 and `MISP_ECLECTICIQ_TOKEN` to a token with permission to modify entities.
 Set the workflow's `source_id` to an EclecticIQ group source UUID.

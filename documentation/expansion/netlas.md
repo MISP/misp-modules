@@ -1,5 +1,7 @@
 # Netlas Enrichment
 
+**Topics** [Certificates and keys](../mkdocs/topics.md#certificates-and-keys), [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns), [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+
 Enable the `netlas` expansion module and set `api_key` to a Netlas API key.
 `max_results` accepts 1–20 and defaults to 10. Run the module on an existing
 IP, domain, hostname, or X.509 SHA-256, SHA-1, or MD5 fingerprint attribute.

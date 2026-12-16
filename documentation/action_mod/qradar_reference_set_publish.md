@@ -1,5 +1,7 @@
 # QRadar Reference Set Publish
 
+**Topics** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+
 `qradar_reference_set_publish` is a blocking workflow action that adds or refreshes
 selected MISP indicators in an existing QRadar reference set and an explicit domain.
 It uses the current **API 20.0** `reference_data_collections` endpoints. It shares

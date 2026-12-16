@@ -8,7 +8,13 @@ import numpy as np
 import pandas_ods_reader
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["attachment"], "output": ["freetext", "text"], "objects": [], "analyst_data": False}
+mispattributes = {
+    "topics": ["File and media analysis"],
+    "input": ["attachment"],
+    "output": ["freetext", "text"],
+    "objects": [],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.1",
     "author": "Sascha Rommelfangen",

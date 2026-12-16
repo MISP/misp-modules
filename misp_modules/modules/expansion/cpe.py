@@ -7,6 +7,7 @@ from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Vulnerabilities and advisories"],
     "input": ["cpe"],
     "format": "misp_standard",
     "output": [],

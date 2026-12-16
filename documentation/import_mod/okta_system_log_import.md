@@ -1,5 +1,7 @@
 # Okta System Log Import
 
+**Topics** [Audit logs](../mkdocs/topics.md#audit-logs)
+
 Select **Okta System Log Import** (`okta_system_log_import`) in the MISP file
 import interface. The importer accepts a JSON response array saved from the
 Okta System Log API (`GET /api/v1/logs`) or an individual native event object.

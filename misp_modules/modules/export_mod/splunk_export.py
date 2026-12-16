@@ -226,6 +226,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Indicator sharing"],
         "input": sorted(TYPE_MAPPING.keys() | COMPOSITE_TYPES),
         "inputSource": ["event", "event-collection"],
         "outputFileExtension": "csv",

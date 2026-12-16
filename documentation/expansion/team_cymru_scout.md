@@ -1,5 +1,7 @@
 # Team Cymru Scout
 
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+
 Retrieve Scout foundation intelligence for an IP address or search for a domain.
 
 Uses Bearer authentication against /ip/foundation?ips= for IPv4/IPv6 or /search?query= for domains. Returned STIX 2 bundles are converted using misp-stix, preserving relationships, source context and markings. No data is submitted to an analysis queue. Install the all dependency extra for misp-stix support.

@@ -21,6 +21,7 @@ DNS_RELATIONS = {"a": "a-record", "aaaa": "aaaa-record", "cname": "cname-record"
 WHOIS_DATES = {"CreateDate": "creation-date", "UpdateDate": "modification-date", "ExpiryDate": "expiration-date"}
 
 mispattributes = {
+    "topics": ["Network infrastructure"],
     "input": [*IP_TYPES, "domain", "hostname"],
     "format": "misp_standard",
     "output": [],

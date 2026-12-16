@@ -1,5 +1,7 @@
 # Ollama Image Analysis
 
+**Topics** [File and media analysis](../mkdocs/topics.md#file-and-media-analysis)
+
 Run this expansion on an image attachment to produce a visual description, an OCR transcription, or both. It accepts single-frame PNG, JPEG and WebP files up to 10 MiB and 20 megapixels. The resulting `image-analysis` object references the original attachment and records the engine and model. The same template can store text from a dedicated OCR engine such as Tesseract.
 
 ## Setup

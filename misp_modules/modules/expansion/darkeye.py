@@ -9,6 +9,7 @@ from pymisp import MISPEvent
 from . import check_input_attribute
 
 mispattributes = {
+    "topics": ["Data breaches and exposure"],
     "input": ["domain", "hostname"],
     "format": "misp_standard",
     "output": ["text"],

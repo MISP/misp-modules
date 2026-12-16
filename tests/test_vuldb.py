@@ -45,6 +45,7 @@ def values(obj):
 def test_discovery():
     assert vuldb.handler(False) is False
     assert vuldb.introspection() == {
+        "topics": ["Vulnerabilities and advisories"],
         "input": ["vulnerability", "cpe"],
         "format": "misp_standard",
         "output": [],

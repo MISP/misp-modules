@@ -1,5 +1,7 @@
 # ESET Connect Executable
 
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Look up an ESET Inspect executable by UUID. Run `eset_connect_executable` on `uuid` attributes.
 
 Returns the filename, hashes, size and blocking state and links the file to its application, version and developer. Returns file and software objects.

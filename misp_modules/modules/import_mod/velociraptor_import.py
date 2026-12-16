@@ -17,7 +17,12 @@ from uuid import UUID, uuid5
 from pymisp import MISPEvent, MISPObject
 from pymisp.exceptions import PyMISPError
 
-mispattributes = {"inputSource": ["file"], "output": ["MISP objects"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Digital forensics", "Endpoint security"],
+    "inputSource": ["file"],
+    "output": ["MISP objects"],
+    "format": "misp_standard",
+}
 moduleconfig = []
 moduleinfo = {
     "version": "1.0",

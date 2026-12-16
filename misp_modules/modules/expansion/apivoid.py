@@ -7,6 +7,7 @@ from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Certificates and keys", "DNS and passive DNS", "Domains and WHOIS", "Email and phishing"],
     "input": [
         "domain",
         "hostname",

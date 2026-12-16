@@ -4,6 +4,7 @@ from misp_modules.lib import sophos
 
 moduleconfig = sophos.CONFIG
 mispattributes = {
+    "topics": ["Audit logs"],
     "input": ["ip-src", "ip-dst", "email", "email-src", "email-dst", "target-email"],
     "format": "misp_standard",
     "output": [],

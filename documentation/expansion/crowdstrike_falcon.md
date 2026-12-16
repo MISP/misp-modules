@@ -1,5 +1,7 @@
 # CrowdStrike Falcon Intelligence enrichment
 
+**Topics** [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
+
 `crowdstrike_falcon` queries **Falcon Intelligence indicators** when you run
 enrichment on an attribute or use its enabled hover lookup. Publishing a MISP
 event does not invoke this module, upload indicators to Falcon, poll endpoint

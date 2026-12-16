@@ -3,6 +3,7 @@ from misp_modules.lib.observation_times import observation_datetime
 
 moduleconfig = gz.CONFIG
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Endpoint security"],
     "input": ["md5", "sha256", "filename"],
     "format": "misp_standard",
     "output": [],

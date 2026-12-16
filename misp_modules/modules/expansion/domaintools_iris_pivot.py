@@ -3,6 +3,7 @@
 from misp_modules.lib.domaintools_iris import PIVOT_MAP, REFERENCE, enrich
 
 mispattributes = {
+    "topics": ["Certificates and keys", "DNS and passive DNS", "Domains and WHOIS"],
     "input": list(PIVOT_MAP) if "pivot" == "pivot" else ["domain"],
     "format": "misp_standard",
     "output": [],

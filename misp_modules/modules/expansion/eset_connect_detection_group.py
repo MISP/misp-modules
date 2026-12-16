@@ -3,6 +3,7 @@ from misp_modules.lib import eset_detections
 
 moduleconfig = eset.CONFIG
 mispattributes = {
+    "topics": ["Alerts and incidents", "Endpoint security"],
     "input": ["uuid"],
     "format": "misp_standard",
     "output": [],

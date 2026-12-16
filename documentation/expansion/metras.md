@@ -1,5 +1,7 @@
 # Metras Enrichment
 
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Enrich file hashes and IP addresses with Metras EDR inventory and fleet context.
 
 url defaults to https://api.metras.sa/api. Uses X-API-KEY authentication. Hash lookups query binary details (MD5) or binary inventory (SHA-1/SHA-256). IP lookups query EDR alerts and endpoint inventory. max_results defaults to 25 (1-100). Results retain binary metadata, alert context and fleet hostnames; additional pages are reported as truncated.

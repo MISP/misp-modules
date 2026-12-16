@@ -16,6 +16,7 @@ debug = False
 misperrors = {"error": "Error"}
 # mispattributes = {'input': ['sha1', 'sha256', 'md5', 'btc', 'xmr', 'dash' ], 'output': ['btc', 'sha1', 'sha256', 'md5', 'freetext']}
 mispattributes = {
+    "topics": ["Cryptocurrency and finance"],
     "input": ["sha1", "sha256", "md5", "btc"],
     "format": "misp_standard",
     "output": ["btc"],

@@ -56,6 +56,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Alerts and incidents", "Network traffic"],
         "inputSource": ["file"],
         "output": ["MISP objects"],
         "format": "misp_standard",

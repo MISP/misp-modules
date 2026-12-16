@@ -1,4 +1,5 @@
 {
+  "topics": ["Certificates and keys", "Identity and OSINT"],
   "name": "PGP Keyserver",
   "module": "pgp_keyserver",
   "module-type": [

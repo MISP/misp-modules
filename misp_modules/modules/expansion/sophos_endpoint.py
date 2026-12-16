@@ -5,6 +5,7 @@ from misp_modules.lib import sophos
 
 moduleconfig = sophos.CONFIG
 mispattributes = {
+    "topics": ["Endpoint security"],
     "input": ["hostname", "ip-src", "ip-dst", "mac-address", "uuid"],
     "format": "misp_standard",
     "output": [],

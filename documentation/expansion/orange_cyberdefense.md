@@ -1,5 +1,7 @@
 # Orange Cyberdefense Datalake
 
+**Topics** [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
+
 Look up indicators in the Orange Cyberdefense Datalake API.
 
 Queries the documented mrti/threats/lookup endpoint using a long-term token in the Authorization header and requests JSON. IPs, domains and hashes are normalized before exact lookup. Scores, whitelisting, classifications, source evidence and other returned context remain in a referenced annotation; scores do not automatically change MISP IDS flags.

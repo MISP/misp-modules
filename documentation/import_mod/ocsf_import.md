@@ -1,5 +1,7 @@
 # OCSF Event Import
 
+**Topics** [Audit logs](../mkdocs/topics.md#audit-logs)
+
 Select **OCSF Event Import** (`ocsf_import`) to add Open Cybersecurity Schema
 Framework events from a local file to a MISP event. The module accepts a
 UTF-8 JSON object, a JSON array, or a newline-separated sequence of JSON

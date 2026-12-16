@@ -1,5 +1,7 @@
 # Shodan Lookup
 
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+
 The module queries existing records from the [Shodan API](https://developer.shodan.io/api).
 Set `apikey` to a Shodan API key with access to the selected endpoint.
 

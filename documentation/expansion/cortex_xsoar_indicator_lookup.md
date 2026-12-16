@@ -1,5 +1,7 @@
 # Cortex XSOAR Indicator Lookup
 
+**Topics** [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
+
 `cortex_xsoar_indicator_lookup` reads Cortex XSOAR 8's indicator store using
 `POST /xsoar/public/v1/indicators/search`. It supports expansion and hover queries,
 returning verified values with reputation, expiration and selected metadata.

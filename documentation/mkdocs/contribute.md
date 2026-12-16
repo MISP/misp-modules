@@ -13,7 +13,7 @@ do not need to edit `__all__` in `__init__.py`. Files whose names start with `_`
 are ignored. The filename without `.py` is the module's API identifier, which is
 also used in MISP settings; `moduleinfo['name']` is its display name.
 
-After writing a module, follow [Install and enable your module](#install-and-enable-your-module)
+After writing a module, [classify it by topic](#documentation) and follow [Install and enable your module](#install-and-enable-your-module)
 below to make it available in MISP.
 
 ~~~python
@@ -165,6 +165,9 @@ Clients can use it to choose an expansion before sending a query. Declare the un
 of possible results across inputs, configurations and provider responses. A single
 response may contain any subset of these results, including none.
 
+* `topics` lists the [catalog topics](topics.md) that describe the module’s tasks.
+  Return a list of strings even if only one topic applies. Older and custom
+  modules may omit this field.
 * `input` lists the attribute types or object templates accepted by the module.
 * `objects` lists the exact template names of returned MISP objects, including
   objects built by shared parsers. Use `[]` for attribute-only modules.
@@ -187,6 +190,7 @@ Cover dynamically chosen names in the module's response tests.
 
 ~~~python
 mispattributes = {
+    "topics": ["Malware and file reputation", "URLs and web archives"],
     "input": ["link", "url"],
     "output": ["attachment", "malware-sample"],
     "objects": [],
@@ -375,6 +379,7 @@ To make a module available for object enrichment:
 
 ~~~python
 mispattributes = {
+    "topics": ["Domains and WHOIS", "Examples and testing"],
     "input": ["domain-ip"],          # object template name, not an attribute type
     "output": ["comment"],
     "objects": ["whois"],
@@ -463,6 +468,7 @@ from pymisp import MISPEvent, MISPObject
 misperrors = {"error": "Error"}
 
 mispattributes = {
+    "topics": ["Domains and WHOIS", "Examples and testing"],
     "input": ["domain-ip"],
     "output": ["comment"],
     "objects": ["whois"],
@@ -857,7 +863,24 @@ cd ../
 
 ## Documentation
 
-In order to provide documentation about some modules that require specific input / output / configuration, the [index.md](index.md) file contains detailed information about the general purpose, requirements, features, input and ouput of each of these modules:
+Each built-in module has a type (expansion, import, export, action or gathering)
+and one or more [topics](topics.md). Choose topics that describe what users can
+do with the module. For example, `url_dns` resolves the host in a URL and returns
+ASN information, so it appears under **DNS and passive DNS**, **Routing and ASN**
+and **URLs and web archives**.
+
+1. Add a `topics` list to the dictionary returned by [introspection()](#introspection).
+   Reuse existing topic names and list each one once, in alphabetical order.
+2. If you write a separate guide in `documentation/<directory>/`, link the same
+   topics below its title, for example
+   `**Topics** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns)`.
+   For a JSON guide, use a top-level `"topics": ["DNS and passive DNS"]` array.
+3. Run `make generate_docs` from the repository root and commit the updated
+   references, indexes and [topics.json](https://github.com/MISP/misp-modules/blob/main/documentation/topics.json).
+   The generator loads all modules and checks for missing or duplicate topics.
+   Install the system dependencies in the [installation guide](install.md) first.
+
+The generator reads these fields from the metadata returned by `version()`.
 
 - **description** - quick description of the general purpose of the module, as the one given by the moduleinfo
 - **requirements** - special libraries needed to make the module work

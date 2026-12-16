@@ -11,6 +11,7 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 from . import check_input_attribute, standard_error_message
 
 mispattributes = {
+    "topics": ["DNS and passive DNS"],
     "input": ["ip-src", "ip-dst", "domain|ip", "hostname", "domain"],
     "format": "misp_standard",
     "output": [],

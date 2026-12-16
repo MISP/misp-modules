@@ -12,6 +12,7 @@ from . import check_input_attribute
 FEED_URL = "https://check.torproject.org/exit-addresses"
 MAX_BYTES = 2 * 1024 * 1024
 mispattributes = {
+    "topics": ["Network infrastructure"],
     "input": ["ip-src", "ip-dst"],
     "format": "misp_standard",
     "output": [],

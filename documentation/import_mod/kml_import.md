@@ -1,5 +1,7 @@
 # KML/KMZ import
 
+**Topics** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
+
 `kml_import` accepts KML XML or a KMZ archive, detecting the format from the
 contents. It preserves the original file in a `kml` dataset object and creates
 linked `geolocation` observations for Point geometries and nonempty `gx:Track`

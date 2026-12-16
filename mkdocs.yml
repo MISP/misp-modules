@@ -29,6 +29,7 @@ extra:
        link: https://github.com/MISP
 
 plugins:
+  - search
   - tags
 
 
@@ -84,6 +85,7 @@ markdown_extensions:
 nav:
     - Home: index.md
     - Modules:
+      - Browse by Topic: topics.md
       - Action Modules: action_mod.md
       - Expansion Modules: expansion.md
       - Export Modules: export_mod.md

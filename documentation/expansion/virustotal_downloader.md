@@ -1,5 +1,7 @@
 # VirusTotal Sample Downloader
 
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+
 Download an existing file from VirusTotal by hash.
 
 Requires a VirusTotal API key with file download entitlement. Uses GET /api/v3/files/{hash}/download. Streams at most max_size_mb (default 50, range 1-100) and verifies the downloaded file against the requested hash. Signed HTTPS redirects are followed without forwarding the API key. Returns raw bytes as a MISP attachment in a file object with MD5, SHA-1 and SHA-256 hashes; no sample is executed or submitted.

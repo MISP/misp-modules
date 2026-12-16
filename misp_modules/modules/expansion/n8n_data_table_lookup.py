@@ -25,6 +25,7 @@ INPUT_TYPES = [
     "vulnerability",
 ]
 mispattributes = {
+    "topics": ["Automation and workflows"],
     "input": INPUT_TYPES,
     "format": "misp_standard",
     "output": [],

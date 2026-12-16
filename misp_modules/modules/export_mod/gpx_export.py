@@ -432,6 +432,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Geolocation and mapping"],
         "inputSource": ["event", "event-collection"],
         "outputFileExtension": "gpx",
         "responseType": "application/gpx+xml",

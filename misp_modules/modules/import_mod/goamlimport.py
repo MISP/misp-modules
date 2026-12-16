@@ -31,6 +31,7 @@ moduleinfo = {
 }
 moduleconfig = []
 mispattributes = {
+    "topics": ["Cryptocurrency and finance", "Data conversion and reporting"],
     "inputSource": ["file"],
     "output": ["MISP objects"],
     "format": "misp_standard",

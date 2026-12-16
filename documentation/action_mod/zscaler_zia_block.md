@@ -1,5 +1,7 @@
 # Zscaler ZIA Block List Update
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
+
 Select one MISP event and supply a domain, hostname, or HTTP(S) URL as
 `value`. Use `block` or `unblock` for the ATP denylist, or
 `add_to_category` or `remove_from_category` for a configured custom block

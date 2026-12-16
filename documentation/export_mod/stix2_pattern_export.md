@@ -1,5 +1,7 @@
 # STIX2 Pattern Export
 
+**Topics** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries), [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+
 Exports STIX 2.1 patterns from one or more MISP events, including attributes inside objects. Install `misp-modules[all]` for the existing `misp-stix>=2026.10.12` dependency. No configuration or network service is required.
 
 Post an export request to `/query`:

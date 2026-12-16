@@ -1,4 +1,5 @@
 {
+  "topics": ["URLs and web archives"],
   "name": "Webarchive (Wayback Machine)",
   "module": "webarchive",
   "module-type": ["expansion"],

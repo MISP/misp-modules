@@ -143,7 +143,7 @@ def handler(q=False):
 
 
 def introspection():
-    modulesetup = {}
+    modulesetup = {"topics": ["Indicator sharing"]}
     try:
         modulesetup["config"] = moduleconfig
     except NameError:

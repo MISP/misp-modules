@@ -2,6 +2,7 @@ from misp_modules.lib import sophos
 
 moduleconfig = sophos.CONFIG
 mispattributes = {
+    "topics": ["Endpoint security"],
     "input": ["uuid"],
     "format": "misp_standard",
     "output": [],

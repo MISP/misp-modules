@@ -1,5 +1,7 @@
 # CEF export
 
+**Topics** [Data conversion and reporting](../mkdocs/topics.md#data-conversion-and-reporting)
+
 The exporter follows the [OpenText ArcSight CEF Implementation Standard, version 27](https://www.microfocus.com/documentation/arcsight/arcsight-smartconnectors-24.3/pdfdoc/cef-implementation-standard/cef-implementation-standard.pdf), especially the header, file output, character encoding and extension dictionary sections (pages 5–10).
 
 It produces a base64-encoded UTF-8 `.cef` file, with one line per supported attribute. It accepts a single event or a list of events: bare events, `{"Event": {...}}` wrappers, and legacy exports with `Attribute` or `Object` alongside `Event` metadata. Object attributes are included. As before, all supplied supported attributes are exported regardless of `to_ids`; unsupported types are ignored. Apply any desired filtering before export.

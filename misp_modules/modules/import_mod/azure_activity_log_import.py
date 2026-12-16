@@ -565,6 +565,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Audit logs"],
         "inputSource": ["file"],
         "output": ["MISP objects"],
         "format": "misp_standard",

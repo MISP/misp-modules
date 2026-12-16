@@ -1,5 +1,7 @@
 # PhishTank URL Lookup
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Email and phishing](../mkdocs/topics.md#email-and-phishing), [URLs and web archives](../mkdocs/topics.md#urls-and-web-archives)
+
 Look up an HTTP or HTTPS URL against the [PhishTank checkurl API](https://phishtank.org/api_info.php).
 The lookup sends the complete selected URL to PhishTank. Set the optional
 `apikey` to an application key for the authenticated rate limit.

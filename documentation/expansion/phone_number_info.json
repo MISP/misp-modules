@@ -1,4 +1,5 @@
 {
+  "topics": ["Identity and OSINT"],
   "name": "Phone Number Information",
   "module": "phone_number_info",
   "module-type": ["expansion"],

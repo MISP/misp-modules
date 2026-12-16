@@ -10,6 +10,7 @@ from . import check_input_attribute
 BASE_URL = "https://api.dnsdumpster.com/domain"
 RECORD_TYPES = ("a", "aaaa", "cname", "mx", "ns", "txt")
 mispattributes = {
+    "topics": ["DNS and passive DNS", "Domains and WHOIS"],
     "input": ["domain", "hostname"],
     "format": "misp_standard",
     "output": [],

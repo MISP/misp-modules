@@ -1,5 +1,7 @@
 # GCVE CPE
 
+**Topics** [Vulnerabilities and advisories](../mkdocs/topics.md#vulnerabilities-and-advisories)
+
 Expand a MISP `cpe` attribute using the public [GCVE CPE Editor API](https://cpe.gcve.eu/api/docs).
 No API key is required.
 

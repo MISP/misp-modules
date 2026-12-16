@@ -1,5 +1,7 @@
 # Outlook MSG Attachment Analysis
 
+**Topics** [Digital forensics](../mkdocs/topics.md#digital-forensics), [Email and phishing](../mkdocs/topics.md#email-and-phishing)
+
 Expand an existing Outlook MSG attachment in MISP. The expansion uses the
 same parser as Email Import to extract headers, body and attachments.
 The original MSG stays available in the linked email object. Enable

@@ -1,4 +1,5 @@
 {
+  "topics": ["DNS and passive DNS"],
   "name": "DNS Record Enumeration",
   "module": "dns_query",
   "module-type": [

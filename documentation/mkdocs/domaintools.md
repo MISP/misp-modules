@@ -1,5 +1,7 @@
 # DomainTools Iris enrichment
 
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [DNS and passive DNS](topics.md#dns-and-passive-dns), [Domains and WHOIS](topics.md#domains-and-whois)
+
 The bundled Iris modules use the service selection, pivot filters and field conventions in the [DomainTools reference integration](https://github.com/DomainTools/domaintools_misp). They return MISP objects with references to the original attribute.
 
 ## Choose a module

@@ -6,7 +6,13 @@ import numpy as np
 import pytesseract
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["attachment"], "output": ["freetext"], "objects": [], "analyst_data": False}
+mispattributes = {
+    "topics": ["File and media analysis"],
+    "input": ["attachment"],
+    "output": ["freetext"],
+    "objects": [],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.2",
     "author": "Sascha Rommelfangen",

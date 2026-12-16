@@ -1,5 +1,7 @@
 # FireHOL Blocklist Check
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
+
 Set `MISP_FIREHOL_LISTS` on the module server to an absolute directory of
 locally maintained [FireHOL](https://github.com/firehol/blocklist-ipsets)
 `.ipset` and `.netset` snapshots. The lookup does not fetch or update lists.

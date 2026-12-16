@@ -13,6 +13,7 @@ from . import check_input_attribute
 API_URL = "https://api.fdic.gov/banks/institutions"
 MAX_RESULTS = 5
 mispattributes = {
+    "topics": ["Cryptocurrency and finance", "Identity and OSINT"],
     "input": ["target-org", "whois-registrant-org"],
     "format": "misp_standard",
     "output": [],

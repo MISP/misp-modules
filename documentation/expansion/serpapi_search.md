@@ -1,5 +1,7 @@
 # SerpApi Threat References
 
+**Topics** [Identity and OSINT](../mkdocs/topics.md#identity-and-osint)
+
 Find public references for a supplied malware, campaign or threat actor name.
 
 Run the `serpapi_search` expansion on `malware-type`, `threat-actor`, `campaign-name` attributes. Configure `apikey` before use. Submits a single quoted public name to Google Search via SerpApi. Never submit confidential event data. Neither search snippets nor remote pages are fetched separately. The API key is sent in the query string and may appear in HTTP debug logs.

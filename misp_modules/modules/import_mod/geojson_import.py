@@ -9,7 +9,12 @@ from pymisp import MISPEvent, MISPObject
 
 from misp_modules.lib import geojson
 
-mispattributes = {"inputSource": ["file", "paste"], "output": ["MISP objects"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Geolocation and mapping"],
+    "inputSource": ["file", "paste"],
+    "output": ["MISP objects"],
+    "format": "misp_standard",
+}
 moduleconfig = []
 moduleinfo = {
     "version": "1.0",

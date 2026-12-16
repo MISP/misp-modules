@@ -1,5 +1,7 @@
 # ESET Connect Detection Group
 
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Retrieve an ESET detection group by UUID. Run `eset_connect_detection_group` on `uuid` attributes.
 
 Links the detection report to the scanned file and URL when available. Includes group size, resolved count and occurrence UUIDs. Returns edr-report, file and url objects.

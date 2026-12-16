@@ -1,5 +1,7 @@
 # MalBeacon
 
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure), [Threat actors and campaigns](../mkdocs/topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](../mkdocs/topics.md#threat-intelligence-lookups)
+
 Retrieve MalBeacon C2 and actor infrastructure observations.
 
 Uses GET /v1/c2/c2/{value} with X-Api-Key authentication. max_results defaults to 25 (1-100). Beacon records retain timestamps, provider context, tags and user agents in referenced annotations; actor IPs, hostnames and C2 domains become pivotable attributes.

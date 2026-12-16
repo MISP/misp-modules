@@ -121,6 +121,7 @@ def introspection():
         Dictionary of supported MISP attributes
     """
     modulesetup = {
+        "topics": ["Indicator sharing"],
         "responseType": "application/txt",
         "outputFileExtension": "csv",
         "userConfig": {},

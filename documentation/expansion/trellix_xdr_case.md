@@ -1,5 +1,7 @@
 # Trellix XDR Case
 
+**Topics** [Alerts and incidents](../mkdocs/topics.md#alerts-and-incidents), [Case management](../mkdocs/topics.md#case-management)
+
 Look up an XDR case by numeric case ID. Run `trellix_xdr_case` on `counter` attributes.
 
 Configure `client_id`, `client_secret` and `api_key` for the same Trellix tenant. Grant the client `xdr.alr.r`.

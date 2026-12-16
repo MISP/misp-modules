@@ -8,6 +8,7 @@ from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Blocklists and reputation"],
     "input": ["domain", "hostname", "url", "ip-src", "ip-dst", "md5", "sha1", "sha256", "email-src", "email-dst"],
     "format": "misp_standard",
     "output": [],

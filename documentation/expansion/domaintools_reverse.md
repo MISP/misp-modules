@@ -1,5 +1,7 @@
 # DomainTools Reverse Lookups
 
+**Topics** [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois)
+
 Configure an Enterprise `api_key` for the
 [DomainTools Lookups API](https://docs.domaintools.com/api/lookups/). Add
 the account `username` to sign requests with HMAC-SHA256.

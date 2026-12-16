@@ -212,6 +212,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Digital forensics", "URLs and web archives"],
         "inputSource": ["file"],
         "output": ["MISP objects"],
         "format": "misp_standard",

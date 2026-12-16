@@ -1,5 +1,7 @@
 # OpenCVE Lookup
 
+**Topics** [Vulnerabilities and advisories](../mkdocs/topics.md#vulnerabilities-and-advisories)
+
 Expand a `vulnerability` attribute containing a CVE ID through the
 [OpenCVE v2 API](https://docs.opencve.io/api/). Configure an Organization API
 token as `apikey`. The module server can set `OPENCVE_API_URL` to the HTTPS

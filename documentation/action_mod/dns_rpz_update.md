@@ -1,5 +1,7 @@
 # DNS RPZ Update
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns), [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
+
 Select one MISP event. Set `operation` to `block` or `unblock` and `value`
 to the exact hostname queried by clients. The default `dry_run=true`
 previews locally. Set it to `false` to send the signed update.

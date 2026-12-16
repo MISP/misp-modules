@@ -1,5 +1,7 @@
 # VulDB expansion
 
+**Topics** [Vulnerabilities and advisories](../mkdocs/topics.md#vulnerabilities-and-advisories)
+
 The `vuldb` module queries the [VulDB API](https://vuldb.com/kb/api) and returns
 standard MISP vulnerability objects related to the original input attribute.
 It uses API version 3 at `https://vuldb.com/?api` and requires a VulDB API key.

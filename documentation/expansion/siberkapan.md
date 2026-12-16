@@ -1,5 +1,7 @@
 # SiberKapan
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation)
+
 Look up an IP address, a domain, a hostname or a URL in [SiberKapan](https://siberkapan.org), a threat intelligence platform based in Turkey. IP indicators come only from SiberKapan's own sensors (honeypots, Fail2ban, nginx and web sensors). Domain indicators come from SiberKapan's own phishing detection (Certificate Transparency monitoring, mostly brands operating in Turkey) and from the public USOM list of the Turkish national CERT. SiberKapan is also available as a MISP default feed.
 
 The module works as both a hover and an expansion module. It queries the public SiberKapan API, so no API key and no extra Python requirements are needed.

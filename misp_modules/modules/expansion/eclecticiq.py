@@ -31,6 +31,7 @@ TYPES = {
 HASH_LENGTHS = {"md5": 32, "sha1": 40, "sha256": 64, "sha512": 128}
 IP_TYPES = ("ip-src", "ip-dst")
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": [*IP_TYPES, *TYPES],
     "format": "misp_standard",
     "output": [],

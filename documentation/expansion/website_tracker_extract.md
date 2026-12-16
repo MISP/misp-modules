@@ -1,5 +1,7 @@
 # Website tracker extract
 
+**Topics** [URLs and web archives](../mkdocs/topics.md#urls-and-web-archives)
+
 `website_tracker_extract` extracts analytics, advertising, affiliate publisher
 and site-verification identifiers from captures already held by the analyst.
 It runs offline and needs no API key or additional dependencies beyond PyMISP.

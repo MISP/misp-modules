@@ -4,6 +4,7 @@ from misp_modules.lib import symantec
 
 moduleconfig = symantec.CONFIG
 mispattributes = {
+    "topics": ["Endpoint security"],
     "input": ["sha256", "domain", "hostname", "vulnerability"],
     "format": "misp_standard",
     "output": [],

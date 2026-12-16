@@ -13,6 +13,7 @@ from . import check_input_attribute
 
 API_URL = "https://api.blockchair.com/bitcoin/dashboards/address/"
 mispattributes = {
+    "topics": ["Cryptocurrency and finance"],
     "input": ["btc"],
     "format": "misp_standard",
     "output": [],

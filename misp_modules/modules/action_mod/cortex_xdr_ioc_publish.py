@@ -274,7 +274,7 @@ def handler(q=False):
 
 
 def introspection():
-    return {}
+    return {"topics": ["Detection rules and queries", "Endpoint security", "Indicator sharing"]}
 
 
 def version():

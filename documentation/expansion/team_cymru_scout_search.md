@@ -1,5 +1,7 @@
 # Team Cymru Scout Search
 
+**Topics** [Network infrastructure](../mkdocs/topics.md#network-infrastructure)
+
 Run an explicit Scout search query and import the returned intelligence.
 
 The text attribute is used verbatim as Scout search syntax; no MISP or STIX pattern is inferred. Uses GET /search with query and days parameters. days defaults to 7 (1-90). STIX 2 results are converted by misp-stix, preserving relationships, source context and markings. Install the all dependency extra for misp-stix support.

@@ -4,6 +4,7 @@ from misp_modules.lib import microsoft_graph as graph
 
 moduleconfig = graph.CONFIG
 mispattributes = {
+    "topics": ["Certificates and keys"],
     "input": ["x509-fingerprint-sha1"],
     "format": "misp_standard",
     "objects": ["x509"],

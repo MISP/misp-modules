@@ -252,7 +252,8 @@ def test_session_closed_after_failure(api):
 
 
 def test_discovery_contract():
-    assert module.handler(False) is False and module.introspection() == {} and module.returns == "data"
+    assert module.handler(False) is False and module.returns == "data"
+    assert module.introspection() == {"topics": ["Detection rules and queries", "Endpoint security", "Indicator sharing"]}
     config = module.version()["config"]
     assert config["expect_misp_core_format"] and not config["support_filters"]
     assert config["params"]["dry_run"]["value"] == "true"

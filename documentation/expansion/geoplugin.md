@@ -1,5 +1,7 @@
 # geoPlugin Lookup
 
+**Topics** [Geolocation and mapping](../mkdocs/topics.md#geolocation-and-mapping)
+
 Addresses [module request #438](https://github.com/MISP/misp-modules/issues/438).
 Expand or hover over a public IPv4 `ip-src`, `ip-dst` or `domain|ip` attribute
 to retrieve its geolocation from geoPlugin. For `domain|ip`, only the IP component

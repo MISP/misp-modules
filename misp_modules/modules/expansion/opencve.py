@@ -13,6 +13,7 @@ from . import check_input_attribute
 
 API_URL = "https://app.opencve.io/api/v2"
 mispattributes = {
+    "topics": ["Vulnerabilities and advisories"],
     "input": ["vulnerability"],
     "format": "misp_standard",
     "output": [],

@@ -1,5 +1,7 @@
 # MWDB Query
 
+**Topics** [Malware and file reputation](../mkdocs/topics.md#malware-and-file-reputation)
+
 Query an existing file in [MWDB Core](https://github.com/CERT-Polska/mwdb-core)
 using an MD5, SHA-1, SHA-256 or SHA-512 MISP attribute. The existing `mwdb`
 (MWDB Submit) module handles sample uploads; `mwdb_query` only reads metadata.

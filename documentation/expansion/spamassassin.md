@@ -1,5 +1,7 @@
 # SpamAssassin Email Report
 
+**Topics** [Email and phishing](../mkdocs/topics.md#email-and-phishing)
+
 Send an RFC 5322 email attachment to a configured
 [SpamAssassin `spamd` daemon](https://spamassassin.apache.org/full/4.0.x/doc/spamd.html).
 Set `MISP_SPAMD_HOST` and `MISP_SPAMD_PORT` on the module server. Defaults

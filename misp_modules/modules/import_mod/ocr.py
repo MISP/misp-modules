@@ -100,7 +100,7 @@ def handler(q=False):
 
 
 def introspection():
-    modulesetup = {}
+    modulesetup = {"topics": ["File and media analysis"]}
     try:
         userConfig
         modulesetup["userConfig"] = userConfig

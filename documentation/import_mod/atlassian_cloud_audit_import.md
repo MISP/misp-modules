@@ -1,5 +1,7 @@
 # Atlassian Cloud Audit Logs Import
 
+**Topics** [Audit logs](../mkdocs/topics.md#audit-logs)
+
 Import an audit CSV downloaded from Atlassian Administration or saved JSON from the Atlassian Organizations Events API. The module reads the upload locally and requires no Atlassian credentials.
 
 1. In Atlassian Administration, select the organization or site and export its audit log. For API exports, save responses from `/admin/v1/orgs/{orgId}/events` or `/admin/v1/orgs/{orgId}/events-stream`. The importer accepts a response page, a single event or an array of event resources. Follow any reported pagination when collecting the export.

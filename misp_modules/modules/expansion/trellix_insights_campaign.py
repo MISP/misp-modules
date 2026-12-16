@@ -2,6 +2,7 @@ from misp_modules.lib import trellix
 
 moduleconfig = trellix.CONFIG + ["insights_scope"]
 mispattributes = {
+    "topics": ["Threat actors and campaigns", "Threat intelligence lookups"],
     "input": ["uuid", "campaign-name"],
     "format": "misp_standard",
     "output": [],

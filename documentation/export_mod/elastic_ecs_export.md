@@ -1,5 +1,7 @@
 # Elastic ECS export
 
+**Topics** [Data conversion and reporting](../mkdocs/topics.md#data-conversion-and-reporting), [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+
 `elastic_ecs_export` creates Elasticsearch **Bulk NDJSON** containing ECS 9.2
 threat-indicator documents. It supports event attributes, object attributes and
 event collections, without extra Python packages or an Elasticsearch connection.

@@ -1,5 +1,7 @@
 # Binalyze AIR Endpoint Response
 
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Select one MISP event and supply the exact AIR `asset_id`. The `operation`
 parameter accepts `isolate`, `release`, or `collect_event_logs`. The default
 `dry_run=true` previews locally. Set it to `false` to submit the task.

@@ -12,6 +12,7 @@ from ._assemblyline_api import AssemblyLineAPI, AssemblyLineError
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Malware and file reputation", "Sandbox analysis"],
     "input": ["link"],
     "format": "misp_standard",
     "output": ["domain", "ip-dst", "url"],

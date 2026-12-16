@@ -22,6 +22,7 @@ from _vmray.rest_api import VMRayRESTAPI
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Malware and file reputation", "Sandbox analysis"],
     "input": ["attachment", "malware-sample"],
     "output": ["text", "sha1", "sha256", "md5", "link"],
     "objects": [],

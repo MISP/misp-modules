@@ -16,6 +16,7 @@ API_URL = "https://checkurl.phishtank.com/checkurl/"
 REFERENCE = "https://phishtank.org/api_info.php"
 MAX_SNAPSHOT = 64 * 1024 * 1024
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Email and phishing", "URLs and web archives"],
     "input": ["url"],
     "format": "misp_standard",
     "output": [],

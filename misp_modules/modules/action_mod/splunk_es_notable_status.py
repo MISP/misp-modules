@@ -182,7 +182,7 @@ def handler(q=False):
 
 
 def introspection():
-    return {"config": moduleconfig}
+    return {"topics": ["Alerts and incidents", "Automation and workflows"], "config": moduleconfig}
 
 
 def version():

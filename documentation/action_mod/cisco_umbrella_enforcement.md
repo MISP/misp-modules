@@ -1,5 +1,7 @@
 # Cisco Umbrella Destination Enforcement
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois), [Firewalls and access control](../mkdocs/topics.md#firewalls-and-access-control)
+
 Select one MISP event and supply `operation=block` or `operation=unblock`
 with `value` set to a domain, hostname, or HTTP(S) URL. For a URL, the action
 uses only its hostname. The default `dry_run=true` previews locally.

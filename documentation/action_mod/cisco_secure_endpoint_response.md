@@ -1,5 +1,7 @@
 # Cisco Secure Endpoint Response
 
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Select one MISP event. Set `operation` and `target` in the workflow action.
 The default `dry_run=true` previews locally. Set it to `false` to call the API.
 

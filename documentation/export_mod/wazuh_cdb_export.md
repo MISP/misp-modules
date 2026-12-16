@@ -1,5 +1,7 @@
 # Wazuh CDB export
 
+**Topics** [Indicator sharing](../mkdocs/topics.md#indicator-sharing)
+
 `wazuh_cdb_export` exports one type of MISP indicators as a Wazuh CDB **source** list.
 The downloadable UTF-8 text contains sorted, unique `key:` lines, without a header.
 It is not the compiled `.cdb` database. No Wazuh connection or credentials are required.

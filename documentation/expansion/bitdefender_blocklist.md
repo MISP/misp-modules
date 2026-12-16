@@ -1,5 +1,7 @@
 # Bitdefender GravityZone File Blocklist
 
+**Topics** [Blocklists and reputation](../mkdocs/topics.md#blocklists-and-reputation), [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Check exact MD5, SHA-256 and application path entries in the GravityZone blocklist. Run `bitdefender_blocklist` on `md5`, `sha256`, `filename` attributes.
 
 Use a filename attribute with the full path for a literal, case-sensitive path match. The API lists rules without a lookup filter, so the module compares them locally. Connection rules and wildcard expansion are excluded. The query value stays local.

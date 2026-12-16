@@ -1,5 +1,7 @@
 # DNSTwist Domain Enrichment
 
+**Topics** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns), [Domains and WHOIS](../mkdocs/topics.md#domains-and-whois), [Email and phishing](../mkdocs/topics.md#email-and-phishing)
+
 Generate domain permutations locally with optional DNS resolution. Install dnstwist in the module server Python environment. resolve defaults to false and performs no DNS checks. Set resolve=true to return DNS-resolving candidates with available A, AAAA, NS and MX observations. timeout defaults to 30 seconds (1–120); threads defaults to 4 (1–16). An isolated subprocess prevents changes to the module server argument list and bounds runtime. Generated candidates and resolving domains are investigation leads, not maliciousness assertions. Each result preserves its mutation algorithm.
 
 Input: domain, hostname.

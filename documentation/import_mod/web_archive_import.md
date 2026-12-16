@@ -1,5 +1,7 @@
 # Portable web archive evidence import
 
+**Topics** [Digital forensics](../mkdocs/topics.md#digital-forensics), [URLs and web archives](../mkdocs/topics.md#urls-and-web-archives)
+
 Select **Portable Web Archive Evidence Import** in MISP's file import UI.
 API clients can send a base64 file in `data` to `POST /query` with the module
 name `web_archive_import`. The importer accepts UTF-8 HAR 1.1 and 1.2, WARC 1.0

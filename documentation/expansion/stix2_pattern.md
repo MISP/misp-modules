@@ -1,5 +1,7 @@
 # STIX2 Pattern Generator
 
+**Topics** [Detection rules and queries](../mkdocs/topics.md#detection-rules-and-queries)
+
 Generates a `stix2-pattern` attribute from a supported MISP attribute, with expansion and hover support. Install `misp-modules[all]` for the existing `misp-stix>=2026.10.12` dependency. No configuration or network service is required.
 
 For example, post this request to `/query`:

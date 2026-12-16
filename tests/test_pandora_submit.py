@@ -40,6 +40,7 @@ def service(monkeypatch):
 def test_discovery():
     assert module.handler(False) is False
     assert module.introspection() == {
+        "topics": ["Malware and file reputation", "Sandbox analysis"],
         "input": ["attachment", "malware-sample"],
         "output": ["link"],
         "objects": [],
