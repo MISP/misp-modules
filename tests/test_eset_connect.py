@@ -102,3 +102,48 @@ def test_unexpected_collection():
 @pytest.mark.parametrize("value", ["https://user:password@example.org", "https://[", "/example"])
 def test_exclude_unusable_urls(value):
     assert not eset.observable_url(value)
+
+
+def pending(identifier=ID):
+    reply = response({}, 202)
+    reply.headers = {"response-id": identifier} if identifier else {}
+    return reply
+
+
+def test_pending_page():
+    pages = [pending(), pending(None), response({"devices": [1], "nextPageToken": "two"}), response({"devices": [2]})]
+    with patch.object(eset.time, "sleep"), patch.object(eset.requests, "request", side_effect=pages) as send:
+        client = eset.Client({"region": "eu", "access_token": "provided"}, SERVICE)
+        assert list(client.pages("/v1/devices", "devices", systemHostnames="pc")) == [1, 2]
+    first, retry, again, last = send.call_args_list
+    assert first.kwargs["timeout"][1] > 30
+    for call in (retry, again):
+        assert call.args == first.args and call.kwargs["params"] == first.kwargs["params"]
+        assert call.kwargs["headers"] == {**first.kwargs["headers"], "response-id": ID}
+        assert call.kwargs["allow_redirects"] is False
+    assert "response-id" not in first.kwargs["headers"] and "response-id" not in last.kwargs["headers"]
+
+
+def lookup_device(q):
+    def lookup(client, kind, value):
+        row = client.detail("/v1/devices", "device", value)
+        yield eset.make_object("device", [("name", row["uuid"])])
+
+    return eset.expand(q, ["uuid"], SERVICE, lookup)
+
+
+def test_missing_detail():
+    replies = [response({"access_token": "token"}), response({}, 404)]
+    with patch.object(eset.requests, "request", side_effect=replies):
+        (note,) = lookup_device(query())["results"]["Object"]
+    assert note["name"] == "annotation"
+    check(note)
+
+
+@pytest.mark.parametrize(
+    "replies", [[pending(None)], [pending(), response({}, 404)], [pending()] * 14, [response({}, 403)]]
+)
+def test_pending_or_failed_lookup_is_not_a_miss(replies):
+    replies = [response({"access_token": "token"}), *replies]
+    with patch.object(eset.time, "sleep"), patch.object(eset.requests, "request", side_effect=replies):
+        assert "error" in lookup_device(query())
