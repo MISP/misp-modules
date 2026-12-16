@@ -14,261 +14,505 @@ For more information: [Extending MISP with Python modules](https://www.misp-proj
 
 ## Existing MISP modules
 
+[Browse all modules by topic](topics.md)
+
 ### Expansion Modules
-* [Abuse IPDB](https://misp.github.io/misp-modules/expansion/#abuse-ipdb) - AbuseIPDB MISP expansion module
-* [ANYRUN Sandbox Submit](https://misp.github.io/misp-modules/expansion/#anyrun-sandbox-submit) - A module designed to submit URLs or files to the ANY.RUN Sandbox for analysis and return the unique analysis link and ID.
-* [OSINT DigitalSide](https://misp.github.io/misp-modules/expansion/#osint-digitalside) - On demand query API for OSINT.digitalside.it project.
-* [APIVoid](https://misp.github.io/misp-modules/expansion/#apivoid) - Query APIVoid v2 for DNS records, SSL certificates and email verification.
-* [AssemblyLine Query](https://misp.github.io/misp-modules/expansion/#assemblyline-query) - A module tu query the AssemblyLine API with a submission ID to get the submission report and parse it.
-* [AssemblyLine Submit](https://misp.github.io/misp-modules/expansion/#assemblyline-submit) - A module to submit samples and URLs to AssemblyLine for advanced analysis, and return the link of the submission.
-* [APIFreaks](https://misp.github.io/misp-modules/expansion/#apifreaks) - An expansion module for https://apifreaks.com/ that will provide WHOIS, DOMAIN and DNS information.
-* [Backscatter.io](https://misp.github.io/misp-modules/expansion/#backscatter.io) - Backscatter.io module to bring mass-scanning observations into MISP.
-* [BreachSpider Lookup](https://misp.github.io/misp-modules/expansion/#breachspider-lookup) - An expansion and hover module to find the CVEs that affect an industrial (ICS/OT) or IT product at its exact version, or to look up one CVE, with BreachSpider.
-* [BTC Scam Check](https://misp.github.io/misp-modules/expansion/#btc-scam-check) - An expansion hover module to query a special dns blacklist to check if a bitcoin address has been abused.
-* [BTC Steroids](https://misp.github.io/misp-modules/expansion/#btc-steroids) - An expansion hover module to get a blockchain balance from a BTC address in MISP.
-* [CCCS YARA Metadata Validator](https://misp.github.io/misp-modules/expansion/#cccs-yara-metadata-validator) - Validate YARA rule metadata against the CCCS YARA specification.
-* [Censys Enrich](https://misp.github.io/misp-modules/expansion/#censys-enrich) - An expansion module to enrich attributes in MISP by quering the censys.io API
-* [CIRCL Passive DNS](https://misp.github.io/misp-modules/expansion/#circl-passive-dns) - Module to access CIRCL Passive DNS.
-* [CIRCL Passive SSL](https://misp.github.io/misp-modules/expansion/#circl-passive-ssl) - Modules to access CIRCL Passive SSL.
-* [Cisco PSIRT](https://misp.github.io/misp-modules/expansion/#cisco-psirt) - Retrieve Cisco PSIRT security advisories by CVE, Cisco advisory ID or Cisco bug ID.
-* [Cisco Umbrella Investigate](https://misp.github.io/misp-modules/expansion/#cisco-umbrella-investigate) - Enrich a domain with Cisco Umbrella Investigate categorization and risk scores.
-* [ClaamAV](https://misp.github.io/misp-modules/expansion/#claamav) - Submit file to ClamAV
-* [Cluster25 Expand](https://misp.github.io/misp-modules/expansion/#cluster25-expand) - Module to query Cluster25 CTI.
-* [Markdown to PDF converter](https://misp.github.io/misp-modules/expansion/#markdown-to-pdf-converter) - Render the markdown (under GFM) into PDF. Requires pandoc (https://pandoc.org/), wkhtmltopdf (https://wkhtmltopdf.org/) and mermaid dependencies.
-* [Cortex XDR IOC Lookup](https://misp.github.io/misp-modules/expansion/#cortex-xdr-ioc-lookup) - Look up exact hash, domain and IP IOC rules in a Cortex XDR tenant.
-* [Cortex XSOAR Indicator Lookup](https://misp.github.io/misp-modules/expansion/#cortex-xsoar-indicator-lookup) - Look up a MISP observable in Cortex XSOAR 8's indicator store with reputation and expiration metadata.
-* [Country Code](https://misp.github.io/misp-modules/expansion/#country-code) - Module to expand country codes.
-* [CPE Lookup](https://misp.github.io/misp-modules/expansion/#cpe-lookup) - An expansion module to query the CVE search API with a cpe code to get its related vulnerabilities.
-* [CrowdSec CTI](https://misp.github.io/misp-modules/expansion/#crowdsec-cti) - Module to access CrowdSec CTI API.
-* [CrowdStrike Falcon](https://misp.github.io/misp-modules/expansion/#crowdstrike-falcon) - Query CrowdStrike Falcon Intelligence indicators on demand.
-* [Cuckoo Submit](https://misp.github.io/misp-modules/expansion/#cuckoo-submit) - Submit files and URLs to Cuckoo Sandbox
-* [CVE Lookup](https://misp.github.io/misp-modules/expansion/#cve-lookup) - An expansion hover module to expand information about CVE id.
-* [CVE Advanced Lookup](https://misp.github.io/misp-modules/expansion/#cve-advanced-lookup) - An expansion module to query the CIRCL CVE search API for more information about a vulnerability (CVE).
-* [Cytomic Orion Lookup](https://misp.github.io/misp-modules/expansion/#cytomic-orion-lookup) - An expansion module to enrich attributes in MISP by quering the Cytomic Orion API
-* [DBL Spamhaus Lookup](https://misp.github.io/misp-modules/expansion/#dbl-spamhaus-lookup) - Checks Spamhaus DBL for a domain name.
-* [DNS Resolver](https://misp.github.io/misp-modules/expansion/#dns-resolver) - Simple DNS expansion service to resolve IP address from MISP attributes
-* [DOCX Enrich](https://misp.github.io/misp-modules/expansion/#docx-enrich) - Module to extract freetext from a .docx document.
-* [DomainTools Lookup](https://misp.github.io/misp-modules/expansion/#domaintools-lookup) - DomainTools MISP expansion module.
-* [DShield SANS ISC](https://misp.github.io/misp-modules/expansion/#dshield-sans-isc) - Look up IP reports, target counts, network ownership and threat-feed observations in DShield / SANS ISC.
-* [DuckDuckGo Search](https://misp.github.io/misp-modules/expansion/#duckduckgo-search) - Search DuckDuckGo for web references to an attribute without an API key.
-* [EQL Query Generator](https://misp.github.io/misp-modules/expansion/#eql-query-generator) - EQL query generation for a MISP attribute.
-* [EUPI Lookup](https://misp.github.io/misp-modules/expansion/#eupi-lookup) - A module to query the Phishing Initiative service (https://phishing-initiative.lu).
-* [URL Components Extractor](https://misp.github.io/misp-modules/expansion/#url-components-extractor) - Extract URL components
-* [Farsight DNSDB Lookup](https://misp.github.io/misp-modules/expansion/#farsight-dnsdb-lookup) - Module to access Farsight DNSDB Passive DNS.
-* [File and Media Metadata](https://misp.github.io/misp-modules/expansion/#file-and-media-metadata) - Extract selected file, document and media metadata locally with ExifTool.
-* [GCVE CPE](https://misp.github.io/misp-modules/expansion/#gcve-cpe) - Expand CPE attributes with GCVE CPE catalog metadata, package mappings and vulnerability references.
-* [GeoIP ASN Lookup](https://misp.github.io/misp-modules/expansion/#geoip-asn-lookup) - Query a local copy of the MaxMind GeoLite2 ASN database (MMDB format)
-* [GeoIP City Lookup](https://misp.github.io/misp-modules/expansion/#geoip-city-lookup) - An expansion module to query a local copy of MaxMind GeoIP2 or GeoLite2 database with an IP address, in order to get information about the city where it is located.
-* [GeoIP Country Lookup](https://misp.github.io/misp-modules/expansion/#geoip-country-lookup) - Query a local MaxMind GeoIP2 or GeoLite2 Country database (MMDB format)
-* [geoPlugin Lookup](https://misp.github.io/misp-modules/expansion/#geoplugin-lookup) - An expansion and hover module to geolocate an IP address with geoPlugin.
-* [Google Safe Browsing Lookup](https://misp.github.io/misp-modules/expansion/#google-safe-browsing-lookup) - Google safe browsing expansion module
-* [Google Threat Intelligence Lookup](https://misp.github.io/misp-modules/expansion/#google-threat-intelligence-lookup) - An expansion module to have the observable's threat score assessed by Google Threat Intelligence.
-* [GreyNoise Lookup](https://misp.github.io/misp-modules/expansion/#greynoise-lookup) - Module to query IP and CVE information from GreyNoise
-* [Hashdd Lookup](https://misp.github.io/misp-modules/expansion/#hashdd-lookup) - A hover module to check hashes against hashdd.com including NSLR dataset.
-* [CIRCL Hashlookup Lookup](https://misp.github.io/misp-modules/expansion/#circl-hashlookup-lookup) - An expansion module to query the CIRCL hashlookup services to find it if a hash is part of a known set such as NSRL.
-* [Have I Been Pwned Lookup](https://misp.github.io/misp-modules/expansion/#have-i-been-pwned-lookup) - Module to access haveibeenpwned.com API.
-* [HTML to Markdown](https://misp.github.io/misp-modules/expansion/#html-to-markdown) - Expansion module to fetch the html content from an url and convert it into markdown.
-* [HYAS Insight Lookup](https://misp.github.io/misp-modules/expansion/#hyas-insight-lookup) - HYAS Insight integration to MISP provides direct, high volume access to HYAS Insight data. It enables investigators and analysts to understand and defend against cyber adversaries and their infrastructure.
-* [Intel471 Lookup](https://misp.github.io/misp-modules/expansion/#intel471-lookup) - Module to access Intel 471
-* [InternetData Lookup](https://misp.github.io/misp-modules/expansion/#internetdata-lookup) - An expansion and hover module to look up an IP address or an AS with InternetData: its location, network, the organization it is registered to, its abuse contact, and Tor, relay, VPN, proxy, hosting, anycast, carrier and satellite detection. The API key is optional.
-* [IP2Location.io Lookup](https://misp.github.io/misp-modules/expansion/#ip2location.io-lookup) - An expansion module to query IP2Location.io to gather more information on a given IP address.
-* [ipapi.is Lookup](https://misp.github.io/misp-modules/expansion/#ipapi.is-lookup) - An expansion and hover module to enrich an IP address with geolocation, ASN, company and abuse contact data, and VPN (with the provider), proxy, Tor and datacenter detection from ipapi.is.
-* [IPASN-History Lookup](https://misp.github.io/misp-modules/expansion/#ipasn-history-lookup) - Module to query an IP ASN history service (https://github.com/D4-project/IPASN-History).
-* [IPGeolocation.io Lookup](https://misp.github.io/misp-modules/expansion/#ipgeolocation.io-lookup) - An expansion and hover module to enrich an IP address with geolocation, ASN, company, threat intelligence (threat score, VPN, proxy, Tor, bot and spam signals) and abuse contact information from IPGeolocation.io, either through the API or from local IPGeolocation.io MMDB databases.
-* [IPInfo.io Lookup](https://misp.github.io/misp-modules/expansion/#ipinfo.io-lookup) - An expansion module to query ipinfo.io to gather more information on a given IP address.
-* [IPQualityScore Lookup](https://misp.github.io/misp-modules/expansion/#ipqualityscore-lookup) - IPQualityScore MISP Expansion Module for IP reputation, Email Validation, Phone Number Validation, Malicious Domain and Malicious URL Scanner.
-* [IPRep Lookup](https://misp.github.io/misp-modules/expansion/#iprep-lookup) - Module to query IPRep data for IP addresses.
-* [isMalicious Lookup](https://misp.github.io/misp-modules/expansion/#ismalicious-lookup) - Query isMalicious for IP, domain, hostname, and URL reputation.
-* [Ninja Template Rendering](https://misp.github.io/misp-modules/expansion/#ninja-template-rendering) - Render the template with the data passed
-* [Joe Sandbox Import](https://misp.github.io/misp-modules/expansion/#joe-sandbox-import) - Query Joe Sandbox API with a submission url to get the json report and extract its data that is parsed and converted into MISP attributes and objects.
-* [Joe Sandbox Submit](https://misp.github.io/misp-modules/expansion/#joe-sandbox-submit) - A module to submit files or URLs to Joe Sandbox for an advanced analysis, and return the link of the submission.
-* [Lastline Lookup](https://misp.github.io/misp-modules/expansion/#lastline-lookup) - Deprecation notice: this module will be deprecated by December 2021, please use vmware_nsx module.  Query Lastline with an analysis link and parse the report into MISP attributes and objects.
-* [Lastline Submit](https://misp.github.io/misp-modules/expansion/#lastline-submit) - Deprecation notice: this module will be deprecated by December 2021, please use vmware_nsx module.  Module to submit a file or URL to Lastline.
-* [Macaddress.io Lookup](https://misp.github.io/misp-modules/expansion/#macaddress.io-lookup) - MISP hover module for macaddress.io
-* [Macvendors Lookup](https://misp.github.io/misp-modules/expansion/#macvendors-lookup) - Module to access Macvendors API.
-* [MalShare Upload](https://misp.github.io/misp-modules/expansion/#malshare-upload) - Module to push malware samples to MalShare
-* [Malware Bazaar Lookup](https://misp.github.io/misp-modules/expansion/#malware-bazaar-lookup) - Query Malware Bazaar to get additional information about the input hash.
-* [McAfee MVISION Insights Lookup](https://misp.github.io/misp-modules/expansion/#mcafee-mvision-insights-lookup) - Lookup McAfee MVISION Insights Details
-* [GeoIP Enrichment](https://misp.github.io/misp-modules/expansion/#geoip-enrichment) - A hover and expansion module to enrich an ip with geolocation and ASN information from an mmdb server instance, such as CIRCL's ip.circl.lu.
-* [MWDB Submit](https://misp.github.io/misp-modules/expansion/#mwdb-submit) - Module to push malware samples to a MWDB instance
-* [MWDB Query](https://misp.github.io/misp-modules/expansion/#mwdb-query) - Query an MWDB instance for an existing file by hash.
-* [n8n Data Table Lookup](https://misp.github.io/misp-modules/expansion/#n8n-data-table-lookup) - Find an observable in a selected n8n Data Table string column using the public REST API.
-* [NeutrinoAPI IP Blocklist](https://misp.github.io/misp-modules/expansion/#neutrinoapi-ip-blocklist) - Enrich public IP addresses with NeutrinoAPI blocklist categories, detection flags, timestamps and sensor context.
-* [OCR Enrich](https://misp.github.io/misp-modules/expansion/#ocr-enrich) - Module to process some optical character recognition on pictures.
-* [ODS Enrich](https://misp.github.io/misp-modules/expansion/#ods-enrich) - Module to extract freetext from a .ods document.
-* [ODT Enrich](https://misp.github.io/misp-modules/expansion/#odt-enrich) - Module to extract freetext from a .odt document.
-* [Onion Lookup](https://misp.github.io/misp-modules/expansion/#onion-lookup) - MISP module using the MISP standard. Uses the onion-lookup service to get information about an onion.
-* [Onyphe Lookup](https://misp.github.io/misp-modules/expansion/#onyphe-lookup) - Module to process a query on Onyphe.
-* [Onyphe Full Lookup](https://misp.github.io/misp-modules/expansion/#onyphe-full-lookup) - Module to process a full query on Onyphe.
-* [OpenCTI Lookup](https://misp.github.io/misp-modules/expansion/#opencti-lookup) - Query an OpenCTI instance for exact observable matches and their context and source references.
-* [AlienVault OTX Lookup](https://misp.github.io/misp-modules/expansion/#alienvault-otx-lookup) - Module to get information from AlienVault OTX.
-* [Passive SSH Enrichment](https://misp.github.io/misp-modules/expansion/#passive-ssh-enrichment) - An expansion module to enrich, SSH key fingerprints and IP addresses with information collected by passive-ssh
-* [PassiveTotal Lookup](https://misp.github.io/misp-modules/expansion/#passivetotal-lookup) - The PassiveTotal MISP expansion module brings the datasets derived from Internet scanning directly into your MISP instance. This module supports passive DNS, historic SSL, WHOIS, and host attributes. In order to use the module, you must have a valid PassiveTotal account username and API key. Registration is free and can be done by visiting https://www.passivetotal.org/register
-* [PDF Enrich](https://misp.github.io/misp-modules/expansion/#pdf-enrich) - Module to extract freetext from a PDF document.
-* [PPTX Enrich](https://misp.github.io/misp-modules/expansion/#pptx-enrich) - Module to extract freetext from a .pptx document.
-* [Pulsedive](https://misp.github.io/misp-modules/expansion/#pulsedive) - Look up IP, domain and URL risk, linked threats, feeds and DNS observations in Pulsedive.
-* [Qintel QSentry Lookup](https://misp.github.io/misp-modules/expansion/#qintel-qsentry-lookup) - A hover and expansion module which queries Qintel QSentry for ip reputation data
-* [QR Code Decode](https://misp.github.io/misp-modules/expansion/#qr-code-decode) - Module to decode QR codes.
-* [RandomcoinDB Lookup](https://misp.github.io/misp-modules/expansion/#randomcoindb-lookup) - Module to access the ransomcoinDB (see https://ransomcoindb.concinnity-risks.com)
-* [r7_akb](https://misp.github.io/misp-modules/expansion/#r7_akb) - Enrich CVEs via AttackerKB and return structured MISP events. Handles rate limits, regex CVE detection, and markdown cleanup.
-* [Real-time Blackhost Lists Lookup](https://misp.github.io/misp-modules/expansion/#real-time-blackhost-lists-lookup) - Module to check an IPv4 address against known RBLs.
-* [RST Cloud Cobalt Strike Beacon](https://misp.github.io/misp-modules/expansion/#rst-cloud-cobalt-strike-beacon) - Scan a target for Cobalt Strike beacon configurations via RST Scan API.
-* [RST Cloud Favicon](https://misp.github.io/misp-modules/expansion/#rst-cloud-favicon) - Fetch favicon image and hashes for Shodan/Netlas/Censys/FOFA pivoting via RST Scan API.
-* [RST Cloud HTML Fetcher](https://misp.github.io/misp-modules/expansion/#rst-cloud-html-fetcher) - Fetch rendered HTML body or extracted JavaScript via RST Scan API.
-* [RST Cloud IoC Lookup](https://misp.github.io/misp-modules/expansion/#rst-cloud-ioc-lookup) - Enrich indicators with RST Cloud threat intelligence.
-* [RST Cloud Noise Control](https://misp.github.io/misp-modules/expansion/#rst-cloud-noise-control) - Check whether an indicator is known-good or noisy via RST Noise Control.
-* [RST Cloud Screenshot](https://misp.github.io/misp-modules/expansion/#rst-cloud-screenshot) - Capture a page screenshot via RST Scan API.
-* [RST Cloud SSL Certificate](https://misp.github.io/misp-modules/expansion/#rst-cloud-ssl-certificate) - Fetch TLS certificate as an x509 MISP object via RST Scan API.
-* [RST Cloud Whois](https://misp.github.io/misp-modules/expansion/#rst-cloud-whois) - Retrieve parsed WHOIS for a domain via RST Cloud.
-* [Recorded Future Enrich](https://misp.github.io/misp-modules/expansion/#recorded-future-enrich) - Module to enrich attributes with threat intelligence from Recorded Future.
-* [ReversingLabs Enrichment](https://misp.github.io/misp-modules/expansion/#reversinglabs-enrichment) - Module to enrich file hashes, domains, IPs and URLs with ReversingLabs Spectra Analyze threat intelligence.
-* [Reverse DNS](https://misp.github.io/misp-modules/expansion/#reverse-dns) - Simple Reverse DNS expansion service to resolve reverse DNS from MISP attributes.
-* [SecurityTrails Lookup](https://misp.github.io/misp-modules/expansion/#securitytrails-lookup) - An expansion modules for SecurityTrails.
-* [Sherlock Lookup](https://misp.github.io/misp-modules/expansion/#sherlock-lookup) - Find social media accounts by username with Sherlock.
-* [Shodan Lookup](https://misp.github.io/misp-modules/expansion/#shodan-lookup) - Module to query on Shodan.
-* [Shuffle Datastore Lookup](https://misp.github.io/misp-modules/expansion/#shuffle-datastore-lookup) - Look up a MISP observable's key in a selected Shuffle organization and Datastore category.
-* [Sigma Rule Converter](https://misp.github.io/misp-modules/expansion/#sigma-rule-converter) - An expansion hover module to display the result of sigma queries.
-* [Sigma Syntax Validator](https://misp.github.io/misp-modules/expansion/#sigma-syntax-validator) - An expansion hover module to perform a syntax check on sigma rules.
-* [SigMF Expansion](https://misp.github.io/misp-modules/expansion/#sigmf-expansion) - Expands a SigMF Recording object into a SigMF Expanded Recording object, extracts a SigMF archive into a SigMF Recording object.
-* [SoChain](https://misp.github.io/misp-modules/expansion/#sochain) - Get the balance, activity, counterparties and address poisoning findings of a BTC, LTC, DOGE or ZEC address from SoChain.
-* [Socialscan Lookup](https://misp.github.io/misp-modules/expansion/#socialscan-lookup) - A hover module to get information on the availability of an email address or username on some online platforms.
-* [SophosLabs Intelix Lookup](https://misp.github.io/misp-modules/expansion/#sophoslabs-intelix-lookup) - An expansion module to query the Sophoslabs intelix API to get additional information about an ip address, url, domain or sha256 attribute.
-* [URL Archiver](https://misp.github.io/misp-modules/expansion/#url-archiver) - Module to cache web pages of analysis reports, OSINT sources. The module returns a link of the cached page.
-* [SpamCop Lookup](https://misp.github.io/misp-modules/expansion/#spamcop-lookup) - Check an IPv4 address against the SpamCop Blocking List (SCBL).
-* [Qualys SSL Labs](https://misp.github.io/misp-modules/expansion/#qualys-ssl-labs) - Retrieve SSL Labs API v4 TLS assessments, endpoint grades and certificate details for a hostname.
-* [Stairwell Lookup](https://misp.github.io/misp-modules/expansion/#stairwell-lookup) - Module to query the Stairwell API to get additional information about the input hash attribute
-* [STIX2 Pattern Syntax Validator](https://misp.github.io/misp-modules/expansion/#stix2-pattern-syntax-validator) - An expansion hover module to perform a syntax check on stix2 patterns.
-* [ThreatCrowd Lookup](https://misp.github.io/misp-modules/expansion/#threatcrowd-lookup) - Module to get information from ThreatCrowd.
-* [ThreadFox Lookup](https://misp.github.io/misp-modules/expansion/#threadfox-lookup) - Module to search for an IOC on ThreatFox by abuse.ch.
-* [ThreatMiner Lookup](https://misp.github.io/misp-modules/expansion/#threatminer-lookup) - Module to get information from ThreatMiner.
-* [Tines Record Lookup](https://misp.github.io/misp-modules/expansion/#tines-record-lookup) - Find a MISP observable in a selected Tines record type and field using Records v2 search.
-* [Torq Observable Lookup](https://misp.github.io/misp-modules/expansion/#torq-observable-lookup) - Look up a MISP observable in Torq and return verified matches with reputation and threat intelligence.
-* [Triage Submit](https://misp.github.io/misp-modules/expansion/#triage-submit) - Module to submit samples to tria.ge
-* [TruSTAR Enrich](https://misp.github.io/misp-modules/expansion/#trustar-enrich) - Module to get enrich indicators with TruSTAR.
-* [URL Shortener Resolver](https://misp.github.io/misp-modules/expansion/#url-shortener-resolver) - Resolve known HTTP(S) URL shorteners into a shortened-link object.
-* [URLhaus Lookup](https://misp.github.io/misp-modules/expansion/#urlhaus-lookup) - Query of the URLhaus API to get additional information about the input attribute.
-* [URLScan Lookup](https://misp.github.io/misp-modules/expansion/#urlscan-lookup) - An expansion module to query urlscan.io.
-* [Validin Lookup](https://misp.github.io/misp-modules/expansion/#validin-lookup) - An expansion module to query Validin's historic internet intelligence database.
-* [VARIoT db Lookup](https://misp.github.io/misp-modules/expansion/#variot-db-lookup) - An expansion module to query the VARIoT db API for more information about a vulnerability.
-* [VirusTotal v3 Lookup](https://misp.github.io/misp-modules/expansion/#virustotal-v3-lookup) - Enrich observables with the VirusTotal v3 API
-* [VirusTotal Public API Lookup](https://misp.github.io/misp-modules/expansion/#virustotal-public-api-lookup) - Enrich observables with the VirusTotal v3 public API
-* [VirusTotal Upload](https://misp.github.io/misp-modules/expansion/#virustotal-upload) - Module to push malware samples to VirusTotal
-* [VMRay Submit](https://misp.github.io/misp-modules/expansion/#vmray-submit) - Module to submit a sample to VMRay.
-* [VMware NSX Defender Enrich](https://misp.github.io/misp-modules/expansion/#vmware-nsx-defender-enrich) - Module to enrich a file or URL with VMware NSX Defender.
-* [VPNDetection Lookup](https://misp.github.io/misp-modules/expansion/#vpndetection-lookup) - An expansion and hover module to check an IP address for VPN, privacy relay, Tor, hosting, CDN and proxy use with VPNDetection, with its country and ASN. It works without an API key, and a free key keeps the VPN flag.
-* [VulnDB Lookup](https://misp.github.io/misp-modules/expansion/#vulndb-lookup) - Module to query VulnDB (Flashpoint).
-* [Vulnerability Lookup](https://misp.github.io/misp-modules/expansion/#vulnerability-lookup) - An expansion module to query Vulnerability Lookup
-* [Vulners Lookup](https://misp.github.io/misp-modules/expansion/#vulners-lookup) - An expansion hover module to expand information about CVE id using Vulners API.
-* [Vysion Enrich](https://misp.github.io/misp-modules/expansion/#vysion-enrich) - Module to enrich the information by making use of the Vysion API.
-* [Whois Lookup](https://misp.github.io/misp-modules/expansion/#whois-lookup) - Module to query a local instance of uwhois (https://github.com/rafiot/uwhoisd).
-* [WhoisFreaks Lookup](https://misp.github.io/misp-modules/expansion/#whoisfreaks-lookup) - An expansion module for https://whoisfreaks.com/ that enriches a domain or an IP address. For a domain it queries the WHOIS, DNS and Domain Reputation APIs; for an IP address it queries the IP WHOIS, Geolocation and IP Security APIs. All lookups for a given attribute are executed in parallel.
-* [Wikidata Lookup](https://misp.github.io/misp-modules/expansion/#wikidata-lookup) - Look up Wikidata labels and aliases and return related annotation objects.
-* [IBM X-Force Exchange Lookup](https://misp.github.io/misp-modules/expansion/#ibm-x-force-exchange-lookup) - An expansion module for IBM X-Force Exchange.
-* [XLXS Enrich](https://misp.github.io/misp-modules/expansion/#xlxs-enrich) - Module to extract freetext from a .xlsx document.
-* [YARA Rule Generator](https://misp.github.io/misp-modules/expansion/#yara-rule-generator) - The module takes a hash attribute (md5, sha1, sha256, imphash) as input, and is returning a YARA rule from it.
-* [YARA Syntax Validator](https://misp.github.io/misp-modules/expansion/#yara-syntax-validator) - An expansion hover module to perform a syntax check on if yara rules are valid or not.
-* [Yeti Lookup](https://misp.github.io/misp-modules/expansion/#yeti-lookup) - Module to process a query on Yeti.
-* [ZoomEye](https://misp.github.io/misp-modules/expansion/#zoomeye) - Search ZoomEye API v2 for IP addresses, domains, hostnames and SHA-1 certificate fingerprints.
+
+* [Abuse IPDB](expansion.md#abuse-ipdb) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — AbuseIPDB MISP expansion module
+* [alphaMountain_risk](expansion.md#alphamountain_risk) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — alphaMountain threat intelligence lookup for IPs, domains, hostnames, and URLs - adds risk score tags
+* [ANY.RUN Threat Intelligence Lookup](expansion.md#anyrun-threat-intelligence-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Search ANY.RUN threat intelligence for existing observations without submitting a sandbox task. lookup_days defaults to 180 (1–365). Each result section is capped by max_results. Returned summaries preserve provider threat levels, tags and observation dates.
+* [ANYRUN Sandbox Submit](expansion.md#anyrun-sandbox-submit) · [Sandbox analysis](topics.md#sandbox-analysis) — A module designed to submit URLs or files to the ANY.RUN Sandbox for analysis and return the unique analysis link and ID.
+* [APIFreaks Lookup](expansion.md#apifreaks-lookup) · [Domains and WHOIS](topics.md#domains-and-whois) — An expansion module for https://apifreaks.com/ that provides an enriched analysis of a domain, hostname, IP address, ASN or email address, including WHOIS, DNS, subdomains and domain-availability information.
+* [OSINT DigitalSide](expansion.md#osint-digitalside) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — On demand query API for OSINT.digitalside.it project.
+* [APIVoid](expansion.md#apivoid) · [Domains and WHOIS](topics.md#domains-and-whois) — Query APIVoid v2 for DNS records, SSL certificates and email verification.
+* [AssemblyLine Query](expansion.md#assemblyline-query) · [Sandbox analysis](topics.md#sandbox-analysis) — A module to query the AssemblyLine API with a submission ID to get the submission report and parse it.
+* [AssemblyLine Submit](expansion.md#assemblyline-submit) · [Sandbox analysis](topics.md#sandbox-analysis) — A module to submit samples and URLs to AssemblyLine for advanced analysis, and return the link of the submission.
+* [Backscatter.io](expansion.md#backscatterio) · [Network infrastructure](topics.md#network-infrastructure) — Backscatter.io module to bring mass-scanning observations into MISP.
+* [BeaconBeagle Lookup](expansion.md#beaconbeagle-lookup) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Look up Cobalt Strike beacon and C2 infrastructure, configurations and configuration-field pivots.
+* [BGP Ranking](expansion.md#bgp-ranking) · [Routing and ASN](topics.md#routing-and-asn) — Query CIRCL BGP Ranking for the daily ranking of an Autonomous System number.
+* [binGraph](expansion.md#bingraph) · [File and media analysis](topics.md#file-and-media-analysis) — Create entropy and byte histogram PNG plots of an attachment or malware sample.
+* [Blockchair Bitcoin Wallet](expansion.md#blockchair-bitcoin-wallet) · [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) — Retrieve aggregate Bitcoin address statistics from Blockchair.
+* [BotsArchive Telegram Bot](expansion.md#botsarchive-telegram-bot) · [Identity and OSINT](topics.md#identity-and-osint) — Check a public Telegram bot link against the BotsArchive directory.
+* [BreachSpider Lookup](expansion.md#breachspider-lookup) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — An expansion and hover module to find the CVEs that affect an industrial (ICS/OT) or IT product at its exact version, or to look up one CVE, with BreachSpider.
+* [BTC Scam Check](expansion.md#btc-scam-check) · [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) — An expansion hover module to query a special dns blacklist to check if a bitcoin address has been abused.
+* [BTC Steroids](expansion.md#btc-steroids) · [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) — An expansion hover module to get a blockchain balance from a BTC address in MISP.
+* [CAPE Sandbox Enrichment](expansion.md#cape-sandbox-enrichment) · [Sandbox analysis](topics.md#sandbox-analysis) — Submit supplied samples to CAPEv2 or retrieve a completed JSON report by numeric task ID. Set api_url to the API v2 base, for example https://cape.example/apiv2. api_key is optional when the server permits unauthenticated requests. submit_samples defaults to false. max_size_mb defaults to 25 (1–100). Submission returns task IDs; use a text attribute containing a task ID for a later report lookup. Completed reports yield file hashes, network pivots and extracted configurations.
+* [CCCS YARA Metadata Validator](expansion.md#cccs-yara-metadata-validator) · [Detection rules and queries](topics.md#detection-rules-and-queries) — Validate YARA rule metadata against the CCCS YARA specification.
+* [Censys Enrich](expansion.md#censys-enrich) · [Network infrastructure](topics.md#network-infrastructure) — An expansion module to enrich attributes in MISP by quering the censys.io API
+* [Censys Enrichment APIs](expansion.md#censys-enrichment-apis) · [Network infrastructure](topics.md#network-infrastructure) — Retrieve Censys host enrichment, web properties on ports 80 and 443, or certificate metadata. Configure a platform API token and organization ID. Host service results are bounded; the annotation retains provider fields including scores and labels when present. Web property and certificate requests may consume standard credits under the account plan.
+* [CERT.at Passive DNS](expansion.md#certat-passive-dns) · [DNS and passive DNS](topics.md#dns-and-passive-dns) — Retrieve passive DNS observations from the CERT.at restricted WHOIS service.
+* [CIRCL Passive DNS](expansion.md#circl-passive-dns) · [DNS and passive DNS](topics.md#dns-and-passive-dns) — Module to access CIRCL Passive DNS.
+* [CIRCL Passive SSL](expansion.md#circl-passive-ssl) · [Certificates and keys](topics.md#certificates-and-keys) — Modules to access CIRCL Passive SSL.
+* [Cisco PSIRT](expansion.md#cisco-psirt) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — Retrieve Cisco PSIRT security advisories by CVE, Cisco advisory ID or Cisco bug ID.
+* [Cisco Umbrella Investigate](expansion.md#cisco-umbrella-investigate) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Enrich a domain with Cisco Umbrella Investigate categorization and risk scores.
+* [ClaamAV](expansion.md#claamav) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Submit file to ClamAV
+* [Cluster25 Expand](expansion.md#cluster25-expand) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Module to query Cluster25 CTI.
+* [Content fingerprint](expansion.md#content-fingerprint) · [File and media analysis](topics.md#file-and-media-analysis) — Fingerprint text, images and video, and compare supplied content with a reference item.
+* [Markdown to PDF converter](expansion.md#markdown-to-pdf-converter) · [Data conversion and reporting](topics.md#data-conversion-and-reporting) — Render the markdown (under GFM) into PDF. Requires pandoc (https://pandoc.org/), wkhtmltopdf (https://wkhtmltopdf.org/) and mermaid dependencies.
+* [Cortex XDR IOC Lookup](expansion.md#cortex-xdr-ioc-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Look up exact hash, domain and IP IOC rules in a Cortex XDR tenant.
+* [Cortex XSOAR Indicator Lookup](expansion.md#cortex-xsoar-indicator-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Look up a MISP observable in Cortex XSOAR 8's indicator store with reputation and expiration metadata.
+* [Country Code](expansion.md#country-code) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — Module to expand country codes.
+* [CPE Lookup](expansion.md#cpe-lookup) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — An expansion module to query the CVE search API with a cpe code to get its related vulnerabilities.
+* [Criminal IP Enrichment](expansion.md#criminal-ip-enrichment) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Retrieve IPv4 risk and infrastructure reports, existing domain scan listings, or a completed domain scan by numeric text ID. Provider JSON retains risk scores, flags and available vulnerability data. submit_unknown defaults to false; true submits a domain only when its report listing is empty. Submission returns a scan receipt without polling. Use its scan_id as text input to retrieve the full report.
+* [CrowdSec CTI](expansion.md#crowdsec-cti) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Module to access CrowdSec CTI API.
+* [CrowdStrike Falcon Actors](expansion.md#crowdstrike-falcon-actors) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Search Falcon Intelligence for threat actor profiles.
+* [CrowdStrike Falcon Alert](expansion.md#crowdstrike-falcon-alert) · [Alerts and incidents](topics.md#alerts-and-incidents) — Retrieve a Falcon alert, detection details and device by composite ID.
+* [CrowdStrike Falcon](expansion.md#crowdstrike-falcon) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Query CrowdStrike Falcon Intelligence indicators on demand.
+* [CrowdStrike Falcon Malware Families](expansion.md#crowdstrike-falcon-malware-families) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Search Falcon Intelligence for malware family profiles.
+* [CrowdStrike Falcon Intelligence Reports](expansion.md#crowdstrike-falcon-intelligence-reports) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Search Falcon Intelligence reports and link the actors and malware families they mention.
+* [Cuckoo Submit](expansion.md#cuckoo-submit) · [Sandbox analysis](topics.md#sandbox-analysis) — Submit files and URLs to Cuckoo Sandbox
+* [CVE Lookup](expansion.md#cve-lookup) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — An expansion hover module to expand information about CVE id.
+* [CVE Advanced Lookup](expansion.md#cve-advanced-lookup) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — An expansion module to query the CIRCL CVE search API for more information about a vulnerability (CVE).
+* [CyberChef Decode](expansion.md#cyberchef-decode) · [Data conversion and reporting](topics.md#data-conversion-and-reporting) — Decode Base64, hexadecimal or decimal character codes locally.
+* [Cytomic Orion Lookup](expansion.md#cytomic-orion-lookup) · [Endpoint security](topics.md#endpoint-security) — An expansion module to enrich attributes in MISP by quering the Cytomic Orion API
+* [DarkEye](expansion.md#darkeye) · [Data breaches and exposure](topics.md#data-breaches-and-exposure) — Look up domain exposure metadata in HaveIBeenRansom and Breach House.
+* [DBL Spamhaus Lookup](expansion.md#dbl-spamhaus-lookup) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Checks Spamhaus DBL for a domain name.
+* [DECTRAX DentiGrid Threat Intelligence](expansion.md#dectrax-dentigrid-threat-intelligence) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Enrich IP observables against DECTRAX DentiGrid honeypot telemetry, decoy interactions, and EDL interdiction status.
+* [DNS Resolver](expansion.md#dns-resolver) · [DNS and passive DNS](topics.md#dns-and-passive-dns) — Simple DNS expansion service to resolve IP address from MISP attributes
+* [DNS Record Enumeration](expansion.md#dns-record-enumeration) · [DNS and passive DNS](topics.md#dns-and-passive-dns) — Enumerate DNS record types and extract domain, IP, email and URL pivots.
+* [DNSDumpster Lookup](expansion.md#dnsdumpster-lookup) · [DNS and passive DNS](topics.md#dns-and-passive-dns) — Retrieve recorded domain and DNS relationships through the DNSDumpster API.
+* [DNSlytics Domain Search](expansion.md#dnslytics-domain-search) · [DNS and passive DNS](topics.md#dns-and-passive-dns) — Run an explicit DNSlytics domain dataset query supplied as a text attribute. One request retrieves page 1; at most max_results domains are imported. Domain metadata preserves active or dropped status when supplied. The premium endpoint consumes credits; a local cap does not reduce the provider charge. This initial module does not perform additional DNS or IP2ASN requests.
+* [DNSTwist Domain Enrichment](expansion.md#dnstwist-domain-enrichment) · [Domains and WHOIS](topics.md#domains-and-whois) — Generate domain permutations locally with optional DNS resolution. Install dnstwist in the module server Python environment. resolve defaults to false and performs no DNS checks. Set resolve=true to return DNS-resolving candidates with available A, AAAA, NS and MX observations. timeout defaults to 30 seconds (1–120); threads defaults to 4 (1–16). An isolated subprocess prevents changes to the module server argument list and bounds runtime. Generated candidates and resolving domains are investigation leads, not maliciousness assertions. Each result preserves its mutation algorithm.
+* [DOCX Enrich](expansion.md#docx-enrich) · [File and media analysis](topics.md#file-and-media-analysis) — Module to extract freetext from a .docx document.
+* [DomainTools Lookup](expansion.md#domaintools-lookup) · [Domains and WHOIS](topics.md#domains-and-whois) — Legacy DomainTools WHOIS, reputation and reverse lookup expansion module.
+* [DomainTools History](expansion.md#domaintools-history) · [Domains and WHOIS](topics.md#domains-and-whois) — Retrieve historical WHOIS records or hosting observations from DomainTools.
+* [DomainTools Iris Enrich](expansion.md#domaintools-iris-enrich) · [Domains and WHOIS](topics.md#domains-and-whois) — Retrieve DomainTools Iris Enrich results using the provider reference field and query conventions.
+* [DomainTools Iris Investigate](expansion.md#domaintools-iris-investigate) · [Domains and WHOIS](topics.md#domains-and-whois) — Retrieve DomainTools Iris Investigate results using the provider reference field and query conventions.
+* [DomainTools Iris Pivot](expansion.md#domaintools-iris-pivot) · [Domains and WHOIS](topics.md#domains-and-whois) — Retrieve DomainTools Iris Pivot results using the provider reference field and query conventions.
+* [DomainTools Reverse Lookups](expansion.md#domaintools-reverse-lookups) · [Domains and WHOIS](topics.md#domains-and-whois) — Retrieve reverse IP, nameserver or IP WHOIS context from DomainTools.
+* [DomainTools Reverse WHOIS Report](expansion.md#domaintools-reverse-whois-report) · [Domains and WHOIS](topics.md#domains-and-whois) — Retrieve the DomainTools report for an explicitly selected WHOIS registrant term.
+* [DShield SANS ISC](expansion.md#dshield-sans-isc) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Look up IP reports, target counts, network ownership and threat-feed observations in DShield / SANS ISC.
+* [DuckDuckGo Instant Answer](expansion.md#duckduckgo-instant-answer) · [Identity and OSINT](topics.md#identity-and-osint) — Retrieve a short public reference for a threat, campaign or organization name.
+* [DuckDuckGo Search](expansion.md#duckduckgo-search) · [Identity and OSINT](topics.md#identity-and-osint) — Search DuckDuckGo for web references to an attribute without an API key.
+* [EclecticIQ Observable Lookup](expansion.md#eclecticiq-observable-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Look up an observable and related entities in EclecticIQ Intelligence Center.
+* [Email Authentication](expansion.md#email-authentication) · [Email and phishing](topics.md#email-and-phishing) — Gather published SPF, DKIM and DMARC DNS records for a hostname, domain or EML sender.
+* [Email Security Check](expansion.md#email-security-check) · [Email and phishing](topics.md#email-and-phishing) — Check email security posture (SPF, DKIM, DMARC, MTA-STS) for a domain.
+* [EQL Query Generator](expansion.md#eql-query-generator) · [Detection rules and queries](topics.md#detection-rules-and-queries) — EQL query generation for a MISP attribute.
+* [ESET Connect Installed Applications](expansion.md#eset-connect-installed-applications) · [Endpoint security](topics.md#endpoint-security) — List applications reported by ESET for a device UUID.
+* [ESET Connect Blocked Executable](expansion.md#eset-connect-blocked-executable) · [Endpoint security](topics.md#endpoint-security) — Look up a blocked executable by UUID.
+* [ESET Connect Detection](expansion.md#eset-connect-detection) · [Alerts and incidents](topics.md#alerts-and-incidents) — Retrieve an ESET detection by UUID.
+* [ESET Connect Detection Group](expansion.md#eset-connect-detection-group) · [Alerts and incidents](topics.md#alerts-and-incidents) — Retrieve an ESET detection group by UUID.
+* [ESET Connect Device](expansion.md#eset-connect-device) · [Endpoint security](topics.md#endpoint-security) — Look up a managed device by device UUID, system hostname or primary local IP address.
+* [ESET Connect Executable](expansion.md#eset-connect-executable) · [Endpoint security](topics.md#endpoint-security) — Look up an ESET Inspect executable by UUID.
+* [ESET Connect Incident](expansion.md#eset-connect-incident) · [Alerts and incidents](topics.md#alerts-and-incidents) — Retrieve an ESET incident by UUID.
+* [ESET Connect Incident Indicators](expansion.md#eset-connect-incident-indicators) · [Alerts and incidents](topics.md#alerts-and-incidents) — List indicators associated with an ESET incident by incident UUID.
+* [ESET Connect Indicator](expansion.md#eset-connect-indicator) · [Endpoint security](topics.md#endpoint-security) — Retrieve an ESET indicator by indicator UUID.
+* [ESET Connect Quarantined Object](expansion.md#eset-connect-quarantined-object) · [Endpoint security](topics.md#endpoint-security) — Look up quarantined items by object UUID or exact email Message-ID.
+* [ESET Threat Intelligence Report](expansion.md#eset-threat-intelligence-report) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Download an ESET ETI PDF from a supported report download link and return a report object with its PDF attachment and SHA-256. Only HTTPS report paths on eti.eset.com, www.eset.com or eset.com are accepted. The complete generated api_token is forwarded unchanged as the provider Bearer credential. Redirects are rejected to keep credentials on the selected host. max_size_mb defaults to 25 (1–100); streamed responses are capped before importing. The report content hash supports duplicate detection when reviewing enrichment results.
+* [Etherscan ETH Balance](expansion.md#etherscan-eth-balance) · [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) — Read the current ETH balance of a supplied Ethereum mainnet address.
+* [EUPI Lookup](expansion.md#eupi-lookup) · [Email and phishing](topics.md#email-and-phishing) — A module to query the Phishing Initiative service (https://phishing-initiative.lu).
+* [URL Components Extractor](expansion.md#url-components-extractor) · [URLs and web archives](topics.md#urls-and-web-archives) — Extract URL components
+* [Extuno Lookup](expansion.md#extuno-lookup) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Query Extuno for the reputation of a browser extension, an IDE extension or a package, identified by its store id or its listing URL.
+* [Farsight DNSDB Lookup](expansion.md#farsight-dnsdb-lookup) · [DNS and passive DNS](topics.md#dns-and-passive-dns) — Module to access Farsight DNSDB Passive DNS.
+* [FDIC BankFind Institutions](expansion.md#fdic-bankfind-institutions) · [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) — Find US bank records by registered organization name.
+* [File and Media Metadata](expansion.md#file-and-media-metadata) · [File and media analysis](topics.md#file-and-media-analysis) — Extract selected file, document and media metadata locally with ExifTool.
+* [FireHOL Blocklist Check](expansion.md#firehol-blocklist-check) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Check an IP address for exact membership in local FireHOL blocklist snapshots.
+* [FIRST EPSS Lookup](expansion.md#first-epss-lookup) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — Query FIRST directly for a CVE EPSS probability, percentile and score date without requiring another vulnerability service. EPSS estimates exploitation probability over the next 30 days. Values remain in the provider range 0–1. The module reuses the bundled epss-score template. An empty response does not become a zero score.
+* [Flowintel case lookup](expansion.md#flowintel-case-lookup) · [Case management](topics.md#case-management) — Find Flowintel cases containing the queried attribute value.
+* [Flowtriq DDoS Intelligence](expansion.md#flowtriq-ddos-intelligence) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Query Flowtriq for DDoS attack intelligence on IP addresses
+* [FortiSandbox Enrichment](expansion.md#fortisandbox-enrichment) · [Sandbox analysis](topics.md#sandbox-analysis) — Authenticate to a FortiSandbox appliance and retrieve an existing rating by SHA-1 or SHA-256. Set api_url to the appliance HTTPS origin, without /jsonrpc. For supplied files, calculate SHA-256 and look up the rating first. submit_samples defaults to false; true permits submission when the rating is unknown. max_size_mb defaults to 25 (1–100). A submission receipt is returned without polling. Provider ratings remain in their original vocabulary.
+* [GCVE CPE](expansion.md#gcve-cpe) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — Expand CPE attributes with GCVE CPE catalog metadata, package mappings and vulnerability references.
+* [GeoIP ASN Lookup](expansion.md#geoip-asn-lookup) · [Routing and ASN](topics.md#routing-and-asn) — Query a local copy of the MaxMind GeoLite2 ASN database (MMDB format)
+* [GeoIP City Lookup](expansion.md#geoip-city-lookup) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — An expansion module to query a local copy of MaxMind GeoIP2 or GeoLite2 database with an IP address, in order to get information about the city where it is located.
+* [GeoIP Country Lookup](expansion.md#geoip-country-lookup) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — Query a local MaxMind GeoIP2 or GeoLite2 Country database (MMDB format)
+* [geoPlugin Lookup](expansion.md#geoplugin-lookup) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — An expansion and hover module to geolocate an IP address with geoPlugin.
+* [GLIMPS Malware Enrichment](expansion.md#glimps-malware-enrichment) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Retrieve GLIMPS Detect results by SHA-256 or analysis UUID supplied as text. Set api_url to the service HTTPS origin. Supplied samples are hashed and looked up first. submit_samples defaults to false; true permits submitting a previously unknown sample. max_size_mb defaults to 25 (1–100). Submission returns an analysis UUID for later text lookup. Provider verdicts and analysis details are retained in a sandbox-report object. The access token for an expert view is excluded from imported report data.
+* [Google Safe Browsing Lookup](expansion.md#google-safe-browsing-lookup) · [Email and phishing](topics.md#email-and-phishing) — Google safe browsing expansion module
+* [Google Threat Intelligence Lookup](expansion.md#google-threat-intelligence-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — An expansion module to have the observable's threat score assessed by Google Threat Intelligence.
+* [GreyNoise Lookup](expansion.md#greynoise-lookup) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Module to query IP and CVE information from GreyNoise
+* [GreyNoise Vulnerability Intelligence](expansion.md#greynoise-vulnerability-intelligence) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — Retrieve dedicated GreyNoise CVE intelligence, including available exploitation activity, exploit counts, product details and prioritization fields. Provider fields are preserved in a referenced annotation. Coverage depends on the API key entitlement. An absent CVE returns no enrichment and does not imply no exploitation.
+* [Hashdd Lookup](expansion.md#hashdd-lookup) · [File and media analysis](topics.md#file-and-media-analysis) — Check an MD5 hash against the NSRL dataset using hashdd.
+* [CIRCL Hashlookup Lookup](expansion.md#circl-hashlookup-lookup) · [File and media analysis](topics.md#file-and-media-analysis) — An expansion module to query the CIRCL hashlookup services to find it if a hash is part of a known set such as NSRL.
+* [Have I Been Pwned Lookup](expansion.md#have-i-been-pwned-lookup) · [Data breaches and exposure](topics.md#data-breaches-and-exposure) — Module to access haveibeenpwned.com API.
+* [Host.io](expansion.md#hostio) · [DNS and passive DNS](topics.md#dns-and-passive-dns) — Retrieve Host.io DNS, website and co-hosted domain observations.
+* [HTML to Markdown](expansion.md#html-to-markdown) · [Data conversion and reporting](topics.md#data-conversion-and-reporting) — Expansion module to fetch the html content from an url and convert it into markdown.
+* [Hudson Rock Cavalier Domain Overview](expansion.md#hudson-rock-cavalier-domain-overview) · [Data breaches and exposure](topics.md#data-breaches-and-exposure) — Retrieve aggregate infostealer exposure counts and dates for an organization domain.
+* [Hunt.io Enrichment](expansion.md#huntio-enrichment) · [Network infrastructure](topics.md#network-infrastructure) — Retrieve observed infrastructure context for an IP address or domain from Hunt.io API v3.
+* [HYAS Insight Lookup](expansion.md#hyas-insight-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — HYAS Insight integration to MISP provides direct, high volume access to HYAS Insight data. It enables investigators and analysts to understand and defend against cyber adversaries and their infrastructure.
+* [Hybrid Analysis Sandbox](expansion.md#hybrid-analysis-sandbox) · [Sandbox analysis](topics.md#sandbox-analysis) — Look up Hybrid Analysis reports or submit a file or URL for sandbox analysis.
+* [Hygiene Warninglist Check](expansion.md#hygiene-warninglist-check) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Check an observable against local MISP warninglists and record the matching lists.
+* [Import External Reference](expansion.md#import-external-reference) · [URLs and web archives](topics.md#urls-and-web-archives) — Capture a public web reference as Markdown or a PDF attachment.
+* [Intel471 Lookup](expansion.md#intel471-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Module to access Intel 471
+* [Intel 471 Hunter](expansion.md#intel-471-hunter) · [Detection rules and queries](topics.md#detection-rules-and-queries) — Retrieve Intel 471 Hunter hunt packages, Sigma rules and analyst guidance.
+* [InternetData Lookup](expansion.md#internetdata-lookup) · [Network infrastructure](topics.md#network-infrastructure) — An expansion and hover module to look up an IP address or an AS with InternetData: its location, network, the organization it is registered to, its abuse contact, and Tor, relay, VPN, proxy, hosting, anycast, carrier and satellite detection. The API key is optional.
+* [Intezer Sandbox](expansion.md#intezer-sandbox) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Retrieve Intezer Analyze file reports or submit an attachment for analysis.
+* [IP2Location.io Lookup](expansion.md#ip2locationio-lookup) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — An expansion module to query IP2Location.io to gather more information on a given IP address.
+* [ipapi.is Lookup](expansion.md#ipapiis-lookup) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — An expansion and hover module to enrich an IP address with geolocation, ASN, company and abuse contact data, and VPN (with the provider), proxy, Tor and datacenter detection from ipapi.is.
+* [IPASN-History Lookup](expansion.md#ipasn-history-lookup) · [Routing and ASN](topics.md#routing-and-asn) — Module to query an IP ASN history service (https://github.com/D4-project/IPASN-History).
+* [IPGeolocation.io Lookup](expansion.md#ipgeolocationio-lookup) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — An expansion and hover module to enrich an IP address with geolocation, ASN, company, threat intelligence (threat score, VPN, proxy, Tor, bot and spam signals) and abuse contact information from IPGeolocation.io, either through the API or from local IPGeolocation.io MMDB databases.
+* [IPInfo.io Lookup](expansion.md#ipinfoio-lookup) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — An expansion module to query IPinfo for geolocation, ASN and contextual IP intelligence.
+* [IPQualityScore Lookup](expansion.md#ipqualityscore-lookup) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — IPQualityScore MISP Expansion Module for IP reputation,        Email Validation, Phone Number Validation, Malicious Domain,Malicious URL Scanner,Malicious File Scanner & Compromised username, Password, Email
+* [IPRep Lookup](expansion.md#iprep-lookup) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Module to query IPRep data for IP addresses.
+* [IPstack Geolocation](expansion.md#ipstack-geolocation) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — Retrieve IPstack location data for one public IPv4 or IPv6 address.
+* [isMalicious Lookup](expansion.md#ismalicious-lookup) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Query isMalicious for IP, domain, hostname, and URL reputation.
+* [IVRE](expansion.md#ivre) · [Network infrastructure](topics.md#network-infrastructure) — Retrieve active scan observations from an IVRE web API.
+* [Ninja Template Rendering](expansion.md#ninja-template-rendering) · [Data conversion and reporting](topics.md#data-conversion-and-reporting) — Render the template with the data passed
+* [Joe Sandbox Import](expansion.md#joe-sandbox-import) · [Sandbox analysis](topics.md#sandbox-analysis) — Query Joe Sandbox API with a submission url to get the json report and extract its data that is parsed and converted into MISP attributes and objects.
+* [Joe Sandbox Submit](expansion.md#joe-sandbox-submit) · [Sandbox analysis](topics.md#sandbox-analysis) — A module to submit files or URLs to Joe Sandbox for an advanced analysis, and return the link of the submission.
+* [Kaspersky Threat Intelligence Portal](expansion.md#kaspersky-threat-intelligence-portal) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Retrieve Kaspersky commercial Threat Intelligence Portal reports.
+* [Kickbox Disposable Email](expansion.md#kickbox-disposable-email) · [Email and phishing](topics.md#email-and-phishing) — Check whether Kickbox classifies an email domain as disposable.
+* [Kaspersky Security Center Certificate](expansion.md#kaspersky-security-center-certificate) · [Endpoint security](topics.md#endpoint-security) — Look up a signing certificate in the KSC Application Control inventory by thumbprint.
+* [Kaspersky Security Center Event](expansion.md#kaspersky-security-center-event) · [Alerts and incidents](topics.md#alerts-and-incidents) — Retrieve a KSC event by numeric event database ID or exact NetBIOS hostname.
+* [Kaspersky Security Center Execution](expansion.md#kaspersky-security-center-execution) · [Endpoint security](topics.md#endpoint-security) — Find endpoint execution history for a file hash or exact filename in KSC.
+* [Kaspersky Security Center File](expansion.md#kaspersky-security-center-file) · [Endpoint security](topics.md#endpoint-security) — Look up an Application Control file by MD5, SHA-256 or exact filename.
+* [Kaspersky Security Center Host](expansion.md#kaspersky-security-center-host) · [Endpoint security](topics.md#endpoint-security) — Look up a KSC host by exact DNS name, NetBIOS name or IPv4 address.
+* [Kaspersky Security Center Incident](expansion.md#kaspersky-security-center-incident) · [Alerts and incidents](topics.md#alerts-and-incidents) — Retrieve a KSC incident by numeric incident ID.
+* [Kaspersky Security Center Quarantine](expansion.md#kaspersky-security-center-quarantine) · [Endpoint security](topics.md#endpoint-security) — Look up KSC quarantine metadata by exact filename or numeric item ID.
+* [Kaspersky Security Center Software](expansion.md#kaspersky-security-center-software) · [Endpoint security](topics.md#endpoint-security) — Look up a software inventory entry by exact application display name.
+* [Lamis Network Lookup](expansion.md#lamis-network-lookup) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Lamis Network IP Intelligence and Risk Scoring expansion module.
+* [LastInfoSec](expansion.md#lastinfosec) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Retrieve LastInfoSec STIX 2.1 intelligence and convert it to MISP.
+* [Lastline Lookup](expansion.md#lastline-lookup) · [Sandbox analysis](topics.md#sandbox-analysis) — Deprecation notice: this module will be deprecated by December 2021, please use vmware_nsx module.  Query Lastline with an analysis link and parse the report into MISP attributes and objects.
+* [Lastline Submit](expansion.md#lastline-submit) · [Sandbox analysis](topics.md#sandbox-analysis) — Deprecation notice: this module will be deprecated by December 2021, please use vmware_nsx module.  Module to submit a file or URL to Lastline.
+* [LibreTranslate](expansion.md#libretranslate) · [Data conversion and reporting](topics.md#data-conversion-and-reporting) — Translate a MISP text attribute using a configured LibreTranslate instance.
+* [LOLDrivers Hash Lookup](expansion.md#loldrivers-hash-lookup) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Look up a driver SHA-256 in a local copy of the LOLDrivers catalog.
+* [Lookyloo lookup](expansion.md#lookyloo-lookup) · [URLs and web archives](topics.md#urls-and-web-archives) — Find Lookyloo captures by UUID or containing an IP, hostname, URL, resource hash or favicon hash.
+* [Lookyloo capture](expansion.md#lookyloo-capture) · [URLs and web archives](topics.md#urls-and-web-archives) — Enrich a Lookyloo capture link or UUID with observed resources and analysis context.
+* [Macaddress.io Lookup](expansion.md#macaddressio-lookup) · [Network infrastructure](topics.md#network-infrastructure) — MISP hover module for macaddress.io
+* [macadress.com Lookup](expansion.md#macadresscom-lookup) · [Network infrastructure](topics.md#network-infrastructure) — Module to access macadress.com API.
+* [Macvendors Lookup](expansion.md#macvendors-lookup) · [Network infrastructure](topics.md#network-infrastructure) — Module to access Macvendors API.
+* [MalBeacon](expansion.md#malbeacon) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Retrieve MalBeacon C2 and actor infrastructure observations.
+* [Malpedia lookup](expansion.md#malpedia-lookup) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Search Malpedia families and actors, or expand a sample hash or Malpedia record URL.
+* [MalShare Upload](expansion.md#malshare-upload) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Module to push malware samples to MalShare
+* [Maltiverse Lookup](expansion.md#maltiverse-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Look up existing Maltiverse threat intelligence by IP address, hostname, URL or sample hash.
+* [Malwagon Lookup](expansion.md#malwagon-lookup) · [Sandbox analysis](topics.md#sandbox-analysis) — Look up a SHA256 digest in the Malwagon sandbox and return the scans it already has for it.
+* [Malwagon Submit](expansion.md#malwagon-submit) · [Sandbox analysis](topics.md#sandbox-analysis) — Detonate a sample or a URL in the Malwagon sandbox and return the analysis.
+* [Malware Bazaar Lookup](expansion.md#malware-bazaar-lookup) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Query Malware Bazaar to get additional information about the input hash.
+* [Manalyze](expansion.md#manalyze) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Analyze PE attachments and malware samples with a local Manalyze installation.
+* [McAfee MVISION Insights Lookup](expansion.md#mcafee-mvision-insights-lookup) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Lookup McAfee MVISION Insights Details
+* [OPSWAT MetaDefender](expansion.md#opswat-metadefender) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Retrieve MetaDefender reports and reputation or submit an attachment for analysis.
+* [Metras Enrichment](expansion.md#metras-enrichment) · [Endpoint security](topics.md#endpoint-security) — Enrich file hashes and IP addresses with Metras EDR inventory and fleet context.
+* [Microsoft Graph Defender Alert](expansion.md#microsoft-graph-defender-alert) · [Alerts and incidents](topics.md#alerts-and-incidents) — Retrieve a Defender alert and its evidence by Graph alert ID.
+* [Microsoft Graph Threat Intelligence Article](expansion.md#microsoft-graph-threat-intelligence-article) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Retrieve a Microsoft threat intelligence article and its indicators or search by a single term.
+* [Microsoft Graph TLS Certificate](expansion.md#microsoft-graph-tls-certificate) · [Certificates and keys](topics.md#certificates-and-keys) — Find a TLS certificate by its SHA-1 fingerprint in Microsoft Threat Intelligence.
+* [Microsoft Graph Defender Incident](expansion.md#microsoft-graph-defender-incident) · [Alerts and incidents](topics.md#alerts-and-incidents) — Retrieve a Defender incident with its related alerts by Graph incident ID.
+* [Microsoft Graph Threat Intelligence Profile](expansion.md#microsoft-graph-threat-intelligence-profile) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Retrieve an actor or tool profile and its indicators or search by actor name.
+* [Microsoft Graph Threat Intelligence](expansion.md#microsoft-graph-threat-intelligence) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Enrich an IP address or hostname using Microsoft Graph threat intelligence host records.
+* [GeoIP Enrichment](expansion.md#geoip-enrichment) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — A hover and expansion module to enrich an ip with geolocation and ASN information from an mmdb server instance, such as CIRCL's ip.circl.lu.
+* [mnemonic PassiveDNS](expansion.md#mnemonic-passivedns) · [DNS and passive DNS](topics.md#dns-and-passive-dns) — Look up historical DNS answers for a hostname or IP address in mnemonic PassiveDNS.
+* [MobSF](expansion.md#mobsf) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Submit mobile applications to MobSF or retrieve static analysis reports by MD5.
+* [MODAT Magnify](expansion.md#modat-magnify) · [Network infrastructure](topics.md#network-infrastructure) — Enrich internet infrastructure using MODAT Magnify host, service and DNS observations.
+* [MWDB Submit](expansion.md#mwdb-submit) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Module to push malware samples to a MWDB instance
+* [MWDB Query](expansion.md#mwdb-query) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Query an MWDB instance for an existing file by hash.
+* [Mylnikov Wi-Fi Geolocation](expansion.md#mylnikov-wi-fi-geolocation) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — Query the open Mylnikov dataset for an existing Wi-Fi access point BSSID.
+* [n8n Data Table Lookup](expansion.md#n8n-data-table-lookup) · [Automation and workflows](topics.md#automation-and-workflows) — Find an observable in a selected n8n Data Table string column using the public REST API.
+* [NERD IP Reputation](expansion.md#nerd-ip-reputation) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Look up IPv4 reputation in the Network Entity Reputation Database.
+* [NetAPI Lookup](expansion.md#netapi-lookup) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Check a domain, hostname, URL or IP address against the NetAPI compromised feeds and get the domain's position in the NetAPI Top 1M.
+* [Netlas Enrichment](expansion.md#netlas-enrichment) · [Network infrastructure](topics.md#network-infrastructure) — Retrieve DNS, TLS certificate, and service observations for an exact indicator from Netlas.
+* [NeutrinoAPI IP Blocklist](expansion.md#neutrinoapi-ip-blocklist) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Enrich public IP addresses with NeutrinoAPI blocklist categories, detection flags, timestamps and sensor context.
+* [OCR Enrich](expansion.md#ocr-enrich) · [File and media analysis](topics.md#file-and-media-analysis) — Module to process some optical character recognition on pictures.
+* [ODS Enrich](expansion.md#ods-enrich) · [File and media analysis](topics.md#file-and-media-analysis) — Module to extract freetext from a .ods document.
+* [ODT Enrich](expansion.md#odt-enrich) · [File and media analysis](topics.md#file-and-media-analysis) — Module to extract freetext from a .odt document.
+* [Offensive Agency Lookup](expansion.md#offensive-agency-lookup) · [Network infrastructure](topics.md#network-infrastructure) — Look up an IP address in Offensive Agency's ONYPHE observations.
+* [Ollama Image Analysis](expansion.md#ollama-image-analysis) · [File and media analysis](topics.md#file-and-media-analysis) — Describe an image or transcribe its visible text using an Ollama vision model.
+* [Onion Lookup](expansion.md#onion-lookup) · [Network infrastructure](topics.md#network-infrastructure) — MISP module using the MISP standard. Uses the onion-lookup service to get information about an onion.
+* [Onyphe Lookup](expansion.md#onyphe-lookup) · [Network infrastructure](topics.md#network-infrastructure) — Module to process a query on Onyphe.
+* [Onyphe Full Lookup](expansion.md#onyphe-full-lookup) · [Network infrastructure](topics.md#network-infrastructure) — Module to process a full query on Onyphe.
+* [OpenCorporates Company Search](expansion.md#opencorporates-company-search) · [Identity and OSINT](topics.md#identity-and-osint) — Find candidate company registrations for an organization name.
+* [OpenCTI Lookup](expansion.md#opencti-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Query an OpenCTI instance for exact observable matches and their context and source references.
+* [OpenCVE Lookup](expansion.md#opencve-lookup) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — Enrich a CVE identifier using the OpenCVE v2 catalog API.
+* [Orange Cyberdefense Datalake](expansion.md#orange-cyberdefense-datalake) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Look up indicators in the Orange Cyberdefense Datalake API.
+* [Orion Malware](expansion.md#orion-malware) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Retrieve existing Orion Malware reports by file hash.
+* [OSINT Industries](expansion.md#osint-industries) · [Identity and OSINT](topics.md#identity-and-osint) — Find OSINT Industries account and identity context for an email, phone, username or wallet.
+* [OTI Labs Domain Intelligence](expansion.md#oti-labs-domain-intelligence) · [Domains and WHOIS](topics.md#domains-and-whois) — An expansion module for the OTI Labs Domain Intelligence API (https://oti-labs.com/domain-intelligence-api). One request returns WHOIS/RDAP registration, DNS records, the certificate the domain serves, live subdomains with their IP addresses and the SPF, DMARC and DKIM records.
+* [AlienVault OTX Lookup](expansion.md#alienvault-otx-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Module to get information from AlienVault OTX.
+* [Outlook MSG Attachment Analysis](expansion.md#outlook-msg-attachment-analysis) · [Email and phishing](topics.md#email-and-phishing) — Parse an Outlook MSG attachment already present in a MISP event.
+* [Palo Alto WildFire](expansion.md#palo-alto-wildfire) · [Sandbox analysis](topics.md#sandbox-analysis) — Retrieve WildFire verdicts and XML reports, or submit an attachment for analysis.
+* [Pandora Submit](expansion.md#pandora-submit) · [Sandbox analysis](topics.md#sandbox-analysis) — Submit attachments and malware samples to Pandora and return a link to the analysis.
+* [Passive SSH Enrichment](expansion.md#passive-ssh-enrichment) · [Certificates and keys](topics.md#certificates-and-keys) — An expansion module to enrich, SSH key fingerprints and IP addresses with information collected by passive-ssh
+* [PassiveTotal Lookup](expansion.md#passivetotal-lookup) · [Domains and WHOIS](topics.md#domains-and-whois) — The PassiveTotal MISP expansion module brings the datasets derived from Internet scanning directly into your MISP instance. This module supports passive DNS, historic SSL, WHOIS, and host attributes. In order to use the module, you must have a valid PassiveTotal account username and API key. Registration is free and can be done by visiting https://www.passivetotal.org/register
+* [PDF Enrich](expansion.md#pdf-enrich) · [File and media analysis](topics.md#file-and-media-analysis) — Module to extract freetext from a PDF document.
+* [PeeringDB Network](expansion.md#peeringdb-network) · [Routing and ASN](topics.md#routing-and-asn) — Look up a registered network name and type by autonomous system number.
+* [PGP Keyserver](expansion.md#pgp-keyserver) · [Certificates and keys](topics.md#certificates-and-keys) — Pivot on OpenPGP key IDs, fingerprints, email addresses and UIDs using an HKP keyserver.
+* [PhishTank URL Lookup](expansion.md#phishtank-url-lookup) · [Email and phishing](topics.md#email-and-phishing) — Check a URL against PhishTank.
+* [phishunt Lookup](expansion.md#phishunt-lookup) · [Email and phishing](topics.md#email-and-phishing) — Look up a host in phishunt (phishunt.io), the free CC0 feed of live phishing domains: the phishing URLs detected on that exact host, the brand they target, when they were first seen, where they are hosted and which other feeds flag them.
+* [Phone Number Information](expansion.md#phone-number-information) · [Identity and OSINT](topics.md#identity-and-osint) — Offline phone-number normalization, numbering-plan geography and original carrier lookup.
+* [Plum Island IP History](expansion.md#plum-island-ip-history) · [Network infrastructure](topics.md#network-infrastructure) — Retrieve historical scan observations from the Plum Island Discovery API v1.
+* [Plum Island Search](expansion.md#plum-island-search) · [Network infrastructure](topics.md#network-infrastructure) — Find IPs observed with a domain, hostname, network or certificate fingerprint in Plum Island.
+* [PolySwarm Enrichment](expansion.md#polyswarm-enrichment) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Retrieve PolySwarm sample reputation, engine verdicts and file metadata.
+* [PolySwarm Sandbox](expansion.md#polyswarm-sandbox) · [Sandbox analysis](topics.md#sandbox-analysis) — Retrieve PolySwarm sandbox tasks or submit an existing PolySwarm sample for sandbox analysis.
+* [PPTX Enrich](expansion.md#pptx-enrich) · [File and media analysis](topics.md#file-and-media-analysis) — Module to extract freetext from a .pptx document.
+* [Proofpoint ET Intelligence](expansion.md#proofpoint-et-intelligence) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Enrich domains, IPv4 addresses and MD5 hashes using Proofpoint ET Intelligence.
+* [PTR Classification](expansion.md#ptr-classification) · [DNS and passive DNS](topics.md#dns-and-passive-dns) — Classify PTR hostnames and tag queried attributes with the ptrclassify taxonomy.
+* [Pulsedive](expansion.md#pulsedive) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Look up IP, domain and URL risk, linked threats, feeds and DNS observations in Pulsedive.
+* [Qintel QSentry Lookup](expansion.md#qintel-qsentry-lookup) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — A hover and expansion module which queries Qintel QSentry for ip reputation data
+* [QR Code Decode](expansion.md#qr-code-decode) · [Email and phishing](topics.md#email-and-phishing) — Decode QR codes from attachments OR remote URLs (Anti-Quishing).
+* [Qualys CVE Enrichment](expansion.md#qualys-cve-enrichment) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — Retrieve Qualys KnowledgeBase vulnerability details for a CVE identifier.
+* [RandomcoinDB Lookup](expansion.md#randomcoindb-lookup) · [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) — Module to access the ransomcoinDB (see https://ransomcoindb.concinnity-risks.com)
+* [RansomLook Lookup](expansion.md#ransomlook-lookup) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Search RansomLook for ransomware posts, groups, markets, breach metadata and ransom notes.
+* [RansomLook Actor Lookup](expansion.md#ransomlook-actor-lookup) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Look up a public RansomLook threat actor profile.
+* [RansomLook Group Lookup](expansion.md#ransomlook-group-lookup) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Look up a ransomware group, its tracked mirrors and associated posts.
+* [RansomLook Wallet Lookup](expansion.md#ransomlook-wallet-lookup) · [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) — Look up a tracked wallet or the tracked wallets associated with a ransomware group.
+* [Rapid7 AttackerKB lookup](expansion.md#rapid7-attackerkb-lookup) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — Module to lookup CVE attributes in Rapid7 AttackerKB.
+* [Real-time Blackhost Lists Lookup](expansion.md#real-time-blackhost-lists-lookup) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Module to check an IPv4 address against known RBLs.
+* [RDAP Lookup](expansion.md#rdap-lookup) · [Domains and WHOIS](topics.md#domains-and-whois) — An expansion module to query the public RDAP bootstrap (rdap.org) for registration data of a domain, hostname, IP address or URL. RDAP (Registration Data Access Protocol, RFC 9082/9083) is the free, unauthenticated and structured successor to WHOIS.
+* [Recorded Future Enrich](expansion.md#recorded-future-enrich) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Module to enrich attributes with threat intelligence from Recorded Future.
+* [Reverse DNS](expansion.md#reverse-dns) · [DNS and passive DNS](topics.md#dns-and-passive-dns) — Simple Reverse DNS expansion service to resolve reverse DNS from MISP attributes.
+* [ReversingLabs Malware Presence](expansion.md#reversinglabs-malware-presence) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Retrieve ReversingLabs file reputation and malware presence.
+* [ReversingLabs Spectra Analyze](expansion.md#reversinglabs-spectra-analyze) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Module to enrich file hashes, domains, IPs and URLs with ReversingLabs Spectra Analyze threat intelligence.
+* [ReversingLabs Spectra Intelligence Submission](expansion.md#reversinglabs-spectra-intelligence-submission) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Submit a file hash, URL or attachment to ReversingLabs Spectra Intelligence dynamic analysis.
+* [RIPEstat](expansion.md#ripestat) · [Routing and ASN](topics.md#routing-and-asn) — Query RIPEstat for the announcing ASNs, prefixes and ASN holders of IP, prefix and AS attributes.
+* [Robtex](expansion.md#robtex) · [DNS and passive DNS](topics.md#dns-and-passive-dns) — Look up Robtex passive DNS observations or network information.
+* [RST Cloud Cobalt Strike Beacon](expansion.md#rst-cloud-cobalt-strike-beacon) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Scan a target IP[:port] for a Cobalt Strike beacon configuration via RST Scan API.
+* [RST Cloud Favicon](expansion.md#rst-cloud-favicon) · [URLs and web archives](topics.md#urls-and-web-archives) — Fetch a target's favicon (image + all hashes for Shodan/Netlas/Censys pivoting) via RST Scan API.
+* [RST Cloud HTML Fetcher](expansion.md#rst-cloud-html-fetcher) · [URLs and web archives](topics.md#urls-and-web-archives) — Fetch rendered HTML body or extracted JavaScript for a URL/IP target via RST Scan API.
+* [RST Cloud IoC Lookup](expansion.md#rst-cloud-ioc-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Enrich indicators with RST Cloud threat intelligence. Returns an rst-ioc object (score, attribution, geo/ASN for IPs, DNS/WHOIS for domains, parsed components for URLs, related hashes for file hashes) linked back to the enriched attribute.
+* [RST Cloud Noise Control](expansion.md#rst-cloud-noise-control) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Check whether a value (IP, domain, URL or hash) is known-good / noise via RST Noise Control. Returns an rst-noise object (verdict, category) linked back to the enriched attribute.
+* [RST Cloud Screenshot](expansion.md#rst-cloud-screenshot) · [URLs and web archives](topics.md#urls-and-web-archives) — Capture a page screenshot (first/full/last frame) of a URL/IP target via RST Scan API.
+* [RST Cloud SSL Certificate](expansion.md#rst-cloud-ssl-certificate) · [Certificates and keys](topics.md#certificates-and-keys) — Fetch the SSL certificate for an IP[:port] as an x509 object via RST Scan API.
+* [RST Cloud Whois](expansion.md#rst-cloud-whois) · [Domains and WHOIS](topics.md#domains-and-whois) — Retrieve parsed WHOIS information for a domain via RST Cloud.
+* [Rulezet CVE Rule Lookup](expansion.md#rulezet-cve-rule-lookup) · [Detection rules and queries](topics.md#detection-rules-and-queries) — Find defensive Rulezet detection rules for a CVE and make them available to import into MISP.
+* [Rulezet Rule Validator](expansion.md#rulezet-rule-validator) · [Detection rules and queries](topics.md#detection-rules-and-queries) — Validate the syntax of detection rules (YARA, Sigma, Suricata, Zeek, NOVA, Wazuh, Kunai, NSE, CRS, Splunk, Elastic, KQL, ATR, PLUM, Sagan) with the Rulezet API.
+* [ScanMalware Lookup](expansion.md#scanmalware-lookup) · [URLs and web archives](topics.md#urls-and-web-archives) — Query ScanMalware for subdomains, browser-observed hosts and sandbox scan results.
+* [SecurityTrails Lookup](expansion.md#securitytrails-lookup) · [Domains and WHOIS](topics.md#domains-and-whois) — An expansion modules for SecurityTrails.
+* [Sekoia Intelligence Center](expansion.md#sekoia-intelligence-center) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Look up existing Sekoia threat intelligence for an observable.
+* [SerpApi Threat References](expansion.md#serpapi-threat-references) · [Identity and OSINT](topics.md#identity-and-osint) — Find public references for a supplied malware, campaign or threat actor name.
+* [ShadowTrackr](expansion.md#shadowtrackr) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Enrich IP addresses with ShadowTrackr false-positive and infrastructure context.
+* [Sherlock Lookup](expansion.md#sherlock-lookup) · [Identity and OSINT](topics.md#identity-and-osint) — Find social media accounts by username with Sherlock.
+* [Shodan Lookup](expansion.md#shodan-lookup) · [Network infrastructure](topics.md#network-infrastructure) — Module to query on Shodan.
+* [Shodan InternetDB](expansion.md#shodan-internetdb) · [Network infrastructure](topics.md#network-infrastructure) — Look up exposed services, hostnames, CPEs and vulnerabilities in the free Shodan InternetDB API.
+* [Shuffle Datastore Lookup](expansion.md#shuffle-datastore-lookup) · [Automation and workflows](topics.md#automation-and-workflows) — Look up a MISP observable's key in a selected Shuffle organization and Datastore category.
+* [SiberKapan Lookup](expansion.md#siberkapan-lookup) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Hover and expansion module to look up an IP address, a domain, a hostname or a URL in SiberKapan threat intelligence.
+* [Sigma Rule Converter](expansion.md#sigma-rule-converter) · [Detection rules and queries](topics.md#detection-rules-and-queries) — An expansion hover module to display the result of sigma queries.
+* [Sigma Syntax Validator](expansion.md#sigma-syntax-validator) · [Detection rules and queries](topics.md#detection-rules-and-queries) — An expansion hover module to perform a syntax check on sigma rules.
+* [SigMF Expansion](expansion.md#sigmf-expansion) · [Digital forensics](topics.md#digital-forensics) — Expands a SigMF Recording object into a SigMF Expanded Recording object, extracts a SigMF archive into a SigMF Recording object.
+* [Silent Push Enrichment](expansion.md#silent-push-enrichment) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Retrieve domain and IP risk and infrastructure context from Silent Push.
+* [SoChain](expansion.md#sochain) · [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) — Get the balance, activity, counterparties and address poisoning findings of a BTC, LTC, DOGE or ZEC address from SoChain.
+* [Socialscan Lookup](expansion.md#socialscan-lookup) · [Identity and OSINT](topics.md#identity-and-osint) — A hover module to get information on the availability of an email address or username on some online platforms.
+* [SOCRadar Threat Intelligence](expansion.md#socradar-threat-intelligence) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Enrich MISP attributes with SOCRadar threat intelligence. Queries SOCRadar IoC Enrichment API for categorization, malware families, threat actors, confidence scores, feed source history, and geographic attribution.
+* [Sophos Central Alert](expansion.md#sophos-central-alert) · [Alerts and incidents](topics.md#alerts-and-incidents) — Retrieve a Sophos Common API alert by its UUID.
+* [Sophos Audit Events](expansion.md#sophos-audit-events) · [Audit logs](topics.md#audit-logs) — Find Sophos audit activity by origin IP or actor email.
+* [Sophos Fusion Case](expansion.md#sophos-fusion-case) · [Case management](topics.md#case-management) — Retrieve a Sophos Fusion case and evidence references by case UUID.
+* [Sophos Fusion Detection](expansion.md#sophos-fusion-detection) · [Alerts and incidents](topics.md#alerts-and-incidents) — Retrieve a Sophos Fusion detection by ID.
+* [Sophos Email Quarantine](expansion.md#sophos-email-quarantine) · [Email and phishing](topics.md#email-and-phishing) — Find quarantined email by sender, recipient, subject, attachment name or Sophos email UUID.
+* [Sophos Endpoint](expansion.md#sophos-endpoint) · [Endpoint security](topics.md#endpoint-security) — Look up managed computers and servers in a Sophos tenant.
+* [Sophos Fusion Event](expansion.md#sophos-fusion-event) · [Alerts and incidents](topics.md#alerts-and-incidents) — Retrieve a Sophos Fusion event by resource name.
+* [Sophos Mobile Scan Results](expansion.md#sophos-mobile-scan-results) · [Endpoint security](topics.md#endpoint-security) — Look up a managed mobile device and its Intercept X scan results by Sophos device UUID.
+* [SophosLabs Intelix Lookup](expansion.md#sophoslabs-intelix-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — An expansion module to query the Sophoslabs intelix API to get additional information about an ip address, url, domain or sha256 attribute.
+* [URL Archiver](expansion.md#url-archiver) · [URLs and web archives](topics.md#urls-and-web-archives) — Module to cache web pages of analysis reports, OSINT sources. The module returns a page-capture object holding the cached page.
+* [SpamAssassin Email Report](expansion.md#spamassassin-email-report) · [Email and phishing](topics.md#email-and-phishing) — Score a MISP email attachment through an administrator-configured SpamAssassin daemon.
+* [SpamCop Lookup](expansion.md#spamcop-lookup) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Check an IPv4 address against the SpamCop Blocking List (SCBL).
+* [Splunk Saved Search Results](expansion.md#splunk-saved-search-results) · [Detection rules and queries](topics.md#detection-rules-and-queries) — Correlate an observable with completed results of an administrator-selected Splunk saved search.
+* [SSH Fingerprint](expansion.md#ssh-fingerprint) · [Certificates and keys](topics.md#certificates-and-keys) — Grab SSH server fingerprint from an IP and return as passive-ssh MISP object.
+* [Qualys SSL Labs](expansion.md#qualys-ssl-labs) · [Certificates and keys](topics.md#certificates-and-keys) — Retrieve SSL Labs API v4 TLS assessments, endpoint grades and certificate details for a hostname.
+* [Stairwell Lookup](expansion.md#stairwell-lookup) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Module to query the Stairwell API to get additional information about the input hash attribute
+* [STIX2 Pattern Generator](expansion.md#stix2-pattern-generator) · [Detection rules and queries](topics.md#detection-rules-and-queries) — Generate a validated STIX 2.1 pattern from a MISP attribute.
+* [STIX2 Pattern Syntax Validator](expansion.md#stix2-pattern-syntax-validator) · [Detection rules and queries](topics.md#detection-rules-and-queries) — An expansion hover module to perform a syntax check on stix2 patterns.
+* [StopForumSpam](expansion.md#stopforumspam) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Check StopForumSpam for existing IP address or email abuse reports.
+* [Symantec Threat Intel Network History](expansion.md#symantec-threat-intel-network-history) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Retrieve Symantec category changes and risk level history for a network indicator.
+* [Symantec Threat Intel Insight](expansion.md#symantec-threat-intel-insight) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Look up file and network reputation, confidence, prevalence and targeting in Symantec Threat Intel.
+* [Symantec Threat Intel Process Chain](expansion.md#symantec-threat-intel-process-chain) · [Endpoint security](topics.md#endpoint-security) — Retrieve ranked process lineages from Symantec telemetry for a SHA-256 hash.
+* [Symantec Threat Intel Protection](expansion.md#symantec-threat-intel-protection) · [Endpoint security](topics.md#endpoint-security) — Retrieve Symantec protection records for a file hash, domain or CVE identifier.
+* [Symantec Threat Intel Related Indicators](expansion.md#symantec-threat-intel-related-indicators) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Find indicators that Symantec associates with a file or network indicator.
+* [Team Cymru Malware Hash Registry](expansion.md#team-cymru-malware-hash-registry) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Look up a file hash in Team Cymru's Malware Hash Registry using DNS.
+* [Team Cymru Scout](expansion.md#team-cymru-scout) · [Network infrastructure](topics.md#network-infrastructure) — Retrieve Scout foundation intelligence for an IP address or search for a domain.
+* [Team Cymru Scout Search](expansion.md#team-cymru-scout-search) · [Network infrastructure](topics.md#network-infrastructure) — Run an explicit Scout search query and import the returned intelligence.
+* [ThreatCrowd Lookup](expansion.md#threatcrowd-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Module to get information from ThreatCrowd.
+* [ThreadFox Lookup](expansion.md#threadfox-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Module to search for an IOC on ThreatFox by abuse.ch.
+* [ThreatMiner Lookup](expansion.md#threatminer-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Module to get information from ThreatMiner.
+* [Tines Record Lookup](expansion.md#tines-record-lookup) · [Automation and workflows](topics.md#automation-and-workflows) — Find a MISP observable in a selected Tines record type and field using Records v2 search.
+* [TLS Certificate Check](expansion.md#tls-certificate-check) · [Certificates and keys](topics.md#certificates-and-keys) — Extract TLS certificate details from a domain and return as x509 MISP object.
+* [Tor Project Exit Observations](expansion.md#tor-project-exit-observations) · [Network infrastructure](topics.md#network-infrastructure) — Look up an IP address in the Tor Project's exit-address feed.
+* [Torq Observable Lookup](expansion.md#torq-observable-lookup) · [Automation and workflows](topics.md#automation-and-workflows) — Look up a MISP observable in Torq and return verified matches with reputation and threat intelligence.
+* [Trellix EDR Investigation](expansion.md#trellix-edr-investigation) · [Alerts and incidents](topics.md#alerts-and-incidents) — Look up a Trellix EDR investigation by UUID.
+* [Trellix EDR Threat](expansion.md#trellix-edr-threat) · [Alerts and incidents](topics.md#alerts-and-incidents) — Look up an EDR threat by numeric threat ID.
+* [Trellix ePO Device](expansion.md#trellix-epo-device) · [Endpoint security](topics.md#endpoint-security) — Look up ePO devices by computer name, IP, agent UUID or numeric device ID.
+* [Trellix ePO Event](expansion.md#trellix-epo-event) · [Alerts and incidents](topics.md#alerts-and-incidents) — Retrieve an ePO threat event by event UUID.
+* [Trellix Insights Campaign](expansion.md#trellix-insights-campaign) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Find an Insights campaign by UUID or exact name and retrieve its indicators.
+* [Trellix Insights Event](expansion.md#trellix-insights-event) · [Endpoint security](topics.md#endpoint-security) — Retrieve Insights executions by file hash or campaign UUID.
+* [Trellix Insights File](expansion.md#trellix-insights-file) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Look up a file by MD5 or SHA-256 in Trellix Insights.
+* [Trellix Real Protect Samples](expansion.md#trellix-real-protect-samples) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Find samples associated with a file MD5 in Real Protect.
+* [Trellix XDR Alert](expansion.md#trellix-xdr-alert) · [Alerts and incidents](topics.md#alerts-and-incidents) — Retrieve an XDR alert by UUID.
+* [Trellix XDR Case](expansion.md#trellix-xdr-case) · [Case management](topics.md#case-management) — Look up an XDR case by numeric case ID.
+* [Triage Report Enrichment](expansion.md#triage-report-enrichment) · [Sandbox analysis](topics.md#sandbox-analysis) — Retrieve Triage overview reports by trusted report link or search existing analyses by file hash. api_url defaults to https://tria.ge/api; configure https://private.tria.ge/api for private accounts. Overview reports preserve verdicts, signatures, extracted configuration and available analysis metadata. This module performs lookups only. It does not submit samples or poll unfinished tasks.
+* [Triage Submit](expansion.md#triage-submit) · [Sandbox analysis](topics.md#sandbox-analysis) — Module to submit samples to tria.ge
+* [TruSTAR Enrich](expansion.md#trustar-enrich) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Module to get enrich indicators with TruSTAR.
+* [TweetFeed Lookup](expansion.md#tweetfeed-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Look up an IOC in TweetFeed (tweetfeed.live), the free CC0 feed of URLs, domains, IPs and hashes shared by the infosec community on X/Twitter: who reported it and when, the source tweets and hashtags, cross-feed corroboration, AI-generated context and campaign membership.
+* [UnpacMe Lookup](expansion.md#unpacme-lookup) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Find existing UnpacMe unpacking results for a SHA-256 hash.
+* [URL DNS and ASN Expansion](expansion.md#url-dns-and-asn-expansion) · [DNS and passive DNS](topics.md#dns-and-passive-dns) — Resolve URL hosts into IPv4/IPv6 IP-port objects and IPv4 ASN objects.
+* [URL Shortener Resolver](expansion.md#url-shortener-resolver) · [URLs and web archives](topics.md#urls-and-web-archives) — Resolve known HTTP(S) URL shorteners into a shortened-link object.
+* [URLhaus Lookup](expansion.md#urlhaus-lookup) · [URLs and web archives](topics.md#urls-and-web-archives) — Query of the URLhaus API to get additional information about the input attribute.
+* [URLScan Lookup](expansion.md#urlscan-lookup) · [URLs and web archives](topics.md#urls-and-web-archives) — An expansion module to query urlscan.io.
+* [Validin DNS History](expansion.md#validin-dns-history) · [Network infrastructure](topics.md#network-infrastructure) — Validin internet dataset expansion. Returns dns-records, web crawls, registration (WHOIS) records, and certificates from Validin's historic internet intelligence dataset.
+* [VARIoT db Lookup](expansion.md#variot-db-lookup) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — An expansion module to query the VARIoT db API for more information about a vulnerability.
+* [VirusTotal v3 Lookup](expansion.md#virustotal-v3-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Enrich observables with the VirusTotal v3 API
+* [VirusTotal Sample Downloader](expansion.md#virustotal-sample-downloader) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Download an existing file from VirusTotal by hash.
+* [VirusTotal Public API Lookup](expansion.md#virustotal-public-api-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Enrich observables with the VirusTotal v3 public API
+* [VirusTotal Upload](expansion.md#virustotal-upload) · [Malware and file reputation](topics.md#malware-and-file-reputation) — Module to push malware samples to VirusTotal
+* [VMRay Analyzer Lookup](expansion.md#vmray-analyzer-lookup) · [Sandbox analysis](topics.md#sandbox-analysis) — Retrieve existing VMRay sample and analysis context by file hash.
+* [VMRay Submit](expansion.md#vmray-submit) · [Sandbox analysis](topics.md#sandbox-analysis) — Module to submit a sample to VMRay.
+* [VMware NSX Defender Enrich](expansion.md#vmware-nsx-defender-enrich) · [Sandbox analysis](topics.md#sandbox-analysis) — Module to enrich a file or URL with VMware NSX Defender.
+* [VPNDetection Lookup](expansion.md#vpndetection-lookup) · [Network infrastructure](topics.md#network-infrastructure) — An expansion and hover module to check an IP address for VPN, privacy relay, Tor, hosting, CDN and proxy use with VPNDetection, with its country and ASN. It works without an API key, and a free key keeps the VPN flag.
+* [VulDB](expansion.md#vuldb) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — Expand CVEs, VulDB identifiers and CPEs using the VulDB API.
+* [VulnDB Lookup](expansion.md#vulndb-lookup) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — Module to query VulnDB (Flashpoint).
+* [Vulnerability Lookup](expansion.md#vulnerability-lookup) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — Expand vulnerabilities and CPEs with Vulnerability Lookup advisories and enrichment
+* [Vulners Lookup](expansion.md#vulners-lookup) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — An expansion hover module to expand information about CVE id using Vulners API.
+* [Vysion Enrich](expansion.md#vysion-enrich) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Module to enrich the information by making use of the Vysion API.
+* [Webarchive (Wayback Machine)](expansion.md#webarchive-wayback-machine) · [URLs and web archives](topics.md#urls-and-web-archives) — Query the Internet Archive Wayback Machine for an existing web page snapshot.
+* [Webarchive Save Page Now](expansion.md#webarchive-save-page-now) · [URLs and web archives](topics.md#urls-and-web-archives) — Submit the supplied URL to Internet Archive Save Page Now for archiving.
+* [Website tracker extract](expansion.md#website-tracker-extract) · [URLs and web archives](topics.md#urls-and-web-archives) — Extract analytics, advertising, affiliate and publisher identifiers from HTML, scripts or HAR.
+* [Whisper](expansion.md#whisper) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Enrich IPs, domains, and ASNs with threat intelligence and infrastructure context from the Whisper graph.
+* [Whois Lookup](expansion.md#whois-lookup) · [Domains and WHOIS](topics.md#domains-and-whois) — Module to query a local instance of uwhois (https://github.com/rafiot/uwhoisd). It returns the registration record as raw text; the rdap module answers the same question as a structured whois object, over an unauthenticated protocol and without a local server, and is the better choice wherever RDAP covers the registry.
+* [WhoisFreaks Lookup](expansion.md#whoisfreaks-lookup) · [Domains and WHOIS](topics.md#domains-and-whois) — An expansion module for https://whoisfreaks.com/ that enriches a domain or an IP address. For a domain it queries the WHOIS, DNS and Domain Reputation APIs; for an IP address it queries the IP WHOIS, Geolocation and IP Security APIs. All lookups for a given attribute are executed in parallel.
+* [WiGLE Wi-Fi Geolocation](expansion.md#wigle-wi-fi-geolocation) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — Look up the estimated location of a Wi-Fi access point by BSSID in WiGLE.
+* [Wikidata Lookup](expansion.md#wikidata-lookup) · [Identity and OSINT](topics.md#identity-and-osint) — Look up Wikidata labels and aliases and return related annotation objects.
+* [WithSecure Elements Detections](expansion.md#withsecure-elements-detections) · [Alerts and incidents](topics.md#alerts-and-incidents) — List the detections of a Broad Context Detection (BCD) by incident UUID.
+* [WithSecure Elements Incident](expansion.md#withsecure-elements-incident) · [Alerts and incidents](topics.md#alerts-and-incidents) — Look up a Broad Context Detection (BCD) by incident UUID.
+* [WithSecure Elements Security Event](expansion.md#withsecure-elements-security-event) · [Alerts and incidents](topics.md#alerts-and-incidents) — Retrieve a security event by ID or recent events for a device UUID or email target.
+* [IBM X-Force Exchange Lookup](expansion.md#ibm-x-force-exchange-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — An expansion module for IBM X-Force Exchange.
+* [XLXS Enrich](expansion.md#xlxs-enrich) · [File and media analysis](topics.md#file-and-media-analysis) — Module to extract freetext from a .xlsx document.
+* [XposedOrNot Lookup](expansion.md#xposedornot-lookup) · [Data breaches and exposure](topics.md#data-breaches-and-exposure) — Query the XposedOrNot API to check whether an email address appears in known data breaches.
+* [YARA Rule Generator](expansion.md#yara-rule-generator) · [Detection rules and queries](topics.md#detection-rules-and-queries) — The module takes a hash attribute (md5, sha1, sha256, imphash) as input, and is returning a YARA rule from it.
+* [YARA Syntax Validator](expansion.md#yara-syntax-validator) · [Detection rules and queries](topics.md#detection-rules-and-queries) — An expansion hover module to perform a syntax check on if yara rules are valid or not.
+* [Yeti Lookup](expansion.md#yeti-lookup) · [Threat intelligence lookups](topics.md#threat-intelligence-lookups) — Module to process a query on Yeti.
+* [YouTube Video Metadata](expansion.md#youtube-video-metadata) · [Identity and OSINT](topics.md#identity-and-osint) — Look up a supplied YouTube video link using the YouTube Data API.
+* [Zetalytics Passive DNS](expansion.md#zetalytics-passive-dns) · [DNS and passive DNS](topics.md#dns-and-passive-dns) — Look up passive DNS records in Zetalytics.
+* [ZoomEye](expansion.md#zoomeye) · [Network infrastructure](topics.md#network-infrastructure) — Search ZoomEye API v2 for IP addresses, domains, hostnames and SHA-1 certificate fingerprints.
 
 ### Export Modules
-* [CEF Export](https://misp.github.io/misp-modules/export_mod/#cef-export) - Module to export a MISP event in CEF format.
-* [Cisco ASA ACL Export](https://misp.github.io/misp-modules/export_mod/#cisco-asa-acl-export) - Export IDS-marked network attributes as Cisco ASA 9.x IPv4/IPv6 extended ACL entries.
-* [Cisco fireSIGHT blockrule Export](https://misp.github.io/misp-modules/export_mod/#cisco-firesight-blockrule-export) - Module to export malicious network activity attributes to Cisco fireSIGHT manager block rules.
-* [CSV Export](https://misp.github.io/misp-modules/export_mod/#csv-export) - Export event and object attributes of any type as CSV.
-* [Microsoft Defender for Endpoint KQL Export](https://misp.github.io/misp-modules/export_mod/#microsoft-defender-for-endpoint-kql-export) - Validated, table-specific Defender hunting queries with bounded indicator batches
-* [Elastic ECS Export](https://misp.github.io/misp-modules/export_mod/#elastic-ecs-export) - Export event and object indicators as ECS threat indicators in Elasticsearch Bulk NDJSON.
-* [Fortinet FortiOS ACL Export](https://misp.github.io/misp-modules/export_mod/#fortinet-fortios-acl-export) - Export IDS-marked network attributes as FortiOS 7.4+ address objects, services and firewall policies.
-* [GoAML Export](https://misp.github.io/misp-modules/export_mod/#goaml-export) - This module is used to export MISP events containing transaction objects into GoAML format.
-* [Cited Intelligence Briefing Export](https://misp.github.io/misp-modules/export_mod/#cited-intelligence-briefing-export) - Export an intelligence briefing with key judgments, evidence citations and analyst review checks.
-* [Juniper Junos ACL Export](https://misp.github.io/misp-modules/export_mod/#juniper-junos-acl-export) - Export IDS-marked network attributes as Junos inet/inet6 stateless firewall filter set commands.
-* [Lite Export](https://misp.github.io/misp-modules/export_mod/#lite-export) - Lite export of a MISP event.
-* [EQL Query Export](https://misp.github.io/misp-modules/export_mod/#eql-query-export) - Export MISP event in Event Query Language
-* [MikroTik RouterOS ACL Export](https://misp.github.io/misp-modules/export_mod/#mikrotik-routeros-acl-export) - Export IDS-marked network attributes as RouterOS IPv4/IPv6 firewall filter commands.
-* [Nexthink NXQL Export](https://misp.github.io/misp-modules/export_mod/#nexthink-nxql-export) - Nexthink NXQL query export module
-* [OSQuery Export](https://misp.github.io/misp-modules/export_mod/#osquery-export) - Export MISP event and object indicators as an osquery query pack.
-* [Palo Alto PAN-OS ACL Export](https://misp.github.io/misp-modules/export_mod/#palo-alto-pan-os-acl-export) - Export IDS-marked network attributes as PAN-OS local security policy set commands.
-* [Event to PDF Export](https://misp.github.io/misp-modules/export_mod/#event-to-pdf-export) - Simple export of a MISP event to PDF.
-* [QRadar Reference Set Export](https://misp.github.io/misp-modules/export_mod/#qradar-reference-set-export) - Export deduplicated, typed MISP indicators as QRadar reference-set CSV or JSON values.
-* [Sigma Rule Export](https://misp.github.io/misp-modules/export_mod/#sigma-rule-export) - Export stored Sigma rules and optionally generate Windows IOC detections.
-* [Splunk Lookup Export](https://misp.github.io/misp-modules/export_mod/#splunk-lookup-export) - Export event and object indicators as a Splunk CSV lookup with CIM field mapping hints.
-* [Squid Proxy Export](https://misp.github.io/misp-modules/export_mod/#squid-proxy-export) - Export IDS-marked event and object attributes as Squid proxy ACLs and deny rules.
-* [Test Export](https://misp.github.io/misp-modules/export_mod/#test-export) - Skeleton export module.
-* [ThreatStream Export](https://misp.github.io/misp-modules/export_mod/#threatstream-export) - Module to export a structured CSV file for uploading to threatStream.
-* [ThreadConnect Export](https://misp.github.io/misp-modules/export_mod/#threadconnect-export) - Module to export a structured CSV file for uploading to ThreatConnect.
-* [Timesketch Observations Export](https://misp.github.io/misp-modules/export_mod/#timesketch-observations-export) - Export supported timestamped observations as Timesketch JSONL with MISP and source references.
-* [VirusTotal Collections Export](https://misp.github.io/misp-modules/export_mod/#virustotal-collections-export) - Creates a VT Collection from an event iocs.
-* [VirusTotal Graph Export](https://misp.github.io/misp-modules/export_mod/#virustotal-graph-export) - This module is used to create a VirusTotal Graph from a MISP event.
-* [Wazuh CDB Export](https://misp.github.io/misp-modules/export_mod/#wazuh-cdb-export) - Export MISP event and object indicators as a typed Wazuh CDB source list.
-* [YARA Rule Export](https://misp.github.io/misp-modules/export_mod/#yara-rule-export) - Export stored YARA collections and optionally generate literal IOC content searches.
-* [Zeek Intel Export](https://misp.github.io/misp-modules/export_mod/#zeek-intel-export) - Export validated MISP event and object indicators as a Zeek Intel Framework feed.
+
+* [BPF Export](export_mod.md#bpf-export) · [Network traffic](topics.md#network-traffic) — Export IDS-marked event and object network attributes as a tcpdump/libpcap capture filter.
+* [CEF Export](export_mod.md#cef-export) · [Data conversion and reporting](topics.md#data-conversion-and-reporting) — Module to export a MISP event in CEF format.
+* [Cisco IOS ACL Export](export_mod.md#cisco-ios-acl-export) · [Firewalls and access control](topics.md#firewalls-and-access-control) — Export IDS-marked network attributes as Cisco IOS/IOS-XE IPv4 and IPv6 ACL fragments.
+* [Cisco ASA ACL Export](export_mod.md#cisco-asa-acl-export) · [Firewalls and access control](topics.md#firewalls-and-access-control) — Export IDS-marked network attributes as Cisco ASA 9.x IPv4/IPv6 extended ACL entries.
+* [Cisco fireSIGHT blockrule Export](export_mod.md#cisco-firesight-blockrule-export) · [Firewalls and access control](topics.md#firewalls-and-access-control) — Module to export malicious network activity attributes to Cisco fireSIGHT manager block rules.
+* [CSV Export](export_mod.md#csv-export) · [Data conversion and reporting](topics.md#data-conversion-and-reporting) — Export event and object attributes of any type as CSV.
+* [Microsoft Defender for Endpoint KQL Export](export_mod.md#microsoft-defender-for-endpoint-kql-export) · [Detection rules and queries](topics.md#detection-rules-and-queries) — Validated, table-specific Defender hunting queries with bounded indicator batches
+* [Elastic ECS Export](export_mod.md#elastic-ecs-export) · [Indicator sharing](topics.md#indicator-sharing) — Export event and object indicators as ECS threat indicators in Elasticsearch Bulk NDJSON.
+* [Fortinet FortiOS ACL Export](export_mod.md#fortinet-fortios-acl-export) · [Firewalls and access control](topics.md#firewalls-and-access-control) — Export IDS-marked network attributes as FortiOS 7.4+ address objects, services and firewall policies.
+* [GeoJSON Export](export_mod.md#geojson-export) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — Export geojson attachments and geolocation objects as GeoJSON.
+* [GoAML Export](export_mod.md#goaml-export) · [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) — This module is used to export MISP events containing transaction objects into GoAML format.
+* [GPX Export](export_mod.md#gpx-export) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — Export gpx attachments and geolocation objects as GPX.
+* [Cited Intelligence Briefing Export](export_mod.md#cited-intelligence-briefing-export) · [Data conversion and reporting](topics.md#data-conversion-and-reporting) — Export an intelligence briefing with key judgments, evidence citations and analyst review checks.
+* [Juniper Junos ACL Export](export_mod.md#juniper-junos-acl-export) · [Firewalls and access control](topics.md#firewalls-and-access-control) — Export IDS-marked network attributes as Junos inet/inet6 stateless firewall filter set commands.
+* [KML Export](export_mod.md#kml-export) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — Export geolocations as KML or return a single original KML attachment unchanged.
+* [KMZ Export](export_mod.md#kmz-export) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — Export original KML/KMZ datasets and geolocations as a KMZ package.
+* [Lite Export](export_mod.md#lite-export) · [Data conversion and reporting](topics.md#data-conversion-and-reporting) — Lite export of a MISP event.
+* [EQL Query Export](export_mod.md#eql-query-export) · [Detection rules and queries](topics.md#detection-rules-and-queries) — Export MISP event in Event Query Language
+* [MikroTik RouterOS ACL Export](export_mod.md#mikrotik-routeros-acl-export) · [Firewalls and access control](topics.md#firewalls-and-access-control) — Export IDS-marked network attributes as RouterOS IPv4/IPv6 firewall filter commands.
+* [Netfilter nftables Export](export_mod.md#netfilter-nftables-export) · [Firewalls and access control](topics.md#firewalls-and-access-control) — Export IDS-marked event and object network attributes as nftables block or logging rules.
+* [Nexthink NXQL Export](export_mod.md#nexthink-nxql-export) · [Detection rules and queries](topics.md#detection-rules-and-queries) — Nexthink NXQL query export module
+* [NMEA 0183 Export](export_mod.md#nmea-0183-export) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — Export original NMEA 0183 log attachments in a ZIP archive.
+* [OSQuery Export](export_mod.md#osquery-export) · [Detection rules and queries](topics.md#detection-rules-and-queries) — Export MISP event and object indicators as an osquery query pack.
+* [OWASP CRS Export](export_mod.md#owasp-crs-export) · [Firewalls and access control](topics.md#firewalls-and-access-control) — Export IDS-marked proxy and HTTP indicators as custom ModSecurity rules alongside OWASP CRS.
+* [Palo Alto PAN-OS ACL Export](export_mod.md#palo-alto-pan-os-acl-export) · [Firewalls and access control](topics.md#firewalls-and-access-control) — Export IDS-marked network attributes as PAN-OS local security policy set commands.
+* [Event to PDF Export](export_mod.md#event-to-pdf-export) · [Data conversion and reporting](topics.md#data-conversion-and-reporting) — Simple export of a MISP event to PDF.
+* [OpenBSD PF Export](export_mod.md#openbsd-pf-export) · [Firewalls and access control](topics.md#firewalls-and-access-control) — Export IDS-marked event and object network attributes as OpenBSD PF block or logging rules.
+* [QRadar Reference Set Export](export_mod.md#qradar-reference-set-export) · [Indicator sharing](topics.md#indicator-sharing) — Export deduplicated, typed MISP indicators as QRadar reference-set CSV or JSON values.
+* [Sigma Rule Export](export_mod.md#sigma-rule-export) · [Detection rules and queries](topics.md#detection-rules-and-queries) — Export stored Sigma rules and optionally generate Windows IOC detections.
+* [Splunk Lookup Export](export_mod.md#splunk-lookup-export) · [Indicator sharing](topics.md#indicator-sharing) — Export event and object indicators as a Splunk CSV lookup with CIM field mapping hints.
+* [Squid Proxy Export](export_mod.md#squid-proxy-export) · [Firewalls and access control](topics.md#firewalls-and-access-control) — Export IDS-marked event and object attributes as Squid proxy ACLs and deny rules.
+* [STIX2 Pattern Export](export_mod.md#stix2-pattern-export) · [Detection rules and queries](topics.md#detection-rules-and-queries) — Export stored STIX patterns and generate patterns from IDS-marked MISP attributes.
+* [Test Export](export_mod.md#test-export) · [Examples and testing](topics.md#examples-and-testing) — Skeleton export module.
+* [ThreatStream Export](export_mod.md#threatstream-export) · [Indicator sharing](topics.md#indicator-sharing) — Module to export a structured CSV file for uploading to threatStream.
+* [ThreadConnect Export](export_mod.md#threadconnect-export) · [Indicator sharing](topics.md#indicator-sharing) — Module to export a structured CSV file for uploading to ThreatConnect.
+* [Timesketch Observations Export](export_mod.md#timesketch-observations-export) · [Digital forensics](topics.md#digital-forensics) — Export supported timestamped observations as Timesketch JSONL with MISP and source references.
+* [VirusTotal Collections Export](export_mod.md#virustotal-collections-export) · [Indicator sharing](topics.md#indicator-sharing) — Creates a VT Collection from an event iocs.
+* [VirusTotal Graph Export](export_mod.md#virustotal-graph-export) · [Indicator sharing](topics.md#indicator-sharing) — This module is used to create a VirusTotal Graph from a MISP event.
+* [Wazuh CDB Export](export_mod.md#wazuh-cdb-export) · [Indicator sharing](topics.md#indicator-sharing) — Export MISP event and object indicators as a typed Wazuh CDB source list.
+* [YARA Rule Export](export_mod.md#yara-rule-export) · [Detection rules and queries](topics.md#detection-rules-and-queries) — Export stored YARA collections and optionally generate literal IOC content searches.
+* [Zeek Intel Export](export_mod.md#zeek-intel-export) · [Indicator sharing](topics.md#indicator-sharing) — Export validated MISP event and object indicators as a Zeek Intel Framework feed.
 
 ### Import Modules
-* [ADTimeline Import](https://misp.github.io/misp-modules/import_mod/#adtimeline-import) - Import ADTimeline CSV replication metadata with linked-value times, server-scoped counters and source provenance.
-* [ANYRUN Sandbox Import](https://misp.github.io/misp-modules/import_mod/#anyrun-sandbox-import) - A module designed to retrieve an analysis report from the ANY.RUN Sandbox by its unique ID and extract results (such as verdict, malware tags, and IOCs), converting them into MISP attributes within your event.
-* [AWS CloudTrail Audit Logs Import](https://misp.github.io/misp-modules/import_mod/#aws-cloudtrail-audit-logs-import) - Import AWS CloudTrail JSON or JSON.gz audit records with source provenance.
-* [Atlassian Cloud Audit Logs Import](https://misp.github.io/misp-modules/import_mod/#atlassian-cloud-audit-logs-import) - Import Atlassian Administration audit CSV and Organizations Events API JSON.
-* [Autopsy and Mobile Forensic Selected Results Import](https://misp.github.io/misp-modules/import_mod/#autopsy-and-mobile-forensic-selected-results-import) - Import selected browser, download, communication and application artifacts with forensic provenance.
-* [Azure Activity Log Import](https://misp.github.io/misp-modules/import_mod/#azure-activity-log-import) - Import Azure Resource Manager Activity Log evidence from local JSON exports.
-* [PDNS COF Importer](https://misp.github.io/misp-modules/import_mod/#pdns-cof-importer) - Passive DNS Common Output Format (COF) MISP importer
-* [CSV Import](https://misp.github.io/misp-modules/import_mod/#csv-import) - Import MISP attributes from base64-encoded UTF-8 CSV contents.
-* [Cuckoo Sandbox Import](https://misp.github.io/misp-modules/import_mod/#cuckoo-sandbox-import) - Module to import Cuckoo JSON.
-* [DMARC Import](https://misp.github.io/misp-modules/import_mod/#dmarc-import) - Import DMARC aggregate XML reports, including gzip and ZIP files.
-* [Email Import](https://misp.github.io/misp-modules/import_mod/#email-import) - Email import module for MISP
-* [Hayabusa and Chainsaw Findings Import](https://misp.github.io/misp-modules/import_mod/#hayabusa-and-chainsaw-findings-import) - Import Hayabusa timelines and Chainsaw hunt results as unreviewed detections with linked Windows event context.
 
-* [File and Media Metadata Import](https://misp.github.io/misp-modules/import_mod/#file-and-media-metadata-import) - Import metadata from an uploaded file without an external service.
-* [GoAML Import](https://misp.github.io/misp-modules/import_mod/#goaml-import) - Module to import MISP objects about financial transactions from GoAML files.
-* [GitHub Enterprise Audit Logs Import](https://misp.github.io/misp-modules/import_mod/#github-enterprise-audit-logs-import) - Import saved GitHub organization and enterprise audit logs and Git events.
-* [Google Cloud Audit Logs Import](https://misp.github.io/misp-modules/import_mod/#google-cloud-audit-logs-import) - Import native Google Cloud Audit Logs with authorization decisions and IAM binding changes.
-* [Google Workspace Audit Logs Import](https://misp.github.io/misp-modules/import_mod/#google-workspace-audit-logs-import) - Import saved Google Workspace login, admin, Drive and OAuth token activity.
-* [Import Blueprint](https://misp.github.io/misp-modules/import_mod/#import-blueprint) - Generic blueprint to be copy-pasted to quickly boostrap creation of import module.
-* [Joe Sandbox Import](https://misp.github.io/misp-modules/import_mod/#joe-sandbox-import) - A module to import data from a Joe Sandbox analysis json report.
-* [Lastline Import](https://misp.github.io/misp-modules/import_mod/#lastline-import) - Deprecation notice: this module will be deprecated by December 2021, please use vmware_nsx module.  Module to import and parse reports from Lastline analysis links.
-* [Kubernetes API Audit Logs Import](https://misp.github.io/misp-modules/import_mod/#kubernetes-api-audit-logs-import) - Import Kubernetes API audit events and group stages by cluster and audit ID.
-* [Microsoft Identity and Audit Logs Import](https://misp.github.io/misp-modules/import_mod/#microsoft-identity-and-audit-logs-import) - Import Entra sign-in and directory audit logs and Microsoft Purview Unified Audit Log exports.
-* [MISP JSON Import](https://misp.github.io/misp-modules/import_mod/#misp-json-import) - Module to import MISP JSON format for merging MISP events.
-* [OCR Import](https://misp.github.io/misp-modules/import_mod/#ocr-import) - Optical Character Recognition (OCR) module for MISP.
-* [OCSF Event Import](https://misp.github.io/misp-modules/import_mod/#ocsf-event-import) - Import OCSF events and selected observables from a local JSON or JSON Lines export.
-* [Okta System Log Import](https://misp.github.io/misp-modules/import_mod/#okta-system-log-import) - Import saved Okta System Log events with typed targets and investigation links.
-* [OpenIOC Import](https://misp.github.io/misp-modules/import_mod/#openioc-import) - Import legacy OpenIOC 1.0 and 1.1 files into MISP.
-* [OSQuery Results Import](https://misp.github.io/misp-modules/import_mod/#osquery-results-import) - Import osquery snapshots and differential results with host, query/pack and source-indicator provenance.
-* [PCAP Import](https://misp.github.io/misp-modules/import_mod/#pcap-import) - Import a PCAP or PCAPNG capture, including reassembled files, emails and network indicators.
-* [Suricata EVE Observations Import](https://misp.github.io/misp-modules/import_mod/#suricata-eve-observations-import) - Import selected Suricata EVE findings with timestamps, flow/Community IDs, signatures and capture references.
-* [TAXII 2.1 Import](https://misp.github.io/misp-modules/import_mod/#taxii-2.1-import) - Import content from a TAXII 2.1 server
-* [CSV Test Import](https://misp.github.io/misp-modules/import_mod/#csv-test-import) - Simple CSV import tool with mapable columns
-* [ThreadAnalyzer Sandbox Import](https://misp.github.io/misp-modules/import_mod/#threadanalyzer-sandbox-import) - Module to import ThreatAnalyzer archive.zip / analysis.json files.
-* [Timesketch and Plaso Findings Import](https://misp.github.io/misp-modules/import_mod/#timesketch-and-plaso-findings-import) - Import selected or annotated Timesketch/Plaso entries with source references and annotation context.
-* [URL Import](https://misp.github.io/misp-modules/import_mod/#url-import) - Simple URL import tool with Faup
-* [Velociraptor Results Import](https://misp.github.io/misp-modules/import_mod/#velociraptor-results-import) - Import Velociraptor JSON, JSONL or CSV results with linked forensic observations and provenance.
-
-* [VMRay API Import](https://misp.github.io/misp-modules/import_mod/#vmray-api-import) - Module to import VMRay (VTI) results.
-* [VMRay Summary JSON Import](https://misp.github.io/misp-modules/import_mod/#vmray-summary-json-import) - Import a VMRay Summary JSON report.
-
-* [Volatility 3 Results Import](https://misp.github.io/misp-modules/import_mod/#volatility-3-results-import) - Import Volatility 3 process, network, suspicious-memory and YARA results with memory-image provenance.
-
-* [Portable Web Archive Evidence Import](https://misp.github.io/misp-modules/import_mod/#portable-web-archive-evidence-import) - Import local HAR, WARC and WACZ captures with HTTP metadata and WACZ digest verification.
-* [Zeek Observations Import](https://misp.github.io/misp-modules/import_mod/#zeek-observations-import) - Import selected Zeek records with timestamps, connection/Community IDs and capture provenance.
+* [ADTimeline Import](import_mod.md#adtimeline-import) · [Digital forensics](topics.md#digital-forensics) — Import ADTimeline CSV replication metadata with linked-value times, server-scoped counters and source provenance.
+* [ANYRUN Sandbox Import](import_mod.md#anyrun-sandbox-import) · [Sandbox analysis](topics.md#sandbox-analysis) — A module designed to retrieve an analysis report from the ANY.RUN Sandbox by its unique ID and extract results (such as verdict, malware tags, and IOCs), converting them into MISP attributes within your event.
+* [Atlassian Cloud Audit Logs Import](import_mod.md#atlassian-cloud-audit-logs-import) · [Audit logs](topics.md#audit-logs) — Import Atlassian Administration audit CSV and Organizations Events API JSON.
+* [Autopsy and Mobile Forensic Selected Results Import](import_mod.md#autopsy-and-mobile-forensic-selected-results-import) · [Digital forensics](topics.md#digital-forensics) — Import selected browser, download, communication and application artifacts with forensic provenance.
+* [AWS CloudTrail Audit Logs Import](import_mod.md#aws-cloudtrail-audit-logs-import) · [Audit logs](topics.md#audit-logs) — Import AWS CloudTrail JSON or JSON.gz audit records with source provenance.
+* [Azure Activity Log Import](import_mod.md#azure-activity-log-import) · [Audit logs](topics.md#audit-logs) — Import Azure Resource Manager Activity Log evidence from local JSON exports.
+* [PDNS COF Importer](import_mod.md#pdns-cof-importer) · [DNS and passive DNS](topics.md#dns-and-passive-dns) — Passive DNS Common Output Format (COF) MISP importer
+* [Cortex Job Report Import](import_mod.md#cortex-job-report-import) · [Automation and workflows](topics.md#automation-and-workflows) — Import a saved TheHive Cortex job report into MISP.
+* [CSV Import](import_mod.md#csv-import) · [Data conversion and reporting](topics.md#data-conversion-and-reporting) — Import MISP attributes from base64-encoded UTF-8 CSV contents.
+* [Cuckoo Sandbox Import](import_mod.md#cuckoo-sandbox-import) · [Sandbox analysis](topics.md#sandbox-analysis) — Module to import Cuckoo and CAPE JSON reports or analysis archives.
+* [Darkmoon Import](import_mod.md#darkmoon-import) · [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — Module to import the JSON findings of the Darkmoon autonomous AI penetration testing platform.
+* [DMARC Import](import_mod.md#dmarc-import) · [Email and phishing](topics.md#email-and-phishing) — Import DMARC aggregate XML reports, including gzip and ZIP files.
+* [Email Import](import_mod.md#email-import) · [Email and phishing](topics.md#email-and-phishing) — Email import module for MISP
+* [Hayabusa and Chainsaw Findings Import](import_mod.md#hayabusa-and-chainsaw-findings-import) · [Digital forensics](topics.md#digital-forensics) — Import Hayabusa timelines and Chainsaw hunt results as unreviewed detections with linked Windows event context.
+* [File and Media Metadata Import](import_mod.md#file-and-media-metadata-import) · [File and media analysis](topics.md#file-and-media-analysis) — Import metadata from an uploaded file without an external service.
+* [GeoJSON Import](import_mod.md#geojson-import) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — Import GeoJSON datasets with linked geolocation objects for point features.
+* [GitHub Enterprise Audit Logs Import](import_mod.md#github-enterprise-audit-logs-import) · [Audit logs](topics.md#audit-logs) — Import saved GitHub organization and enterprise audit logs and Git events.
+* [GoAML Import](import_mod.md#goaml-import) · [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) — Module to import MISP objects about financial transactions from GoAML files.
+* [Google Cloud Audit Logs Import](import_mod.md#google-cloud-audit-logs-import) · [Audit logs](topics.md#audit-logs) — Import native Google Cloud Audit Logs with authorization decisions and IAM binding changes.
+* [Google Workspace Audit Logs Import](import_mod.md#google-workspace-audit-logs-import) · [Audit logs](topics.md#audit-logs) — Import saved Google Workspace login, admin, Drive and OAuth token activity.
+* [GPX Import](import_mod.md#gpx-import) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — Import GPX files as a gpx object with linked geolocation objects.
+* [Import Blueprint](import_mod.md#import-blueprint) · [Examples and testing](topics.md#examples-and-testing) — Generic blueprint to be copy-pasted to quickly boostrap creation of import module.
+* [Joe Sandbox Import](import_mod.md#joe-sandbox-import) · [Sandbox analysis](topics.md#sandbox-analysis) — A module to import data from a Joe Sandbox analysis json report.
+* [KML/KMZ Import](import_mod.md#kmlkmz-import) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — Import KML documents and KMZ packages with linked Point and gx:Track geolocations.
+* [Kubernetes API Audit Logs Import](import_mod.md#kubernetes-api-audit-logs-import) · [Audit logs](topics.md#audit-logs) — Import Kubernetes API audit events and group stages by cluster and audit ID.
+* [Lastline Import](import_mod.md#lastline-import) · [Sandbox analysis](topics.md#sandbox-analysis) — Deprecation notice: this module will be deprecated by December 2021, please use vmware_nsx module.  Module to import and parse reports from Lastline analysis links.
+* [Microsoft Identity and Audit Logs Import](import_mod.md#microsoft-identity-and-audit-logs-import) · [Audit logs](topics.md#audit-logs) — Import Entra sign-in and directory audit logs and Microsoft Purview Unified Audit Log exports.
+* [MISP JSON Import](import_mod.md#misp-json-import) · [Data conversion and reporting](topics.md#data-conversion-and-reporting) — Module to import MISP JSON format for merging MISP events.
+* [NMEA 0183 Import](import_mod.md#nmea-0183-import) · [Geolocation and mapping](topics.md#geolocation-and-mapping) — Import NMEA 0183 receiver logs with linked geolocation observations.
+* [OCR Import](import_mod.md#ocr-import) · [File and media analysis](topics.md#file-and-media-analysis) — Optical Character Recognition (OCR) module for MISP.
+* [OCSF Event Import](import_mod.md#ocsf-event-import) · [Audit logs](topics.md#audit-logs) — Import OCSF events and selected observables from a local JSON or JSON Lines export.
+* [Okta System Log Import](import_mod.md#okta-system-log-import) · [Audit logs](topics.md#audit-logs) — Import saved Okta System Log events with typed targets and investigation links.
+* [OpenIOC Import](import_mod.md#openioc-import) · [Detection rules and queries](topics.md#detection-rules-and-queries) — Import legacy OpenIOC 1.0 and 1.1 files into MISP.
+* [OSQuery Results Import](import_mod.md#osquery-results-import) · [Digital forensics](topics.md#digital-forensics) — Import osquery snapshots and differential results with host, query/pack and source-indicator provenance.
+* [PCAP Import](import_mod.md#pcap-import) · [Network traffic](topics.md#network-traffic) — Import a PCAP or PCAPNG capture, including reassembled files, emails and network indicators.
+* [SOCRadar TAXII Feed Import](import_mod.md#socradar-taxii-feed-import) · [Indicator sharing](topics.md#indicator-sharing) — Import threat indicators from SOCRadar TAXII 2.1 feed with MITRE ATT&CK, malware family, confidence, and geo tagging. Leave collection_id empty and type 'list' to discover available collections.
+* [Sophos SIEM Import](import_mod.md#sophos-siem-import) · [Alerts and incidents](topics.md#alerts-and-incidents) — Import a time interval of alerts or events from the Sophos SIEM Integration API.
+* [Suricata EVE Observations Import](import_mod.md#suricata-eve-observations-import) · [Network traffic](topics.md#network-traffic) — Import selected Suricata EVE findings with timestamps, flow/Community IDs, signatures and capture references.
+* [TAXII 2.1 Import](import_mod.md#taxii-21-import) · [Indicator sharing](topics.md#indicator-sharing) — Import content from a TAXII 2.1 server
+* [CSV Test Import](import_mod.md#csv-test-import) · [Examples and testing](topics.md#examples-and-testing) — Simple CSV import tool with mapable columns
+* [ThreadAnalyzer Sandbox Import](import_mod.md#threadanalyzer-sandbox-import) · [Sandbox analysis](topics.md#sandbox-analysis) — Module to import ThreatAnalyzer archive.zip / analysis.json files.
+* [Timesketch and Plaso Findings Import](import_mod.md#timesketch-and-plaso-findings-import) · [Digital forensics](topics.md#digital-forensics) — Import selected or annotated Timesketch/Plaso entries with source references and annotation context.
+* [URL Import](import_mod.md#url-import) · [URLs and web archives](topics.md#urls-and-web-archives) — Simple URL import tool with Faup
+* [Velociraptor Results Import](import_mod.md#velociraptor-results-import) · [Digital forensics](topics.md#digital-forensics) — Import Velociraptor JSON, JSONL or CSV results with linked forensic observations and provenance.
+* [VMRay API Import](import_mod.md#vmray-api-import) · [Sandbox analysis](topics.md#sandbox-analysis) — Module to import VMRay (VTI) results.
+* [VMRay Summary JSON Import](import_mod.md#vmray-summary-json-import) · [Sandbox analysis](topics.md#sandbox-analysis) — Import a VMRay Summary JSON report.
+* [Volatility 3 Results Import](import_mod.md#volatility-3-results-import) · [Digital forensics](topics.md#digital-forensics) — Import Volatility 3 process, network, suspicious-memory and YARA results with memory-image provenance.
+* [Portable Web Archive Evidence Import](import_mod.md#portable-web-archive-evidence-import) · [URLs and web archives](topics.md#urls-and-web-archives) — Import local HAR, WARC and WACZ captures with HTTP metadata and WACZ digest verification.
+* [Zeek Observations Import](import_mod.md#zeek-observations-import) · [Network traffic](topics.md#network-traffic) — Import selected Zeek records with timestamps, connection/Community IDs and capture provenance.
 
 ### Action Modules
-* [Cortex XDR IOC Publish](https://misp.github.io/misp-modules/action_mod/#cortex-xdr-ioc-publish) - Upload missing Cortex XDR IOC rules from IDS-marked MISP event and object attributes.
-* [Cortex XSOAR Incident Create](https://misp.github.io/misp-modules/action_mod/#cortex-xsoar-incident-create) - Create a Cortex XSOAR 8 incident with a MISP event reference and selected-data counts.
-* [CrowdStrike IOC Publish](https://misp.github.io/misp-modules/action_mod/#crowdstrike-ioc-publish) - Create and renew module-owned Falcon custom IOCs from MISP event and object attributes.
-* [IRC](https://misp.github.io/misp-modules/action_mod/#irc) - Send a message to an IRC channel.
-* [Matrix](https://misp.github.io/misp-modules/action_mod/#matrix) - Send a message to an unencrypted Matrix room.
-* [Mattermost](https://misp.github.io/misp-modules/action_mod/#mattermost) - Simplistic module to send message to a Mattermost channel.
-* [n8n Webhook](https://misp.github.io/misp-modules/action_mod/#n8n-webhook) - Send selected MISP event attributes to an authenticated n8n Webhook trigger.
-* [Nextcloud talk](https://misp.github.io/misp-modules/action_mod/#nextcloud-talk) - Simplistic module to send a message to a Nextcloud talk conversation.
-* [OSQuery Pack Publish](https://misp.github.io/misp-modules/action_mod/#osquery-pack-publish) - Publish a MISP query pack to a configured local osquery pack directory.
-* [QRadar Reference Set Publish](https://misp.github.io/misp-modules/action_mod/#qradar-reference-set-publish) - Publish typed MISP indicators to an existing QRadar reference set and explicit domain.
-* [SentinelOne IOC Publish](https://misp.github.io/misp-modules/action_mod/#sentinelone-ioc-publish) - Publish MISP event and object indicators to SentinelOne Threat Intelligence with explicit scope.
-* [Shuffle Workflow Execute](https://misp.github.io/misp-modules/action_mod/#shuffle-workflow-execute) - Start a Shuffle workflow with selected MISP event and object attributes as its JSON execution argument.
-* [Signal](https://misp.github.io/misp-modules/action_mod/#signal) - Send a message to Signal recipients or a group through signal-cli-rest-api.
-* [Slack](https://misp.github.io/misp-modules/action_mod/#slack) - Simplistic module to send messages to a Slack channel.
-* [Test action](https://misp.github.io/misp-modules/action_mod/#test-action) - This module is merely a test, always returning true. Triggers on event publishing.
-* [Tines Case Create](https://misp.github.io/misp-modules/action_mod/#tines-case-create) - Create a Tines Cases v2 case with a MISP event reference and selected-data counts.
-* [Torq Case Create](https://misp.github.io/misp-modules/action_mod/#torq-case-create) - Create a Torq case with a MISP event reference, provenance tags and selected-data counts.
-* [Wazuh CDB Publish](https://misp.github.io/misp-modules/action_mod/#wazuh-cdb-publish) - Upload MISP event and object indicators to an explicitly named Wazuh CDB source list.
 
+* [AbuseIPDB IP Report](action_mod.md#abuseipdb-ip-report) · [Blocklists and reputation](topics.md#blocklists-and-reputation) — Submit one public IP abuse report with selected categories.
+* [AWS Lambda Reporting Job](action_mod.md#aws-lambda-reporting-job) · [Automation and workflows](topics.md#automation-and-workflows) — Queue a preconfigured AWS Lambda event reporting function.
+* [Binalyze AIR Endpoint Response](action_mod.md#binalyze-air-endpoint-response) · [Endpoint security](topics.md#endpoint-security) — Request containment or approved event-log collection for a single Binalyze AIR asset.
+* [Cisco Secure Endpoint Response](action_mod.md#cisco-secure-endpoint-response) · [Endpoint security](topics.md#endpoint-security) — Manage connector isolation, configured group assignment and simple custom detections.
+* [Cisco Umbrella Destination Enforcement](action_mod.md#cisco-umbrella-destination-enforcement) · [Firewalls and access control](topics.md#firewalls-and-access-control) — Add a hostname to a Cisco Umbrella block list or remove a MISP-managed entry.
+* [Cortex XDR IOC Publish](action_mod.md#cortex-xdr-ioc-publish) · [Indicator sharing](topics.md#indicator-sharing) — Upload missing Cortex XDR IOC rules from IDS-marked MISP event and object attributes.
+* [Cortex XSOAR Incident Create](action_mod.md#cortex-xsoar-incident-create) · [Case management](topics.md#case-management) — Create a Cortex XSOAR 8 incident with a MISP event reference and selected-data counts.
+* [CrowdStrike IOC Publish](action_mod.md#crowdstrike-ioc-publish) · [Indicator sharing](topics.md#indicator-sharing) — Create and renew module-owned Falcon custom IOCs from MISP event and object attributes.
+* [DNS RPZ Update](action_mod.md#dns-rpz-update) · [Firewalls and access control](topics.md#firewalls-and-access-control) — Add or remove one NXDOMAIN policy in an administrator-configured DNS Response Policy Zone.
+* [Doppel Alert and Takedown](action_mod.md#doppel-alert-and-takedown) · [Takedowns](topics.md#takedowns) — Create Doppel alerts or explicitly request takedown for an existing alert.
+* [EclecticIQ Indicator Publish](action_mod.md#eclecticiq-indicator-publish) · [Indicator sharing](topics.md#indicator-sharing) — Publish marked indicators from one MISP event to EclecticIQ Intelligence Center.
+* [Elastic Security Alert Status](action_mod.md#elastic-security-alert-status) · [Alerts and incidents](topics.md#alerts-and-incidents) — Set an explicit set of Elastic Security detection alerts to a workflow status.
+* [Export to Sentinel or Defender](action_mod.md#export-to-sentinel-or-defender) · [Indicator sharing](topics.md#indicator-sharing) — Export indicators to Microsoft Sentinel or Microsoft Defender. Requires an existing installation of MISP2Sentinel or MISP2Defender.
+* [Gatewatcher CTI Exposure Summary](action_mod.md#gatewatcher-cti-exposure-summary) · [Data breaches and exposure](topics.md#data-breaches-and-exposure) — Summarize Gatewatcher CTI Identity exposure for one configured organization domain.
+* [HarfangLab Endpoint Containment](action_mod.md#harfanglab-endpoint-containment) · [Endpoint security](topics.md#endpoint-security) — Request isolation or release and read the reported isolation state for one HarfangLab agent.
+* [IRC](action_mod.md#irc) · [Messaging and notifications](topics.md#messaging-and-notifications) — Send a message to an IRC channel.
+* [Jamf Protect Prevent List](action_mod.md#jamf-protect-prevent-list) · [Endpoint security](topics.md#endpoint-security) — Create or remove a MISP-managed single-hash prevent list in Jamf Protect.
+* [Matrix](action_mod.md#matrix) · [Messaging and notifications](topics.md#messaging-and-notifications) — Send a message to an unencrypted Matrix room.
+* [Mattermost](action_mod.md#mattermost) · [Messaging and notifications](topics.md#messaging-and-notifications) — Simplistic module to send message to a Mattermost channel.
+* [MineMeld LocalDB Indicator Publish](action_mod.md#minemeld-localdb-indicator-publish) · [Indicator sharing](topics.md#indicator-sharing) — Publish one IP, domain or URL indicator to an existing self-hosted MineMeld LocalDB node.
+* [n8n Webhook](action_mod.md#n8n-webhook) · [Automation and workflows](topics.md#automation-and-workflows) — Send selected MISP event attributes to an authenticated n8n Webhook trigger.
+* [Netcraft Takedown Request](action_mod.md#netcraft-takedown-request) · [Takedowns](topics.md#takedowns) — Submit a reviewed phishing URL to a contracted Netcraft takedown endpoint.
+* [Nextcloud talk](action_mod.md#nextcloud-talk) · [Messaging and notifications](topics.md#messaging-and-notifications) — Simplistic module to send a message to a Nextcloud talk conversation.
+* [OSQuery Pack Publish](action_mod.md#osquery-pack-publish) · [Detection rules and queries](topics.md#detection-rules-and-queries) — Publish a MISP query pack to a configured local osquery pack directory.
+* [QRadar Reference Set Publish](action_mod.md#qradar-reference-set-publish) · [Indicator sharing](topics.md#indicator-sharing) — Publish typed MISP indicators to an existing QRadar reference set and explicit domain.
+* [Redmine Issue Create](action_mod.md#redmine-issue-create) · [Case management](topics.md#case-management) — Create a Redmine issue from the selected MISP event.
+* [Request Tracker Ticket](action_mod.md#request-tracker-ticket) · [Case management](topics.md#case-management) — Find or create a Request Tracker ticket for the selected MISP event.
+* [SentinelOne IOC Publish](action_mod.md#sentinelone-ioc-publish) · [Indicator sharing](topics.md#indicator-sharing) — Publish MISP event and object indicators to SentinelOne Threat Intelligence with explicit scope.
+* [Shuffle Workflow Execute](action_mod.md#shuffle-workflow-execute) · [Automation and workflows](topics.md#automation-and-workflows) — Start a Shuffle workflow with selected MISP event and object attributes as its JSON execution argument.
+* [Signal](action_mod.md#signal) · [Messaging and notifications](topics.md#messaging-and-notifications) — Send a message to Signal recipients or a group through signal-cli-rest-api.
+* [Slack](action_mod.md#slack) · [Messaging and notifications](topics.md#messaging-and-notifications) — Simplistic module to send messages to a Slack channel.
+* [Splunk ES Notable Status](action_mod.md#splunk-es-notable-status) · [Alerts and incidents](topics.md#alerts-and-incidents) — Set the Incident Review status of explicitly identified Splunk ES notable events.
+* [Telegram Notification](action_mod.md#telegram-notification) · [Messaging and notifications](topics.md#messaging-and-notifications) — Send a plain-text event notification to a configured Telegram chat.
+* [Test action](action_mod.md#test-action) · [Examples and testing](topics.md#examples-and-testing) — This module is merely a test, always returning true. Triggers on event publishing.
+* [Tines Case Create](action_mod.md#tines-case-create) · [Case management](topics.md#case-management) — Create a Tines Cases v2 case with a MISP event reference and selected-data counts.
+* [Torq Case Create](action_mod.md#torq-case-create) · [Case management](topics.md#case-management) — Create a Torq case with a MISP event reference, provenance tags and selected-data counts.
+* [Watcher Domain Response](action_mod.md#watcher-domain-response) · [Domains and WHOIS](topics.md#domains-and-whois) — Manage event-owned entries in Watcher Legitimate Domains and Website Monitoring.
+* [Wazuh CDB Publish](action_mod.md#wazuh-cdb-publish) · [Indicator sharing](topics.md#indicator-sharing) — Upload MISP event and object indicators to an explicitly named Wazuh CDB source list.
+* [ZeroFox Alert Response](action_mod.md#zerofox-alert-response) · [Takedowns](topics.md#takedowns) — Close a ZeroFox alert or request a takedown for an existing alert.
+* [Zscaler ZIA Block List Update](action_mod.md#zscaler-zia-block-list-update) · [Firewalls and access control](topics.md#firewalls-and-access-control) — Stage one incremental ZIA ATP denylist or custom block-category change using OneAPI.
+
+### Gathering Modules
+
+* [BeaconBeagle Gathering](gathering.md#beaconbeagle-gathering) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Gather Cobalt Strike configurations, beacon hosts and C2 infrastructure into a MISP feed ZIP.
+* [Offensive Agency](gathering.md#offensive-agency) · [Network infrastructure](topics.md#network-infrastructure) — Gather Offensive Agency exposure statistics, inventory matches or the full historical host export.
+* [SinkDB](gathering.md#sinkdb) · [Network infrastructure](topics.md#network-infrastructure) — Gather the complete abuse.ch SinkDB sinkhole export into one fixed MISP event.
+* [WithAName](gathering.md#withaname) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Gather witha.name DDoSia configurations as a deterministic MISP feed.
 
 ## How to contribute your own module?
 
