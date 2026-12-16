@@ -3451,6 +3451,40 @@ Retrieve a Google SecOps case by case ID.
 
 -----
 
+#### [Google Chronicle Case Alerts](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_case_alerts.py)
+
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Case management](topics.md#case-management) · **Module** `google_chronicle_case_alerts`
+
+Retrieve alerts for a Chronicle case or look up a single case alert.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_case_alerts.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/google_chronicle_case_alerts.md)
+
+- **features**:
+>Returns alert names, rule generators, product names, event counts, priority and status. Excludes custom payloads, ticket links and playbook details.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (annotation, incident).
+
+- **references**:
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.cases.caseAlerts/list
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.cases.caseAlerts/get
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Collection Entities](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_collection_entities.py)
 
 **Topics** [Endpoint security](topics.md#endpoint-security), [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `google_chronicle_collection_entities`
