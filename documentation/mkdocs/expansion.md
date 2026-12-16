@@ -3755,6 +3755,39 @@ Find entities associated with an indicator in Google SecOps.
 
 -----
 
+#### [Google Chronicle Related IOCs](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_related_iocs.py)
+
+**Topics** [Indicator sharing](topics.md#indicator-sharing), [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `google_chronicle_related_iocs`
+
+Retrieve indicators associated with a threat actor, malware family, campaign or report.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_related_iocs.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/google_chronicle_related_iocs.md)
+
+- **features**:
+>Uses named association and threat collection resources to retrieve typed IP, domain, URL and file hash indicators.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (annotation, domain-ip, file, ip-port, report, url).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.iocs/fetchRelated
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Safe Browsing Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_safe_browsing.py)
 
 **Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Email and phishing](topics.md#email-and-phishing), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `google_safe_browsing`
