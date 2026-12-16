@@ -9741,6 +9741,36 @@ Look up a Vision One endpoint by name, agent GUID or IP address.
 
 -----
 
+#### [TrendAI Vision One Workbench Alert](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_workbench.py)
+
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Case management](topics.md#case-management), [Endpoint security](topics.md#endpoint-security) · **Module** `trend_vision_one_workbench`
+
+Retrieve one Vision One Workbench alert with linked hosts and indicators.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_workbench.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trend_vision_one_workbench.md)
+
+- **features**:
+>Maps the alert model, status, severity, score, affected hosts and supported file, network and email indicators. The module omits account entities and command lines and leaves the investigation status unchanged.
+
+- **config**:
+>token
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (incident, device, file, ip-port, domain-ip, url, email).
+
+- **references**:
+> - https://github.com/trendmicro/tm-v1-api-cookbook/tree/main/check-incident-details
+> - https://github.com/trendmicro/tm-v1-api-mockup/tree/main/src/main/resources/mappings/xdr/v3/workbench/alert
+
+- **requirements**:
+> - requests
+> - pymisp
+> - TrendAI Vision One API read access
+
+-----
+
 #### [Triage Report Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/triage_query.py)
 
 **Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `triage_query`

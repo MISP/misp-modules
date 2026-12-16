@@ -4,11 +4,11 @@ Choose a topic or search this page for a module name or identifier. Modules appe
 
 For the same topics in the API, read `mispattributes.topics` from `GET /modules`.
 
-* [Alerts and incidents](topics.md#alerts-and-incidents) (32)
+* [Alerts and incidents](topics.md#alerts-and-incidents) (33)
 * [Audit logs](topics.md#audit-logs) (13)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
 * [Blocklists and reputation](topics.md#blocklists-and-reputation) (57)
-* [Case management](topics.md#case-management) (14)
+* [Case management](topics.md#case-management) (15)
 * [Certificates and keys](topics.md#certificates-and-keys) (21)
 * [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) (10)
 * [Data breaches and exposure](topics.md#data-breaches-and-exposure) (7)
@@ -18,7 +18,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (34)
 * [Domains and WHOIS](topics.md#domains-and-whois) (24)
 * [Email and phishing](topics.md#email-and-phishing) (22)
-* [Endpoint security](topics.md#endpoint-security) (56)
+* [Endpoint security](topics.md#endpoint-security) (57)
 * [Examples and testing](topics.md#examples-and-testing) (4)
 * [File and media analysis](topics.md#file-and-media-analysis) (26)
 * [Firewalls and access control](topics.md#firewalls-and-access-control) (14)
@@ -67,6 +67,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Trellix XDR Alert](expansion.md#trellix-xdr-alert) · Expansion · `trellix_xdr_alert`
 * [Trellix XDR Case](expansion.md#trellix-xdr-case) · Expansion · `trellix_xdr_case`
 * [TrendAI Vision One Detections](expansion.md#trendai-vision-one-detections) · Expansion · `trend_vision_one_detections`
+* [TrendAI Vision One Workbench Alert](expansion.md#trendai-vision-one-workbench-alert) · Expansion · `trend_vision_one_workbench`
 * [WithSecure Elements Detections](expansion.md#withsecure-elements-detections) · Expansion · `withsecure_detections`
 * [WithSecure Elements Incident](expansion.md#withsecure-elements-incident) · Expansion · `withsecure_incident`
 * [WithSecure Elements Security Event](expansion.md#withsecure-elements-security-event) · Expansion · `withsecure_security_event`
@@ -181,6 +182,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Torq Case Create](action_mod.md#torq-case-create) · Action · `torq_case_create`
 * [Trellix EDR Investigation](expansion.md#trellix-edr-investigation) · Expansion · `trellix_edr_investigation`
 * [Trellix XDR Case](expansion.md#trellix-xdr-case) · Expansion · `trellix_xdr_case`
+* [TrendAI Vision One Workbench Alert](expansion.md#trendai-vision-one-workbench-alert) · Expansion · `trend_vision_one_workbench`
 * [WithSecure Elements Incident](expansion.md#withsecure-elements-incident) · Expansion · `withsecure_incident`
 
 ## Certificates and keys
@@ -440,6 +442,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Trellix Insights Event](expansion.md#trellix-insights-event) · Expansion · `trellix_insights_event`
 * [TrendAI Vision One Detections](expansion.md#trendai-vision-one-detections) · Expansion · `trend_vision_one_detections`
 * [TrendAI Vision One Endpoint](expansion.md#trendai-vision-one-endpoint) · Expansion · `trend_vision_one_endpoint`
+* [TrendAI Vision One Workbench Alert](expansion.md#trendai-vision-one-workbench-alert) · Expansion · `trend_vision_one_workbench`
 * [Velociraptor Results Import](import_mod.md#velociraptor-results-import) · Import · `velociraptor_import`
 * [WithSecure Elements Detections](expansion.md#withsecure-elements-detections) · Expansion · `withsecure_detections`
 * [WithSecure Elements Device](expansion.md#withsecure-elements-device) · Expansion · `withsecure_device`
