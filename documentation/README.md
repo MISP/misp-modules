@@ -9773,6 +9773,37 @@ Retrieve an existing Vision One Sandbox Analysis result by result ID.
 
 -----
 
+#### [TrendAI Vision One Sandbox Indicators](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_sandbox_indicators.py)
+
+**Topics** [Sandbox analysis](mkdocs/topics.md#sandbox-analysis), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `trend_vision_one_sandbox_indicators`
+
+Extract suspicious indicators from a completed Vision One sandbox analysis.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_sandbox_indicators.py)] · [Guide](expansion/trend_vision_one_sandbox_indicators.md)
+
+- **features**:
+>Uses the analysis result ID to retrieve associated file hashes, IPs, domains, URLs and senders. Each indicator links to the submitted ID and, when available, to the root file identified by rootSha1.
+
+- **config**:
+>token
+
+- **input**:
+>text, uuid
+
+- **output**:
+>Linked MISP objects (file, url, domain-ip, ip-port, email).
+
+- **references**:
+> - https://github.com/trendmicro/tm-v1-api-cookbook/tree/main/sandbox-submission
+> - https://github.com/trendmicro/tm-v1-api-mockup/tree/main/src/main/resources/mappings/xdr/v3/sandbox/report
+> - https://github.com/trendmicro/tm-v1-pytv1/blob/main/src/pytmv1/api/sandbox.py
+
+- **requirements**:
+> - requests
+> - pymisp
+> - TrendAI Vision One API read access
+
+-----
+
 #### [TrendAI Vision One Workbench Alert](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_workbench.py)
 
 **Topics** [Alerts and incidents](mkdocs/topics.md#alerts-and-incidents), [Case management](mkdocs/topics.md#case-management), [Endpoint security](mkdocs/topics.md#endpoint-security) · **Module** `trend_vision_one_workbench`
