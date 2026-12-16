@@ -9802,6 +9802,37 @@ Extract suspicious indicators from a completed Vision One sandbox analysis.
 
 -----
 
+#### [TrendAI Vision One Suspicious Object](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_suspicious_object.py)
+
+**Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `trend_vision_one_suspicious_object`
+
+Check whether an indicator appears in the Vision One suspicious object list.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_suspicious_object.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trend_vision_one_suspicious_object.md)
+
+- **features**:
+>Compares the input locally to typed list entries. A linked annotation records the risk level, scan action, exception flag and expiration when supplied. The module never adds or removes entries.
+
+- **config**:
+>token
+
+- **input**:
+>sha1, sha256, domain, ip-src, ip-dst, url, email-src
+
+- **output**:
+>Linked MISP objects (annotation).
+
+- **references**:
+> - https://github.com/trendmicro/tm-v1-api-cookbook/tree/main/detection-and-response
+> - https://github.com/trendmicro/tm-v1-api-mockup/tree/main/src/main/resources/mappings/xdr/v3/object
+> - https://github.com/trendmicro/tm-v1-pytv1/blob/main/src/pytmv1/api/object.py
+
+- **requirements**:
+> - requests
+> - pymisp
+> - TrendAI Vision One API read access
+
+-----
+
 #### [TrendAI Vision One Workbench Alert](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_workbench.py)
 
 **Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Case management](topics.md#case-management), [Endpoint security](topics.md#endpoint-security) · **Module** `trend_vision_one_workbench`
