@@ -37,6 +37,7 @@
     "import_mod/suricata_import"
   ],
   "Audit logs": [
+    "expansion/google_chronicle_udm_search",
     "expansion/sophos_audit",
     "import_mod/adtimeline_import",
     "import_mod/atlassian_cloud_audit_import",
@@ -649,6 +650,7 @@
   ],
   "Network traffic": [
     "expansion/flowtriq",
+    "expansion/google_chronicle_udm_search",
     "export_mod/bpf_export",
     "export_mod/zeek_intel_export",
     "import_mod/pcap_import",
@@ -751,6 +753,7 @@
     "expansion/google_chronicle_ioc_state",
     "expansion/google_chronicle_prevalence",
     "expansion/google_chronicle_related_entities",
+    "expansion/google_chronicle_udm_search",
     "expansion/google_threat_intelligence",
     "expansion/greynoise",
     "expansion/hyasinsight",

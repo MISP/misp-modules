@@ -3856,6 +3856,39 @@ Retrieve indicators associated with a threat actor, malware family, campaign or 
 
 -----
 
+#### [Google Chronicle UDM Search](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_udm_search.py)
+
+**Topics** [Audit logs](mkdocs/topics.md#audit-logs), [Network traffic](mkdocs/topics.md#network-traffic), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_udm_search`
+
+Find normalized Google SecOps events for a MISP indicator.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_udm_search.py)] · [Guide](expansion/google_chronicle_udm_search.md)
+
+- **features**:
+>Builds a fixed UDM equality query from the input type and value. Each event links to selected observables grouped by event role. Raw logs and command lines are excluded.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>hostname, domain, ip-src, ip-dst, email-src, email-dst, md5, sha1, sha256, url
+
+- **output**:
+>Linked MISP objects (annotation, device, domain-ip, email, file, ip-port, report, url, user-account).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances/udmSearch
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Safe Browsing Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_safe_browsing.py)
 
 **Topics** [Blocklists and reputation](mkdocs/topics.md#blocklists-and-reputation), [Email and phishing](mkdocs/topics.md#email-and-phishing), [URLs and web archives](mkdocs/topics.md#urls-and-web-archives) · **Module** `google_safe_browsing`

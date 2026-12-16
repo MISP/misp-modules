@@ -5,7 +5,7 @@ Choose a topic or search this page for a module name or identifier. Modules appe
 For the same topics in the API, read `mispattributes.topics` from `GET /modules`.
 
 * [Alerts and incidents](topics.md#alerts-and-incidents) (35)
-* [Audit logs](topics.md#audit-logs) (13)
+* [Audit logs](topics.md#audit-logs) (14)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
 * [Blocklists and reputation](topics.md#blocklists-and-reputation) (58)
 * [Case management](topics.md#case-management) (14)
@@ -28,12 +28,12 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Malware and file reputation](topics.md#malware-and-file-reputation) (63)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
 * [Network infrastructure](topics.md#network-infrastructure) (50)
-* [Network traffic](topics.md#network-traffic) (6)
+* [Network traffic](topics.md#network-traffic) (7)
 * [Routing and ASN](topics.md#routing-and-asn) (10)
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (24)
-* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (60)
+* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (61)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
 
@@ -82,6 +82,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [AWS CloudTrail Audit Logs Import](import_mod.md#aws-cloudtrail-audit-logs-import) · Import · `aws_cloudtrail_import`
 * [Azure Activity Log Import](import_mod.md#azure-activity-log-import) · Import · `azure_activity_log_import`
 * [GitHub Enterprise Audit Logs Import](import_mod.md#github-enterprise-audit-logs-import) · Import · `github_enterprise_audit_import`
+* [Google Chronicle UDM Search](expansion.md#google-chronicle-udm-search) · Expansion · `google_chronicle_udm_search`
 * [Google Cloud Audit Logs Import](import_mod.md#google-cloud-audit-logs-import) · Import · `google_cloud_audit_import`
 * [Google Workspace Audit Logs Import](import_mod.md#google-workspace-audit-logs-import) · Import · `google_workspace_audit_import`
 * [Hayabusa and Chainsaw Findings Import](import_mod.md#hayabusa-and-chainsaw-findings-import) · Import · `evtx_findings_import`
@@ -713,6 +714,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 
 * [BPF Export](export_mod.md#bpf-export) · Export · `bpf_export`
 * [Flowtriq DDoS Intelligence](expansion.md#flowtriq-ddos-intelligence) · Expansion · `flowtriq`
+* [Google Chronicle UDM Search](expansion.md#google-chronicle-udm-search) · Expansion · `google_chronicle_udm_search`
 * [PCAP Import](import_mod.md#pcap-import) · Import · `pcap_import`
 * [Suricata EVE Observations Import](import_mod.md#suricata-eve-observations-import) · Import · `suricata_import`
 * [Zeek Intel Export](export_mod.md#zeek-intel-export) · Export · `zeek_intel_export`
@@ -819,6 +821,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Google Chronicle Related Entities](expansion.md#google-chronicle-related-entities) · Expansion · `google_chronicle_related_entities`
 * [Google Chronicle Threat Associations](expansion.md#google-chronicle-threat-associations) · Expansion · `google_chronicle_associations`
 * [Google Chronicle Threat Collections](expansion.md#google-chronicle-threat-collections) · Expansion · `google_chronicle_collections`
+* [Google Chronicle UDM Search](expansion.md#google-chronicle-udm-search) · Expansion · `google_chronicle_udm_search`
 * [Google Threat Intelligence Lookup](expansion.md#google-threat-intelligence-lookup) · Expansion · `google_threat_intelligence`
 * [GreyNoise Lookup](expansion.md#greynoise-lookup) · Expansion · `greynoise`
 * [HYAS Insight Lookup](expansion.md#hyas-insight-lookup) · Expansion · `hyasinsight`
