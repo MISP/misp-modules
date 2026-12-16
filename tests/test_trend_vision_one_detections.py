@@ -7,7 +7,6 @@ from tests.trend_vision_one_helpers import BASE, END, ID, SHA1, SHA256, START, a
 @pytest.mark.parametrize(
     "kind,value,field",
     [
-        ("hostname", "pc", "hostName"),
         ("uuid", ID, "uuid"),
         ("sha1", SHA1, "fileHash"),
         ("sha256", SHA256, "fileHashSha256"),
@@ -48,3 +47,27 @@ def test_invalid_hash():
     with api() as get:
         assert "error" in module.handler(query("sha1", "invalid"))
         get.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "names,expected",
+    [
+        ({"endpointHostName": "PC"}, "PC"),
+        ({"hostName": "PC"}, "PC"),
+        ({"endpointHostName": "PC", "hostName": "other.example"}, "PC"),
+        ({"endpointHostName": "other", "hostName": "PC"}, "other"),
+        ({"endpointHostName": "PC", "hostName": "pc"}, "PC"),
+    ],
+)
+def test_hostname_search_checks_both_fields(names, expected):
+    rows = [
+        {"endpointHostName": "PC2", "hostName": "pc.example"},
+        {"endpointHostName": "10.0.0.1 (node-1)"},
+        {"uuid": ID, "firstSeen": START, "lastSeen": END, **names},
+    ]
+    with api({"items": rows}) as get:
+        (report,) = module.handler(query("hostname", "Pc"))["results"]["Object"]
+    get.assert_called_once()
+    assert get.call_args.kwargs["headers"]["TMV1-Query"] == 'endpointHostName:"pc" or hostName:"pc"'
+    assert fields(report)["hostname"] == expected
+    check(report, START, END)

@@ -28,13 +28,31 @@ moduleinfo = {
     "output": "Linked MISP objects (edr-report, file, av-signature).",
 }
 
-FIELDS = {"uuid": "uuid", "hostname": "hostName", "sha1": "fileHash", "sha256": "fileHashSha256"}
+FIELDS = {
+    "uuid": ("uuid",),
+    "hostname": ("endpointHostName", "hostName"),
+    "sha1": ("fileHash",),
+    "sha256": ("fileHashSha256",),
+}
+
+
+def _matches(row, kind, value):
+    for field in FIELDS[kind]:
+        if not row.get(field):
+            continue
+        try:
+            if v1.normalize(kind, row[field]) == value:
+                return True
+        except ValueError:
+            # Some endpoint names include extra node details. Check the other field.
+            continue
+    return False
 
 
 def _lookup(client, kind, value):
-    field = FIELDS[kind]
-    for row in client.items("search/detections", query=f'{field}:"{value}"', top=100):
-        if not row.get(field) or v1.normalize(kind, row[field]) != value:
+    query = " or ".join(f'{field}:"{value}"' for field in FIELDS[kind])
+    for row in client.items("search/detections", query=query, top=100):
+        if not _matches(row, kind, value):
             continue
         times = v1.window(row, row.get("eventTimeDT") or row.get("eventTime"))
         endpoint = row.get("endpointGUID") or row.get("endpointGuid")

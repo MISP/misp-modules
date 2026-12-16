@@ -44,3 +44,44 @@ def test_invalid_filter():
     with api() as get:
         assert "error" in module.handler(query("hostname", "host'*"))
         get.assert_not_called()
+
+
+INVENTORY_PATH = "/public/eiqs/v3/query/endpoints"
+
+
+@pytest.mark.parametrize("origin", ["", BASE])
+def test_inventory_continuation(origin):
+    first = {"items": [dict(ROW, firstSeen=START)], "nextLink": origin + INVENTORY_PATH + "?skipToken=one"}
+    second = {"items": [], "nextLink": "?skipToken=two"}
+    with api(first, second, {"items": [dict(ROW, firstSeen=END)]}) as get:
+        a, b = module.handler(query("hostname", "workstation"))["results"]["Object"]
+    check(a, first=START)
+    check(b, first=END)
+    assert [call.args[0] for call in get.call_args_list] == [
+        BASE + "/v3.0/eiqs/endpoints",
+        BASE + INVENTORY_PATH + "?skipToken=one",
+        BASE + INVENTORY_PATH + "?skipToken=two",
+    ]
+    for call in get.call_args_list:
+        assert call.kwargs["headers"]["TMV1-Query"] == "endpointName eq 'workstation'"
+
+
+@pytest.mark.parametrize(
+    "link",
+    [
+        "https://example.org" + INVENTORY_PATH + "?skipToken=one",
+        INVENTORY_PATH + "/other?skipToken=one",
+        INVENTORY_PATH + "?skipToken=one#fragment",
+    ],
+)
+def test_inventory_rejects_unexpected_continuations(link):
+    with api({"items": [ROW], "nextLink": link}) as get:
+        assert "error" in module.handler(query("uuid", ID))
+        get.assert_called_once()
+
+
+def test_repeated_inventory_continuation():
+    page = {"items": [ROW], "nextLink": INVENTORY_PATH + "?skipToken=one"}
+    with api(page, page) as get:
+        assert "error" in module.handler(query("uuid", ID))
+        assert get.call_count == 2
