@@ -188,6 +188,20 @@ def test_domain_lookup(mock_get):
 
 
 @patch("misp_modules.modules.expansion.otilabs.requests.get")
+def test_domain_lookup_with_oti_key(mock_get):
+    mock_get.return_value = _response()
+    result = otilabs.handler(_query(config={"apikey": "oti_test_key"}))
+
+    args, kwargs = mock_get.call_args
+    assert args[0] == "https://oti-labs.com/lookup/stripe.com"
+    assert kwargs["headers"]["X-OTI-Key"] == "oti_test_key"
+    assert "X-RapidAPI-Key" not in kwargs["headers"]
+    assert "X-RapidAPI-Host" not in kwargs["headers"]
+    (whois,) = _objects(result, "whois")
+    assert _values(whois, "registrar") == ["SafeNames Ltd."]
+
+
+@patch("misp_modules.modules.expansion.otilabs.requests.get")
 def test_subdomain_limit(mock_get):
     mock_get.return_value = _response()
     result = otilabs.handler(_query(config={"apikey": "test_rapidapi_key", "subdomain_limit": "1"}))
@@ -242,6 +256,13 @@ def test_quota_reached(mock_get):
     mock_get.return_value = _response(status_code=429)
     result = otilabs.handler(_query())
     assert "429" in result["error"]
+
+
+@patch("misp_modules.modules.expansion.otilabs.requests.get")
+def test_oti_key_without_requests_left(mock_get):
+    mock_get.return_value = _response(status_code=402)
+    result = otilabs.handler(_query(config={"apikey": "oti_test_key"}))
+    assert "402" in result["error"]
 
 
 @patch("misp_modules.modules.expansion.otilabs.requests.get")

@@ -28,8 +28,8 @@ moduleinfo = {
     "name": "OTI Labs Domain Intelligence",
     "logo": "",
     "requirements": [
-        "A RapidAPI key subscribed to the OTI Labs Domain Intelligence API (the free plan includes 1,000 requests a"
-        " month)."
+        "An OTI Labs key (oti_..., free at https://oti-labs.com/free-api-key with 1,000 requests a month) or a RapidAPI"
+        " key subscribed to the OTI Labs Domain Intelligence API (the free plan includes 1,000 requests a month)."
     ],
     "features": (
         "The module takes a domain or a hostname and queries the /lookup endpoint of the OTI Labs Domain Intelligence"
@@ -52,6 +52,8 @@ moduleconfig = ["apikey", "subdomain_limit"]
 
 API_HOST = "domain-intelligence-api.p.rapidapi.com"
 API_URL = f"https://{API_HOST}/lookup/"
+OTI_API_URL = "https://oti-labs.com/lookup/"
+OTI_KEY_PREFIX = "oti_"
 API_TIMEOUT = 30
 DEFAULT_SUBDOMAIN_LIMIT = 50
 SAN_LIMIT = 50
@@ -98,16 +100,23 @@ def _subdomain_limit(value):
 
 
 def _lookup(apikey, domain):
-    headers = {"X-RapidAPI-Key": apikey, "X-RapidAPI-Host": API_HOST, "Accept": "application/json"}
+    # OTI Labs keys (oti_...) call the API directly; any other key goes through RapidAPI.
+    if apikey.startswith(OTI_KEY_PREFIX):
+        url, headers = OTI_API_URL, {"X-OTI-Key": apikey, "Accept": "application/json"}
+    else:
+        url, headers = API_URL, {"X-RapidAPI-Key": apikey, "X-RapidAPI-Host": API_HOST, "Accept": "application/json"}
     try:
-        response = requests.get(API_URL + domain, headers=headers, timeout=API_TIMEOUT)
+        response = requests.get(url + domain, headers=headers, timeout=API_TIMEOUT)
     except requests.exceptions.RequestException as e:
         return None, "Error while querying the OTI Labs API: %s" % e
     if response.status_code in (401, 403):
         return None, (
-            "The OTI Labs API rejected the key (HTTP %s). Use a RapidAPI key subscribed to the Domain Intelligence API."
+            "The OTI Labs API rejected the key (HTTP %s). Use an OTI Labs key (oti_...) or a RapidAPI key subscribed"
+            " to the Domain Intelligence API."
             % response.status_code
         )
+    if response.status_code == 402:
+        return None, "The OTI Labs key has no requests left (HTTP 402). Check it at https://oti-labs.com/my-key."
     if response.status_code == 429:
         return None, "OTI Labs API quota or rate limit reached (HTTP 429)."
     if response.status_code != 200:
@@ -289,7 +298,7 @@ def handler(q=False):
     config = request.get("config") or {}
     apikey = config.get("apikey")
     if not apikey:
-        misperrors["error"] = "An OTI Labs API key (a RapidAPI key) is required."
+        misperrors["error"] = "An OTI Labs API key (an OTI Labs key or a RapidAPI key) is required."
         return misperrors
     attribute = request.get("attribute")
     if not attribute or not check_input_attribute(attribute):
