@@ -24,7 +24,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Firewalls and access control](topics.md#firewalls-and-access-control) (14)
 * [Geolocation and mapping](topics.md#geolocation-and-mapping) (22)
 * [Identity and OSINT](topics.md#identity-and-osint) (18)
-* [Indicator sharing](topics.md#indicator-sharing) (23)
+* [Indicator sharing](topics.md#indicator-sharing) (24)
 * [Malware and file reputation](topics.md#malware-and-file-reputation) (63)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
 * [Network infrastructure](topics.md#network-infrastructure) (50)
@@ -33,7 +33,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
-* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (54)
+* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (55)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
 
@@ -557,6 +557,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [EclecticIQ Indicator Publish](action_mod.md#eclecticiq-indicator-publish) · Action · `eclecticiq_indicator_publish`
 * [Elastic ECS Export](export_mod.md#elastic-ecs-export) · Export · `elastic_ecs_export`
 * [Export to Sentinel or Defender](action_mod.md#export-to-sentinel-or-defender) · Action · `export_sentinel`
+* [Google Chronicle IOC Sightings](expansion.md#google-chronicle-ioc-sightings) · Expansion · `google_chronicle_ioc_sightings`
 * [LastInfoSec](expansion.md#lastinfosec) · Expansion · `lastinfosec`
 * [MineMeld LocalDB Indicator Publish](action_mod.md#minemeld-localdb-indicator-publish) · Action · `minemeld_indicator_publish`
 * [OpenIOC Import](import_mod.md#openioc-import) · Import · `openiocimport`
@@ -802,6 +803,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Google Chronicle Entity](expansion.md#google-chronicle-entity) · Expansion · `google_chronicle_entity`
 * [Google Chronicle Indicator Prevalence](expansion.md#google-chronicle-indicator-prevalence) · Expansion · `google_chronicle_prevalence`
 * [Google Chronicle IOC Intelligence](expansion.md#google-chronicle-ioc-intelligence) · Expansion · `google_chronicle_ioc`
+* [Google Chronicle IOC Sightings](expansion.md#google-chronicle-ioc-sightings) · Expansion · `google_chronicle_ioc_sightings`
 * [Google Chronicle Related Entities](expansion.md#google-chronicle-related-entities) · Expansion · `google_chronicle_related_entities`
 * [Google Threat Intelligence Lookup](expansion.md#google-threat-intelligence-lookup) · Expansion · `google_threat_intelligence`
 * [GreyNoise Lookup](expansion.md#greynoise-lookup) · Expansion · `greynoise`
