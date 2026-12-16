@@ -4,7 +4,7 @@ Choose a topic or search this page for a module name or identifier. Modules appe
 
 For the same topics in the API, read `mispattributes.topics` from `GET /modules`.
 
-* [Alerts and incidents](topics.md#alerts-and-incidents) (32)
+* [Alerts and incidents](topics.md#alerts-and-incidents) (33)
 * [Audit logs](topics.md#audit-logs) (13)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
 * [Blocklists and reputation](topics.md#blocklists-and-reputation) (57)
@@ -18,12 +18,12 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (34)
 * [Domains and WHOIS](topics.md#domains-and-whois) (24)
 * [Email and phishing](topics.md#email-and-phishing) (22)
-* [Endpoint security](topics.md#endpoint-security) (56)
+* [Endpoint security](topics.md#endpoint-security) (57)
 * [Examples and testing](topics.md#examples-and-testing) (4)
 * [File and media analysis](topics.md#file-and-media-analysis) (26)
 * [Firewalls and access control](topics.md#firewalls-and-access-control) (14)
 * [Geolocation and mapping](topics.md#geolocation-and-mapping) (22)
-* [Identity and OSINT](topics.md#identity-and-osint) (17)
+* [Identity and OSINT](topics.md#identity-and-osint) (18)
 * [Indicator sharing](topics.md#indicator-sharing) (23)
 * [Malware and file reputation](topics.md#malware-and-file-reputation) (63)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
@@ -50,6 +50,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [ESET Connect Incident](expansion.md#eset-connect-incident) · Expansion · `eset_connect_incident`
 * [ESET Connect Incident Indicators](expansion.md#eset-connect-incident-indicators) · Expansion · `eset_connect_incident_indicators`
 * [Google Chronicle Entity Alerts](expansion.md#google-chronicle-entity-alerts) · Expansion · `google_chronicle_entity_alerts`
+* [Google Chronicle Entity Risk](expansion.md#google-chronicle-entity-risk) · Expansion · `google_chronicle_entity_risk`
 * [Hayabusa and Chainsaw Findings Import](import_mod.md#hayabusa-and-chainsaw-findings-import) · Import · `evtx_findings_import`
 * [Kaspersky Security Center Event](expansion.md#kaspersky-security-center-event) · Expansion · `ksc_event`
 * [Kaspersky Security Center Incident](expansion.md#kaspersky-security-center-incident) · Expansion · `ksc_incident`
@@ -413,6 +414,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [ESET Connect Installed Applications](expansion.md#eset-connect-installed-applications) · Expansion · `eset_connect_applications`
 * [ESET Connect Quarantined Object](expansion.md#eset-connect-quarantined-object) · Expansion · `eset_connect_quarantine`
 * [Google Chronicle Entity](expansion.md#google-chronicle-entity) · Expansion · `google_chronicle_entity`
+* [Google Chronicle Entity Risk](expansion.md#google-chronicle-entity-risk) · Expansion · `google_chronicle_entity_risk`
 * [HarfangLab Endpoint Containment](action_mod.md#harfanglab-endpoint-containment) · Action · `harfanglab_containment`
 * [Jamf Protect Prevent List](action_mod.md#jamf-protect-prevent-list) · Action · `jamf_protect_prevent_list`
 * [Kaspersky Security Center Certificate](expansion.md#kaspersky-security-center-certificate) · Expansion · `ksc_certificate`
@@ -532,6 +534,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [DuckDuckGo Search](expansion.md#duckduckgo-search) · Expansion · `duckduckgo_search`
 * [FDIC BankFind Institutions](expansion.md#fdic-bankfind-institutions) · Expansion · `fdic_institution`
 * [Google Chronicle Entity](expansion.md#google-chronicle-entity) · Expansion · `google_chronicle_entity`
+* [Google Chronicle Entity Risk](expansion.md#google-chronicle-entity-risk) · Expansion · `google_chronicle_entity_risk`
 * [Have I Been Pwned Lookup](expansion.md#have-i-been-pwned-lookup) · Expansion · `hibp`
 * [OpenCorporates Company Search](expansion.md#opencorporates-company-search) · Expansion · `opencorporates`
 * [OSINT Industries](expansion.md#osint-industries) · Expansion · `osint_industries`

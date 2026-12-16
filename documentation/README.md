@@ -3452,6 +3452,39 @@ Count Chronicle alerts by rule for a MISP indicator.
 
 -----
 
+#### [Google Chronicle Entity Risk](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_entity_risk.py)
+
+**Topics** [Alerts and incidents](mkdocs/topics.md#alerts-and-incidents), [Endpoint security](mkdocs/topics.md#endpoint-security), [Identity and OSINT](mkdocs/topics.md#identity-and-osint) · **Module** `google_chronicle_entity_risk`
+
+Retrieve Chronicle entity risk scores and detection counts.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_entity_risk.py)] · [Guide](expansion/google_chronicle_entity_risk.md)
+
+- **features**:
+>Filters by an exact hostname, asset IP or email address and verifies the returned entity indicator before creating a risk assessment.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>hostname, ip-src, ip-dst, email-src, email-dst
+
+- **output**:
+>Linked MISP objects (annotation, risk-assessment-report).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1alpha/projects.locations.instances.entityRiskScores/query
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Indicator Prevalence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_prevalence.py)
 
 **Topics** [Malware and file reputation](mkdocs/topics.md#malware-and-file-reputation), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_prevalence`
