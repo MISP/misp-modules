@@ -3553,6 +3553,40 @@ Retrieve the first and last time an IOC was seen in your organization.
 
 -----
 
+#### [Google Chronicle IOC State](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_ioc_state.py)
+
+**Topics** [Alerts and incidents](mkdocs/topics.md#alerts-and-incidents), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_ioc_state`
+
+Check the review state of a Chronicle IOC.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_ioc_state.py)] · [Guide](expansion/google_chronicle_ioc_state.md)
+
+- **features**:
+>Reports whether the IOC is matched, reviewed or muted without changing its state.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>domain, ip-src, ip-dst, md5, sha1, sha256, text
+
+- **output**:
+>Linked MISP objects (annotation).
+
+- **references**:
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.iocs/find
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1alpha/projects.locations.instances.iocs/getIocState
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Indicator Prevalence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_prevalence.py)
 
 **Topics** [Malware and file reputation](mkdocs/topics.md#malware-and-file-reputation), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_prevalence`
