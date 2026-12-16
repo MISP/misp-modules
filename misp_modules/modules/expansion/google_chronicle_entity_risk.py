@@ -48,6 +48,9 @@ def _lookup(client, kind, value):
         times = gc.seen({"firstSeen": row.get("firstDetectionTime"), "lastSeen": row.get("lastDetectionTime")}, row)
         summary = gc.summary(row, "riskScore", "rawRiskScore", "detectionsCount", "riskWindowHasNewDetections")
         if summary:
+            bounds = gc.summary(row.get("riskWindow") or {}, "startTime", "endTime")
+            if bounds:
+                summary += "\nRisk window\n" + bounds
             yield gc.obj("risk-assessment-report", [("summary", summary)], times)
 
 
