@@ -24,7 +24,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Firewalls and access control](topics.md#firewalls-and-access-control) (14)
 * [Geolocation and mapping](topics.md#geolocation-and-mapping) (22)
 * [Identity and OSINT](topics.md#identity-and-osint) (16)
-* [Indicator sharing](topics.md#indicator-sharing) (23)
+* [Indicator sharing](topics.md#indicator-sharing) (24)
 * [Malware and file reputation](topics.md#malware-and-file-reputation) (64)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
 * [Network infrastructure](topics.md#network-infrastructure) (49)
@@ -33,7 +33,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Sandbox analysis](topics.md#sandbox-analysis) (30)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
-* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (52)
+* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (53)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
 
@@ -567,6 +567,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [TAXII 2.1 Import](import_mod.md#taxii-21-import) · Import · `taxii21`
 * [ThreadConnect Export](export_mod.md#threadconnect-export) · Export · `threat_connect_export`
 * [ThreatStream Export](export_mod.md#threatstream-export) · Export · `threatStream_misp_export`
+* [TrendAI Vision One Intelligence Sweep](expansion.md#trendai-vision-one-intelligence-sweep) · Expansion · `trend_vision_one_sweep`
 * [VirusTotal Collections Export](export_mod.md#virustotal-collections-export) · Export · `virustotal_collections`
 * [VirusTotal Graph Export](export_mod.md#virustotal-graph-export) · Export · `vt_graph`
 * [Wazuh CDB Export](export_mod.md#wazuh-cdb-export) · Export · `wazuh_cdb_export`
@@ -830,6 +831,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [ThreatCrowd Lookup](expansion.md#threatcrowd-lookup) · Expansion · `threatcrowd`
 * [ThreatMiner Lookup](expansion.md#threatminer-lookup) · Expansion · `threatminer`
 * [Trellix Insights Campaign](expansion.md#trellix-insights-campaign) · Expansion · `trellix_insights_campaign`
+* [TrendAI Vision One Intelligence Sweep](expansion.md#trendai-vision-one-intelligence-sweep) · Expansion · `trend_vision_one_sweep`
 * [TrendAI Vision One Sandbox Indicators](expansion.md#trendai-vision-one-sandbox-indicators) · Expansion · `trend_vision_one_sandbox_indicators`
 * [TrendAI Vision One Suspicious Object](expansion.md#trendai-vision-one-suspicious-object) · Expansion · `trend_vision_one_suspicious_object`
 * [TruSTAR Enrich](expansion.md#trustar-enrich) · Expansion · `trustar_enrich`
