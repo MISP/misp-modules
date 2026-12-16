@@ -313,6 +313,7 @@
   "Email and phishing": [
     "action_mod/netcraft_takedown",
     "expansion/apivoid",
+    "expansion/bitdefender_exchange_quarantine",
     "expansion/bitdefender_similar_emails",
     "expansion/dnstwist",
     "expansion/email_authentication",
@@ -342,6 +343,7 @@
     "action_mod/osquery_pack_publish",
     "action_mod/sentinelone_ioc_publish",
     "expansion/bitdefender_blocklist",
+    "expansion/bitdefender_endpoint",
     "expansion/bitdefender_endpoint_incidents",
     "expansion/bitdefender_incident",
     "expansion/bitdefender_quarantine",

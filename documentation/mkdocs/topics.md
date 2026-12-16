@@ -17,8 +17,8 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Digital forensics](topics.md#digital-forensics) (15)
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (34)
 * [Domains and WHOIS](topics.md#domains-and-whois) (24)
-* [Email and phishing](topics.md#email-and-phishing) (20)
-* [Endpoint security](topics.md#endpoint-security) (53)
+* [Email and phishing](topics.md#email-and-phishing) (21)
+* [Endpoint security](topics.md#endpoint-security) (54)
 * [Examples and testing](topics.md#examples-and-testing) (4)
 * [File and media analysis](topics.md#file-and-media-analysis) (26)
 * [Firewalls and access control](topics.md#firewalls-and-access-control) (14)
@@ -364,6 +364,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 ## Email and phishing
 
 * [APIVoid](expansion.md#apivoid) · Expansion · `apivoid`
+* [Bitdefender GravityZone Exchange Quarantine](expansion.md#bitdefender-gravityzone-exchange-quarantine) · Expansion · `bitdefender_exchange_quarantine`
 * [Bitdefender GravityZone Similar Emails](expansion.md#bitdefender-gravityzone-similar-emails) · Expansion · `bitdefender_similar_emails`
 * [DMARC Import](import_mod.md#dmarc-import) · Import · `dmarc_import`
 * [DNSTwist Domain Enrichment](expansion.md#dnstwist-domain-enrichment) · Expansion · `dnstwist`
@@ -388,6 +389,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 
 * [Binalyze AIR Endpoint Response](action_mod.md#binalyze-air-endpoint-response) · Action · `binalyze_air_response`
 * [Bitdefender GravityZone Computer Quarantine](expansion.md#bitdefender-gravityzone-computer-quarantine) · Expansion · `bitdefender_quarantine`
+* [Bitdefender GravityZone Endpoint](expansion.md#bitdefender-gravityzone-endpoint) · Expansion · `bitdefender_endpoint`
 * [Bitdefender GravityZone Endpoint Incidents](expansion.md#bitdefender-gravityzone-endpoint-incidents) · Expansion · `bitdefender_endpoint_incidents`
 * [Bitdefender GravityZone File Blocklist](expansion.md#bitdefender-gravityzone-file-blocklist) · Expansion · `bitdefender_blocklist`
 * [Bitdefender GravityZone Incident](expansion.md#bitdefender-gravityzone-incident) · Expansion · `bitdefender_incident`

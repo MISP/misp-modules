@@ -1,5 +1,7 @@
 # Bitdefender GravityZone Endpoint
 
+**Topics** [Endpoint security](../mkdocs/topics.md#endpoint-security)
+
 Look up a GravityZone endpoint by exact name, MAC address or managed endpoint ID. Run `bitdefender_endpoint` on `hostname`, `mac-address`, `text` attributes.
 
 Use a text attribute for the 24-character hexadecimal endpoint ID. Name and MAC searches use recursive inventory filters and verify exact matches locally. A name must contain at least three characters. The returned device alias holds the endpoint ID.
