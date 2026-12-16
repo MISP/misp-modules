@@ -95,7 +95,10 @@ jobs:
 
       - name: Show error log
         if: always()
-        run: cat error.log
+        run: |
+          if [ -f error.log ]; then
+            cat error.log
+          fi
 
       - name: Upload package artifact
         if: ${{ matrix.python-version == '3.15' }}

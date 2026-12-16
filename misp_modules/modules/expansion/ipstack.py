@@ -11,7 +11,13 @@ from misp_modules.lib.observation_times import set_observation_window
 from . import check_input_attribute
 
 API_URL = "https://api.ipstack.com/"
-mispattributes = {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
+mispattributes = {
+    "input": ["ip-src", "ip-dst"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "geolocation"],
+    "analyst_data": False,
+}
 moduleconfig = ["apikey"]
 moduleinfo = {
     "version": "1.0",
