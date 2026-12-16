@@ -49,7 +49,8 @@ def _lookup(client, kind, value):
         # UDM can store a remote domain in either hostname or domain.name.
         paths = ("domain.name", "hostname") if kind == "domain" else (FIELDS[kind],)
         fields = [f"{role}.{path}" for role in ("principal", "src", "target") for path in paths]
-    query = " OR ".join(f'{field} = "{value}"' for field in fields)
+    modifier = "" if kind in ("url", "ip-src", "ip-dst") else " nocase"
+    query = " OR ".join(f'{field} = "{value}"{modifier}' for field in fields)
     data = client.request(":udmSearch", dict(gc.interval(), query=query, limit=50))
     client.partial = bool(data.get("moreDataAvailable"))
     for row in gc.rows(data, "events"):
