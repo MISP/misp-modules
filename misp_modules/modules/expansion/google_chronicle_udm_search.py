@@ -46,7 +46,9 @@ def _lookup(client, kind, value):
     if kind in ("email-src", "email-dst"):
         fields = ["network.email.from" if kind == "email-src" else "network.email.to"]
     else:
-        fields = [f"{role}.{FIELDS[kind]}" for role in ("principal", "src", "target")]
+        # UDM can store a remote domain in either hostname or domain.name.
+        paths = ("domain.name", "hostname") if kind == "domain" else (FIELDS[kind],)
+        fields = [f"{role}.{path}" for role in ("principal", "src", "target") for path in paths]
     query = " OR ".join(f'{field} = "{value}"' for field in fields)
     data = client.request(":udmSearch", dict(gc.interval(), query=query, limit=50))
     client.partial = bool(data.get("moreDataAvailable"))
