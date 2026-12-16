@@ -4,6 +4,8 @@ Find endpoint execution history for a file hash or exact filename in KSC. Run `k
 
 Reads ACHostExeFilesSrvViewName and links each file instance to its device. Results include the file path and launch count when reported. Returns file and device objects.
 
+Enter the filename as it appears on disk, without a directory. The module matches the final component of `FILE_PATH` case-insensitively and preserves its original spelling in MISP. If KSC omits the path, a hash lookup still returns the hashes and leaves the filename unset. The embedded VersionInfo name can differ after a rename.
+
 ## Configuration
 
 Set `MISP_KSC_URL` in the misp-modules service environment to the Administration Server HTTPS origin, for example `https://ksc.example.org:13299`. The client adds `/api/v1.0/`. For a private CA, set `REQUESTS_CA_BUNDLE` to the trusted PEM bundle.

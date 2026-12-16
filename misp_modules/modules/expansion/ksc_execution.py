@@ -29,7 +29,7 @@ moduleinfo = {
 
 
 def _lookup(client, kind, value):
-    selection = ["FILE_PATH", "HOST_DISPLAY_NAME", "HOST_NAME", "FIRST_START_TIME", "LAST_START_TIME", "LAUNCH_COUNT"]
+    selection = ["HOST_DISPLAY_NAME", "HOST_NAME", "FIRST_START_TIME", "LAST_START_TIME", "LAUNCH_COUNT"]
     for row, fields in ksc.matching_files(client, "ACHostExeFilesSrvViewName", kind, value, selection):
         first, last = row.get("FIRST_START_TIME"), row.get("LAST_START_TIME")
         fields.append(("fullpath", row.get("FILE_PATH")))

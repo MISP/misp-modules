@@ -1,6 +1,7 @@
 """Read-only lookups against the Kaspersky Security Center 15.1 Open API."""
 
 import json
+import ntpath
 import os
 import re
 from base64 import b64decode, b64encode
@@ -194,13 +195,28 @@ def quoted(value):
 
 def matching_files(client, view, kind, value, extra_fields):
     """Query an Application Control view and recheck the returned file identity."""
-    key = HASH_FIELDS.get(kind, "FILE_NONEMPTY_NAME")
-    target = quoted(value) if kind == "filename" else "0x" + value
-    selection = ["FILE_NONEMPTY_NAME", *HASH_FIELDS.values(), *extra_fields]
-    for row in client.view(view, f"({key}={target})", selection):
-        if not row.get(key) or row[key].casefold() != value.casefold():
+    # FILE_NONEMPTY_NAME can come from VersionInfo even after the file was renamed.
+    instance = view == "ACHostExeFilesSrvViewName"
+    name_field = "FILE_PATH" if instance else "FILE_NONEMPTY_NAME"
+    if kind in HASH_FIELDS:
+        condition = f"({HASH_FIELDS[kind]}=0x{value})"
+    elif instance:
+        if ntpath.basename(value) != value:
+            raise KSCError("Use a filename without a directory path.")
+        patterns = (value, "*\\" + value, "*/" + value)
+        condition = "(|" + "".join(f"(FILE_PATH={quoted(pattern)})" for pattern in patterns) + ")"
+    else:
+        condition = f"(FILE_NONEMPTY_NAME={quoted(value)})"
+
+    selection = [name_field, *HASH_FIELDS.values(), *extra_fields]
+    for row in client.view(view, condition, selection):
+        filename = row.get(name_field)
+        if instance and filename:
+            filename = ntpath.basename(filename)
+        candidate = filename if kind == "filename" else row.get(HASH_FIELDS[kind])
+        if not candidate or candidate.casefold() != value.casefold():
             continue
-        fields = [("filename", row.get("FILE_NONEMPTY_NAME"))]
+        fields = [("filename", filename)]
         fields.extend((name, _normalize(name, row[field])) for name, field in HASH_FIELDS.items() if row.get(field))
         yield row, fields
 
