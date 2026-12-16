@@ -32,8 +32,8 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Routing and ASN](topics.md#routing-and-asn) (10)
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
-* [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (23)
-* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (59)
+* [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (24)
+* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (60)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
 
@@ -776,6 +776,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [CrowdStrike Falcon Intelligence Reports](expansion.md#crowdstrike-falcon-intelligence-reports) · Expansion · `crowdstrike_report`
 * [ESET Threat Intelligence Report](expansion.md#eset-threat-intelligence-report) · Expansion · `eset_report`
 * [Google Chronicle Collection Entities](expansion.md#google-chronicle-collection-entities) · Expansion · `google_chronicle_collection_entities`
+* [Google Chronicle Collection IOC Matches](expansion.md#google-chronicle-collection-ioc-matches) · Expansion · `google_chronicle_collection_matches`
 * [Google Chronicle Related IOCs](expansion.md#google-chronicle-related-iocs) · Expansion · `google_chronicle_related_iocs`
 * [Google Chronicle Threat Associations](expansion.md#google-chronicle-threat-associations) · Expansion · `google_chronicle_associations`
 * [Google Chronicle Threat Collections](expansion.md#google-chronicle-threat-collections) · Expansion · `google_chronicle_collections`
@@ -808,6 +809,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [CrowdStrike Falcon Malware Families](expansion.md#crowdstrike-falcon-malware-families) · Expansion · `crowdstrike_malware`
 * [EclecticIQ Observable Lookup](expansion.md#eclecticiq-observable-lookup) · Expansion · `eclecticiq`
 * [ESET Threat Intelligence Report](expansion.md#eset-threat-intelligence-report) · Expansion · `eset_report`
+* [Google Chronicle Collection IOC Matches](expansion.md#google-chronicle-collection-ioc-matches) · Expansion · `google_chronicle_collection_matches`
 * [Google Chronicle Entity](expansion.md#google-chronicle-entity) · Expansion · `google_chronicle_entity`
 * [Google Chronicle Indicator Prevalence](expansion.md#google-chronicle-indicator-prevalence) · Expansion · `google_chronicle_prevalence`
 * [Google Chronicle IOC Detections](expansion.md#google-chronicle-ioc-detections) · Expansion · `google_chronicle_ioc_detections`

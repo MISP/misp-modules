@@ -3451,6 +3451,39 @@ Find entities connected to a Chronicle threat collection.
 
 -----
 
+#### [Google Chronicle Collection IOC Matches](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_collection_matches.py)
+
+**Topics** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_collection_matches`
+
+Check how many IOC matches Chronicle reports for a GTI threat collection.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_collection_matches.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/google_chronicle_collection_matches.md)
+
+- **features**:
+>Returns an exact collection match and preserves explicit zero counts.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (annotation, report).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.threatCollections/fetchIocMatchMetadata
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Threat Collections](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_collections.py)
 
 **Topics** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_collections`
