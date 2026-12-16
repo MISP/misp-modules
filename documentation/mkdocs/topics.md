@@ -18,7 +18,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (34)
 * [Domains and WHOIS](topics.md#domains-and-whois) (24)
 * [Email and phishing](topics.md#email-and-phishing) (22)
-* [Endpoint security](topics.md#endpoint-security) (57)
+* [Endpoint security](topics.md#endpoint-security) (58)
 * [Examples and testing](topics.md#examples-and-testing) (4)
 * [File and media analysis](topics.md#file-and-media-analysis) (26)
 * [Firewalls and access control](topics.md#firewalls-and-access-control) (14)
@@ -32,7 +32,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Routing and ASN](topics.md#routing-and-asn) (10)
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
-* [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (22)
+* [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (23)
 * [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (59)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
@@ -416,6 +416,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [ESET Connect Indicator](expansion.md#eset-connect-indicator) · Expansion · `eset_connect_indicator`
 * [ESET Connect Installed Applications](expansion.md#eset-connect-installed-applications) · Expansion · `eset_connect_applications`
 * [ESET Connect Quarantined Object](expansion.md#eset-connect-quarantined-object) · Expansion · `eset_connect_quarantine`
+* [Google Chronicle Collection Entities](expansion.md#google-chronicle-collection-entities) · Expansion · `google_chronicle_collection_entities`
 * [Google Chronicle Entity](expansion.md#google-chronicle-entity) · Expansion · `google_chronicle_entity`
 * [Google Chronicle Entity Risk](expansion.md#google-chronicle-entity-risk) · Expansion · `google_chronicle_entity_risk`
 * [HarfangLab Endpoint Containment](action_mod.md#harfanglab-endpoint-containment) · Action · `harfanglab_containment`
@@ -774,6 +775,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [CrowdStrike Falcon Actors](expansion.md#crowdstrike-falcon-actors) · Expansion · `crowdstrike_actor`
 * [CrowdStrike Falcon Intelligence Reports](expansion.md#crowdstrike-falcon-intelligence-reports) · Expansion · `crowdstrike_report`
 * [ESET Threat Intelligence Report](expansion.md#eset-threat-intelligence-report) · Expansion · `eset_report`
+* [Google Chronicle Collection Entities](expansion.md#google-chronicle-collection-entities) · Expansion · `google_chronicle_collection_entities`
 * [Google Chronicle Related IOCs](expansion.md#google-chronicle-related-iocs) · Expansion · `google_chronicle_related_iocs`
 * [Google Chronicle Threat Associations](expansion.md#google-chronicle-threat-associations) · Expansion · `google_chronicle_associations`
 * [Google Chronicle Threat Collections](expansion.md#google-chronicle-threat-collections) · Expansion · `google_chronicle_collections`

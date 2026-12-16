@@ -3420,6 +3420,39 @@ Find threat actors and malware families associated with an IOC or threat collect
 
 -----
 
+#### [Google Chronicle Collection Entities](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_collection_entities.py)
+
+**Topics** [Endpoint security](mkdocs/topics.md#endpoint-security), [Threat actors and campaigns](mkdocs/topics.md#threat-actors-and-campaigns) · **Module** `google_chronicle_collection_entities`
+
+Find entities connected to a Chronicle threat collection.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_collection_entities.py)] · [Guide](expansion/google_chronicle_collection_entities.md)
+
+- **features**:
+>Links each associated entity to its risk assessment where present. Entity sightings and risk detection dates are kept separate.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (annotation, device, domain-ip, email, file, ip-port, risk-assessment-report, url, user-account).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.threatCollections/fetchEntityMetadata
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Threat Collections](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_collections.py)
 
 **Topics** [Threat actors and campaigns](mkdocs/topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_collections`
