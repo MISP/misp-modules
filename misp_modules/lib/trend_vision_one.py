@@ -64,6 +64,10 @@ class Client:
 
     def items(self, path, query=None, **params):
         base = f"{self.origin}/v3.0/{path}"
+        # Inventory pages can use Trend's alternate path on the same regional API.
+        allowed_urls = {base}
+        if path == "eiqs/endpoints":
+            allowed_urls.add(f"{self.origin}/public/eiqs/v3/query/endpoints")
         url = base
         visited = set()
         count = 0
@@ -82,10 +86,9 @@ class Client:
                 if data.get("progressRate", 100) < 100:
                     self.partial = True
                 return
-            # A continuation can change the query string only. Never send the
-            # bearer token to a different origin or another API method.
-            url = urljoin(base, link)
-            if url.split("?", 1)[0] != base or "#" in url or url in visited:
+            # Resolve query-only links against the page that returned them.
+            url = urljoin(url, link)
+            if url.split("?", 1)[0] not in allowed_urls or "#" in link or url in visited:
                 raise VisionOneError("Unexpected or repeated Vision One continuation link.")
             params = None
         raise VisionOneError("Vision One exceeded ten pages. No partial results returned.")
