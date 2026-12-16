@@ -9652,6 +9652,36 @@ Look up an XDR case by numeric case ID.
 
 -----
 
+#### [TrendAI Vision One Endpoint](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_endpoint.py)
+
+**Topics** [Endpoint security](mkdocs/topics.md#endpoint-security), [Network infrastructure](mkdocs/topics.md#network-infrastructure) · **Module** `trend_vision_one_endpoint`
+
+Look up a Vision One endpoint by name, agent GUID or IP address.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_endpoint.py)] · [Guide](expansion/trend_vision_one_endpoint.md)
+
+- **features**:
+>Uses the endpoint inventory query and checks each result for an exact match. The device alias stores the agent GUID. Names, MAC addresses and IPs are read from the inventory value fields. Login accounts are omitted.
+
+- **config**:
+>token
+
+- **input**:
+>hostname, uuid, ip-src, ip-dst
+
+- **output**:
+>Linked MISP objects (device).
+
+- **references**:
+> - https://github.com/trendmicro/tm-v1-api-cookbook/tree/main/detection-and-response
+> - https://github.com/trendmicro/tm-v1-api-mockup/tree/main/src/main/resources/mappings/xdr/v3/search
+
+- **requirements**:
+> - requests
+> - pymisp
+> - TrendAI Vision One API read access
+
+-----
+
 #### [Triage Report Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/triage_query.py)
 
 **Topics** [Malware and file reputation](mkdocs/topics.md#malware-and-file-reputation), [Sandbox analysis](mkdocs/topics.md#sandbox-analysis) · **Module** `triage_query`
