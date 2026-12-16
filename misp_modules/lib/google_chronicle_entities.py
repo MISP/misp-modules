@@ -41,9 +41,10 @@ def noun_objects(noun, times, comment):
             item = indicator(kind, raw, window(part), comment)
             if item:
                 yield item
-    addresses = (noun.get("ip") or []) + (asset.get("ip") or [])
+    asset_ips = asset.get("ip") or []
+    addresses = (noun.get("ip") or []) + asset_ips
     for address in dict.fromkeys(addresses):
-        item = indicator("ip-src", address, times, comment)
+        item = indicator("ip-src", address, window(asset) if address in asset_ips else times, comment)
         if item:
             yield item
     hashes = []
