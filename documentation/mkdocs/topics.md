@@ -4,7 +4,7 @@ Choose a topic or search this page for a module name or identifier. Modules appe
 
 For the same topics in the API, read `mispattributes.topics` from `GET /modules`.
 
-* [Alerts and incidents](topics.md#alerts-and-incidents) (34)
+* [Alerts and incidents](topics.md#alerts-and-incidents) (35)
 * [Audit logs](topics.md#audit-logs) (13)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
 * [Blocklists and reputation](topics.md#blocklists-and-reputation) (58)
@@ -33,7 +33,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
-* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (56)
+* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (57)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
 
@@ -51,6 +51,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [ESET Connect Incident Indicators](expansion.md#eset-connect-incident-indicators) · Expansion · `eset_connect_incident_indicators`
 * [Google Chronicle Entity Alerts](expansion.md#google-chronicle-entity-alerts) · Expansion · `google_chronicle_entity_alerts`
 * [Google Chronicle Entity Risk](expansion.md#google-chronicle-entity-risk) · Expansion · `google_chronicle_entity_risk`
+* [Google Chronicle IOC Detections](expansion.md#google-chronicle-ioc-detections) · Expansion · `google_chronicle_ioc_detections`
 * [Google Chronicle IOC State](expansion.md#google-chronicle-ioc-state) · Expansion · `google_chronicle_ioc_state`
 * [Hayabusa and Chainsaw Findings Import](import_mod.md#hayabusa-and-chainsaw-findings-import) · Import · `evtx_findings_import`
 * [Kaspersky Security Center Event](expansion.md#kaspersky-security-center-event) · Expansion · `ksc_event`
@@ -803,6 +804,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [ESET Threat Intelligence Report](expansion.md#eset-threat-intelligence-report) · Expansion · `eset_report`
 * [Google Chronicle Entity](expansion.md#google-chronicle-entity) · Expansion · `google_chronicle_entity`
 * [Google Chronicle Indicator Prevalence](expansion.md#google-chronicle-indicator-prevalence) · Expansion · `google_chronicle_prevalence`
+* [Google Chronicle IOC Detections](expansion.md#google-chronicle-ioc-detections) · Expansion · `google_chronicle_ioc_detections`
 * [Google Chronicle IOC Intelligence](expansion.md#google-chronicle-ioc-intelligence) · Expansion · `google_chronicle_ioc`
 * [Google Chronicle IOC Sightings](expansion.md#google-chronicle-ioc-sightings) · Expansion · `google_chronicle_ioc_sightings`
 * [Google Chronicle IOC State](expansion.md#google-chronicle-ioc-state) · Expansion · `google_chronicle_ioc_state`
