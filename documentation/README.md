@@ -3854,6 +3854,39 @@ Retrieve Chronicle entity risk scores and detection counts.
 
 -----
 
+#### [Google Chronicle Entity Search](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_entity_search.py)
+
+**Topics** [Identity and OSINT](mkdocs/topics.md#identity-and-osint), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_entity_search`
+
+Resolve an indicator across Chronicle entity types.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_entity_search.py)] · [Guide](expansion/google_chronicle_entity_search.md)
+
+- **features**:
+>Lets Google SecOps identify entity types without assuming a namespace or limiting the search to recent snapshots. Returns linked typed objects and entity IDs.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>hostname, domain, ip-src, ip-dst, email-src, email-dst, md5, sha1, sha256, url, text
+
+- **output**:
+>Linked MISP objects (annotation, device, domain-ip, email, file, ip-port, url, user-account).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances/searchEntities
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Event](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_event.py)
 
 **Topics** [Audit logs](mkdocs/topics.md#audit-logs), [Digital forensics](mkdocs/topics.md#digital-forensics) · **Module** `google_chronicle_event`
