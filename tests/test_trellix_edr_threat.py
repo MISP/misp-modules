@@ -13,7 +13,10 @@ def test_threat():
     }
     with api({"data": {"id": "182612", "attributes": row}}) as send:
         file, report = module.handler(query("counter", "182612"))["results"]["Object"]
-    assert send.call_args.args[1].endswith("/edr/v2/threats/182612")
+    auth, threat = send.call_args_list
+    assert "headers" not in auth.kwargs
+    assert threat.args == ("GET", "https://api.manage.trellix.com/edr/v2/threats/182612")
+    assert threat.kwargs["headers"]["Content-Type"] == "application/vnd.api+json"
     assert fields(file)["sha256"] == "a" * 64
     assert fields(report)["id"] == "182612" and "score=0" in fields(report)["comment"]
     assert report["ObjectReference"][0]["referenced_uuid"] == file["uuid"]
