@@ -30,10 +30,10 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Network infrastructure](topics.md#network-infrastructure) (49)
 * [Network traffic](topics.md#network-traffic) (6)
 * [Routing and ASN](topics.md#routing-and-asn) (10)
-* [Sandbox analysis](topics.md#sandbox-analysis) (29)
+* [Sandbox analysis](topics.md#sandbox-analysis) (30)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
-* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (50)
+* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (51)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
 
@@ -747,6 +747,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [PolySwarm Sandbox](expansion.md#polyswarm-sandbox) · Expansion · `polyswarm_sandbox`
 * [ThreadAnalyzer Sandbox Import](import_mod.md#threadanalyzer-sandbox-import) · Import · `threatanalyzer_import`
 * [TrendAI Vision One Sandbox Analysis](expansion.md#trendai-vision-one-sandbox-analysis) · Expansion · `trend_vision_one_sandbox`
+* [TrendAI Vision One Sandbox Indicators](expansion.md#trendai-vision-one-sandbox-indicators) · Expansion · `trend_vision_one_sandbox_indicators`
 * [Triage Report Enrichment](expansion.md#triage-report-enrichment) · Expansion · `triage_query`
 * [Triage Submit](expansion.md#triage-submit) · Expansion · `triage_submit`
 * [VMRay Analyzer Lookup](expansion.md#vmray-analyzer-lookup) · Expansion · `vmray_analyzer`
@@ -828,6 +829,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [ThreatCrowd Lookup](expansion.md#threatcrowd-lookup) · Expansion · `threatcrowd`
 * [ThreatMiner Lookup](expansion.md#threatminer-lookup) · Expansion · `threatminer`
 * [Trellix Insights Campaign](expansion.md#trellix-insights-campaign) · Expansion · `trellix_insights_campaign`
+* [TrendAI Vision One Sandbox Indicators](expansion.md#trendai-vision-one-sandbox-indicators) · Expansion · `trend_vision_one_sandbox_indicators`
 * [TruSTAR Enrich](expansion.md#trustar-enrich) · Expansion · `trustar_enrich`
 * [TweetFeed Lookup](expansion.md#tweetfeed-lookup) · Expansion · `tweetfeed`
 * [VirusTotal Public API Lookup](expansion.md#virustotal-public-api-lookup) · Expansion · `virustotal_public`
