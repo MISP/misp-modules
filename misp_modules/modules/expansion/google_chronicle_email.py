@@ -34,7 +34,11 @@ def _lookup(client, kind, value):
     if any(c in value for c in ('"', "\\", "*")):
         raise ValueError
     field = FIELDS[kind]
-    query = f'network.email.{field} = "{value}"'
+    # Search paths use UDM names, while Event JSON uses lower camel case.
+    if field == "mailId":
+        query = f'network.email.mail_id = "{value}"'
+    else:
+        query = f'network.email.{field} = "{value}" nocase'
     data = client.request(":udmSearch", dict(gc.interval(), query=query, limit=50))
     client.partial = bool(data.get("moreDataAvailable"))
     for event in gc.rows(data, "events"):
@@ -44,7 +48,7 @@ def _lookup(client, kind, value):
             if mail.get(field) != value:
                 continue
         else:
-            candidates = mail.get("to") or [] if field == "to" else [mail.get("from")]
+            candidates = (mail.get("to") or []) if field == "to" else [mail.get("from")]
             if not any(addr and addr.casefold() == value.casefold() for addr in candidates):
                 continue
         fields = [("message-id", mail.get("mailId")), ("from", mail.get("from"))]
