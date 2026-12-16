@@ -25,25 +25,54 @@ moduleinfo = {
 }
 
 
+def _event_page(page):
+    """Handle the flat Events feed as well as the developer portal's JSON:API schema."""
+    if "events" not in page:
+        return trellix.jsonapi_page(page)
+    offset = (page.get("metadata") or {}).get("nextOffset")
+    if type(offset) is int and offset >= 0:
+        offset = str(offset)
+    return page["events"], None if offset == "end" else offset
+
+
+def _hashes(row):
+    algorithms = ("md5", "sha1", "sha256")
+    hashes = {key: trellix.normalize(key, row[key]) for key in algorithms if row.get(key)}
+    for ioc in row.get("iocs") or []:
+        key = ioc["type"].lower()
+        if key in algorithms:
+            digest = trellix.normalize(key, ioc["value"])
+            if key in hashes and hashes[key] != digest:
+                raise trellix.TrellixError("Conflicting file hashes in Trellix event.")
+            hashes[key] = digest
+    return hashes
+
+
 def _lookup(client, kind, value):
     if kind == "uuid":
         filters = {"filter[campaign_id][eq]": value}
     else:
         filters = {"filter[artefact_type][eq]": kind, "filter[artefact_value][eq]": value}
-    for item in client.pages("/insights/v2/events", **filters):
-        row = item["attributes"]
-        key = "campaign-id" if kind == "uuid" else kind
-        if trellix.normalize(kind, row[key]) != value:
+    for item in client.pages("/insights/v2/events", unpack=_event_page, **filters):
+        row = item.get("attributes", item)
+        campaign = row.get("campaign_id") or row.get("campaign-id")
+        hashes = _hashes(row)
+        if kind == "uuid":
+            if not campaign or trellix.normalize("uuid", campaign) != value:
+                continue
+        elif hashes.get(kind) != value:
             continue
         when = row.get("timestamp")
         times = trellix.window(row, when, when)
-        agent = (row.get("customer-details") or {}).get("ma-id")
-        fields = [("id", row["exec-uid"]), ("product", "Trellix Insights"), ("endpoint-id", agent)]
-        if row.get("campaign-id"):
-            fields.append(("comment", f"Campaign {row['campaign-id']}"))
+        customer = row.get("customer_details") or row.get("customer-details") or {}
+        agent = customer.get("ma_id") or customer.get("ma-id")
+        execution = row.get("exec_uid") or row["exec-uid"]
+        fields = [("id", execution), ("product", "Trellix Insights"), ("endpoint-id", agent)]
+        if campaign:
+            fields.append(("comment", f"Campaign {campaign}"))
         report = trellix.make_object("edr-report", fields, times)
-        if row.get("md5") or row.get("sha256"):
-            file = trellix.make_object("file", [("md5", row.get("md5")), ("sha256", row.get("sha256"))], times)
+        if hashes:
+            file = trellix.make_object("file", hashes.items(), times)
             report.add_reference(file.uuid, "references")
             yield file
         yield report
