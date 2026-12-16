@@ -14,6 +14,8 @@ Set `TMV1_URL` in the misp-modules service environment to the HTTPS API origin f
 
 ## Results
 
+Hostname searches match either `endpointHostName` or `hostName` exactly, ignoring case. The report prefers `endpointHostName` because `hostName` can also identify the host in a URL.
+
 Use the event UUID for a UUID lookup. The server applies its default search time range. Explicit firstSeen and lastSeen fields, including millisecond strings, take precedence over the detection event time.
 
 Observation times are stored in UTC as native `first_seen` and `last_seen` fields on objects and their attributes. Missing bounds stay unset. Derived attributes have `to_ids=false`. Review tenant data before sharing.
