@@ -10,9 +10,11 @@ def test_rule():
         "revisionCreateTime": START,
         "severity": {"displayName": "High"},
     }
-    with api(row) as get:
+    with api(row, {"name": row["name"], "revisionId": "v_1234567890_123456789"}) as get:
         (report,) = module.handler(query())["results"]["Object"]
-    assert get.call_args.args == (BASE + "/rules/123",) and get.call_args.kwargs["params"]["view"] == "BASIC"
+    assert all(c.args == (BASE + "/rules/123",) for c in get.call_args_list)
+    assert [c.kwargs["params"]["view"] for c in get.call_args_list] == ["BASIC", "REVISION_METADATA_ONLY"]
+    assert "v_1234567890_123456789" in fields(report)["summary"]
     assert "private" not in str(report) and "High" in fields(report)["summary"]
     check(report)
 
@@ -22,3 +24,9 @@ def test_curated():
         (report,) = module.handler(query("text", "curatedRules/id"))["results"]["Object"]
     assert get.call_args.args == (ALPHA + "/curatedRules/id",)
     assert fields(report)["case-number"] == "id"
+
+
+def test_revision_already_present():
+    with api({"name": PARENT + "/rules/123", "revisionId": "v_1234567890_123456789"}) as get:
+        assert "results" in module.handler(query())
+    get.assert_called_once()

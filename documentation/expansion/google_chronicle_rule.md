@@ -16,7 +16,7 @@ Grant the permissions for the methods you use (`chronicle.rules.get`, `chronicle
 
 ## Results
 
-Supply a rule ID as text for the stable v1 method or curatedRules/ID for the v1alpha method. Revision dates describe edits and are excluded from sighting dates.
+Supply a rule ID as text for the stable v1 method or curatedRules/ID for the v1alpha method. If the basic view omits revisionId, a second request retrieves only revision metadata. Revision dates describe edits and are excluded from sighting dates.
 
 Observation dates are stored in UTC as native `first_seen` and `last_seen` fields on objects and attributes. Missing bounds remain unset. Derived attributes use `to_ids=false`. Review tenant data before sharing.
 
