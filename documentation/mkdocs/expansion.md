@@ -4156,6 +4156,39 @@ Retrieve metadata about a Chronicle detection rule or Google curated rule.
 
 -----
 
+#### [Google Chronicle SOAR Entity](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_soar_entity.py)
+
+**Topics** [Case management](topics.md#case-management), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_soar_entity`
+
+Look up one Google SecOps SOAR unique entity by ID.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_soar_entity.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/google_chronicle_soar_entity.md)
+
+- **features**:
+>Returns the entity identifier, type, network, operating system, threat source and classification flags. Custom properties and access scopes are excluded.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (annotation, report).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.uniqueEntities/get
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle UDM Search](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_udm_search.py)
 
 **Topics** [Audit logs](topics.md#audit-logs), [Network traffic](topics.md#network-traffic), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_udm_search`
