@@ -25,3 +25,17 @@ def test_email():
         get.assert_not_called()
         module.handler(query("email-dst", "a@example.org"))
         assert get.call_args.kwargs["params"]["query"] == 'network.email.to = "a@example.org"'
+
+
+def test_domain_in_remote_hostname():
+    event = {"udm": {"metadata": {"eventType": "NETWORK_CONNECTION"}, "target": {"hostname": "example.org"}}}
+    with api({"events": [event]}) as get:
+        report, host = module.handler(query("domain", "EXAMPLE.org"))["results"]["Object"]
+    predicates = get.call_args.kwargs["params"]["query"].split(" OR ")
+    assert set(predicates) == {
+        f'{role}.{path} = "example.org"'
+        for role in ("principal", "src", "target")
+        for path in ("domain.name", "hostname")
+    }
+    assert fields(host)["name"] == "example.org"
+    check(report)
