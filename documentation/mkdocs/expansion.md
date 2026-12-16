@@ -9741,6 +9741,36 @@ Look up a Vision One endpoint by name, agent GUID or IP address.
 
 -----
 
+#### [TrendAI Vision One Sandbox Analysis](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_sandbox.py)
+
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `trend_vision_one_sandbox`
+
+Retrieve an existing Vision One Sandbox Analysis result by result ID.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_sandbox.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trend_vision_one_sandbox.md)
+
+- **features**:
+>Returns a sandbox report with risk level, detection names and threat types. File digests and analyzed URLs are linked when present. The module does not submit samples or download reports.
+
+- **config**:
+>token
+
+- **input**:
+>text, uuid
+
+- **output**:
+>Linked MISP objects (sandbox-report, file, url).
+
+- **references**:
+> - https://github.com/trendmicro/tm-v1-api-cookbook/tree/main/sandbox-submission
+> - https://github.com/trendmicro/tm-v1-api-mockup/tree/main/src/main/resources/mappings/xdr/v3/sandbox/analysis
+
+- **requirements**:
+> - requests
+> - pymisp
+> - TrendAI Vision One API read access
+
+-----
+
 #### [TrendAI Vision One Workbench Alert](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_workbench.py)
 
 **Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Case management](topics.md#case-management), [Endpoint security](topics.md#endpoint-security) · **Module** `trend_vision_one_workbench`

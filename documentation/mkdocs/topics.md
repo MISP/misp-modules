@@ -25,12 +25,12 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Geolocation and mapping](topics.md#geolocation-and-mapping) (22)
 * [Identity and OSINT](topics.md#identity-and-osint) (16)
 * [Indicator sharing](topics.md#indicator-sharing) (23)
-* [Malware and file reputation](topics.md#malware-and-file-reputation) (63)
+* [Malware and file reputation](topics.md#malware-and-file-reputation) (64)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
 * [Network infrastructure](topics.md#network-infrastructure) (49)
 * [Network traffic](topics.md#network-traffic) (6)
 * [Routing and ASN](topics.md#routing-and-asn) (10)
-* [Sandbox analysis](topics.md#sandbox-analysis) (28)
+* [Sandbox analysis](topics.md#sandbox-analysis) (29)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
 * [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (50)
@@ -624,6 +624,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Trellix Insights File](expansion.md#trellix-insights-file) · Expansion · `trellix_insights_file`
 * [Trellix Real Protect Samples](expansion.md#trellix-real-protect-samples) · Expansion · `trellix_real_protect`
 * [TrendAI Vision One Detections](expansion.md#trendai-vision-one-detections) · Expansion · `trend_vision_one_detections`
+* [TrendAI Vision One Sandbox Analysis](expansion.md#trendai-vision-one-sandbox-analysis) · Expansion · `trend_vision_one_sandbox`
 * [Triage Report Enrichment](expansion.md#triage-report-enrichment) · Expansion · `triage_query`
 * [Triage Submit](expansion.md#triage-submit) · Expansion · `triage_submit`
 * [UnpacMe Lookup](expansion.md#unpacme-lookup) · Expansion · `unpac_me`
@@ -745,6 +746,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Pandora Submit](expansion.md#pandora-submit) · Expansion · `pandora_submit`
 * [PolySwarm Sandbox](expansion.md#polyswarm-sandbox) · Expansion · `polyswarm_sandbox`
 * [ThreadAnalyzer Sandbox Import](import_mod.md#threadanalyzer-sandbox-import) · Import · `threatanalyzer_import`
+* [TrendAI Vision One Sandbox Analysis](expansion.md#trendai-vision-one-sandbox-analysis) · Expansion · `trend_vision_one_sandbox`
 * [Triage Report Enrichment](expansion.md#triage-report-enrichment) · Expansion · `triage_query`
 * [Triage Submit](expansion.md#triage-submit) · Expansion · `triage_submit`
 * [VMRay Analyzer Lookup](expansion.md#vmray-analyzer-lookup) · Expansion · `vmray_analyzer`
