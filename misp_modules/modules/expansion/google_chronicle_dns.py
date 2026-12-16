@@ -35,7 +35,7 @@ def _lookup(client, kind, value):
     literal = value.rstrip(".")
     query = f'network.dns.answers.{field} = "{literal}"'
     if kind == "domain":
-        query += f' OR network.dns.answers.name = "{literal}."'
+        query += f' nocase OR network.dns.answers.name = "{literal}." nocase'
     data = client.request(":udmSearch", dict(gc.interval(), query=query, limit=50))
     client.partial = bool(data.get("moreDataAvailable"))
     for event in gc.rows(data, "events"):
