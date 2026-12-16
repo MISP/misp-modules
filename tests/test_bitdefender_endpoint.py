@@ -1,5 +1,8 @@
+from unittest.mock import Mock
+
 import pytest
 
+from misp_modules.lib import gravityzone as gz
 from misp_modules.modules.expansion import bitdefender_endpoint as module
 from tests.gravityzone_helpers import BASE, END, ID, OTHER, START, api, check, fields, page, query
 
@@ -38,6 +41,17 @@ def test_exact_name():
     assert payload["params"]["filters"] == {"depth": {"allItemsRecursively": True}, "details": {"name": "host"}}
     assert fields(device)["name"] == "Host"
     check(device, START)
+
+
+@pytest.mark.parametrize("kind,value", [("hostname", "Host"), ("mac-address", "00:aa:bb:11:22:33")])
+def test_endpoint_list_with_null_error(monkeypatch, kind, value):
+    monkeypatch.setattr(gz, "uuid4", lambda: "request")
+    row = dict(id=ID, name="Host", macs=["00:aa:bb:11:22:33"], firstSeen=START, lastSeen=END)
+    body = {"id": "request", "jsonrpc": "2.0", "result": page(row), "error": None}
+    with api(Mock(status_code=200, json=Mock(return_value=body))):
+        (device,) = module.handler(query(kind, value))["results"]["Object"]
+    assert device["name"] == "device" and fields(device)["alias"] == ID
+    check(device, START, END)
 
 
 def test_multiple_macs():

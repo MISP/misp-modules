@@ -54,7 +54,8 @@ class Client:
         reply = response.json()
         if not isinstance(reply, dict) or reply.get("id") != request_id or reply.get("jsonrpc") != "2.0":
             raise GravityZoneError("Invalid GravityZone JSON-RPC envelope.")
-        if "error" in reply or not isinstance(reply.get("result"), dict):
+        # getEndpointsList includes "error": null on successful responses.
+        if reply.get("error") is not None or not isinstance(reply.get("result"), dict):
             raise GravityZoneError("GravityZone could not complete the lookup. Check API permissions and input.")
         return reply["result"]
 
