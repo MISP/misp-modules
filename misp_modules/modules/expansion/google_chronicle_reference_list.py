@@ -48,7 +48,11 @@ def _lookup(client, kind, value):
     cidr = syntax == "REFERENCE_LIST_SYNTAX_TYPE_CIDR"
     if cidr and kind not in ("ip-src", "ip-dst"):
         raise gc.ChronicleError("CIDR reference lists require an IP address.")
-    if not cidr and syntax != "REFERENCE_LIST_SYNTAX_TYPE_PLAIN_TEXT_STRING":
+    if not cidr and syntax not in (
+        None,
+        "REFERENCE_LIST_SYNTAX_TYPE_UNSPECIFIED",
+        "REFERENCE_LIST_SYNTAX_TYPE_PLAIN_TEXT_STRING",
+    ):
         raise gc.ChronicleError("Use a plain text or CIDR reference list.")
     if any(_matches(kind, value, entry["value"], cidr) for entry in gc.rows(row, "entries")):
         yield gc.obj("annotation", [("text", f"Matched Chronicle reference list {identifier}")], gc.seen(row))
