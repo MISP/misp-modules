@@ -15,6 +15,10 @@ def test_answers():
     with api({"events": [{"udm": {"metadata": {"eventTimestamp": START}, "network": {"dns": dns}}}]}) as get:
         a, cname = module.handler(query("domain", "example.org"))["results"]["Object"]
     assert get.call_args.args == (BASE + ":udmSearch",)
+    assert (
+        get.call_args.kwargs["params"]["query"]
+        == 'network.dns.answers.name = "example.org" nocase OR network.dns.answers.name = "example.org." nocase'
+    )
     assert fields(a)["rrname"] == "example.org" and fields(cname)["rrtype"] == "CNAME"
     check(a, START, START)
 
