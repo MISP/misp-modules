@@ -26,3 +26,11 @@ def test_membership(kind, value, entry, syntax):
 def test_no_regex():
     with api({"name": PARENT + "/referenceLists/list", "syntaxType": "REFERENCE_LIST_SYNTAX_TYPE_REGEX"}):
         assert "error" in module.handler(query("domain", "example.org", reference_list="list"))
+
+
+@pytest.mark.parametrize("settings", [{}, {"syntaxType": "REFERENCE_LIST_SYNTAX_TYPE_UNSPECIFIED"}])
+def test_default_text_syntax(settings):
+    row = {"name": PARENT + "/referenceLists/list", "entries": [{"value": "EXAMPLE.ORG"}], **settings}
+    with api(row):
+        (note,) = module.handler(query("domain", "example.org", reference_list="list"))["results"]["Object"]
+    assert "Matched" in fields(note)["text"]
