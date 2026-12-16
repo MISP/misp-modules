@@ -37,6 +37,7 @@
     "import_mod/suricata_import"
   ],
   "Audit logs": [
+    "expansion/google_chronicle_event",
     "expansion/google_chronicle_udm_search",
     "expansion/sophos_audit",
     "import_mod/adtimeline_import",
@@ -240,6 +241,7 @@
   ],
   "Digital forensics": [
     "expansion/file_metadata",
+    "expansion/google_chronicle_event",
     "expansion/outlook_msg",
     "expansion/sigmf_expand",
     "export_mod/timesketch_export",

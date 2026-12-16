@@ -3619,6 +3619,40 @@ Retrieve Chronicle entity risk scores and detection counts.
 
 -----
 
+#### [Google Chronicle Event](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_event.py)
+
+**Topics** [Audit logs](topics.md#audit-logs), [Digital forensics](topics.md#digital-forensics) · **Module** `google_chronicle_event`
+
+Retrieve a single Chronicle UDM event by event ID.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_event.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/google_chronicle_event.md)
+
+- **features**:
+>Returns selected event metadata, devices and observables. An optional enriched lookup records the names of enrichment sources without exporting raw field contents.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (annotation, device, domain-ip, email, file, ip-port, report, url, user-account).
+
+- **references**:
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.events/get
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.events/fetchEnrichedEvent
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle IOC Intelligence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_ioc.py)
 
 **Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_ioc`

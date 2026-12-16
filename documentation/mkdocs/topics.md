@@ -5,7 +5,7 @@ Choose a topic or search this page for a module name or identifier. Modules appe
 For the same topics in the API, read `mispattributes.topics` from `GET /modules`.
 
 * [Alerts and incidents](topics.md#alerts-and-incidents) (35)
-* [Audit logs](topics.md#audit-logs) (14)
+* [Audit logs](topics.md#audit-logs) (15)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
 * [Blocklists and reputation](topics.md#blocklists-and-reputation) (58)
 * [Case management](topics.md#case-management) (14)
@@ -14,7 +14,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Data breaches and exposure](topics.md#data-breaches-and-exposure) (7)
 * [Data conversion and reporting](topics.md#data-conversion-and-reporting) (17)
 * [Detection rules and queries](topics.md#detection-rules-and-queries) (28)
-* [Digital forensics](topics.md#digital-forensics) (15)
+* [Digital forensics](topics.md#digital-forensics) (16)
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (34)
 * [Domains and WHOIS](topics.md#domains-and-whois) (24)
 * [Email and phishing](topics.md#email-and-phishing) (22)
@@ -82,6 +82,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [AWS CloudTrail Audit Logs Import](import_mod.md#aws-cloudtrail-audit-logs-import) · Import · `aws_cloudtrail_import`
 * [Azure Activity Log Import](import_mod.md#azure-activity-log-import) · Import · `azure_activity_log_import`
 * [GitHub Enterprise Audit Logs Import](import_mod.md#github-enterprise-audit-logs-import) · Import · `github_enterprise_audit_import`
+* [Google Chronicle Event](expansion.md#google-chronicle-event) · Expansion · `google_chronicle_event`
 * [Google Chronicle UDM Search](expansion.md#google-chronicle-udm-search) · Expansion · `google_chronicle_udm_search`
 * [Google Cloud Audit Logs Import](import_mod.md#google-cloud-audit-logs-import) · Import · `google_cloud_audit_import`
 * [Google Workspace Audit Logs Import](import_mod.md#google-workspace-audit-logs-import) · Import · `google_workspace_audit_import`
@@ -293,6 +294,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Email Import](import_mod.md#email-import) · Import · `email_import`
 * [File and Media Metadata](expansion.md#file-and-media-metadata) · Expansion · `file_metadata`
 * [File and Media Metadata Import](import_mod.md#file-and-media-metadata-import) · Import · `file_metadata_import`
+* [Google Chronicle Event](expansion.md#google-chronicle-event) · Expansion · `google_chronicle_event`
 * [Hayabusa and Chainsaw Findings Import](import_mod.md#hayabusa-and-chainsaw-findings-import) · Import · `evtx_findings_import`
 * [OSQuery Results Import](import_mod.md#osquery-results-import) · Import · `osquery_import`
 * [Outlook MSG Attachment Analysis](expansion.md#outlook-msg-attachment-analysis) · Expansion · `outlook_msg`
