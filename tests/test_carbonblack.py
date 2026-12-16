@@ -198,6 +198,16 @@ def test_edr_process(api, kind, value):
     assert fields(result["file"])["md5"] == MD5
 
 
+@pytest.mark.parametrize("hostname", ["DESKTOP", "DeskTop"])
+def test_sensor_preserves_hostname_case_and_filters_substrings(api, hostname):
+    rows = [dict(SENSOR, computer_name=hostname), dict(SENSOR, id=14, computer_name=hostname + "2")]
+    api.return_value = Mock(status_code=200, json=Mock(return_value=rows))
+    response = sensor.handler(query("hostname", hostname, TOKEN))
+    assert api.call_args.kwargs["params"] == {"hostname": hostname}
+    (device_obj,) = response["results"]["Object"]
+    assert fields(device_obj)["alias"] == "13"
+
+
 def test_binary_summary_only(api):
     row = {"md5": MD5.upper(), "observed_filename": [r"C:\private\file.dll"], "orig_mod_len": 11}
     result = lookup(api, binary, "md5", MD5, row)

@@ -32,6 +32,8 @@ moduleinfo = {
 
 def _lookup(client, kind, value):
     path = f"/appservices/v6/orgs/{client.org}/devices"
+    if kind == "hostname":
+        value = value.lower()
     if kind == "text":
         row = client.request(f"{path}/{cb.number(value)}")
         cb.require_match(str(row["id"]), value)

@@ -12,7 +12,9 @@ Set `MISP_CARBONBLACK_EDR_URL` in the misp-modules service environment to the on
 
 Checks hostnames and adapter IPs for exact matches. Returns a device with its sensor ID, OS, sensor version, status, adapter IPs and the first adapter MAC address.
 
-Use `text` for a numeric sensor ID or supply a computer name, DNS name or IP. Searches with over 100 candidates return an error. Registration and last check-in supply the observation window.
+Use `text` for a numeric sensor ID or supply a computer name, DNS name or IP. Enter the hostname with the same capitalization used by the registered sensor. The EDR API performs a case-sensitive substring search, then the module checks the full name of each candidate without regard to case.
+
+Searches with over 100 candidates return an error. Registration and last check-in supply the observation window.
 
 Derived attributes have `to_ids=false`. Review endpoint details before sharing the event. An empty search returns a linked annotation. HTTP errors are reported without the response body.
 

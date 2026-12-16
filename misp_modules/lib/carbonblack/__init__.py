@@ -47,7 +47,8 @@ def normalize(kind, value):
     if kind == "hostname":
         if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9._-]*", value):
             raise ValueError
-        return value.lower()
+        # The on-premises sensor API uses case-sensitive hostname filters.
+        return value
     return identifier(value)
 
 

@@ -42,7 +42,7 @@ def _lookup(client, kind, value):
         rows = cb.records(results, len(results), 100)
     for row in rows:
         names = [row.get("computer_name"), row.get("computer_dns_name")]
-        if kind == "hostname" and not any(name and name.lower() == value for name in names):
+        if kind == "hostname" and not any(name and name.lower() == value.lower() for name in names):
             continue
         adapters = [pair.split(",") for pair in (row.get("network_adapters") or "").split("|") if pair]
         addresses = [cb.normalize("ip-src", ip) for ip, mac in adapters if ip]
