@@ -4057,6 +4057,40 @@ Retrieve indicators associated with a threat actor, malware family, campaign or 
 
 -----
 
+#### [Google Chronicle Detection Rule](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_rule.py)
+
+**Topics** [Alerts and incidents](mkdocs/topics.md#alerts-and-incidents), [Detection rules and queries](mkdocs/topics.md#detection-rules-and-queries) · **Module** `google_chronicle_rule`
+
+Retrieve metadata about a Chronicle detection rule or Google curated rule.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_rule.py)] · [Guide](expansion/google_chronicle_rule.md)
+
+- **features**:
+>Returns the display name, type, severity and revision or precision. Requests the basic view for custom rules and excludes source code.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (annotation, report).
+
+- **references**:
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.rules/get
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1alpha/projects.locations.instances.curatedRules/get
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle UDM Search](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_udm_search.py)
 
 **Topics** [Audit logs](mkdocs/topics.md#audit-logs), [Network traffic](mkdocs/topics.md#network-traffic), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_udm_search`

@@ -4,7 +4,7 @@ Choose a topic or search this page for a module name or identifier. Modules appe
 
 For the same topics in the API, read `mispattributes.topics` from `GET /modules`.
 
-* [Alerts and incidents](topics.md#alerts-and-incidents) (39)
+* [Alerts and incidents](topics.md#alerts-and-incidents) (40)
 * [Audit logs](topics.md#audit-logs) (16)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
 * [Blocklists and reputation](topics.md#blocklists-and-reputation) (58)
@@ -13,7 +13,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) (10)
 * [Data breaches and exposure](topics.md#data-breaches-and-exposure) (7)
 * [Data conversion and reporting](topics.md#data-conversion-and-reporting) (17)
-* [Detection rules and queries](topics.md#detection-rules-and-queries) (28)
+* [Detection rules and queries](topics.md#detection-rules-and-queries) (29)
 * [Digital forensics](topics.md#digital-forensics) (16)
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (34)
 * [Domains and WHOIS](topics.md#domains-and-whois) (24)
@@ -53,6 +53,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Google Chronicle Case](expansion.md#google-chronicle-case) · Expansion · `google_chronicle_case`
 * [Google Chronicle Case Alerts](expansion.md#google-chronicle-case-alerts) · Expansion · `google_chronicle_case_alerts`
 * [Google Chronicle Case Detections](expansion.md#google-chronicle-case-detections) · Expansion · `google_chronicle_case_detections`
+* [Google Chronicle Detection Rule](expansion.md#google-chronicle-detection-rule) · Expansion · `google_chronicle_rule`
 * [Google Chronicle Entity Alerts](expansion.md#google-chronicle-entity-alerts) · Expansion · `google_chronicle_entity_alerts`
 * [Google Chronicle Entity Risk](expansion.md#google-chronicle-entity-risk) · Expansion · `google_chronicle_entity_risk`
 * [Google Chronicle IOC Detections](expansion.md#google-chronicle-ioc-detections) · Expansion · `google_chronicle_ioc_detections`
@@ -274,6 +275,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Cortex XDR IOC Publish](action_mod.md#cortex-xdr-ioc-publish) · Action · `cortex_xdr_ioc_publish`
 * [EQL Query Export](export_mod.md#eql-query-export) · Export · `mass_eql_export`
 * [EQL Query Generator](expansion.md#eql-query-generator) · Expansion · `eql`
+* [Google Chronicle Detection Rule](expansion.md#google-chronicle-detection-rule) · Expansion · `google_chronicle_rule`
 * [Google Chronicle Entity Alerts](expansion.md#google-chronicle-entity-alerts) · Expansion · `google_chronicle_entity_alerts`
 * [Intel 471 Hunter](expansion.md#intel-471-hunter) · Expansion · `intel471_hunt`
 * [Malpedia lookup](expansion.md#malpedia-lookup) · Expansion · `malpedia`
