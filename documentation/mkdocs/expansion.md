@@ -3551,6 +3551,40 @@ Retrieve detection summaries for a Google SecOps case.
 
 -----
 
+#### [Google Chronicle Case Events](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_case_events.py)
+
+**Topics** [Audit logs](topics.md#audit-logs), [Case management](topics.md#case-management) · **Module** `google_chronicle_case_events`
+
+Retrieve normalized events for a Chronicle case or one of its detections.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_case_events.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/google_chronicle_case_events.md)
+
+- **features**:
+>Converts selected event metadata and typed UDM observables into linked objects. Case evidence payloads and raw logs are excluded.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (annotation, device, domain-ip, email, file, ip-port, report, url, user-account).
+
+- **references**:
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1alpha/projects.locations.instances.cases.events/list
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1alpha/projects.locations.instances.cases.detections.events/list
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Collection Entities](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_collection_entities.py)
 
 **Topics** [Endpoint security](topics.md#endpoint-security), [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `google_chronicle_collection_entities`
