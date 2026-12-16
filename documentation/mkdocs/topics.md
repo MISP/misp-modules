@@ -5,7 +5,7 @@ Choose a topic or search this page for a module name or identifier. Modules appe
 For the same topics in the API, read `mispattributes.topics` from `GET /modules`.
 
 * [Alerts and incidents](topics.md#alerts-and-incidents) (41)
-* [Audit logs](topics.md#audit-logs) (16)
+* [Audit logs](topics.md#audit-logs) (17)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
 * [Blocklists and reputation](topics.md#blocklists-and-reputation) (59)
 * [Case management](topics.md#case-management) (21)
@@ -17,7 +17,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Digital forensics](topics.md#digital-forensics) (16)
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (35)
 * [Domains and WHOIS](topics.md#domains-and-whois) (24)
-* [Email and phishing](topics.md#email-and-phishing) (22)
+* [Email and phishing](topics.md#email-and-phishing) (23)
 * [Endpoint security](topics.md#endpoint-security) (58)
 * [Examples and testing](topics.md#examples-and-testing) (4)
 * [File and media analysis](topics.md#file-and-media-analysis) (26)
@@ -89,6 +89,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Azure Activity Log Import](import_mod.md#azure-activity-log-import) · Import · `azure_activity_log_import`
 * [GitHub Enterprise Audit Logs Import](import_mod.md#github-enterprise-audit-logs-import) · Import · `github_enterprise_audit_import`
 * [Google Chronicle Case Events](expansion.md#google-chronicle-case-events) · Expansion · `google_chronicle_case_events`
+* [Google Chronicle Email](expansion.md#google-chronicle-email) · Expansion · `google_chronicle_email`
 * [Google Chronicle Event](expansion.md#google-chronicle-event) · Expansion · `google_chronicle_event`
 * [Google Chronicle UDM Search](expansion.md#google-chronicle-udm-search) · Expansion · `google_chronicle_udm_search`
 * [Google Cloud Audit Logs Import](import_mod.md#google-cloud-audit-logs-import) · Import · `google_cloud_audit_import`
@@ -399,6 +400,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Email Import](import_mod.md#email-import) · Import · `email_import`
 * [Email Security Check](expansion.md#email-security-check) · Expansion · `email_security_check`
 * [EUPI Lookup](expansion.md#eupi-lookup) · Expansion · `eupi`
+* [Google Chronicle Email](expansion.md#google-chronicle-email) · Expansion · `google_chronicle_email`
 * [Google Safe Browsing Lookup](expansion.md#google-safe-browsing-lookup) · Expansion · `google_safe_browsing`
 * [IPQualityScore Lookup](expansion.md#ipqualityscore-lookup) · Expansion · `ipqs_fraud_and_risk_scoring`
 * [Kickbox Disposable Email](expansion.md#kickbox-disposable-email) · Expansion · `kickbox_disposable`

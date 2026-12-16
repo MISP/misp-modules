@@ -3721,6 +3721,39 @@ Retrieve DNS answers observed by Chronicle for a domain or IP.
 
 -----
 
+#### [Google Chronicle Email](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_email.py)
+
+**Topics** [Audit logs](mkdocs/topics.md#audit-logs), [Email and phishing](mkdocs/topics.md#email-and-phishing) · **Module** `google_chronicle_email`
+
+Find Chronicle email observations by sender, recipient or Message-ID.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_email.py)] · [Guide](expansion/google_chronicle_email.md)
+
+- **features**:
+>Extracts sender, direct recipients, message ID and subject lines from matching UDM events. Blind recipients, headers and body content are excluded.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>email-src, email-dst, email-message-id
+
+- **output**:
+>Linked MISP objects (annotation, email).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances/udmSearch
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Entity](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_entity.py)
 
 **Topics** [Endpoint security](mkdocs/topics.md#endpoint-security), [Identity and OSINT](mkdocs/topics.md#identity-and-osint), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_entity`
