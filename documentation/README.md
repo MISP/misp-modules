@@ -3520,6 +3520,39 @@ Retrieve alerts for a Chronicle case or look up a single case alert.
 
 -----
 
+#### [Google Chronicle Case Detections](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_case_detections.py)
+
+**Topics** [Alerts and incidents](mkdocs/topics.md#alerts-and-incidents), [Case management](mkdocs/topics.md#case-management) · **Module** `google_chronicle_case_detections`
+
+Retrieve detection summaries for a Google SecOps case.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_case_detections.py)] · [Guide](expansion/google_chronicle_case_detections.md)
+
+- **features**:
+>Maps rule identifiers, severity, priority and threat names to incidents. Linked event payloads, rule variables and outcomes remain private.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (annotation, incident).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1alpha/projects.locations.instances.cases.detections/list
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Collection Entities](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_collection_entities.py)
 
 **Topics** [Endpoint security](mkdocs/topics.md#endpoint-security), [Threat actors and campaigns](mkdocs/topics.md#threat-actors-and-campaigns) · **Module** `google_chronicle_collection_entities`
