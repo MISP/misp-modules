@@ -18,7 +18,20 @@ MODULES = sorted(filter(misp_modules.is_valid_module, EXPANSION.iterdir()))
 # Include the sources that build results on behalf of the module. The enrichment
 # parser inherits the legacy advisory parsers used by cve.
 VULNERABILITY_PARSER = EXPANSION / "_vulnerability_parser" / "vulnerability_parser.py"
+CARBONBLACK = LIB / "carbonblack"
 SHARED_PARSERS = {
+    "carbonblack_cloud_alert": [CARBONBLACK / "__init__.py", CARBONBLACK / "process.py", CARBONBLACK / "report.py"],
+    "carbonblack_cloud_device": [CARBONBLACK / "__init__.py", CARBONBLACK / "device.py"],
+    "carbonblack_cloud_observation": [
+        CARBONBLACK / "__init__.py",
+        CARBONBLACK / "process.py",
+        CARBONBLACK / "report.py",
+    ],
+    "carbonblack_cloud_process": [CARBONBLACK / "__init__.py", CARBONBLACK / "process.py"],
+    "carbonblack_edr_alert": [CARBONBLACK / "__init__.py", CARBONBLACK / "process.py", CARBONBLACK / "report.py"],
+    "carbonblack_edr_binary": [CARBONBLACK / "__init__.py"],
+    "carbonblack_edr_process": [CARBONBLACK / "__init__.py", CARBONBLACK / "process.py"],
+    "carbonblack_edr_sensor": [CARBONBLACK / "__init__.py", CARBONBLACK / "device.py"],
     "cve": [VULNERABILITY_PARSER],
     "file_metadata": [LIB / "file_metadata.py"],
     "joesandbox_query": [LIB / "joe_parser.py"],

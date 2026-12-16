@@ -818,6 +818,246 @@ Submit supplied samples to CAPEv2 or retrieve a completed JSON report by numeric
 
 -----
 
+#### [Carbon Black Cloud Alert](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_cloud_alert.py)
+
+**Topics** [Alerts and incidents](mkdocs/topics.md#alerts-and-incidents), [Endpoint security](mkdocs/topics.md#endpoint-security) · **Module** `carbonblack_cloud_alert`
+
+Retrieve a Carbon Black Cloud alert by its alert ID.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_cloud_alert.py)] · [Guide](expansion/carbonblack_cloud_alert.md)
+
+- **features**:
+>Returns an EDR report with the device, alert type, severity and workflow status. Links the process and executable hashes when available. Excludes user details and alert notes.
+
+- **config**:
+>{'org_key': 'Required organization key from the Carbon Black Cloud API Access page.', 'api_id': 'Required API ID of a custom API key from the Carbon Black Cloud API Access page.', 'api_secret': 'Required API secret issued with the Carbon Black Cloud API ID.'}
+
+- **input**:
+>uuid, text
+
+- **output**:
+>Linked MISP objects (edr-report, process, file) or an annotation for an empty search.
+
+- **references**:
+> - https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/alerts-api/
+> - https://developer.carbonblack.com/reference/carbon-black-cloud/authentication/
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Carbon Black Cloud API access
+
+-----
+
+#### [Carbon Black Cloud Device](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_cloud_device.py)
+
+**Topics** [Endpoint security](mkdocs/topics.md#endpoint-security), [Network infrastructure](mkdocs/topics.md#network-infrastructure) · **Module** `carbonblack_cloud_device`
+
+Look up a Carbon Black Cloud device by ID, hostname or IP address.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_cloud_device.py)] · [Guide](expansion/carbonblack_cloud_device.md)
+
+- **features**:
+>Returns a device with its ID as an alias, operating system, status, MAC address and last reported IP addresses. Registration and last contact define the observation window.
+
+- **config**:
+>{'org_key': 'Required organization key from the Carbon Black Cloud API Access page.', 'api_id': 'Required API ID of a custom API key from the Carbon Black Cloud API Access page.', 'api_secret': 'Required API secret issued with the Carbon Black Cloud API ID.'}
+
+- **input**:
+>text, hostname, ip-src, ip-dst
+
+- **output**:
+>Linked MISP objects (device) or an annotation for an empty search.
+
+- **references**:
+> - https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/devices-api/
+> - https://developer.carbonblack.com/reference/carbon-black-cloud/authentication/
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Carbon Black Cloud API access
+
+-----
+
+#### [Carbon Black Cloud Observation](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_cloud_observation.py)
+
+**Topics** [Digital forensics](mkdocs/topics.md#digital-forensics), [Endpoint security](mkdocs/topics.md#endpoint-security) · **Module** `carbonblack_cloud_observation`
+
+Find the oldest Carbon Black Cloud observation for an executable hash.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_cloud_observation.py)] · [Guide](expansion/carbonblack_cloud_observation.md)
+
+- **features**:
+>Queries the observation detail API by process hash and verifies the returned digest. Links the observation ID, type and device to process and file metadata where available.
+
+- **config**:
+>{'org_key': 'Required organization key from the Carbon Black Cloud API Access page.', 'api_id': 'Required API ID of a custom API key from the Carbon Black Cloud API Access page.', 'api_secret': 'Required API secret issued with the Carbon Black Cloud API ID.'}
+
+- **input**:
+>md5, sha256
+
+- **output**:
+>Linked MISP objects (edr-report, process, file) or an annotation for an empty search.
+
+- **references**:
+> - https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/observations-api/
+> - https://developer.carbonblack.com/reference/carbon-black-cloud/authentication/
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Carbon Black Cloud API access
+
+-----
+
+#### [Carbon Black Cloud Process](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_cloud_process.py)
+
+**Topics** [Digital forensics](mkdocs/topics.md#digital-forensics), [Endpoint security](mkdocs/topics.md#endpoint-security) · **Module** `carbonblack_cloud_process`
+
+Retrieve a Carbon Black Cloud process by its process GUID.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_cloud_process.py)] · [Guide](expansion/carbonblack_cloud_process.md)
+
+- **features**:
+>Uses an Enterprise EDR process detail job to link process and parent identifiers to executable hashes. Omits command lines, user accounts and directory paths.
+
+- **config**:
+>{'org_key': 'Required organization key from the Carbon Black Cloud API Access page.', 'api_id': 'Required API ID of a custom API key from the Carbon Black Cloud API Access page.', 'api_secret': 'Required API secret issued with the Carbon Black Cloud API ID.'}
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (process, file) or an annotation for an empty search.
+
+- **references**:
+> - https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/platform-search-api-processes/
+> - https://developer.carbonblack.com/reference/carbon-black-cloud/authentication/
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Carbon Black Cloud API access
+
+-----
+
+#### [Carbon Black EDR Alert](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_edr_alert.py)
+
+**Topics** [Alerts and incidents](mkdocs/topics.md#alerts-and-incidents), [Endpoint security](mkdocs/topics.md#endpoint-security) · **Module** `carbonblack_edr_alert`
+
+Retrieve an on-premises Carbon Black EDR alert by its unique ID.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_edr_alert.py)] · [Guide](expansion/carbonblack_edr_alert.md)
+
+- **features**:
+>Checks the alert UUID and returns its type, severity, status, sensor and hostname in an EDR report. Includes the affected process and file digest when present.
+
+- **config**:
+>{'api_token': 'Required API token from the on-premises Carbon Black EDR user profile.'}
+
+- **input**:
+>uuid
+
+- **output**:
+>Linked MISP objects (edr-report, process, file) or an annotation for an empty search.
+
+- **references**:
+> - https://developer.carbonblack.com/reference/enterprise-response/latest/rest-api/
+> - https://developer.carbonblack.com/reference/enterprise-response/authentication/
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Carbon Black EDR API access
+
+-----
+
+#### [Carbon Black EDR Binary](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_edr_binary.py)
+
+**Topics** [Endpoint security](mkdocs/topics.md#endpoint-security), [File and media analysis](mkdocs/topics.md#file-and-media-analysis) · **Module** `carbonblack_edr_binary`
+
+Retrieve on-premises Carbon Black EDR binary metadata by MD5.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_edr_binary.py)] · [Guide](expansion/carbonblack_edr_binary.md)
+
+- **features**:
+>Checks the returned MD5 and extracts the first observed basename and original size into a file object. Only the summary endpoint is read. No executable is downloaded.
+
+- **config**:
+>{'api_token': 'Required API token from the on-premises Carbon Black EDR user profile.'}
+
+- **input**:
+>md5
+
+- **output**:
+>Linked MISP objects (file) or an annotation for an empty search.
+
+- **references**:
+> - https://developer.carbonblack.com/reference/enterprise-response/latest/rest-api/
+> - https://developer.carbonblack.com/reference/enterprise-response/authentication/
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Carbon Black EDR API access
+
+-----
+
+#### [Carbon Black EDR Process](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_edr_process.py)
+
+**Topics** [Digital forensics](mkdocs/topics.md#digital-forensics), [Endpoint security](mkdocs/topics.md#endpoint-security) · **Module** `carbonblack_edr_process`
+
+Retrieve an on-premises Carbon Black EDR process by its internal process ID.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_edr_process.py)] · [Guide](expansion/carbonblack_edr_process.md)
+
+- **features**:
+>Reads the aggregate summary across process segments. Returns process identifiers, parent context and executable hashes without command lines or directory paths.
+
+- **config**:
+>{'api_token': 'Required API token from the on-premises Carbon Black EDR user profile.'}
+
+- **input**:
+>uuid, text
+
+- **output**:
+>Linked MISP objects (process, file) or an annotation for an empty search.
+
+- **references**:
+> - https://developer.carbonblack.com/reference/enterprise-response/latest/rest-api/
+> - https://developer.carbonblack.com/reference/enterprise-response/authentication/
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Carbon Black EDR API access
+
+-----
+
+#### [Carbon Black EDR Sensor](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_edr_sensor.py)
+
+**Topics** [Endpoint security](mkdocs/topics.md#endpoint-security), [Network infrastructure](mkdocs/topics.md#network-infrastructure) · **Module** `carbonblack_edr_sensor`
+
+Look up an on-premises Carbon Black EDR sensor by ID, hostname or IP address.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/carbonblack_edr_sensor.py)] · [Guide](expansion/carbonblack_edr_sensor.md)
+
+- **features**:
+>Checks hostnames and adapter IPs for exact matches. Returns a device with its sensor ID, OS, sensor version, status, adapter IPs and the first adapter MAC address.
+
+- **config**:
+>{'api_token': 'Required API token from the on-premises Carbon Black EDR user profile.'}
+
+- **input**:
+>text, hostname, ip-src, ip-dst
+
+- **output**:
+>Linked MISP objects (device) or an annotation for an empty search.
+
+- **references**:
+> - https://developer.carbonblack.com/reference/enterprise-response/latest/rest-api/
+> - https://developer.carbonblack.com/reference/enterprise-response/authentication/
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Carbon Black EDR API access
+
+-----
+
 #### [CCCS YARA Metadata Validator](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cccs_yara.py)
 
 **Topics** [Detection rules and queries](mkdocs/topics.md#detection-rules-and-queries) · **Module** `cccs_yara`
