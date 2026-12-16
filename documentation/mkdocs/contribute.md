@@ -13,7 +13,7 @@ do not need to edit `__all__` in `__init__.py`. Files whose names start with `_`
 are ignored. The filename without `.py` is the module's API identifier, which is
 also used in MISP settings; `moduleinfo['name']` is its display name.
 
-After writing a module, follow [Install and enable your module](#install-and-enable-your-module)
+After writing a module, [classify it by topic](#documentation) and follow [Install and enable your module](#install-and-enable-your-module)
 below to make it available in MISP.
 
 ~~~python
@@ -857,7 +857,23 @@ cd ../
 
 ## Documentation
 
-In order to provide documentation about some modules that require specific input / output / configuration, the [index.md](index.md) file contains detailed information about the general purpose, requirements, features, input and ouput of each of these modules:
+Every module has a type (expansion, import, export, action or gathering) and one
+primary [topic](topics.md). Choose the task a user would search for. For example,
+`expansion/circl_passivedns` and `import_mod/cof2misp` both belong to
+[DNS and passive DNS](topics.md#dns-and-passive-dns).
+
+1. Add `directory/filename` without `.py` to the appropriate list in
+   [documentation/topics.json](https://github.com/MISP/misp-modules/blob/main/documentation/topics.json).
+   Keep the list sorted and reuse an existing topic when it fits.
+2. If you write a separate guide in `documentation/<directory>/`, add a link
+   below its title, for example `**Topic** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns)`.
+   For a JSON guide, use a top-level `"topic": "DNS and passive DNS"` field.
+3. Run `make generate_docs` from the repository root and commit the updated
+   references and indexes. The generator checks for missing, repeated and
+   unknown identifiers. It loads every module, so install the system dependencies
+   listed in the [installation guide](install.md).
+
+The generator reads these fields from the metadata returned by `version()`.
 
 - **description** - quick description of the general purpose of the module, as the one given by the moduleinfo
 - **requirements** - special libraries needed to make the module work
