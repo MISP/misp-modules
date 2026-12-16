@@ -7,13 +7,13 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Alerts and incidents](topics.md#alerts-and-incidents) (41)
 * [Audit logs](topics.md#audit-logs) (16)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
-* [Blocklists and reputation](topics.md#blocklists-and-reputation) (58)
+* [Blocklists and reputation](topics.md#blocklists-and-reputation) (59)
 * [Case management](topics.md#case-management) (20)
 * [Certificates and keys](topics.md#certificates-and-keys) (21)
 * [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) (10)
 * [Data breaches and exposure](topics.md#data-breaches-and-exposure) (7)
 * [Data conversion and reporting](topics.md#data-conversion-and-reporting) (17)
-* [Detection rules and queries](topics.md#detection-rules-and-queries) (29)
+* [Detection rules and queries](topics.md#detection-rules-and-queries) (30)
 * [Digital forensics](topics.md#digital-forensics) (16)
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (34)
 * [Domains and WHOIS](topics.md#domains-and-whois) (24)
@@ -138,6 +138,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [FireHOL Blocklist Check](expansion.md#firehol-blocklist-check) · Expansion · `firehol_blocklists`
 * [Flowtriq DDoS Intelligence](expansion.md#flowtriq-ddos-intelligence) · Expansion · `flowtriq`
 * [Google Chronicle IOC Intelligence](expansion.md#google-chronicle-ioc-intelligence) · Expansion · `google_chronicle_ioc`
+* [Google Chronicle Reference List](expansion.md#google-chronicle-reference-list) · Expansion · `google_chronicle_reference_list`
 * [Google Safe Browsing Lookup](expansion.md#google-safe-browsing-lookup) · Expansion · `google_safe_browsing`
 * [Google Threat Intelligence Lookup](expansion.md#google-threat-intelligence-lookup) · Expansion · `google_threat_intelligence`
 * [GreyNoise Lookup](expansion.md#greynoise-lookup) · Expansion · `greynoise`
@@ -279,6 +280,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [EQL Query Generator](expansion.md#eql-query-generator) · Expansion · `eql`
 * [Google Chronicle Detection Rule](expansion.md#google-chronicle-detection-rule) · Expansion · `google_chronicle_rule`
 * [Google Chronicle Entity Alerts](expansion.md#google-chronicle-entity-alerts) · Expansion · `google_chronicle_entity_alerts`
+* [Google Chronicle Reference List](expansion.md#google-chronicle-reference-list) · Expansion · `google_chronicle_reference_list`
 * [Intel 471 Hunter](expansion.md#intel-471-hunter) · Expansion · `intel471_hunt`
 * [Malpedia lookup](expansion.md#malpedia-lookup) · Expansion · `malpedia`
 * [Microsoft Defender for Endpoint KQL Export](export_mod.md#microsoft-defender-for-endpoint-kql-export) · Export · `defender_endpoint_export`
