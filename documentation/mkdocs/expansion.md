@@ -3686,6 +3686,39 @@ Find campaigns and intelligence reports related to an indicator or threat associ
 
 -----
 
+#### [Google Chronicle DNS Answers](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_dns.py)
+
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Network traffic](topics.md#network-traffic) · **Module** `google_chronicle_dns`
+
+Retrieve DNS answers observed by Chronicle for a domain or IP.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_dns.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/google_chronicle_dns.md)
+
+- **features**:
+>Converts matching A, AAAA and CNAME answers into passive DNS objects. Record owner and type are checked for each answer.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>domain, ip-src, ip-dst
+
+- **output**:
+>Linked MISP objects (annotation, passive-dns).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances/udmSearch
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Entity](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_entity.py)
 
 **Topics** [Endpoint security](topics.md#endpoint-security), [Identity and OSINT](topics.md#identity-and-osint), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_entity`

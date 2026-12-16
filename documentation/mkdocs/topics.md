@@ -15,7 +15,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Data conversion and reporting](topics.md#data-conversion-and-reporting) (17)
 * [Detection rules and queries](topics.md#detection-rules-and-queries) (30)
 * [Digital forensics](topics.md#digital-forensics) (16)
-* [DNS and passive DNS](topics.md#dns-and-passive-dns) (34)
+* [DNS and passive DNS](topics.md#dns-and-passive-dns) (35)
 * [Domains and WHOIS](topics.md#domains-and-whois) (24)
 * [Email and phishing](topics.md#email-and-phishing) (22)
 * [Endpoint security](topics.md#endpoint-security) (58)
@@ -28,7 +28,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Malware and file reputation](topics.md#malware-and-file-reputation) (63)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
 * [Network infrastructure](topics.md#network-infrastructure) (50)
-* [Network traffic](topics.md#network-traffic) (7)
+* [Network traffic](topics.md#network-traffic) (8)
 * [Routing and ASN](topics.md#routing-and-asn) (10)
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
@@ -341,6 +341,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Email Authentication](expansion.md#email-authentication) · Expansion · `email_authentication`
 * [Email Security Check](expansion.md#email-security-check) · Expansion · `email_security_check`
 * [Farsight DNSDB Lookup](expansion.md#farsight-dnsdb-lookup) · Expansion · `farsight_passivedns`
+* [Google Chronicle DNS Answers](expansion.md#google-chronicle-dns-answers) · Expansion · `google_chronicle_dns`
 * [Host.io](expansion.md#hostio) · Expansion · `hostio`
 * [mnemonic PassiveDNS](expansion.md#mnemonic-passivedns) · Expansion · `mnemonic_pdns`
 * [MODAT Magnify](expansion.md#modat-magnify) · Expansion · `modat`
@@ -733,6 +734,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 
 * [BPF Export](export_mod.md#bpf-export) · Export · `bpf_export`
 * [Flowtriq DDoS Intelligence](expansion.md#flowtriq-ddos-intelligence) · Expansion · `flowtriq`
+* [Google Chronicle DNS Answers](expansion.md#google-chronicle-dns-answers) · Expansion · `google_chronicle_dns`
 * [Google Chronicle UDM Search](expansion.md#google-chronicle-udm-search) · Expansion · `google_chronicle_udm_search`
 * [PCAP Import](import_mod.md#pcap-import) · Import · `pcap_import`
 * [Suricata EVE Observations Import](import_mod.md#suricata-eve-observations-import) · Import · `suricata_import`
