@@ -3418,6 +3418,39 @@ Find threat actors and malware families associated with an IOC or threat collect
 
 -----
 
+#### [Google Chronicle Case](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_case.py)
+
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Case management](topics.md#case-management) · **Module** `google_chronicle_case`
+
+Retrieve a Google SecOps case by case ID.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_case.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/google_chronicle_case.md)
+
+- **features**:
+>Maps case status, priority, stage, source, score and alert count to an incident. Free-form notes, assignments and user details are excluded.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (annotation, incident).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.cases/get
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Collection Entities](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_collection_entities.py)
 
 **Topics** [Endpoint security](topics.md#endpoint-security), [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) · **Module** `google_chronicle_collection_entities`
