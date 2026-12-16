@@ -330,6 +330,7 @@
     "expansion/spamassassin",
     "expansion/spamcop",
     "expansion/stopforumspam",
+    "expansion/trend_vision_one_email",
     "import_mod/dmarc_import",
     "import_mod/email_import"
   ],
@@ -775,6 +776,7 @@
     "expansion/rst_screenshot",
     "expansion/scanmalware",
     "expansion/sourcecache",
+    "expansion/trend_vision_one_email",
     "expansion/url_dns",
     "expansion/url_shortener",
     "expansion/urlhaus",
