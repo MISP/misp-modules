@@ -9652,6 +9652,36 @@ Look up an XDR case by numeric case ID.
 
 -----
 
+#### [TrendAI Vision One Detections](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_detections.py)
+
+**Topics** [Alerts and incidents](mkdocs/topics.md#alerts-and-incidents), [Endpoint security](mkdocs/topics.md#endpoint-security), [Malware and file reputation](mkdocs/topics.md#malware-and-file-reputation) · **Module** `trend_vision_one_detections`
+
+Find Vision One detections by host name, file hash or detection UUID.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_detections.py)] · [Guide](expansion/trend_vision_one_detections.md)
+
+- **features**:
+>Links each detection report to the detected file and signature when present. SHA-1 and SHA-256 searches target the primary file hash fields. Each result must match the input exactly.
+
+- **config**:
+>token
+
+- **input**:
+>hostname, sha1, sha256, uuid
+
+- **output**:
+>Linked MISP objects (edr-report, file, av-signature).
+
+- **references**:
+> - https://github.com/trendmicro/tm-v1-api-cookbook/tree/main/v1-events-to-elasticsearch
+> - https://github.com/trendmicro/tm-v1-schema/blob/main/doc/Detections.yaml
+
+- **requirements**:
+> - requests
+> - pymisp
+> - TrendAI Vision One API read access
+
+-----
+
 #### [TrendAI Vision One Email Activity](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_email.py)
 
 **Topics** [Email and phishing](mkdocs/topics.md#email-and-phishing), [URLs and web archives](mkdocs/topics.md#urls-and-web-archives) · **Module** `trend_vision_one_email`
