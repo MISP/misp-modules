@@ -97,6 +97,14 @@ def test_rpc_error_and_repeated_pages(monkeypatch):
         assert "error" in expand(query())
 
 
+@pytest.mark.parametrize("error,result", [({}, page()), (False, page()), (None, None), (None, [])])
+def test_reject_non_null_errors_and_invalid_results(monkeypatch, error, result):
+    monkeypatch.setattr(gz, "uuid4", lambda: "request")
+    body = {"id": "request", "jsonrpc": "2.0", "result": result, "error": error}
+    with api(Mock(status_code=200, json=Mock(return_value=body))):
+        assert "error" in expand(query())
+
+
 def test_empty_result():
     with api(page()):
         (note,) = expand(query())["results"]["Object"]
