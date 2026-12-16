@@ -25,7 +25,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Geolocation and mapping](topics.md#geolocation-and-mapping) (22)
 * [Identity and OSINT](topics.md#identity-and-osint) (17)
 * [Indicator sharing](topics.md#indicator-sharing) (23)
-* [Malware and file reputation](topics.md#malware-and-file-reputation) (62)
+* [Malware and file reputation](topics.md#malware-and-file-reputation) (63)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
 * [Network infrastructure](topics.md#network-infrastructure) (50)
 * [Network traffic](topics.md#network-traffic) (6)
@@ -33,7 +33,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
-* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (52)
+* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (53)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
 
@@ -587,6 +587,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Cytomic Orion Lookup](expansion.md#cytomic-orion-lookup) · Expansion · `cytomic_orion`
 * [FortiSandbox Enrichment](expansion.md#fortisandbox-enrichment) · Expansion · `fortisandbox`
 * [GLIMPS Malware Enrichment](expansion.md#glimps-malware-enrichment) · Expansion · `glimps_malware`
+* [Google Chronicle Indicator Prevalence](expansion.md#google-chronicle-indicator-prevalence) · Expansion · `google_chronicle_prevalence`
 * [Hashdd Lookup](expansion.md#hashdd-lookup) · Expansion · `hashdd`
 * [Hybrid Analysis Sandbox](expansion.md#hybrid-analysis-sandbox) · Expansion · `hybrid_analysis`
 * [Intezer Sandbox](expansion.md#intezer-sandbox) · Expansion · `intezer`
@@ -795,6 +796,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [EclecticIQ Observable Lookup](expansion.md#eclecticiq-observable-lookup) · Expansion · `eclecticiq`
 * [ESET Threat Intelligence Report](expansion.md#eset-threat-intelligence-report) · Expansion · `eset_report`
 * [Google Chronicle Entity](expansion.md#google-chronicle-entity) · Expansion · `google_chronicle_entity`
+* [Google Chronicle Indicator Prevalence](expansion.md#google-chronicle-indicator-prevalence) · Expansion · `google_chronicle_prevalence`
 * [Google Chronicle Related Entities](expansion.md#google-chronicle-related-entities) · Expansion · `google_chronicle_related_entities`
 * [Google Threat Intelligence Lookup](expansion.md#google-threat-intelligence-lookup) · Expansion · `google_threat_intelligence`
 * [GreyNoise Lookup](expansion.md#greynoise-lookup) · Expansion · `greynoise`

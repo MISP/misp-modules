@@ -3450,6 +3450,39 @@ Count Chronicle alerts by rule for a MISP indicator.
 
 -----
 
+#### [Google Chronicle Indicator Prevalence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_prevalence.py)
+
+**Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_prevalence`
+
+Retrieve Chronicle prevalence counts for an indicator.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_prevalence.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/google_chronicle_prevalence.md)
+
+- **features**:
+>Reports indicator and top private domain prevalence snapshots separately and preserves zero counts.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>domain, ip-src, ip-dst, md5, sha1, sha256, hostname
+
+- **output**:
+>Linked MISP objects (annotation, report).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances/summarizeEntity
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Related Entities](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_related_entities.py)
 
 **Topics** [Network infrastructure](topics.md#network-infrastructure), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_related_entities`
