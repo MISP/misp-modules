@@ -4,7 +4,7 @@ Choose a topic or search this page for a module name or identifier. Modules appe
 
 For the same topics in the API, read `mispattributes.topics` from `GET /modules`.
 
-* [Alerts and incidents](topics.md#alerts-and-incidents) (31)
+* [Alerts and incidents](topics.md#alerts-and-incidents) (33)
 * [Audit logs](topics.md#audit-logs) (13)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
 * [Blocklists and reputation](topics.md#blocklists-and-reputation) (57)
@@ -14,20 +14,20 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Data breaches and exposure](topics.md#data-breaches-and-exposure) (7)
 * [Data conversion and reporting](topics.md#data-conversion-and-reporting) (17)
 * [Detection rules and queries](topics.md#detection-rules-and-queries) (27)
-* [Digital forensics](topics.md#digital-forensics) (15)
+* [Digital forensics](topics.md#digital-forensics) (18)
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (34)
 * [Domains and WHOIS](topics.md#domains-and-whois) (24)
 * [Email and phishing](topics.md#email-and-phishing) (22)
-* [Endpoint security](topics.md#endpoint-security) (56)
+* [Endpoint security](topics.md#endpoint-security) (64)
 * [Examples and testing](topics.md#examples-and-testing) (4)
-* [File and media analysis](topics.md#file-and-media-analysis) (26)
+* [File and media analysis](topics.md#file-and-media-analysis) (27)
 * [Firewalls and access control](topics.md#firewalls-and-access-control) (14)
 * [Geolocation and mapping](topics.md#geolocation-and-mapping) (22)
 * [Identity and OSINT](topics.md#identity-and-osint) (17)
 * [Indicator sharing](topics.md#indicator-sharing) (23)
 * [Malware and file reputation](topics.md#malware-and-file-reputation) (62)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
-* [Network infrastructure](topics.md#network-infrastructure) (50)
+* [Network infrastructure](topics.md#network-infrastructure) (52)
 * [Network traffic](topics.md#network-traffic) (6)
 * [Routing and ASN](topics.md#routing-and-asn) (10)
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
@@ -41,6 +41,8 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 
 * [Bitdefender GravityZone Endpoint Incidents](expansion.md#bitdefender-gravityzone-endpoint-incidents) · Expansion · `bitdefender_endpoint_incidents`
 * [Bitdefender GravityZone Incident](expansion.md#bitdefender-gravityzone-incident) · Expansion · `bitdefender_incident`
+* [Carbon Black Cloud Alert](expansion.md#carbon-black-cloud-alert) · Expansion · `carbonblack_cloud_alert`
+* [Carbon Black EDR Alert](expansion.md#carbon-black-edr-alert) · Expansion · `carbonblack_edr_alert`
 * [Cortex XSOAR Incident Create](action_mod.md#cortex-xsoar-incident-create) · Action · `cortex_xsoar_incident_create`
 * [CrowdStrike Falcon Alert](expansion.md#crowdstrike-falcon-alert) · Expansion · `crowdstrike_alert`
 * [Doppel Alert and Takedown](action_mod.md#doppel-alert-and-takedown) · Action · `doppel_alert_takedown`
@@ -283,6 +285,9 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 
 * [ADTimeline Import](import_mod.md#adtimeline-import) · Import · `adtimeline_import`
 * [Autopsy and Mobile Forensic Selected Results Import](import_mod.md#autopsy-and-mobile-forensic-selected-results-import) · Import · `autopsy_import`
+* [Carbon Black Cloud Observation](expansion.md#carbon-black-cloud-observation) · Expansion · `carbonblack_cloud_observation`
+* [Carbon Black Cloud Process](expansion.md#carbon-black-cloud-process) · Expansion · `carbonblack_cloud_process`
+* [Carbon Black EDR Process](expansion.md#carbon-black-edr-process) · Expansion · `carbonblack_edr_process`
 * [Email Import](import_mod.md#email-import) · Import · `email_import`
 * [File and Media Metadata](expansion.md#file-and-media-metadata) · Expansion · `file_metadata`
 * [File and Media Metadata Import](import_mod.md#file-and-media-metadata-import) · Import · `file_metadata_import`
@@ -394,6 +399,14 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Bitdefender GravityZone Endpoint Incidents](expansion.md#bitdefender-gravityzone-endpoint-incidents) · Expansion · `bitdefender_endpoint_incidents`
 * [Bitdefender GravityZone File Blocklist](expansion.md#bitdefender-gravityzone-file-blocklist) · Expansion · `bitdefender_blocklist`
 * [Bitdefender GravityZone Incident](expansion.md#bitdefender-gravityzone-incident) · Expansion · `bitdefender_incident`
+* [Carbon Black Cloud Alert](expansion.md#carbon-black-cloud-alert) · Expansion · `carbonblack_cloud_alert`
+* [Carbon Black Cloud Device](expansion.md#carbon-black-cloud-device) · Expansion · `carbonblack_cloud_device`
+* [Carbon Black Cloud Observation](expansion.md#carbon-black-cloud-observation) · Expansion · `carbonblack_cloud_observation`
+* [Carbon Black Cloud Process](expansion.md#carbon-black-cloud-process) · Expansion · `carbonblack_cloud_process`
+* [Carbon Black EDR Alert](expansion.md#carbon-black-edr-alert) · Expansion · `carbonblack_edr_alert`
+* [Carbon Black EDR Binary](expansion.md#carbon-black-edr-binary) · Expansion · `carbonblack_edr_binary`
+* [Carbon Black EDR Process](expansion.md#carbon-black-edr-process) · Expansion · `carbonblack_edr_process`
+* [Carbon Black EDR Sensor](expansion.md#carbon-black-edr-sensor) · Expansion · `carbonblack_edr_sensor`
 * [Cisco Secure Endpoint Response](action_mod.md#cisco-secure-endpoint-response) · Action · `cisco_secure_endpoint_response`
 * [Cortex XDR IOC Lookup](expansion.md#cortex-xdr-ioc-lookup) · Expansion · `cortex_xdr_ioc_lookup`
 * [Cortex XDR IOC Publish](action_mod.md#cortex-xdr-ioc-publish) · Action · `cortex_xdr_ioc_publish`
@@ -455,6 +468,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 ## File and media analysis
 
 * [binGraph](expansion.md#bingraph) · Expansion · `bingraph`
+* [Carbon Black EDR Binary](expansion.md#carbon-black-edr-binary) · Expansion · `carbonblack_edr_binary`
 * [CIRCL Hashlookup Lookup](expansion.md#circl-hashlookup-lookup) · Expansion · `hashlookup`
 * [ClaamAV](expansion.md#claamav) · Expansion · `clamav`
 * [Content fingerprint](expansion.md#content-fingerprint) · Expansion · `content_fingerprint`
@@ -649,6 +663,8 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Backscatter.io](expansion.md#backscatterio) · Expansion · `backscatter_io`
 * [BeaconBeagle Gathering](gathering.md#beaconbeagle-gathering) · Gathering · `beaconbeagle_gathering`
 * [BeaconBeagle Lookup](expansion.md#beaconbeagle-lookup) · Expansion · `beaconbeagle`
+* [Carbon Black Cloud Device](expansion.md#carbon-black-cloud-device) · Expansion · `carbonblack_cloud_device`
+* [Carbon Black EDR Sensor](expansion.md#carbon-black-edr-sensor) · Expansion · `carbonblack_edr_sensor`
 * [Censys Enrich](expansion.md#censys-enrich) · Expansion · `censys_enrich`
 * [Censys Enrichment APIs](expansion.md#censys-enrichment-apis) · Expansion · `censys_enrichmentapis`
 * [Criminal IP Enrichment](expansion.md#criminal-ip-enrichment) · Expansion · `criminal_ip`
