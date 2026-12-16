@@ -11,6 +11,7 @@ from uuid import UUID
 from pymisp import MISPObject
 
 mispattributes = {
+    "topics": ["Endpoint security", "Malware and file reputation", "Vulnerabilities and advisories"],
     "input": ["sha256", "file"],
     "format": "misp_standard",
     "output": [],

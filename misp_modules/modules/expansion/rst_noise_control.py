@@ -37,6 +37,7 @@ _INPUTS = [
     "domain|port",
 ]
 mispattributes = {
+    "topics": ["Blocklists and reputation"],
     "input": _INPUTS,
     "format": "misp_standard",
     "output": ["text"],

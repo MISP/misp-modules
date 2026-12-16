@@ -22,6 +22,7 @@ from pymisp.exceptions import PyMISPError
 from . import check_input_attribute, standard_error_message
 
 mispattributes = {
+    "topics": ["DNS and passive DNS", "Email and phishing"],
     "input": ["hostname", "domain", "attachment"],
     "format": "misp_standard",
     "output": [],

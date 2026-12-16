@@ -354,6 +354,7 @@ def test_lookup_templates_and_references(api):
 def test_lookup_discovery_and_missing_ipv6(api):
     assert lookup.handler(False) is False
     assert lookup.introspection() == {
+        "topics": ["Network infrastructure"],
         "input": ["ip-src", "ip-dst"],
         "format": "misp_standard",
         "output": [],

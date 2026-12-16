@@ -38,6 +38,7 @@ sha512_query_input_type = ["sha512"]
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": (
         ip_query_input_type
         + domain_query_input_type

@@ -53,7 +53,7 @@ moduleconfig = [
 
 
 def introspection():
-    modulesetup = {}
+    modulesetup = {"topics": ["Malware and file reputation", "Sandbox analysis"]}
     try:
         userConfig
         modulesetup["userConfig"] = userConfig

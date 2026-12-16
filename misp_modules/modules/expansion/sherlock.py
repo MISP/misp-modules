@@ -17,6 +17,7 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 from . import check_input_attribute, standard_error_message
 
 mispattributes = {
+    "topics": ["Identity and OSINT"],
     "input": [
         "target-user",
         "github-username",

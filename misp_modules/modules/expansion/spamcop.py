@@ -9,6 +9,7 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 from . import check_input_attribute, standard_error_message
 
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Email and phishing"],
     "input": ["ip-src", "ip-dst"],
     "format": "misp_standard",
     "output": [],

@@ -4,6 +4,7 @@ from misp_modules.lib import withsecure as ws
 
 moduleconfig = ws.CONFIG
 mispattributes = {
+    "topics": ["Alerts and incidents", "Endpoint security"],
     "input": ["uuid", "text"],
     "format": "misp_standard",
     "output": [],

@@ -38,6 +38,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Data conversion and reporting", "Digital forensics"],
         "inputSource": ["event", "event-collection"],
         "outputFileExtension": "jsonl",
         "responseType": "application/x-ndjson",

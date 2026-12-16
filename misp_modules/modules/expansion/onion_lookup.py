@@ -8,6 +8,7 @@ from misp_modules.lib.observation_times import set_observation_window
 from . import check_input_attribute, standard_error_message
 
 mispattributes = {
+    "topics": ["Network infrastructure"],
     "input": ["onion-address"],
     "format": "misp_standard",
     "output": [],

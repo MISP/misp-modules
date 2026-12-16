@@ -428,6 +428,7 @@ def test_bad_attributes_do_not_query_dns(network, attribute):
 def test_module_metadata_and_discovery():
     assert module.handler() is False
     assert module.introspection() == {
+        "topics": ["URLs and web archives"],
         "input": ["url"],
         "format": "misp_standard",
         "output": [],

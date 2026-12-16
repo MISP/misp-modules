@@ -30,6 +30,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Geolocation and mapping"],
         "inputSource": ["event", "event-collection"],
         "outputFileExtension": "kml",
         "responseType": kml.MIME["kml"],

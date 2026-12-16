@@ -8,6 +8,7 @@ from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["File and media analysis", "Malware and file reputation"],
     "input": ["md5", "sha1", "sha256"],
     "format": "misp_standard",
     "output": [],

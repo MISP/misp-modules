@@ -256,6 +256,7 @@ def test_handler_without_query():
 def test_version_and_introspection():
     assert internetdata.version()["config"] == ["api_key"]
     assert internetdata.introspection() == {
+        "topics": ["Network infrastructure", "Routing and ASN"],
         "input": ["ip-src", "ip-dst", "AS"],
         "format": "misp_standard",
         "output": [],

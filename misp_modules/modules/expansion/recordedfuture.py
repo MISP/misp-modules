@@ -65,6 +65,7 @@ ATTRIBUTESTYPES = [
 ]
 
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": ATTRIBUTESTYPES,
     "format": "misp_standard",
     "output": [],

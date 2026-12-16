@@ -3,6 +3,7 @@ from misp_modules.lib import microsoft_graph_intelligence as intel
 
 moduleconfig = graph.CONFIG
 mispattributes = {
+    "topics": ["Threat actors and campaigns", "Threat intelligence lookups"],
     "input": ["text", "malware-type", "domain", "hostname"],
     "format": "misp_standard",
     "objects": ["report", "domain-ip", "file", "url", "annotation"],

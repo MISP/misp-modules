@@ -4,6 +4,7 @@ from misp_modules.lib import eset_connect as eset
 
 moduleconfig = eset.CONFIG
 mispattributes = {
+    "topics": ["Endpoint security"],
     "input": ["uuid", "email-message-id"],
     "format": "misp_standard",
     "output": [],

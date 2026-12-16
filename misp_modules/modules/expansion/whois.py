@@ -10,6 +10,7 @@ misperrors = {"error": "Error"}
 # addresses, related domains. Returning a whois object carrying the record as
 # one text attribute would look tidier and extract nothing.
 mispattributes = {
+    "topics": ["Domains and WHOIS"],
     "input": ["domain", "ip-src", "ip-dst"],
     "output": ["freetext"],
     "objects": [],

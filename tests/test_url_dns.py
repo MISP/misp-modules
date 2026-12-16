@@ -263,6 +263,7 @@ def test_unsupported_type_and_invalid_uuid(resolver):
 def test_metadata_and_no_query():
     assert url_dns.handler() is False
     assert url_dns.introspection() == {
+        "topics": ["DNS and passive DNS", "Routing and ASN", "URLs and web archives"],
         "input": ["url"],
         "format": "misp_standard",
         "output": [],

@@ -75,6 +75,7 @@ def handler(q=False):
 def introspection():
     # MISP's download extension/MIME are static; JSON downloads also retain the .csv extension.
     return {
+        "topics": ["Indicator sharing"],
         "input": sorted(SUPPORTED_TYPES),
         "inputSource": ["event", "event-collection"],
         "outputFileExtension": "csv",

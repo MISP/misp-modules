@@ -37,6 +37,7 @@ moduleconfig = ["token", "remote"]
 misperrors = {"error": "Error"}
 
 mispattributes = {
+    "topics": ["Blocklists and reputation"],
     "input": ["ip-src", "ip-dst"],
     "format": "misp_standard",
     "output": [],

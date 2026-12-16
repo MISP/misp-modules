@@ -202,7 +202,13 @@ def handler(q=False):
 
 
 def introspection():
-    return {"input": [], "output": ["MISP feed"], "gathering_version": CONTRACT_VERSION, "parameters": PARAMETERS}
+    return {
+        "topics": ["Blocklists and reputation", "Network infrastructure"],
+        "input": [],
+        "output": ["MISP feed"],
+        "gathering_version": CONTRACT_VERSION,
+        "parameters": PARAMETERS,
+    }
 
 
 def version():

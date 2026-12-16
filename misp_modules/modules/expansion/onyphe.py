@@ -10,6 +10,7 @@ from . import onyphe_full
 misperrors = {"error": "Error"}
 
 mispattributes = {
+    "topics": ["Network infrastructure"],
     "input": list(onyphe_full.mispattributes["input"]),
     "format": "misp_standard",
     "output": ["hostname", "domain", "ip-dst", "url", "comment"],

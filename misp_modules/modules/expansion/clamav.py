@@ -33,6 +33,7 @@ moduleinfo = {
 }
 moduleconfig = ["connection"]
 mispattributes = {
+    "topics": ["File and media analysis", "Malware and file reputation"],
     "input": ["attachment", "malware-sample"],
     "format": "misp_standard",
     "output": [],

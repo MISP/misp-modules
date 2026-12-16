@@ -40,6 +40,7 @@ moduleinfo = {
 moduleconfig = ["apikey", "mode", "max_results"]
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["URLs and web archives"],
     "input": ["hostname", "domain", "ip-src", "ip-dst", "url", "sha256"],
     "format": "misp_standard",
     "output": [],

@@ -12,6 +12,7 @@ from . import check_input_attribute
 OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
 MAX_INPUT = 20 * 1024 * 1024
 mispattributes = {
+    "topics": ["Digital forensics", "Email and phishing"],
     "input": ["attachment"],
     "format": "misp_standard",
     "output": [],

@@ -7,6 +7,7 @@ from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Vulnerabilities and advisories"],
     "input": ["cpe"],
     "format": "misp_standard",
     "output": [],

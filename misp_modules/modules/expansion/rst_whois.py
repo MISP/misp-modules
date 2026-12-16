@@ -21,6 +21,7 @@ misperrors = {"error": "Error"}
 
 _INPUTS = ["domain", "hostname"]
 mispattributes = {
+    "topics": ["Domains and WHOIS"],
     "input": _INPUTS,
     "format": "misp_standard",
     "output": ["text"],

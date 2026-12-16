@@ -13,6 +13,7 @@ from xml.etree import ElementTree
 from pymisp import MISPEvent, MISPObject
 
 mispattributes = {
+    "topics": ["Geolocation and mapping"],
     "inputSource": ["file", "paste"],
     "output": ["MISP objects"],
     "format": "misp_standard",

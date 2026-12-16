@@ -27,6 +27,7 @@ HASH_TYPES = (
     "tlsh",
 )
 mispattributes = {
+    "topics": ["Detection rules and queries"],
     "input": sorted(
         {
             *HASH_TYPES,

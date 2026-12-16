@@ -13,6 +13,7 @@ from misp_modules.lib.indicator_list import boolean
 from . import check_input_attribute
 
 mispattributes = {
+    "topics": ["Data conversion and reporting"],
     "input": ["text", "comment", "email-subject", "email-body"],
     "format": "misp_standard",
     "output": [],

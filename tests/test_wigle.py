@@ -25,6 +25,7 @@ def get():
 
 def test_metadata():
     assert wigle.introspection() == {
+        "topics": ["Geolocation and mapping"],
         "input": ["mac-address"],
         "format": "misp_standard",
         "output": [],

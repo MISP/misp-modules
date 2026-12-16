@@ -13,6 +13,7 @@ from . import check_input_attribute
 
 API_URL = "https://api.botsarchive.com/getBotID.php"
 mispattributes = {
+    "topics": ["Identity and OSINT"],
     "input": ["url", "link"],
     "format": "misp_standard",
     "output": [],

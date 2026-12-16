@@ -60,6 +60,7 @@ userConfig = {
     },
 }
 mispattributes = {
+    "topics": ["Data conversion and reporting"],
     "userConfig": userConfig,
     "inputSource": ["file"],
     "format": "misp_standard",

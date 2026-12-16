@@ -38,7 +38,13 @@ event_types = {
 }
 
 # combine all the MISP fields from fieldmap into one big list
-mispattributes = {"input": list(fieldmap.keys()), "output": ["comment"], "objects": [], "analyst_data": False}
+mispattributes = {
+    "topics": ["Detection rules and queries"],
+    "input": list(fieldmap.keys()),
+    "output": ["comment"],
+    "objects": [],
+    "analyst_data": False,
+}
 
 
 def handler(q=False):

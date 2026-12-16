@@ -25,6 +25,7 @@ RULE_TEMPLATES = {
 METADATA_FIELDS = ("author", "description", "license", "source", "version")
 
 mispattributes = {
+    "topics": ["Detection rules and queries", "Vulnerabilities and advisories"],
     "input": ["vulnerability"],
     "format": "misp_standard",
     "output": [],

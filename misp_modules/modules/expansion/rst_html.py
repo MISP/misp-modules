@@ -38,6 +38,7 @@ _INPUTS = [
 ]
 # misp_standard: return the fetched body as a downloadable attachment.
 mispattributes = {
+    "topics": ["URLs and web archives"],
     "input": _INPUTS,
     "format": "misp_standard",
     "output": ["text"],

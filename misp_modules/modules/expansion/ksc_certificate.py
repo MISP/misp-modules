@@ -2,6 +2,7 @@ from misp_modules.lib import ksc
 
 moduleconfig = ksc.CONFIG
 mispattributes = {
+    "topics": ["Certificates and keys", "Endpoint security"],
     "input": ["x509-fingerprint-sha1", "x509-fingerprint-sha256"],
     "format": "misp_standard",
     "output": [],

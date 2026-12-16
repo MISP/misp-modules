@@ -51,7 +51,7 @@ def handler(q=False):
 
 
 def introspection():
-    modulesetup = {}
+    modulesetup = {"topics": ["Examples and testing"]}
     try:
         modulesetup["config"] = moduleconfig
     except NameError:

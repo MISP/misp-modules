@@ -227,6 +227,7 @@ class TestCEFHTTP(AsyncHTTPTestCase):
         descriptor = json.loads(response.body)[0]
         assert descriptor["meta"]["config"] == export.moduleconfig
         assert descriptor["mispattributes"] == {
+            "topics": ["Data conversion and reporting"],
             "input": list(export.cefmapping),
             "inputSource": ["event", "event-collection"],
             "outputFileExtension": "cef",

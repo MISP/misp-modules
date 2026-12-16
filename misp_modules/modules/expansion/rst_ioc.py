@@ -42,6 +42,7 @@ _INPUTS = [
     "domain|port",
 ]
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": _INPUTS,
     "format": "misp_standard",
     "output": ["ip-dst", "md5", "sha1", "sha256", "text"],

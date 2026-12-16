@@ -240,6 +240,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Firewalls and access control"],
         "input": sorted(SUPPORTED_TYPES),
         "inputSource": ["event", "event-collection"],
         "outputFileExtension": "nft",

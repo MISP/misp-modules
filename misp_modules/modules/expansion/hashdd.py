@@ -3,7 +3,13 @@ import re
 
 import requests
 
-mispattributes = {"input": ["md5"], "output": ["text"], "objects": [], "analyst_data": False}
+mispattributes = {
+    "topics": ["File and media analysis", "Malware and file reputation"],
+    "input": ["md5"],
+    "output": ["text"],
+    "objects": [],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.3",
     "author": "Alexandre Dulaunoy",

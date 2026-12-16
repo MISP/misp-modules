@@ -248,7 +248,7 @@ def handler(q=False):
 
 
 def introspection():
-    return {}
+    return {"topics": ["Alerts and incidents", "Automation and workflows", "Case management"]}
 
 
 def version():

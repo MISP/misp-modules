@@ -19,6 +19,7 @@ from matplotlib.ticker import FuncFormatter
 from pymisp import MISPObject
 
 mispattributes = {
+    "topics": ["File and media analysis"],
     "input": ["attachment", "malware-sample"],
     "format": "misp_standard",
     "output": [],

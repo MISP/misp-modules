@@ -2,6 +2,7 @@ from misp_modules.lib import ksc
 
 moduleconfig = ksc.CONFIG
 mispattributes = {
+    "topics": ["Alerts and incidents", "Endpoint security"],
     "input": ["counter", "hostname"],
     "format": "misp_standard",
     "output": [],

@@ -28,6 +28,7 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 MISP_ERRORS = {"error": "Error"}
 
 MISP_ATTRIBUTES = {
+    "topics": ["Email and phishing", "File and media analysis", "URLs and web archives"],
     "input": ["attachment", "url", "link"],
     "output": ["url", "btc", "text"],
     "objects": [],

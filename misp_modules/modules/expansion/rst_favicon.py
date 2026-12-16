@@ -37,6 +37,7 @@ _INPUTS = [
 # misp_standard: file object (md5/sha1/sha256 pivotable in Netlas/Censys)
 # plus a standalone favicon_hash attribute (Murmur3/MMH3, Shodan/FOFA).
 mispattributes = {
+    "topics": ["URLs and web archives"],
     "input": _INPUTS,
     "format": "misp_standard",
     "output": ["link", "other", "text"],

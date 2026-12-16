@@ -31,6 +31,7 @@ moduleinfo = {
 }
 
 mispattributes = {
+    "topics": ["Malware and file reputation", "Sandbox analysis"],
     "inputSource": [],
     "output": ["MISP objects"],
     "format": "misp_standard",

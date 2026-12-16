@@ -23,6 +23,7 @@ import requests
 misperrors = {"error": "Error"}
 
 mispattributes = {
+    "topics": ["Indicator sharing"],
     "input": ["hostname", "domain", "ip-src", "ip-dst", "md5", "sha1", "sha256", "url"],
     "format": "misp_standard",
     "responseType": "application/txt",

@@ -8,6 +8,7 @@ from misp_modules.lib import crowdstrike as falcon
 
 moduleconfig = falcon.CONFIG
 mispattributes = {
+    "topics": ["Threat actors and campaigns", "Threat intelligence lookups"],
     "input": ["threat-actor", "text"],
     "format": "misp_standard",
     "objects": ["intrusion-set"],

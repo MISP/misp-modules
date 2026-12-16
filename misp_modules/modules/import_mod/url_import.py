@@ -10,6 +10,7 @@ userConfig = {
 }
 
 mispattributes = {
+    "topics": ["URLs and web archives"],
     "inputSource": ["file", "paste"],
     "output": ["MISP Format"],
     "format": "misp_standard",

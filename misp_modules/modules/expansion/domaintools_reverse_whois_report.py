@@ -16,6 +16,7 @@ from .domaintools_reverse import CONTACT_TYPES, ReverseError, _add, _request
 REFERENCE = "https://docs.domaintools.com/api/lookups/reverse-whois/"
 MAX_RESPONSE_BYTES = 16 * 1024 * 1024
 mispattributes = {
+    "topics": ["Domains and WHOIS"],
     "input": list(CONTACT_TYPES),
     "format": "misp_standard",
     "output": [],

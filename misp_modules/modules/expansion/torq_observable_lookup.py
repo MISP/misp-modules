@@ -27,6 +27,7 @@ TYPE_MAP = {
     "filename": ("TYPE_ID_FILE_NAME", "file_name"),
 }
 mispattributes = {
+    "topics": ["Automation and workflows"],
     "input": list(TYPE_MAP),
     "format": "misp_standard",
     "output": [],

@@ -12,6 +12,7 @@ from . import check_input_attribute
 
 API_URL = "https://open.kickbox.com/v1/disposable/"
 mispattributes = {
+    "topics": ["Email and phishing"],
     "input": ["email-src", "email-dst", "email", "domain"],
     "format": "misp_standard",
     "output": [],

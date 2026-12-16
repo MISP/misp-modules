@@ -2,6 +2,7 @@ from misp_modules.lib import trellix
 
 moduleconfig = trellix.CONFIG + ["insights_scope"]
 mispattributes = {
+    "topics": ["Endpoint security"],
     "input": ["md5", "sha256", "uuid"],
     "format": "misp_standard",
     "output": [],

@@ -13,6 +13,7 @@ from uuid import UUID, uuid4, uuid5
 from pymisp import MISPObject
 
 mispattributes = {
+    "topics": ["URLs and web archives"],
     "input": ["attachment", "text"],
     "format": "misp_standard",
     "output": [],

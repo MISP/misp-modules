@@ -249,7 +249,8 @@ def test_invalid_envelope(api, raw):
 
 
 def test_discovery_contract():
-    assert module.handler(False) is False and module.returns == "data" and module.introspection() == {}
+    assert module.handler(False) is False and module.returns == "data"
+    assert module.introspection() == {"topics": ["Alerts and incidents", "Automation and workflows", "Case management"]}
     assert module.version()["config"]["expect_misp_core_format"]
 
 

@@ -773,7 +773,7 @@ def get_zipped_contents(filename, data, password=None):
 
 
 def introspection():
-    modulesetup = {}
+    modulesetup = {"topics": ["Malware and file reputation", "Sandbox analysis"]}
     try:
         userConfig
         modulesetup["userConfig"] = userConfig

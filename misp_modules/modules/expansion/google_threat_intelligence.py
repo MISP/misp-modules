@@ -20,6 +20,7 @@ import pymisp
 import vt
 
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Threat intelligence lookups"],
     "input": [
         "hostname",
         "domain",

@@ -62,6 +62,7 @@ mapping_out = {  # mapping between the MISP attributes type and the compatible C
 }
 misp_type_out = [item["type"] for item in mapping_out.values()]
 misp_attributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": misp_type_in,
     "format": "misp_standard",
     "output": [],

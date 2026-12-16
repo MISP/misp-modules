@@ -12,6 +12,7 @@ from . import check_input_attribute
 
 API_URL = "https://www.peeringdb.com/api/net"
 mispattributes = {
+    "topics": ["Network infrastructure", "Routing and ASN"],
     "input": ["AS"],
     "format": "misp_standard",
     "output": [],

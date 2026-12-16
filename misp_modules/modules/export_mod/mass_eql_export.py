@@ -92,6 +92,7 @@ def introspection():
         Dictionary of supported MISP attributes
     """
     modulesetup = {
+        "topics": ["Detection rules and queries"],
         "responseType": "application/txt",
         "outputFileExtension": "txt",
         "userConfig": {},

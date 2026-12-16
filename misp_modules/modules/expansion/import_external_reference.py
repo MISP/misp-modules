@@ -17,6 +17,7 @@ from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Data conversion and reporting", "URLs and web archives"],
     "input": ["url"],
     "format": "misp_standard",
     "output": [],

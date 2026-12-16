@@ -8,6 +8,7 @@ from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Certificates and keys", "Network infrastructure"],
     "input": ["ip-src", "ip-dst", "domain", "hostname", "x509-fingerprint-sha1"],
     "format": "misp_standard",
     "output": [],

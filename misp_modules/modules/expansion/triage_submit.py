@@ -7,6 +7,7 @@ import requests
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Malware and file reputation", "Sandbox analysis"],
     "input": ["attachment", "malware-sample", "url"],
     "output": ["link"],
     "objects": [],

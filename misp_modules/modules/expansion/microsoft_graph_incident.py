@@ -3,6 +3,7 @@ from misp_modules.lib.microsoft_graph_defender import alert_report
 
 moduleconfig = graph.CONFIG
 mispattributes = {
+    "topics": ["Alerts and incidents", "Case management"],
     "input": ["text"],
     "format": "misp_standard",
     "objects": ["incident", "edr-report"],

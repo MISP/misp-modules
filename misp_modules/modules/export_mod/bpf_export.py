@@ -207,6 +207,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Detection rules and queries", "Network traffic"],
         "input": sorted(SUPPORTED_TYPES),
         "inputSource": ["event", "event-collection"],
         "outputFileExtension": "bpf",

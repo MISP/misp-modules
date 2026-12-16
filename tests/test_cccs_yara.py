@@ -189,7 +189,13 @@ def test_invalid_requests(payload):
 def test_module_interface():
     assert cccs_yara.handler() is False
     assert "error" in cccs_yara.handler("{")
-    assert cccs_yara.introspection() == {"input": ["yara"], "output": ["text"], "objects": [], "analyst_data": False}
+    assert cccs_yara.introspection() == {
+        "topics": ["Detection rules and queries"],
+        "input": ["yara"],
+        "output": ["text"],
+        "objects": [],
+        "analyst_data": False,
+    }
     info = cccs_yara.version()
     assert info["module-type"] == ["expansion", "hover"]
     assert info["config"] == []

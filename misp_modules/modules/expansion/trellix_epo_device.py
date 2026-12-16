@@ -5,6 +5,7 @@ from misp_modules.lib import trellix
 
 moduleconfig = trellix.CONFIG
 mispattributes = {
+    "topics": ["Endpoint security"],
     "input": ["hostname", "ip-src", "ip-dst", "uuid", "counter"],
     "format": "misp_standard",
     "output": [],

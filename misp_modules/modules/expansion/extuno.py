@@ -8,6 +8,7 @@ from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Blocklists and reputation"],
     "input": ["text", "url", "link", "other"],
     "format": "misp_standard",
     "output": [],

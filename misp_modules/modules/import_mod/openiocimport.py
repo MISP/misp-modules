@@ -297,7 +297,7 @@ def handler(q=False):
 
 
 def introspection():
-    return {**mispattributes, "userConfig": userConfig}
+    return {"topics": ["Detection rules and queries", "Indicator sharing"], **mispattributes, "userConfig": userConfig}
 
 
 def version():

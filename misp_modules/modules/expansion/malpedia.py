@@ -9,6 +9,12 @@ from pymisp.exceptions import PyMISPError
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": [
+        "Detection rules and queries",
+        "Malware and file reputation",
+        "Threat actors and campaigns",
+        "Threat intelligence lookups",
+    ],
     "input": [
         "text",
         "other",

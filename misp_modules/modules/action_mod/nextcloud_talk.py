@@ -116,7 +116,7 @@ def handler(q=False):
 
 
 def introspection():
-    modulesetup = {}
+    modulesetup = {"topics": ["Messaging and notifications"]}
     try:
         modulesetup["config"] = moduleconfig
     except NameError:

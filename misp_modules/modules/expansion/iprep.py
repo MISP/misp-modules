@@ -6,6 +6,7 @@ import requests
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Blocklists and reputation"],
     "input": ["ip-src", "ip-dst"],
     "output": ["text", "freetext"],
     "objects": [],

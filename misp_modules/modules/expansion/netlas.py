@@ -42,6 +42,7 @@ SEARCH_FIELDS = {
 }
 
 mispattributes = {
+    "topics": ["Certificates and keys", "DNS and passive DNS", "Network infrastructure"],
     "input": [*IP_TYPES, *DNS_TYPES, *(f"x509-fingerprint-{algorithm}" for algorithm in FINGERPRINTS)],
     "format": "misp_standard",
     "output": [],

@@ -13,6 +13,7 @@ from . import check_input_attribute
 
 API_URL = "https://api.etherscan.io/v2/api"
 mispattributes = {
+    "topics": ["Cryptocurrency and finance"],
     "input": ["text"],
     "format": "misp_standard",
     "output": [],

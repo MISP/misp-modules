@@ -13,6 +13,7 @@ from . import check_input_attribute
 BASE_URL = "https://api.mnemonic.no/pdns/v3"
 IP_TYPES = ("ip-src", "ip-dst")
 mispattributes = {
+    "topics": ["DNS and passive DNS"],
     "input": ["domain", "hostname", *IP_TYPES],
     "format": "misp_standard",
     "output": [],

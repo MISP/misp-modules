@@ -4,7 +4,13 @@ import requests
 
 misperrors = {"error": "Error"}
 
-mispattributes = {"input": ["mac-address"], "output": ["text"], "objects": [], "analyst_data": False}
+mispattributes = {
+    "topics": ["Network infrastructure"],
+    "input": ["mac-address"],
+    "output": ["text"],
+    "objects": [],
+    "analyst_data": False,
+}
 
 moduleinfo = {
     "version": "1.0",

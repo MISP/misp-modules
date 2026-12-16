@@ -330,6 +330,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Data conversion and reporting", "Indicator sharing"],
         "input": sorted(SUPPORTED_TYPES),
         "inputSource": ["event", "event-collection"],
         "outputFileExtension": "ndjson",

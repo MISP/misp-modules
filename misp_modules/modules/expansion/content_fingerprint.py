@@ -19,6 +19,7 @@ from uuid import UUID, uuid5
 from pymisp import MISPObject
 
 mispattributes = {
+    "topics": ["File and media analysis"],
     "input": ["text", "attachment"],
     "format": "misp_standard",
     "output": [],

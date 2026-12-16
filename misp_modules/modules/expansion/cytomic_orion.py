@@ -19,6 +19,7 @@ from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Endpoint security", "Malware and file reputation"],
     "input": ["md5"],
     "format": "misp_standard",
     "output": [],

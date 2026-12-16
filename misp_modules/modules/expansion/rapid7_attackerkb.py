@@ -27,6 +27,7 @@ API_BASE_URL = "https://api.attackerkb.com/v1"
 moduleconfig: list[str] = ["api_key"]
 misperrors: dict[str, str] = {"error": "Unable to query AttackerKB API"}
 mispattributes: dict[str, str | bool | list[str]] = {
+    "topics": ["Vulnerabilities and advisories"],
     "input": ["vulnerability", "comment"],
     "format": "misp_standard",
     "output": [],

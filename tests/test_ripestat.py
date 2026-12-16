@@ -56,6 +56,7 @@ def get():
 def test_discovery():
     assert ripestat.handler(False) is False
     assert ripestat.introspection() == {
+        "topics": ["Network infrastructure", "Routing and ASN"],
         "input": ["ip-src", "ip-dst", "AS"],
         "format": "misp_standard",
         "output": [],

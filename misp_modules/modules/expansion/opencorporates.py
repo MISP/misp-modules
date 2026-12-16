@@ -11,6 +11,7 @@ from . import check_input_attribute
 
 API_URL = "https://api.opencorporates.com/v0.4/companies/search"
 mispattributes = {
+    "topics": ["Identity and OSINT"],
     "input": ["target-org", "whois-registrant-org"],
     "format": "misp_standard",
     "output": [],

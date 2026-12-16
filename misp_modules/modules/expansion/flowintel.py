@@ -4,6 +4,7 @@ from urllib.parse import urlsplit
 import requests
 
 mispattributes = {
+    "topics": ["Case management"],
     "input": [
         "ip-src",
         "ip-dst",

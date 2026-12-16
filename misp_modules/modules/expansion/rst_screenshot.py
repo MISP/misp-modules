@@ -36,6 +36,7 @@ _INPUTS = [
 # misp_standard: return an image MISPObject with the PNG attached (rendered
 # inline in MISP) instead of a text description.
 mispattributes = {
+    "topics": ["URLs and web archives"],
     "input": _INPUTS,
     "format": "misp_standard",
     "output": ["link", "text"],

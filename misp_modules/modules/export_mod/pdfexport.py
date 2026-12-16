@@ -108,7 +108,7 @@ def handler(q=False):
 
 
 def introspection():
-    modulesetup = {}
+    modulesetup = {"topics": ["Data conversion and reporting"]}
     try:
         responseType
         modulesetup["responseType"] = responseType

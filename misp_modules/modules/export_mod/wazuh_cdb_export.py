@@ -48,6 +48,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Indicator sharing"],
         "input": sorted(INPUT_TYPES),
         "inputSource": ["event", "event-collection"],
         "outputFileExtension": "txt",

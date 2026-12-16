@@ -11,6 +11,7 @@ from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["File and media analysis", "Malware and file reputation"],
     "input": ["md5", "sha1", "sha256", "attachment", "text"],
     "format": "misp_standard",
     "output": [],

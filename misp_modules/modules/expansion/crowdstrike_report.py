@@ -9,6 +9,7 @@ from misp_modules.lib.observation_times import observation_datetime
 
 moduleconfig = falcon.CONFIG
 mispattributes = {
+    "topics": ["Threat actors and campaigns", "Threat intelligence lookups"],
     "input": ["text", "threat-actor", "malware-type", "campaign-name"],
     "format": "misp_standard",
     "objects": ["report", "intrusion-set", "malware"],

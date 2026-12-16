@@ -9,6 +9,7 @@ from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Malware and file reputation", "Threat intelligence lookups"],
     "input": [
         "hostname",
         "domain",

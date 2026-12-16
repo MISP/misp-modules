@@ -13,6 +13,7 @@ resolver.lifetime = 1
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Cryptocurrency and finance"],
     "input": ["btc"],
     "format": "misp_standard",
     "output": [],

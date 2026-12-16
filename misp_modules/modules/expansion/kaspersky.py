@@ -11,6 +11,7 @@ from misp_modules.lib.observation_times import set_observation_window
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Threat actors and campaigns", "Threat intelligence lookups"],
     "input": ["md5", "sha1", "sha256", "ip-src", "ip-dst", "domain", "hostname", "url"],
     "format": "misp_standard",
     "output": [],

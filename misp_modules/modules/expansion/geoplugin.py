@@ -10,6 +10,7 @@ from pymisp.exceptions import PyMISPError
 from . import check_input_attribute, standard_error_message
 
 mispattributes = {
+    "topics": ["Geolocation and mapping"],
     "input": ["ip-src", "ip-dst", "domain|ip"],
     "format": "misp_standard",
     "output": [],

@@ -13,6 +13,7 @@ from . import check_input_attribute
 
 API_URL = "https://youtube.googleapis.com/youtube/v3/videos"
 mispattributes = {
+    "topics": ["File and media analysis", "Identity and OSINT"],
     "input": ["url", "link"],
     "format": "misp_standard",
     "output": [],

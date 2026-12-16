@@ -211,7 +211,13 @@ def handler(q=False):
 
 
 def introspection():
-    return {"input": [], "output": ["MISP feed"], "gathering_version": 2, "parameters": PARAMETERS}
+    return {
+        "topics": ["Threat actors and campaigns"],
+        "input": [],
+        "output": ["MISP feed"],
+        "gathering_version": 2,
+        "parameters": PARAMETERS,
+    }
 
 
 def version():

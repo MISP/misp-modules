@@ -17,6 +17,7 @@ from ._lookyloo import (
 )
 
 mispattributes = {
+    "topics": ["URLs and web archives"],
     "input": ["ip-src", "ip-dst", "domain|ip", "domain", "hostname", "url", "sha512", "filename|sha512", "uuid"],
     "format": "misp_standard",
     "output": ["cookie", "email"],

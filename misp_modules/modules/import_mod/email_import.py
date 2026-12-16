@@ -17,6 +17,7 @@ from misp_modules.lib.email_forward import inline_forwarded_messages
 misperrors = {"error": "Error"}
 
 mispattributes = {
+    "topics": ["Digital forensics", "Email and phishing"],
     "inputSource": ["file"],
     "output": ["MISP objects"],
     "format": "misp_standard",

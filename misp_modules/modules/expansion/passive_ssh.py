@@ -11,6 +11,7 @@ from . import check_input_attribute, standard_error_message
 misperrors = {"error": "Error"}
 
 mispattributes = {
+    "topics": ["Certificates and keys", "Network infrastructure"],
     "input": ["ip-src", "ip-dst", "ssh-fingerprint"],
     "format": "misp_standard",
     "output": [],

@@ -34,6 +34,7 @@ _INPUTS = [
 # misp_standard: on a hit, return the beacon blob sha256(s) as pivotable
 # attributes tagged to the Cobalt Strike galaxy.
 mispattributes = {
+    "topics": ["Threat actors and campaigns"],
     "input": _INPUTS,
     "format": "misp_standard",
     "output": ["text"],

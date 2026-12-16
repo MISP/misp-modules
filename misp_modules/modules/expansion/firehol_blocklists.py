@@ -15,6 +15,7 @@ from . import check_input_attribute
 MAX_FILE_BYTES = 32 * 1024 * 1024
 CATALOG = "https://iplists.firehol.org/"
 mispattributes = {
+    "topics": ["Blocklists and reputation"],
     "input": ["ip-src", "ip-dst"],
     "format": "misp_standard",
     "output": [],

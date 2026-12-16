@@ -188,6 +188,7 @@ moduleinfo = {
     "output": "MISP objects linked to the original attribute.",
 }
 mispattributes = {
+    "topics": ["Malware and file reputation", "Sandbox analysis"],
     "input": ["link", "md5", "sha1", "sha256"],
     "format": "misp_standard",
     "output": [],

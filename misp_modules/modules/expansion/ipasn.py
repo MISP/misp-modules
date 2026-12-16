@@ -11,6 +11,7 @@ from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Network infrastructure", "Routing and ASN"],
     "input": ["ip-src", "ip-dst", "ip"],
     "format": "misp_standard",
     "output": [],

@@ -254,7 +254,7 @@ def handler(q=False):
 
 
 def introspection():
-    return {"config": moduleconfig}
+    return {"topics": ["Indicator sharing"], "config": moduleconfig}
 
 
 def version():

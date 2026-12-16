@@ -6,6 +6,7 @@ from pyeupi import PyEUPI
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Email and phishing", "URLs and web archives"],
     "input": ["hostname", "domain", "url"],
     "output": ["freetext"],
     "objects": [],

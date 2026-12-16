@@ -135,6 +135,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Detection rules and queries", "Indicator sharing"],
         "responseType": "application/json",
         "outputFileExtension": "json",
         "inputSource": ["event", "event-collection"],

@@ -15,6 +15,7 @@ import requests
 from pymisp import MISPEvent, MISPObject
 
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Domains and WHOIS"],
     "input": ["domain", "hostname"],
     "format": "misp_standard",
     "output": [],

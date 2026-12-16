@@ -67,6 +67,7 @@ def attributes(obj):
 def test_discovery():
     assert module.handler() is False
     assert module.introspection() == {
+        "topics": ["File and media analysis", "Malware and file reputation"],
         "input": ["attachment", "malware-sample"],
         "format": "misp_standard",
         "output": [],

@@ -16,6 +16,7 @@ DNS_TYPES = ("domain", "hostname")
 SECTIONS = {"act": "Active DNS", "acth": "Active DNS history", "pas": "Passive DNS", "pash": "Passive DNS history"}
 MAX_BODY = 2 * 1024 * 1024
 mispattributes = {
+    "topics": ["DNS and passive DNS", "Network infrastructure"],
     "input": [*IP_TYPES, *DNS_TYPES],
     "format": "misp_standard",
     "output": [],

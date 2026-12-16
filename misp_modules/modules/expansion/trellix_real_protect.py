@@ -2,6 +2,7 @@ from misp_modules.lib import trellix
 
 moduleconfig = trellix.CONFIG
 mispattributes = {
+    "topics": ["Malware and file reputation"],
     "input": ["md5"],
     "format": "misp_standard",
     "output": [],

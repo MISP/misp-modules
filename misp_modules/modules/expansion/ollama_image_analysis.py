@@ -14,6 +14,7 @@ from PIL import Image
 from pymisp import MISPObject
 
 mispattributes = {
+    "topics": ["File and media analysis"],
     "input": ["attachment"],
     "format": "misp_standard",
     "output": [],

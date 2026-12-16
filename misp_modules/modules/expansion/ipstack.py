@@ -12,6 +12,7 @@ from . import check_input_attribute
 
 API_URL = "https://api.ipstack.com/"
 mispattributes = {
+    "topics": ["Geolocation and mapping"],
     "input": ["ip-src", "ip-dst"],
     "format": "misp_standard",
     "output": [],

@@ -21,6 +21,7 @@ COUNT_FIELDS = ("compromised_employees", "compromised_users")
 DATE_FIELDS = ("last_employee_compromised", "last_employee_uploaded", "last_user_compromised", "last_user_uploaded")
 
 mispattributes = {
+    "topics": ["Data breaches and exposure"],
     "input": ["domain"],
     "format": "misp_standard",
     "output": [],

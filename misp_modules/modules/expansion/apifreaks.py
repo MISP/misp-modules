@@ -26,6 +26,7 @@ misperrors = {"error": "Error"}
 
 # Attribute types the module accepts as input and can produce as output.
 mispattributes = {
+    "topics": ["DNS and passive DNS", "Domains and WHOIS"],
     "input": [
         "domain",
         "hostname",

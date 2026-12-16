@@ -18,6 +18,7 @@ REFERENCE = "https://github.com/TheHive-Project/Cortex-Analyzers/tree/master/ana
 FORMAT_REFERENCE = "https://2014.peeringdays.eu/media/document/passive_dns_otmar_lendl.pdf#page=6"
 IP_TYPES = ("ip-src", "ip-dst")
 mispattributes = {
+    "topics": ["DNS and passive DNS"],
     "input": [*IP_TYPES, "domain", "hostname"],
     "format": "misp_standard",
     "output": [],

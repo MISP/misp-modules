@@ -559,7 +559,7 @@ def handler(q=False):
 
 
 def introspection():
-    modulesetup = {}
+    modulesetup = {"topics": ["Indicator sharing"]}
     try:
         userConfig
         modulesetup["userConfig"] = userConfig

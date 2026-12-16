@@ -36,6 +36,7 @@ def _misp_attribute_types():
 _INPUT_TYPES = list(dict.fromkeys([*_misp_attribute_types(), "freetext"]))
 
 mispattributes = {
+    "topics": ["Data breaches and exposure", "Threat actors and campaigns", "Threat intelligence lookups"],
     "input": _INPUT_TYPES,
     "format": "misp_standard",
     "output": [],

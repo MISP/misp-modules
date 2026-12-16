@@ -8,6 +8,7 @@ from pymisp import MISPEvent, MISPObject
 from misp_modules.lib import cortex_xdr as xdr
 
 mispattributes = {
+    "topics": ["Detection rules and queries", "Endpoint security", "Threat intelligence lookups"],
     "input": xdr.INPUT_TYPES,
     "format": "misp_standard",
     "output": [],

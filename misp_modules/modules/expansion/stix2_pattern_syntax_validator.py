@@ -3,7 +3,13 @@ import json
 from stix2patterns.validator import run_validator
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["stix2-pattern"], "output": ["text"], "objects": [], "analyst_data": False}
+mispattributes = {
+    "topics": ["Detection rules and queries"],
+    "input": ["stix2-pattern"],
+    "output": ["text"],
+    "objects": [],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.1",
     "author": "Christian Studer",

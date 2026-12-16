@@ -20,6 +20,7 @@ log.addHandler(ch)
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["DNS and passive DNS", "Domains and WHOIS"],
     "input": ["hostname", "domain", "ip-src", "ip-dst"],
     "format": "misp_standard",
     "output": ["domain"],

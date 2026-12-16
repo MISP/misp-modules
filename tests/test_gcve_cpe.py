@@ -66,6 +66,7 @@ def values(obj, relation):
 def test_discovery_contract():
     assert module.handler(False) is False
     assert module.introspection() == {
+        "topics": ["Vulnerabilities and advisories"],
         "input": ["cpe"],
         "format": "misp_standard",
         "output": [],

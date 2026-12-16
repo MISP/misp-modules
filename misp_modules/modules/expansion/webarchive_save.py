@@ -13,6 +13,7 @@ from pymisp import MISPObject
 from urllib3.util import Timeout
 
 mispattributes = {
+    "topics": ["URLs and web archives"],
     "input": ["url", "link"],
     "format": "misp_standard",
     "output": [],

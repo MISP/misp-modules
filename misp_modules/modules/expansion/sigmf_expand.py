@@ -24,6 +24,7 @@ log.addHandler(sh)
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Digital forensics", "File and media analysis"],
     "input": ["sigmf-recording", "sigmf-archive"],
     "format": "misp_standard",
     "output": [],

@@ -2,6 +2,7 @@ from misp_modules.lib import sophos
 
 moduleconfig = sophos.CONFIG
 mispattributes = {
+    "topics": ["Alerts and incidents"],
     "input": ["text"],
     "format": "misp_standard",
     "output": [],

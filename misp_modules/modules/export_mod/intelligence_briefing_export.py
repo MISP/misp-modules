@@ -65,7 +65,13 @@ def handler(q=False):
 
 
 def introspection():
-    return {"responseType": "text/markdown", "outputFileExtension": "md", "inputSource": ["event"], "userConfig": {}}
+    return {
+        "topics": ["Data conversion and reporting"],
+        "responseType": "text/markdown",
+        "outputFileExtension": "md",
+        "inputSource": ["event"],
+        "userConfig": {},
+    }
 
 
 def version():

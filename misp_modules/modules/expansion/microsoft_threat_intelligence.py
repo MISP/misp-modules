@@ -30,6 +30,7 @@ COLLECTIONS = {
 DNS_MODES = {"passiveDns", "passiveDnsReverse"}
 IP_TYPES = ("ip-src", "ip-dst")
 mispattributes = {
+    "topics": ["Network infrastructure", "Threat intelligence lookups"],
     "input": [*IP_TYPES, "domain", "hostname"],
     "format": "misp_standard",
     "output": [],

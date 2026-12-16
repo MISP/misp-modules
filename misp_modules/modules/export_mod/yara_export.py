@@ -336,6 +336,7 @@ def handler(q=False):
 
 def introspection():
     return {
+        "topics": ["Detection rules and queries"],
         "inputSource": ["event", "event-collection"],
         "outputFileExtension": "zip",
         "responseType": "application/zip",

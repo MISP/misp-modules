@@ -43,6 +43,7 @@ FIELD_INPUTS = {
 for _type in ("email-src", "email-dst", "target-email"):
     FIELD_INPUTS[_type] = FIELD_INPUTS["email"]
 mispattributes = {
+    "topics": ["Certificates and keys", "DNS and passive DNS", "Network infrastructure"],
     "input": sorted(
         set(FIELD_INPUTS)
         | {

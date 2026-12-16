@@ -3,6 +3,7 @@
 from misp_modules.lib import file_metadata
 
 mispattributes = {
+    "topics": ["Digital forensics", "File and media analysis"],
     "input": ["attachment"],
     "format": "misp_standard",
     "output": [],

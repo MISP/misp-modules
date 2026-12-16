@@ -23,6 +23,7 @@ except ImportError:  # only needed for the local database backend
 log = logging.getLogger("ipgeolocation")
 
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Geolocation and mapping", "Network infrastructure", "Routing and ASN"],
     "input": ["ip-src", "ip-dst", "ip-src|port", "ip-dst|port", "domain|ip"],
     "format": "misp_standard",
     "output": [],

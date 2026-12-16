@@ -122,6 +122,7 @@ def test_invalid_config_does_not_query_dns(config):
 def test_metadata_and_module_discovery():
     assert spamcop.handler() is False
     assert spamcop.introspection() == {
+        "topics": ["Blocklists and reputation", "Email and phishing"],
         "input": ["ip-src", "ip-dst"],
         "format": "misp_standard",
         "output": [],

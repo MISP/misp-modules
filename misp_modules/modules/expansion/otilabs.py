@@ -10,6 +10,7 @@ from . import check_input_attribute, checking_error, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Certificates and keys", "DNS and passive DNS", "Domains and WHOIS"],
     "input": ["domain", "hostname"],
     "format": "misp_standard",
     "output": ["text"],

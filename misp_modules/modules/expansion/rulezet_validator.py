@@ -39,6 +39,7 @@ OBJECT_FORMATS = {
 }
 
 mispattributes = {
+    "topics": ["Detection rules and queries"],
     "input": list(dict.fromkeys(list(ATTRIBUTE_FORMATS) + list(OBJECT_FORMATS))),
     "format": "misp_standard",
     "output": [],

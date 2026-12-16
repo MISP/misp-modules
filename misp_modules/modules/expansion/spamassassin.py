@@ -13,6 +13,7 @@ from . import check_input_attribute
 MAX_MESSAGE_BYTES = 5 * 1024 * 1024
 MAX_REPORT_BYTES = 256 * 1024
 mispattributes = {
+    "topics": ["Email and phishing"],
     "input": ["attachment"],
     "format": "misp_standard",
     "output": [],

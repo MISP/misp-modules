@@ -13,6 +13,7 @@ from . import check_input_attribute, checking_error, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": [
         "btc",
         "domain",

@@ -14,6 +14,7 @@ USAGE_URL = "https://www.stopforumspam.com/usage"
 IP_TYPES = ("ip-src", "ip-dst")
 EMAIL_TYPES = ("email-src", "email-dst", "email")
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Email and phishing"],
     "input": [*IP_TYPES, *EMAIL_TYPES],
     "format": "misp_standard",
     "output": [],

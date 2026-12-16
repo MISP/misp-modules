@@ -8,6 +8,7 @@ from ._vulnerability_parser.vulnerability_parser import VulnerabilityMapping, Vu
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Vulnerabilities and advisories"],
     "input": ["vulnerability"],
     "format": "misp_standard",
     "output": [],

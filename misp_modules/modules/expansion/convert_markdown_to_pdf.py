@@ -26,7 +26,13 @@ installationNotes = """
 """
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["text"], "output": ["text"], "objects": [], "analyst_data": False}
+mispattributes = {
+    "topics": ["Data conversion and reporting"],
+    "input": ["text"],
+    "output": ["text"],
+    "objects": [],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.3",
     "author": "Sami Mokaddem",

@@ -115,7 +115,7 @@ def handler(q=False):
 
 
 def introspection():
-    modulesetup = {}
+    modulesetup = {"topics": ["Detection rules and queries"]}
     try:
         responseType
         modulesetup["responseType"] = responseType

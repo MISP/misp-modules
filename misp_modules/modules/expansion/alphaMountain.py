@@ -220,7 +220,7 @@ def get_risk_color(risk_level):
 
 def introspection():
     """Return module metadata for MISP"""
-    return {**mispattributes, "userConfig": userConfig}
+    return {"topics": ["Blocklists and reputation"], **mispattributes, "userConfig": userConfig}
 
 
 def version():

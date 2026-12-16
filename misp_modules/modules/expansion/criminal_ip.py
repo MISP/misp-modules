@@ -161,6 +161,7 @@ moduleinfo = {
     "output": "MISP objects linked to the original attribute.",
 }
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Network infrastructure"],
     "input": ["ip-src", "ip-dst", "domain", "hostname", "text"],
     "format": "misp_standard",
     "output": [],

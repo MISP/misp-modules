@@ -5,6 +5,7 @@ from misp_modules.lib.observation_times import observation_datetime
 
 moduleconfig = symantec.CONFIG
 mispattributes = {
+    "topics": ["Blocklists and reputation"],
     "input": ["domain", "hostname", "ip-src", "ip-dst", "url"],
     "format": "misp_standard",
     "output": [],

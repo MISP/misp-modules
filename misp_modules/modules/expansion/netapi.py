@@ -12,6 +12,7 @@ from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Blocklists and reputation"],
     "input": ["domain", "hostname", "url", "domain|ip", "ip-src", "ip-dst"],
     "format": "misp_standard",
     "output": [],

@@ -16,6 +16,7 @@ from bs4 import BeautifulSoup
 from pymisp import MISPEvent, MISPObject
 
 mispattributes = {
+    "topics": ["Vulnerabilities and advisories"],
     "input": ["vulnerability", "text"],
     "format": "misp_standard",
     "output": [],

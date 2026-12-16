@@ -2,6 +2,7 @@ from misp_modules.lib.observation_times import observation_datetime, set_observa
 from misp_modules.lib.plum_island import COMMON_CONFIG, REFERENCE, PlumError, address, annotation, run, search_query
 
 mispattributes = {
+    "topics": ["Certificates and keys", "Network infrastructure"],
     "input": [
         "ip-src",
         "ip-dst",
