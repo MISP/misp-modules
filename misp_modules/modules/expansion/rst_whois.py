@@ -26,7 +26,6 @@ mispattributes = {
     "output": ["text"],
     "objects": ["whois"],
     "analyst_data": False,
-    "whois_creation_date": True,
 }
 
 moduleinfo = {

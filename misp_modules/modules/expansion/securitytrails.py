@@ -25,7 +25,6 @@ mispattributes = {
     "output": ["domain"],
     "objects": ["domain-ip", "passive-dns", "whois"],
     "analyst_data": False,
-    "whois_creation_date": True,
 }
 
 moduleinfo = {

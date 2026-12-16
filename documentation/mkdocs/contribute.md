@@ -171,9 +171,6 @@ response may contain any subset of these results, including none.
 * `output` lists standalone attribute types in both formats. Exclude object fields
   and the source attribute echoed for references or tags. Use `[]` for object-only
   modules. Simplified responses can also specify `freetext` for the MISP importer.
-* `whois_creation_date` is required when `objects` includes `whois`. Set it to
-  `True` if the module can populate the `creation-date` relation and to `False`
-  for a raw registration record or other WHOIS fields alone.
 * `analyst_data` is `True` when the module can return MISP analyst Notes, Opinions
   or Relationships. An `annotation` object or an object reference alone leaves it `False`.
 
@@ -183,8 +180,10 @@ additional values. Clients should treat a missing key in a legacy or custom
 module as unknown and can fall back to their own mapping.
 
 Run `poetry run pytest tests/test_expansion_metadata.py` when adding or changing
-an expansion. The test checks literal `MISPObject` names and direct event attribute
-types. Cover dynamic names and shared parsers in the module's own response tests.
+an expansion. CI compares the declared lists with literal `MISPObject` names,
+standalone event attributes and simplified result rows. If the module delegates
+to a shared parser, include its output sources in `SHARED_PARSERS` in that test.
+Cover dynamically chosen names in the module's response tests.
 
 ~~~python
 mispattributes = {
@@ -379,7 +378,6 @@ mispattributes = {
     "input": ["domain-ip"],          # object template name, not an attribute type
     "output": ["comment"],
     "objects": ["whois"],
-    "whois_creation_date": True,
     "analyst_data": False,
     "format": "misp_standard",
 }
@@ -468,7 +466,6 @@ mispattributes = {
     "input": ["domain-ip"],
     "output": ["comment"],
     "objects": ["whois"],
-    "whois_creation_date": True,
     "analyst_data": False,
     "format": "misp_standard",
 }

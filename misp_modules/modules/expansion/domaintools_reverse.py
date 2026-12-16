@@ -37,7 +37,6 @@ mispattributes = {
     "output": [],
     "objects": ["annotation", "domain-ip", "whois"],
     "analyst_data": False,
-    "whois_creation_date": False,
 }
 moduleconfig = ["api_key", "username", "mode", "scope", "max_results"]
 moduleinfo = {

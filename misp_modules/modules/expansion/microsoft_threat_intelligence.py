@@ -32,7 +32,6 @@ mispattributes = {
     "output": [],
     "objects": ["annotation", "passive-dns", "whois", "x509"],
     "analyst_data": False,
-    "whois_creation_date": True,
 }
 moduleconfig = ["token", "tenant_id", "client_id", "client_secret", "mode", "max_results", "record_type"]
 moduleinfo = {

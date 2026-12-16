@@ -28,7 +28,6 @@ mispattributes = {
     "output": ["domain"],
     "objects": ["dns-record", "http-request", "http-response", "whois", "x509"],
     "analyst_data": False,
-    "whois_creation_date": False,
 }
 moduleinfo = {
     "version": "1.2",

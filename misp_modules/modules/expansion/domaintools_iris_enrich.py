@@ -8,7 +8,6 @@ mispattributes = {
     "output": [],
     "objects": ["annotation", "domain-ip", "whois"],
     "analyst_data": False,
-    "whois_creation_date": True,
 }
 moduleconfig = ["username", "api_key", "results_limit"] + (["guided_pivot_threshold"] if "enrich" == "pivot" else [])
 moduleinfo = {

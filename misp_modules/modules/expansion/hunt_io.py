@@ -26,7 +26,6 @@ mispattributes = {
     "output": [],
     "objects": ["annotation", "dns-record", "ip-port", "whois"],
     "analyst_data": False,
-    "whois_creation_date": True,
 }
 moduleconfig = {"api_key": "Required Hunt.io v3 Bearer API key."}
 moduleinfo = {
