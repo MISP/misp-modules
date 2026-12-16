@@ -9650,6 +9650,67 @@ Look up an XDR case by numeric case ID.
 
 -----
 
+#### [TrendAI Vision One Email Activity](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_email.py)
+
+**Topics** [Email and phishing](topics.md#email-and-phishing), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `trend_vision_one_email`
+
+Find Vision One email activity by sender, recipient, Message-ID or destination URL.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_email.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trend_vision_one_email.md)
+
+- **features**:
+>Checks the exact value in each matching message. Real links become URL objects linked to the email. Results omit message bodies, raw headers and mailbox identifiers.
+
+- **config**:
+>token
+
+- **input**:
+>email-src, email-dst, email-message-id, url
+
+- **output**:
+>Linked MISP objects (email, url).
+
+- **references**:
+> - https://github.com/trendmicro/tm-v1-api-cookbook/tree/main/detection-and-response
+> - https://github.com/trendmicro/tm-v1-schema/blob/main/doc/Email%20Activity%20Data.yaml
+> - https://github.com/trendmicro/tm-v1-api-mockup/tree/main/src/main/resources/mappings/xdr/v3/search
+
+- **requirements**:
+> - requests
+> - pymisp
+> - TrendAI Vision One API read access
+
+-----
+
+#### [TrendAI Vision One Endpoint](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_endpoint.py)
+
+**Topics** [Endpoint security](topics.md#endpoint-security), [Network infrastructure](topics.md#network-infrastructure) · **Module** `trend_vision_one_endpoint`
+
+Look up a Vision One endpoint by name, agent GUID or IP address.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/trend_vision_one_endpoint.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/trend_vision_one_endpoint.md)
+
+- **features**:
+>Uses the endpoint inventory query and checks each result for an exact match. The device alias stores the agent GUID. Names, MAC addresses and IPs are read from the inventory value fields. Login accounts are omitted.
+
+- **config**:
+>token
+
+- **input**:
+>hostname, uuid, ip-src, ip-dst
+
+- **output**:
+>Linked MISP objects (device).
+
+- **references**:
+> - https://github.com/trendmicro/tm-v1-api-cookbook/tree/main/detection-and-response
+> - https://github.com/trendmicro/tm-v1-api-mockup/tree/main/src/main/resources/mappings/xdr/v3/search
+
+- **requirements**:
+> - requests
+> - pymisp
+> - TrendAI Vision One API read access
+
+-----
+
 #### [Triage Report Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/triage_query.py)
 
 **Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `triage_query`

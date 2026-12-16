@@ -17,8 +17,8 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Digital forensics](topics.md#digital-forensics) (15)
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (34)
 * [Domains and WHOIS](topics.md#domains-and-whois) (24)
-* [Email and phishing](topics.md#email-and-phishing) (21)
-* [Endpoint security](topics.md#endpoint-security) (54)
+* [Email and phishing](topics.md#email-and-phishing) (22)
+* [Endpoint security](topics.md#endpoint-security) (55)
 * [Examples and testing](topics.md#examples-and-testing) (4)
 * [File and media analysis](topics.md#file-and-media-analysis) (26)
 * [Firewalls and access control](topics.md#firewalls-and-access-control) (14)
@@ -27,14 +27,14 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Indicator sharing](topics.md#indicator-sharing) (23)
 * [Malware and file reputation](topics.md#malware-and-file-reputation) (62)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
-* [Network infrastructure](topics.md#network-infrastructure) (48)
+* [Network infrastructure](topics.md#network-infrastructure) (49)
 * [Network traffic](topics.md#network-traffic) (6)
 * [Routing and ASN](topics.md#routing-and-asn) (10)
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
 * [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (50)
-* [URLs and web archives](topics.md#urls-and-web-archives) (25)
+* [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
 
 ## Alerts and incidents
@@ -384,6 +384,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [SpamAssassin Email Report](expansion.md#spamassassin-email-report) · Expansion · `spamassassin`
 * [SpamCop Lookup](expansion.md#spamcop-lookup) · Expansion · `spamcop`
 * [StopForumSpam](expansion.md#stopforumspam) · Expansion · `stopforumspam`
+* [TrendAI Vision One Email Activity](expansion.md#trendai-vision-one-email-activity) · Expansion · `trend_vision_one_email`
 
 ## Endpoint security
 
@@ -436,6 +437,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Trellix ePO Device](expansion.md#trellix-epo-device) · Expansion · `trellix_epo_device`
 * [Trellix ePO Event](expansion.md#trellix-epo-event) · Expansion · `trellix_epo_event`
 * [Trellix Insights Event](expansion.md#trellix-insights-event) · Expansion · `trellix_insights_event`
+* [TrendAI Vision One Endpoint](expansion.md#trendai-vision-one-endpoint) · Expansion · `trend_vision_one_endpoint`
 * [Velociraptor Results Import](import_mod.md#velociraptor-results-import) · Import · `velociraptor_import`
 * [WithSecure Elements Detections](expansion.md#withsecure-elements-detections) · Expansion · `withsecure_detections`
 * [WithSecure Elements Device](expansion.md#withsecure-elements-device) · Expansion · `withsecure_device`
@@ -686,6 +688,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Team Cymru Scout](expansion.md#team-cymru-scout) · Expansion · `team_cymru_scout`
 * [Team Cymru Scout Search](expansion.md#team-cymru-scout-search) · Expansion · `team_cymru_scout_search`
 * [Tor Project Exit Observations](expansion.md#tor-project-exit-observations) · Expansion · `tor_project`
+* [TrendAI Vision One Endpoint](expansion.md#trendai-vision-one-endpoint) · Expansion · `trend_vision_one_endpoint`
 * [Validin DNS History](expansion.md#validin-dns-history) · Expansion · `validin`
 * [VPNDetection Lookup](expansion.md#vpndetection-lookup) · Expansion · `vpndetection`
 * [Whisper](expansion.md#whisper) · Expansion · `whisper`
@@ -841,6 +844,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [RST Cloud HTML Fetcher](expansion.md#rst-cloud-html-fetcher) · Expansion · `rst_html`
 * [RST Cloud Screenshot](expansion.md#rst-cloud-screenshot) · Expansion · `rst_screenshot`
 * [ScanMalware Lookup](expansion.md#scanmalware-lookup) · Expansion · `scanmalware`
+* [TrendAI Vision One Email Activity](expansion.md#trendai-vision-one-email-activity) · Expansion · `trend_vision_one_email`
 * [URL Archiver](expansion.md#url-archiver) · Expansion · `sourcecache`
 * [URL Components Extractor](expansion.md#url-components-extractor) · Expansion · `extract_url_components`
 * [URL DNS and ASN Expansion](expansion.md#url-dns-and-asn-expansion) · Expansion · `url_dns`
