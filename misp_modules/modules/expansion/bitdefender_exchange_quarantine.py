@@ -5,7 +5,7 @@ mispattributes = {
     "input": ["text"],
     "format": "misp_standard",
     "output": [],
-    "objects": ["email", "av-signature", "annotation"],
+    "objects": ["email", "ip-port", "av-signature", "annotation"],
     "analyst_data": False,
 }
 moduleinfo = {
@@ -24,7 +24,7 @@ moduleinfo = {
         "https://www.bitdefender.com/business/support/en/77209-140256-getquarantineitemslist.html",
     ],
     "input": "text",
-    "output": "Linked MISP objects (email, av-signature).",
+    "output": "Linked MISP objects (email, ip-port, av-signature).",
 }
 
 
@@ -52,12 +52,15 @@ def _lookup(client, kind, value):
             raise ValueError
         fields = [("from", mail.get("senderEmail")), ("subject", mail.get("subject"))]
         fields.extend(("to", address) for address in recipients)
-        if any(value for _, value in fields):
-            if mail.get("senderIP"):
-                fields.append(("ip-src", gz.normalize("ip-src", mail["senderIP"])))
-            email = gz.make_object("email", fields, gz.window(mail, *times), comment)
-            signature.add_reference(email.uuid, "related-to")
-            yield email
+        fields = [(key, field) for key, field in fields if field and field.strip()]
+        # ip-src alone does not satisfy the email template's requiredOneOf.
+        template = "email" if fields else "ip-port"
+        if mail.get("senderIP"):
+            fields.append(("ip-src", gz.normalize("ip-src", mail["senderIP"])))
+        if fields:
+            metadata = gz.make_object(template, fields, gz.window(mail, *times), comment)
+            signature.add_reference(metadata.uuid, "related-to")
+            yield metadata
         yield signature
 
 

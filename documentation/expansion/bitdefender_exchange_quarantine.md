@@ -14,6 +14,8 @@ Configure one credential with read access to `getQuarantineItemsList`. Use `apik
 
 The quarantine timestamp (quarantinedOn) records a point observation. Results can contain the sender, sender IP, subject and header recipients. The module omits realRecipients and does not retrieve or release message content.
 
+When only the sender IP is available, the detection links to an `ip-port` object containing `ip-src`. When any sender, subject or recipient header is present, the IP stays on the `email` object. Records without either retain the detection signature.
+
 Explicit `firstSeen` and `lastSeen` values take precedence. Observation bounds apply to objects and their attributes in UTC. Missing bounds stay unset. Derived attributes have `to_ids=false`. Review tenant data before sharing.
 
 List requests stop with an error above 1,000 records or ten pages. Empty searches return a linked annotation.

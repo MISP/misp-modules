@@ -25,6 +25,18 @@ def test_exchange_metadata():
     check(signature, END, END)
 
 
+def test_sender_ip_without_headers():
+    mail = {"senderIP": "192.0.2.1", "senderEmail": "", "subject": "", "recipients": [], "firstSeen": START}
+    item = dict(id=ID, threatName="Example", quarantinedOn=END, details={"email": mail})
+    with api(page(item)):
+        sender, signature = module.handler(query("text", "Example"))["results"]["Object"]
+    assert sender["name"] == "ip-port" and sender["name"] in module.introspection()["objects"]
+    assert fields(sender) == {"ip-src": "192.0.2.1"}
+    assert signature["ObjectReference"][0]["referenced_uuid"] == sender["uuid"]
+    check(sender, START)
+    check(signature, END, END)
+
+
 def test_signature_only():
     with api(page(dict(id=ID, threatName="Threat", details={}))):
         (sig,) = module.handler(query("text", "Threat"))["results"]["Object"]
