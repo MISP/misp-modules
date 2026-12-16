@@ -33,26 +33,16 @@ DOC_ROOT = pathlib.Path(__file__).resolve().parent
 SRC_ROOT = pathlib.Path(misp_modules.__file__).resolve().parent
 
 
-def _load_topics() -> dict[str, str]:
-    """Require one primary topic for each public module, including optional integrations."""
-    topics = {}
-    for topic, modules in json.loads((DOC_ROOT / "topics.json").read_text()).items():
-        if not topic.strip() or not modules:
-            raise ValueError(f"Empty topic or module list in topics.json: {topic!r}")
-        for key in modules:
-            if key in topics:
-                raise ValueError(f"Duplicate module in topics.json: {key}")
-            topics[key] = topic
-    expected = {
-        f"{folder.name}/{path.stem}"
-        for folder, path in misp_modules.iterate_modules(SRC_ROOT / misp_modules.MODULES_DIR)
-    }
-    if expected != topics.keys():
-        raise ValueError(
-            f"Update topics.json: missing {sorted(expected - topics.keys())}, unknown"
-            f" {sorted(topics.keys() - expected)}"
-        )
-    return topics
+def _module_topics(module) -> list[str]:
+    """Use the same classification for the catalog and GET /modules."""
+    topics = module.introspection().get("topics")
+    if not isinstance(topics, list) or not topics:
+        raise ValueError(f"{module.__name__} must declare a non-empty list of topics")
+    if any(not isinstance(t, str) or not t.strip() or t != t.strip() for t in topics):
+        raise ValueError(f"Invalid topic in {module.__name__}: {topics!r}")
+    if len({slugify(t, "-") for t in topics}) != len(topics):
+        raise ValueError(f"Duplicate topic in {module.__name__}: {topics!r}")
+    return sorted(topics, key=str.casefold)
 
 
 def _topic_link(topic: str, prefix: str = "") -> str:
@@ -61,7 +51,6 @@ def _topic_link(topic: str, prefix: str = "") -> str:
 
 @functools.cache
 def _get_all_module_info() -> dict:
-    topics = _load_topics()
     misp_modules.promote_lib_to_root()
     result = collections.defaultdict(dict)
     modules = misp_modules.iterate_modules(SRC_ROOT / misp_modules.MODULES_DIR)
@@ -69,10 +58,10 @@ def _get_all_module_info() -> dict:
         package = f"{misp_modules.__package__}.{misp_modules.MODULES_DIR}.{folder.name}.{path.stem}"
         try:
             module = importlib.import_module(package)
-            info = module.version()
+            info = {**module.version(), "topics": _module_topics(module)}
         except ImportError as exc:
             raise ImportError(f"Cannot document {package}: {exc}") from exc
-        result[folder.name][path.stem] = {**info, "topic": topics[f"{folder.name}/{path.stem}"]}
+        result[folder.name][path.stem] = info
     return result
 
 
@@ -110,8 +99,8 @@ def _generate_doc(module_type: str, *, mkdocs: bool = False) -> list[str]:
         if module_name_pretty == "":
             module_name_pretty = module_name
         markdown.append(f"\n#### [{module_name_pretty}]({gh_ref})\n")
-        topic = _topic_link(module_info.pop("topic"), "" if mkdocs else "mkdocs/")
-        markdown.append(f"\n**Topic** {topic} · **Module** `{module_name}`\n")
+        topics = ", ".join(_topic_link(t, "" if mkdocs else "mkdocs/") for t in module_info.pop("topics"))
+        markdown.append(f"\n**Topics** {topics} · **Module** `{module_name}`\n")
         if logo := module_info.pop("logo", None):
             markdown.append(f"\n<img src={logo_path}/{logo} height=60>\n")
         if "description" in module_info:
@@ -148,20 +137,29 @@ def write_topic_index():
             name = info["name"] or key
             link = _module_link(module_type, name)
             row = f"* {link} · {title.removesuffix(' Modules')} · `{key}`\n"
-            groups[info["topic"]].append((name.casefold(), row))
+            for topic in info["topics"]:
+                groups[topic].append((name.casefold(), row, f"{module_type}/{key}"))
+
+    topics = sorted(groups, key=str.casefold)
+    anchors = [slugify(t, "-") for t in topics]
+    if not all(anchors) or len(set(anchors)) != len(anchors):
+        raise ValueError("Topic headings must have unique, non-empty anchors")
+    registry = {topic: sorted(key for _, _, key in groups[topic]) for topic in topics}
+    (DOC_ROOT / "topics.json").write_text(json.dumps(registry, indent=2) + "\n")
 
     markdown = [
         "# Modules by topic\n\n",
         (
             "Choose a topic or search this page for a module name or identifier. "
-            "Each entry links to the module reference and shows the module type and the identifier used in MISP.\n\n"
+            "Modules appear under every relevant topic. Each entry shows the module type and identifier.\n\n"
+            "For the same topics in the API, read `mispattributes.topics` from `GET /modules`.\n\n"
         ),
     ]
-    for topic in sorted(groups, key=str.casefold):
+    for topic in topics:
         markdown.append(f"* {_topic_link(topic)} ({len(groups[topic])})\n")
-    for topic in sorted(groups, key=str.casefold):
+    for topic in topics:
         markdown.append(f"\n## {topic}\n\n")
-        markdown.extend(row for _, row in sorted(groups[topic]))
+        markdown.extend(row for _, row, _ in sorted(groups[topic]))
     (DOC_ROOT / "mkdocs/topics.md").write_text("".join(markdown))
 
 
@@ -169,9 +167,9 @@ def _generate_index_doc(module_type: str, *, mkdocs: bool) -> list[str]:
     markdown = []
     for key, info in _get_all_module_info()[module_type].items():
         link = _module_link(module_type, info["name"] or key, mkdocs=mkdocs)
-        topic = _topic_link(info["topic"], "" if mkdocs else "documentation/mkdocs/")
+        topics = ", ".join(_topic_link(t, "" if mkdocs else "documentation/mkdocs/") for t in info["topics"])
         description = " ".join(info["description"].splitlines())
-        row = f"* {link} · {topic} — {description}"
+        row = f"* {link} · {topics} — {description}"
         if not mkdocs and (guide := _guide(module_type, key)):
             row += f" [Guide]({guide.relative_to(BASE)})"
         markdown.append(row.rstrip() + "\n")

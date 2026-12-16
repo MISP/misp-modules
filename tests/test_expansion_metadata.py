@@ -108,6 +108,21 @@ def test_expansion_output_metadata(path):
             assert not missing, f"{path.stem} must declare {sorted(missing)} in {key} (from {source.name})"
 
 
+@pytest.fixture(scope="module")
+def topic_catalog():
+    return json.loads((Path(__file__).resolve().parents[1] / "documentation/topics.json").read_text())
+
+
+@pytest.mark.parametrize(
+    "key", sorted(f"{folder.name}/{path.stem}" for folder, path in misp_modules.iterate_modules(LIB.parent / "modules"))
+)
+def test_introspection_topics_match_catalog(key, topic_catalog):
+    package = "misp_modules.modules." + key.replace("/", ".")
+    module = pytest.importorskip(package, exc_type=ImportError)
+    expected = [topic for topic, keys in topic_catalog.items() if key in keys]
+    assert expected and module.introspection()["topics"] == expected
+
+
 def test_modules_exposes_expansion_outputs(monkeypatch):
     from misp_modules.modules.expansion import hashlookup, rdap, securitytrails, virustotal, whois
 
@@ -127,6 +142,8 @@ def test_modules_exposes_expansion_outputs(monkeypatch):
     assert metadata["whois"]["output"] == ["freetext"]
     assert metadata["rdap"]["objects"] == ["whois"]
     assert metadata["securitytrails"]["output"] == ["domain"]
+    assert metadata["securitytrails"]["topics"] == ["DNS and passive DNS", "Domains and WHOIS"]
+    assert metadata["whois"]["topics"] == ["Domains and WHOIS"]
     assert "virustotal-report" in metadata["virustotal"]["objects"]
 
 
