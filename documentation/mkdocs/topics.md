@@ -4,11 +4,11 @@ Choose a topic or search this page for a module name or identifier. Modules appe
 
 For the same topics in the API, read `mispattributes.topics` from `GET /modules`.
 
-* [Alerts and incidents](topics.md#alerts-and-incidents) (40)
+* [Alerts and incidents](topics.md#alerts-and-incidents) (41)
 * [Audit logs](topics.md#audit-logs) (16)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
 * [Blocklists and reputation](topics.md#blocklists-and-reputation) (58)
-* [Case management](topics.md#case-management) (19)
+* [Case management](topics.md#case-management) (20)
 * [Certificates and keys](topics.md#certificates-and-keys) (21)
 * [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) (10)
 * [Data breaches and exposure](topics.md#data-breaches-and-exposure) (7)
@@ -56,6 +56,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Google Chronicle Detection Rule](expansion.md#google-chronicle-detection-rule) · Expansion · `google_chronicle_rule`
 * [Google Chronicle Entity Alerts](expansion.md#google-chronicle-entity-alerts) · Expansion · `google_chronicle_entity_alerts`
 * [Google Chronicle Entity Risk](expansion.md#google-chronicle-entity-risk) · Expansion · `google_chronicle_entity_risk`
+* [Google Chronicle Investigation](expansion.md#google-chronicle-investigation) · Expansion · `google_chronicle_investigation`
 * [Google Chronicle IOC Detections](expansion.md#google-chronicle-ioc-detections) · Expansion · `google_chronicle_ioc_detections`
 * [Google Chronicle IOC State](expansion.md#google-chronicle-ioc-state) · Expansion · `google_chronicle_ioc_state`
 * [Hayabusa and Chainsaw Findings Import](import_mod.md#hayabusa-and-chainsaw-findings-import) · Import · `evtx_findings_import`
@@ -189,6 +190,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Google Chronicle Case Alerts](expansion.md#google-chronicle-case-alerts) · Expansion · `google_chronicle_case_alerts`
 * [Google Chronicle Case Detections](expansion.md#google-chronicle-case-detections) · Expansion · `google_chronicle_case_detections`
 * [Google Chronicle Case Events](expansion.md#google-chronicle-case-events) · Expansion · `google_chronicle_case_events`
+* [Google Chronicle Investigation](expansion.md#google-chronicle-investigation) · Expansion · `google_chronicle_investigation`
 * [Kaspersky Security Center Incident](expansion.md#kaspersky-security-center-incident) · Expansion · `ksc_incident`
 * [Microsoft Graph Defender Incident](expansion.md#microsoft-graph-defender-incident) · Expansion · `microsoft_graph_incident`
 * [Redmine Issue Create](action_mod.md#redmine-issue-create) · Action · `redmine_issue_create`

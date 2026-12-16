@@ -3820,6 +3820,39 @@ Retrieve a single Chronicle UDM event by event ID.
 
 -----
 
+#### [Google Chronicle Investigation](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_investigation.py)
+
+**Topics** [Alerts and incidents](topics.md#alerts-and-incidents), [Case management](topics.md#case-management) · **Module** `google_chronicle_investigation`
+
+Retrieve Chronicle investigation status, verdict and finding dates.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_investigation.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/google_chronicle_investigation.md)
+
+- **features**:
+>Returns investigation metadata and linked finding references. Narrative text, notebook content and recommended actions are excluded.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (annotation, report).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1alpha/projects.locations.instances.investigations/get
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle IOC Intelligence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_ioc.py)
 
 **Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_ioc`
