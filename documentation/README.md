@@ -3519,6 +3519,40 @@ Look up Chronicle threat intelligence for a domain, IP, file hash or IOC ID.
 
 -----
 
+#### [Google Chronicle IOC Sightings](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_ioc_sightings.py)
+
+**Topics** [Indicator sharing](mkdocs/topics.md#indicator-sharing), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_ioc_sightings`
+
+Retrieve the first and last time an IOC was seen in your organization.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_ioc_sightings.py)] · [Guide](expansion/google_chronicle_ioc_sightings.md)
+
+- **features**:
+>Resolves indicators to Chronicle IOC IDs and looks up their local observation bounds.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>domain, ip-src, ip-dst, md5, sha1, sha256, text
+
+- **output**:
+>Linked MISP objects (annotation, report).
+
+- **references**:
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.iocs/find
+> - https://docs.cloud.google.com/chronicle/docs/reference/rest/v1alpha/projects.locations.instances.iocs/findFirstAndLastSeen
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Indicator Prevalence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_prevalence.py)
 
 **Topics** [Malware and file reputation](mkdocs/topics.md#malware-and-file-reputation), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_prevalence`
