@@ -3385,6 +3385,39 @@ Retrieve GLIMPS Detect results by SHA-256 or analysis UUID supplied as text. Set
 
 -----
 
+#### [Google Chronicle Alert Entities](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_alert_entities.py)
+
+**Topics** [Alerts and incidents](mkdocs/topics.md#alerts-and-incidents), [Case management](mkdocs/topics.md#case-management) · **Module** `google_chronicle_alert_entities`
+
+Extract supported indicators from a Chronicle case alert.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_alert_entities.py)] · [Guide](expansion/google_chronicle_alert_entities.md)
+
+- **features**:
+>Converts typed addresses, hostnames, domains, URLs, file hashes and email indicators into linked objects. Internal and suspicious flags remain context.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>text
+
+- **output**:
+>Linked MISP objects (annotation, device, domain-ip, email, file, ip-port, url).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances.cases.caseAlerts.involvedEntities/list
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Chronicle Threat Associations](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_associations.py)
 
 **Topics** [Threat actors and campaigns](mkdocs/topics.md#threat-actors-and-campaigns), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_associations`
