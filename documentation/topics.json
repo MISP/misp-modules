@@ -44,6 +44,7 @@
   ],
   "Audit logs": [
     "expansion/google_chronicle_case_events",
+    "expansion/google_chronicle_email",
     "expansion/google_chronicle_event",
     "expansion/google_chronicle_udm_search",
     "expansion/sophos_audit",
@@ -346,6 +347,7 @@
     "expansion/email_authentication",
     "expansion/email_security_check",
     "expansion/eupi",
+    "expansion/google_chronicle_email",
     "expansion/google_safe_browsing",
     "expansion/ipqs_fraud_and_risk_scoring",
     "expansion/kickbox_disposable",
