@@ -40,6 +40,10 @@ def _lookup(client, kind, value):
     else:
         identifier = value
         row = client.detail("rules", value, params={"view": "BASIC"})
+        # BASIC may omit revisionId. Keep the rule text out of both requests.
+        if not row.get("revisionId"):
+            revision = client.detail("rules", value, params={"view": "REVISION_METADATA_ONLY"})
+            row["revisionId"] = revision.get("revisionId")
     severity = (row.get("severity") or {}).get("displayName")
     summary = gc.summary(dict(row, severity=severity), "type", "severity", "revisionId", "precision")
     yield gc.report(row.get("displayName") or "Chronicle rule", summary, gc.seen(row), identifier)
