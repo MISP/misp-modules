@@ -3417,6 +3417,39 @@ Retrieve Google SecOps entity snapshots for a MISP indicator or entity ID.
 
 -----
 
+#### [Google Chronicle Related Entities](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_related_entities.py)
+
+**Topics** [Network infrastructure](topics.md#network-infrastructure), [Threat intelligence lookups](topics.md#threat-intelligence-lookups) · **Module** `google_chronicle_related_entities`
+
+Find entities associated with an indicator in Google SecOps.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_chronicle_related_entities.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/google_chronicle_related_entities.md)
+
+- **features**:
+>Converts related assets, domains, IPs, users and files into linked MISP objects with individual sighting dates.
+
+- **config**:
+> - project
+> - location
+> - instance
+> - access_token
+
+- **input**:
+>hostname, domain, ip-src, ip-dst, email-src, email-dst, md5, sha1, sha256
+
+- **output**:
+>Linked MISP objects (annotation, device, domain-ip, email, file, ip-port, url, user-account).
+
+- **references**:
+>https://docs.cloud.google.com/chronicle/docs/reference/rest/v1/projects.locations.instances/findRelatedEntities
+
+- **requirements**:
+> - requests
+> - pymisp
+> - Google SecOps OAuth access
+> - google-auth for optional ADC
+
+-----
+
 #### [Google Safe Browsing Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/google_safe_browsing.py)
 
 **Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Email and phishing](topics.md#email-and-phishing), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `google_safe_browsing`

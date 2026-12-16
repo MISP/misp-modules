@@ -27,13 +27,13 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Indicator sharing](topics.md#indicator-sharing) (23)
 * [Malware and file reputation](topics.md#malware-and-file-reputation) (62)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
-* [Network infrastructure](topics.md#network-infrastructure) (49)
+* [Network infrastructure](topics.md#network-infrastructure) (50)
 * [Network traffic](topics.md#network-traffic) (6)
 * [Routing and ASN](topics.md#routing-and-asn) (10)
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
-* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (51)
+* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (52)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
 
@@ -655,6 +655,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [DECTRAX DentiGrid Threat Intelligence](expansion.md#dectrax-dentigrid-threat-intelligence) · Expansion · `dectrax`
 * [DShield SANS ISC](expansion.md#dshield-sans-isc) · Expansion · `dshield`
 * [GeoIP ASN Lookup](expansion.md#geoip-asn-lookup) · Expansion · `geoip_asn`
+* [Google Chronicle Related Entities](expansion.md#google-chronicle-related-entities) · Expansion · `google_chronicle_related_entities`
 * [GreyNoise Lookup](expansion.md#greynoise-lookup) · Expansion · `greynoise`
 * [Hunt.io Enrichment](expansion.md#huntio-enrichment) · Expansion · `hunt_io`
 * [InternetData Lookup](expansion.md#internetdata-lookup) · Expansion · `internetdata`
@@ -792,6 +793,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [EclecticIQ Observable Lookup](expansion.md#eclecticiq-observable-lookup) · Expansion · `eclecticiq`
 * [ESET Threat Intelligence Report](expansion.md#eset-threat-intelligence-report) · Expansion · `eset_report`
 * [Google Chronicle Entity](expansion.md#google-chronicle-entity) · Expansion · `google_chronicle_entity`
+* [Google Chronicle Related Entities](expansion.md#google-chronicle-related-entities) · Expansion · `google_chronicle_related_entities`
 * [Google Threat Intelligence Lookup](expansion.md#google-threat-intelligence-lookup) · Expansion · `google_threat_intelligence`
 * [GreyNoise Lookup](expansion.md#greynoise-lookup) · Expansion · `greynoise`
 * [HYAS Insight Lookup](expansion.md#hyas-insight-lookup) · Expansion · `hyasinsight`
