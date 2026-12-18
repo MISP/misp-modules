@@ -16,6 +16,14 @@ This guide covers the whole workflow and the collector. The launcher guides cove
 - **Credits** for the launchers. Collecting spends none.
 - **Object templates.** `ripe-atlas-measurement` and `ripe-atlas-result` are proposed to [misp-objects](https://github.com/MISP/misp-objects). Until PyMISP ships them, misp-modules uses the copies in `misp_modules/data/ripe-atlas/`. MISP itself also needs both templates to show and save the objects.
 
+## Access and costs
+
+The launchers spend the credits of the RIPE Atlas account that owns the API key, and the targets see traffic from that account's measurements. Every MISP user who can run enrichment modules can launch them.
+
+- Limit each launcher to your organisation with `Plugin.Enrichment_atlas_<module>_restrict`.
+- `max_credits` caps the estimated cost of one run, not the total: ten runs can spend ten times as much.
+- Measurements are private unless `allow_public` is true. A public measurement shows its target and its description to anyone on RIPE Atlas.
+
 ## Workflow
 
 1. Run a launcher on an attribute, such as `atlas_ping` on an `ip-dst`. It returns one `ripe-atlas-measurement` object per measurement created, which references the attribute with a `describes` relationship. Its `msm-id` attribute is tagged `ripe-atlas:status="launched"`.

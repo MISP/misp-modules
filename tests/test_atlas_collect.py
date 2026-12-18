@@ -263,6 +263,13 @@ def test_other_objects_are_rejected():
     get_measurement.assert_not_called()
 
 
+def test_measurement_id_must_be_ascii_digits():
+    source = _object(**{"msm-id": "\u00b2"})
+    response, get_measurement, _ = _run(_query(source))
+    assert "numeric msm-id" in response["error"]
+    get_measurement.assert_not_called()
+
+
 def test_object_without_measurement_id_is_rejected():
     source = _object(**{"msm-id": None})
     response, get_measurement, _ = _run(_query(source))

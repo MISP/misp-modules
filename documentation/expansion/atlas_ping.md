@@ -12,7 +12,7 @@ Launch a one-off ping measurement on [RIPE Atlas](https://atlas.ripe.net) toward
 
 - An IP address is measured in its own family.
 - A name is resolved by each probe and measured over IPv4 and IPv6. That creates two measurements, and therefore two objects.
-- For `domain|ip` the address is measured. Run the module on the domain to see where the name resolves from each probe.
+- For `domain|ip` the address is measured, and the attribute is rejected if that part is not an IP address. Run the module on the domain to see where the name resolves from each probe.
 - Non-public addresses, such as private, loopback or documentation ranges, are rejected before anything is launched.
 
 ## Output
@@ -21,7 +21,7 @@ One `ripe-atlas-measurement` object per measurement, with its `msm-id` tagged `r
 
 ## Settings
 
-Every setting is described in *Plugin settings > Enrichment*. Only `api_key` and `opsec_ack` are required.
+Every setting is described in *Plugin settings > Enrichment*. Only `api_key` and `opsec_ack` are required. Any user who can run enrichment modules can launch measurements with the account of the API key: limit the module to your organisation with its `restrict` setting, and see [Access and costs](atlas_collect.md#access-and-costs).
 
 - `api_key`: RIPE Atlas API key with the permissions to schedule a new measurement and to get results from a non-public measurement.
 - `opsec_ack`: must be exactly `I understand that the target will see traffic from RIPE Atlas probes`.

@@ -18,7 +18,7 @@ The probes ask their own resolvers, with recursion and EDNS, so that resolvers c
 
 ## Settings
 
-Every setting is described in *Plugin settings > Enrichment*. Only `api_key` and `opsec_ack` are required.
+Every setting is described in *Plugin settings > Enrichment*. Only `api_key` and `opsec_ack` are required. Any user who can run enrichment modules can launch measurements with the account of the API key: limit the module to your organisation with its `restrict` setting, and see [Access and costs](atlas_collect.md#access-and-costs).
 
 - `api_key`: RIPE Atlas API key with the permissions to schedule a new measurement and to get results from a non-public measurement.
 - `opsec_ack`: must be exactly `I understand that the target will see traffic from RIPE Atlas probes`.

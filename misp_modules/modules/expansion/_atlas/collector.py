@@ -89,7 +89,8 @@ def read_measurement_object(request):
 
     values = {attribute.get("object_relation"): attribute.get("value") for attribute in source.get("Attribute", [])}
     msm_id = str(values.get("msm-id") or "").strip()
-    if not msm_id.isdigit():
+    # isdigit() alone also accepts other Unicode digits, such as "²".
+    if not (msm_id.isascii() and msm_id.isdigit()):
         raise CollectError("The object needs a numeric msm-id.")
     return source["uuid"], msm_id, values.get("measurement-type")
 

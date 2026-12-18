@@ -168,6 +168,12 @@ def test_malformed_composite_attribute_launches_nothing():
     assert "payload" not in captured
 
 
+def test_composite_attribute_with_a_malformed_address_launches_nothing():
+    result, captured, _ = _run(_query("domain|ip", "example.org|example.net"))
+    assert "is not an IP address" in result["error"]
+    assert "payload" not in captured
+
+
 def test_missing_acknowledgement_launches_nothing():
     result, _, create = _run(_query("ip-dst", "45.33.32.156", opsec_ack=""))
     assert "opsec_ack" in result["error"]

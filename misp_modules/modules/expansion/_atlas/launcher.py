@@ -1,5 +1,6 @@
 """Launch flow shared by the RIPE Atlas launcher modules."""
 
+import ipaddress
 import json
 from datetime import datetime, timezone
 
@@ -34,6 +35,13 @@ def target_from_attribute(attribute, measurement_type):
     domain, separator, address = attribute["value"].partition("|")
     if not separator or not domain or not address:
         raise definitions.UnsupportedTargetError(f"Malformed domain|ip attribute: {attribute['value']}.")
+    try:
+        ipaddress.ip_address(address)
+    except ValueError:
+        # Otherwise a ping or a TLS measurement would treat it as a name.
+        raise definitions.UnsupportedTargetError(
+            f"Malformed domain|ip attribute: {address} is not an IP address."
+        ) from None
     if measurement_type == "dns":
         return domain, None
     if measurement_type == "sslcert":

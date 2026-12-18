@@ -11,7 +11,7 @@ Launch a one-off TLS certificate measurement (RIPE Atlas type `sslcert`) on [RIP
 `ip-src`, `ip-dst`, `hostname`, `domain` and `domain|ip`.
 
 - A name is resolved by each probe, sent as SNI and measured over IPv4 and IPv6, which creates two measurements.
-- A `domain|ip` attribute asks that address for that site, even if the name no longer points there.
+- A `domain|ip` attribute asks that address for that site, even if the name no longer points there. It is rejected if the address part is not an IP address.
 - An IP address alone is asked without SNI and returns the default certificate of the server.
 - Non-public addresses are rejected before anything is launched.
 
@@ -23,7 +23,7 @@ One `ripe-atlas-measurement` object per measurement, with its `msm-id` tagged `r
 
 ## Settings
 
-Every setting is described in *Plugin settings > Enrichment*. Only `api_key` and `opsec_ack` are required.
+Every setting is described in *Plugin settings > Enrichment*. Only `api_key` and `opsec_ack` are required. Any user who can run enrichment modules can launch measurements with the account of the API key: limit the module to your organisation with its `restrict` setting, and see [Access and costs](atlas_collect.md#access-and-costs).
 
 - `api_key`: RIPE Atlas API key with the permissions to schedule a new measurement and to get results from a non-public measurement.
 - `opsec_ack`: must be exactly `I understand that the target will see traffic from RIPE Atlas probes`.
