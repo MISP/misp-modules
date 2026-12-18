@@ -69,6 +69,12 @@ def create_fixture_app(database_path):
             query_date=datetime(2026, 10, 27, 12), config_module="{}",
             result=json.dumps({"example.org": {"dns": {"results": [{"types": ["ip-dst"], "values": ["192.0.2.1"]}]}}}),
         ))
+        db.session.add(Session_db(
+            uuid="literal-query", query_enter=json.dumps(["[[ 1 + 2 ]]"]),
+            modules_list=json.dumps(["dns", "[[ 5 + 6 ]]"]), input_query="[[ 3 + 4 ]]",
+            query_date=datetime(2026, 10, 27, 12), config_module="{}", nb_errors=0,
+            result="{}",
+        ))
         import base64
         from app.export_core import prepare_export_result
         export_result = prepare_export_result({"data": base64.b64encode(b"Exported <script>alert(1)</script> caf\xc3\xa9\n").decode()}, EXPORT_MODULE["mispattributes"], "event.json")
