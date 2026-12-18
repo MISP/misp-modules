@@ -1,3 +1,4 @@
+import base64
 import json
 from unittest.mock import Mock, patch
 
@@ -13,9 +14,12 @@ HIT_PAYLOAD = {
     ],
 }
 
+# The X-API-KEY value shown on the isMalicious account page: Base64 of apiKey:apiSecret.
+API_KEY = base64.b64encode(b"test-key:test-secret").decode("ascii")
+
 EXPECTED_HEADERS = {
     "User-Agent": ismalicious.USER_AGENT,
-    "X-API-KEY": "k",
+    "X-API-KEY": API_KEY,
     "Accept": "application/json",
 }
 
@@ -36,7 +40,7 @@ class MockResponse:
 def _query(value="1.2.3.4", type_="ip-src", config=None):
     attribute = {"type": type_, "value": value, "uuid": "5b582d80-7a7e-4b6a-9f22-77656e72bb3b"}
     if config is None:
-        config = {"api_key": "k"}
+        config = {"api_key": API_KEY}
     return {"module": "ismalicious", "attribute": attribute, "config": config}
 
 
@@ -58,7 +62,7 @@ def test_ismalicious_returns_summary_attribute():
         allow_redirects=False,
     )
     values = [attribute["value"] for attribute in result["results"]["Attribute"]]
-    assert values == ["malicious=True score=91 categories=['c2', 'botnet'] sources=3"]
+    assert values == ["action=n/a risk=critical malicious=True score=91 categories=['c2', 'botnet'] sources=3"]
     assert result["results"]["Attribute"][0]["comment"] == "isMalicious reputation summary"
 
 
@@ -74,7 +78,9 @@ def test_ismalicious_counts_threat_listings_only():
             {"name": "feed-b", "categories": ["botnet", "attack"], "threatClass": "threat"},
         ],
     }
-    assert _summary(payload) == ["malicious=True score=70 categories=['attack', 'botnet'] sources=2"]
+    assert _summary(payload) == [
+        "action=n/a risk=n/a malicious=True score=70 categories=['attack', 'botnet'] sources=2"
+    ]
 
 
 def test_ismalicious_falls_back_to_primary_classification():
@@ -84,14 +90,36 @@ def test_ismalicious_falls_back_to_primary_classification():
         "classification": {"primary": "unknown"},
         "sources": [{"name": "azure-ip-ranges", "category": "infrastructure", "threatClass": "infrastructure"}],
     }
-    assert _summary(payload) == ["malicious=False score=12 categories=unknown sources=0"]
+    assert _summary(payload) == ["action=n/a risk=n/a malicious=False score=12 categories=unknown sources=0"]
+
+
+def test_ismalicious_leads_with_the_recommended_action_for_a_high_risk_ip_without_scanner_flag():
+    # An IP the API scores "high" from its threat listings while no scanner flags it: `malicious` is false and
+    # the API's decision is evidence.recommendedAction.
+    payload = {
+        "malicious": False,
+        "riskScore": {"score": 79, "level": "high"},
+        "sources": [
+            {"name": "feed-a", "category": "malware", "threatClass": "threat"},
+            {"name": "feed-b", "category": "botnet"},
+        ],
+        "evidence": {"verdict": "high", "recommendedAction": "escalate"},
+    }
+    assert _summary(payload) == [
+        "action=escalate risk=high malicious=False score=79 categories=['malware', 'botnet'] sources=2"
+    ]
+
+
+def test_ismalicious_ignores_a_malformed_evidence_block():
+    payload = {"malicious": True, "riskScore": {"score": 91, "level": "critical"}, "evidence": None}
+    assert _summary(payload)[0].startswith("action=n/a risk=critical malicious=True score=91 ")
 
 
 def test_ismalicious_uses_domain_side_of_composite_and_custom_api_url():
     query = _query(
         value="evil.example|1.2.3.4",
         type_="domain|ip",
-        config={"api_key": "k", "api_url": "https://example.test/"},
+        config={"api_key": API_KEY, "api_url": "https://example.test/"},
     )
     with patch.object(ismalicious.requests, "get", return_value=MockResponse({"malicious": False})) as mocked_get:
         ismalicious.handler(json.dumps(query))
@@ -138,7 +166,7 @@ def test_ismalicious_reports_rejected_key_and_quota():
 
 def test_ismalicious_does_not_follow_redirects():
     with patch.object(ismalicious.requests, "get", return_value=MockResponse(None, 301)):
-        result = ismalicious.handler(json.dumps(_query(config={"api_key": "k", "api_url": "http://example.test"})))
+        result = ismalicious.handler(json.dumps(_query(config={"api_key": API_KEY, "api_url": "http://example.test"})))
     assert "redirect" in result["error"]
 
 
@@ -164,3 +192,57 @@ def test_ismalicious_introspection_and_version():
     assert "api_key" in info["config"]
     assert "expansion" in info["module-type"]
     assert "hover" in info["module-type"]
+
+
+def _sent_credential(config):
+    with patch.object(ismalicious.requests, "get", return_value=MockResponse({"malicious": False})) as mocked_get:
+        result = ismalicious.handler(json.dumps(_query(config=config)))
+    assert "error" not in result
+    return mocked_get.call_args.kwargs["headers"]["X-API-KEY"]
+
+
+def test_ismalicious_sends_the_x_api_key_value_unchanged():
+    assert _sent_credential({"api_key": f"  {API_KEY}  "}) == API_KEY
+    # A filled api_secret does not alter a value that already carries the secret.
+    assert _sent_credential({"api_key": API_KEY, "api_secret": "other"}) == API_KEY
+
+
+def test_ismalicious_builds_the_value_from_the_key_and_its_secret():
+    assert _sent_credential({"api_key": "test-key", "api_secret": " test-secret "}) == API_KEY
+    assert _sent_credential({"api_key": "test-key:test-secret"}) == API_KEY
+
+
+def test_ismalicious_refuses_a_key_without_its_secret_before_any_call():
+    key_alone = base64.b64encode(b"test-key").decode("ascii")
+    for config in (
+        {"api_key": "test-key"},
+        {"api_key": key_alone},
+        {"api_key": "test-key:"},
+        {"api_key": "test-key", "api_secret": "   "},
+    ):
+        with patch.object(ismalicious.requests, "get") as mocked_get:
+            result = ismalicious.handler(json.dumps(_query(config=config)))
+        mocked_get.assert_not_called()
+        assert result == {"error": ismalicious.KEY_WITHOUT_SECRET}
+
+
+def test_ismalicious_refuses_a_pair_in_api_key_with_api_secret():
+    with patch.object(ismalicious.requests, "get") as mocked_get:
+        result = ismalicious.handler(
+            json.dumps(_query(config={"api_key": "test-key:test-secret", "api_secret": "test-secret"}))
+        )
+    mocked_get.assert_not_called()
+    assert "api_key must be the isMalicious API key alone" in result["error"]
+
+
+def test_ismalicious_reports_the_api_explanation_of_a_401():
+    body = {"error": "Unauthorized", "message": "This looks like an API key without its secret."}
+    with patch.object(ismalicious.requests, "get", return_value=MockResponse(body, 401)):
+        result = ismalicious.handler(json.dumps(_query()))
+    assert result == {
+        "error": "isMalicious API rejected the API key (HTTP 401): This looks like an API key without its secret."
+    }
+
+
+def test_ismalicious_declares_the_optional_secret():
+    assert ismalicious.version()["config"] == ["api_key", "api_secret", "api_url"]

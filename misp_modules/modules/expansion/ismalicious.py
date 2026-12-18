@@ -1,3 +1,5 @@
+import base64
+import binascii
 import json
 
 import requests
@@ -15,7 +17,7 @@ mispattributes = {
     "analyst_data": False,
 }
 moduleinfo = {
-    "version": "1.1",
+    "version": "1.3",
     "author": "isMalicious",
     "description": "Query isMalicious for IP, domain, hostname, and URL reputation.",
     "module-type": ["expansion", "hover"],
@@ -23,25 +25,76 @@ moduleinfo = {
     "logo": "ismalicious.png",
     "requirements": [
         "An isMalicious API key (free accounts are available): the X-API-KEY value, Base64 of apiKey:apiSecret,"
-        " shown under API credentials on the isMalicious account page."
+        " shown under API credentials on the isMalicious account page. Or the API key alone in api_key, with its"
+        " secret in api_secret."
     ],
     "features": (
-        "The module takes an IP, domain, hostname or URL attribute (the domain side of a domain|ip) and queries"
-        " GET /check on the isMalicious API. It returns a text summary with the malicious flag, risk score,"
-        " categories and source count. Only threat listings are counted: listings that describe what an indicator"
-        " is (cloud and CDN ranges, Tor exits, DoH resolvers, ad lists, allowlists) are left out of the categories"
-        " and of the source count. Hover and expansion share the same handler. The queried indicator is sent over"
-        " TLS; nothing else leaves the MISP instance besides the configured API key."
+        "The module takes an IP, domain, hostname or URL attribute (the domain side of a domain|ip) and queries GET"
+        " /check on the isMalicious API. It returns a text summary that starts with the action the API recommends"
+        " (block, escalate, review, monitor or allow) and the risk level, followed by the scanner malicious flag, risk"
+        " score, categories and source count. The malicious flag alone is not the verdict: for an IP it is only set"
+        " when scanners flag it. Only threat listings are counted: listings that describe what an indicator is (cloud"
+        " and CDN ranges, Tor exits, DoH resolvers, ad lists, allowlists) are left out of the categories and of the"
+        " source count. Hover and expansion share the same handler. The queried indicator is sent over TLS; nothing"
+        " else leaves the MISP instance besides the configured API key."
     ),
     "references": ["https://ismalicious.com/integrations/misp", "https://ismalicious.com/api-docs"],
     "input": "An IP address, domain, hostname or URL.",
     "output": "Text attributes with the isMalicious reputation summary.",
 }
-moduleconfig = ["api_key", "api_url"]
+moduleconfig = ["api_key", "api_secret", "api_url"]
 
 DEFAULT_API_URL = "https://api.ismalicious.com"
 # Identifies the module (and its version) to the API instead of a generic client string.
 USER_AGENT = f"ismalicious-misp/{moduleinfo['version']} (+https://ismalicious.com)"
+
+KEY_WITHOUT_SECRET = (
+    "api_key looks like an isMalicious API key without its secret: paste the X-API-KEY value from your"
+    " isMalicious account page, or fill api_secret."
+)
+
+
+def _decoded_pair(value):
+    """The (key, secret) a standard Base64 value encodes, or None."""
+    try:
+        decoded = base64.b64decode(value, validate=True).decode("utf-8")
+    except (binascii.Error, UnicodeDecodeError, ValueError):
+        return None
+    key, sep, secret = decoded.partition(":")
+    if sep and key.strip() and secret.strip():
+        return key, secret
+    return None
+
+
+def _build_credential(api_key, api_secret=""):
+    """The X-API-KEY value, Base64 of apiKey:apiSecret, from the module config.
+
+    api_key is either that value as shown on the isMalicious account page, or the API key alone with its
+    secret in api_secret. A key:secret pair typed in clear in api_key is encoded too. Raises ValueError for
+    an API key without its secret: the API refuses it on every call.
+    """
+    if _decoded_pair(api_key):
+        return api_key
+    if api_secret:
+        if ":" in api_key:
+            raise ValueError("api_key must be the isMalicious API key alone when api_secret is set.")
+        pair = f"{api_key}:{api_secret}"
+    else:
+        key, sep, secret = api_key.partition(":")
+        if not (sep and key.strip() and secret.strip()):
+            raise ValueError(KEY_WITHOUT_SECRET)
+        pair = api_key
+    return base64.b64encode(pair.encode("utf-8")).decode("ascii")
+
+
+def _refusal_message(response):
+    """The API's own explanation of a refusal (the "message" of its JSON body), or None."""
+    try:
+        body = response.json()
+    except ValueError:
+        return None
+    message = body.get("message") if isinstance(body, dict) else None
+    return message.strip() if isinstance(message, str) and message.strip() else None
 
 
 def _query_from_attribute(attribute):
@@ -59,6 +112,21 @@ def _risk_score(payload):
     if isinstance(raw, (int, float)):
         return int(raw)
     return None
+
+
+def _recommended_action(payload):
+    # The API's decision for the indicator: block, escalate, review, monitor or allow. The `malicious` flag
+    # alone is not the verdict: for an IP it is only set when scanners flag it, so a high-risk IP listed by
+    # many blocklists can carry malicious=false.
+    evidence = payload.get("evidence")
+    action = evidence.get("recommendedAction") if isinstance(evidence, dict) else None
+    return action if isinstance(action, str) and action else None
+
+
+def _risk_level(payload):
+    raw = payload.get("riskScore")
+    level = raw.get("level") if isinstance(raw, dict) else None
+    return level if isinstance(level, str) and level else None
 
 
 def _is_threat_source(source):
@@ -106,7 +174,10 @@ class IsMaliciousParser:
         score = _risk_score(payload)
         categories = _categories(payload)
         source_count = _source_count(payload)
+        action = _recommended_action(payload)
+        level = _risk_level(payload)
         summary = (
+            f"action={action or 'n/a'} risk={level or 'n/a'} "
             f"malicious={malicious} score={score if score is not None else 'n/a'} "
             f"categories={categories} sources={source_count}"
         )
@@ -140,6 +211,10 @@ def handler(q=False):
     api_key = str(config.get("api_key") or "").strip()
     if not api_key:
         return {"error": "An isMalicious API key is required (set api_key in the module config)."}
+    try:
+        credential = _build_credential(api_key, str(config.get("api_secret") or "").strip())
+    except ValueError as error:
+        return {"error": str(error)}
 
     query = _query_from_attribute(attribute)
     if not query:
@@ -151,7 +226,7 @@ def handler(q=False):
         response = requests.get(
             f"{api_url}/check",
             params={"query": query, "enrichment": "standard"},
-            headers={"User-Agent": USER_AGENT, "X-API-KEY": api_key, "Accept": "application/json"},
+            headers={"User-Agent": USER_AGENT, "X-API-KEY": credential, "Accept": "application/json"},
             timeout=30,
             allow_redirects=False,
         )
@@ -162,6 +237,10 @@ def handler(q=False):
     except requests.exceptions.HTTPError as http_error:
         status = http_error.response.status_code if http_error.response is not None else "unknown"
         if status == 401:
+            # The API says what is wrong with the credential, without echoing it.
+            message = _refusal_message(http_error.response)
+            if message:
+                return {"error": f"isMalicious API rejected the API key (HTTP 401): {message}"}
             return {"error": "isMalicious API rejected the API key (HTTP 401)."}
         if status == 429:
             return {"error": "isMalicious API rate limit or quota exceeded (HTTP 429)."}
