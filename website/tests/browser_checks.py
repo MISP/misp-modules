@@ -752,6 +752,12 @@ class InterfaceTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         expect(self.page.locator(".result-body > .accordion .accordion-item")).to_have_count(2)
 
+    def test_stored_query_fields_remain_literal_after_vue_mounts(self):
+        self.page.goto(self.base + "/query/literal-query")
+        expect(self.page.get_by_role("status").filter(has_text="Complete:")).to_be_visible()
+        expect(self.page.locator(".results-heading h1")).to_have_text("[[ 1 + 2 ]]")
+        expect(self.page.locator(".result-metadata dd")).to_contain_text(["[[ 3 + 4 ]]", "dns, [[ 5 + 6 ]]"])
+
     def test_result_formats_and_reuse_link(self):
         self.page.goto(self.base + "/query/test-query")
         expect(self.page.get_by_role("status").filter(has_text="Complete:")).to_be_visible()
