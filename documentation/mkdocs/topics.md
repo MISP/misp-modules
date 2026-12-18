@@ -9,7 +9,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
 * [Blocklists and reputation](topics.md#blocklists-and-reputation) (57)
 * [Case management](topics.md#case-management) (14)
-* [Certificates and keys](topics.md#certificates-and-keys) (22)
+* [Certificates and keys](topics.md#certificates-and-keys) (23)
 * [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) (10)
 * [Data breaches and exposure](topics.md#data-breaches-and-exposure) (7)
 * [Data conversion and reporting](topics.md#data-conversion-and-reporting) (17)
@@ -27,7 +27,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Indicator sharing](topics.md#indicator-sharing) (23)
 * [Malware and file reputation](topics.md#malware-and-file-reputation) (62)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
-* [Network infrastructure](topics.md#network-infrastructure) (55)
+* [Network infrastructure](topics.md#network-infrastructure) (56)
 * [Network traffic](topics.md#network-traffic) (6)
 * [Routing and ASN](topics.md#routing-and-asn) (11)
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
@@ -203,6 +203,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Plum Island Search](expansion.md#plum-island-search) · Expansion · `plum_island_search`
 * [Qualys SSL Labs](expansion.md#qualys-ssl-labs) · Expansion · `ssllabs`
 * [RIPE Atlas Collect](expansion.md#ripe-atlas-collect) · Expansion · `atlas_collect`
+* [RIPE Atlas TLS certificate](expansion.md#ripe-atlas-tls-certificate) · Expansion · `atlas_tls`
 * [RST Cloud SSL Certificate](expansion.md#rst-cloud-ssl-certificate) · Expansion · `rst_ssl`
 * [SSH Fingerprint](expansion.md#ssh-fingerprint) · Expansion · `ssh_fingerprint`
 * [TLS Certificate Check](expansion.md#tls-certificate-check) · Expansion · `tls_certificate_check`
@@ -703,6 +704,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [RIPE Atlas Collect](expansion.md#ripe-atlas-collect) · Expansion · `atlas_collect`
 * [RIPE Atlas DNS](expansion.md#ripe-atlas-dns) · Expansion · `atlas_dns`
 * [RIPE Atlas Ping](expansion.md#ripe-atlas-ping) · Expansion · `atlas_ping`
+* [RIPE Atlas TLS certificate](expansion.md#ripe-atlas-tls-certificate) · Expansion · `atlas_tls`
 * [RIPEstat](expansion.md#ripestat) · Expansion · `ripestat`
 * [Robtex](expansion.md#robtex) · Expansion · `robtex`
 * [ShadowTrackr](expansion.md#shadowtrackr) · Expansion · `shadowtrackr`

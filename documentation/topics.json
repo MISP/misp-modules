@@ -144,6 +144,7 @@
   "Certificates and keys": [
     "expansion/apivoid",
     "expansion/atlas_collect",
+    "expansion/atlas_tls",
     "expansion/censys_enrich",
     "expansion/censys_enrichmentapis",
     "expansion/circl_passivessl",
@@ -604,6 +605,7 @@
     "expansion/atlas_collect",
     "expansion/atlas_dns",
     "expansion/atlas_ping",
+    "expansion/atlas_tls",
     "expansion/backscatter_io",
     "expansion/beaconbeagle",
     "expansion/carbonblack_cloud_device",
