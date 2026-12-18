@@ -143,6 +143,7 @@
   ],
   "Certificates and keys": [
     "expansion/apivoid",
+    "expansion/atlas_collect",
     "expansion/censys_enrich",
     "expansion/censys_enrichmentapis",
     "expansion/circl_passivessl",
@@ -257,6 +258,7 @@
     "action_mod/dns_rpz_update",
     "expansion/apifreaks",
     "expansion/apivoid",
+    "expansion/atlas_collect",
     "expansion/certat_passivedns",
     "expansion/circl_passivedns",
     "expansion/dns",
@@ -598,6 +600,7 @@
     "action_mod/telegram"
   ],
   "Network infrastructure": [
+    "expansion/atlas_collect",
     "expansion/backscatter_io",
     "expansion/beaconbeagle",
     "expansion/carbonblack_cloud_device",

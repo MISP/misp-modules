@@ -310,6 +310,38 @@ A module to submit samples and URLs to AssemblyLine for advanced analysis, and r
 
 -----
 
+#### [RIPE Atlas Collect](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/atlas_collect.py)
+
+**Topics** [Certificates and keys](mkdocs/topics.md#certificates-and-keys), [DNS and passive DNS](mkdocs/topics.md#dns-and-passive-dns), [Network infrastructure](mkdocs/topics.md#network-infrastructure) · **Module** `atlas_collect`
+
+Collect the results of a RIPE Atlas measurement described by a ripe-atlas-measurement object, either launched from MISP by the RIPE Atlas launcher modules or created elsewhere. Collecting only reads from RIPE Atlas and spends no credits.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/atlas_collect.py)]
+
+- **features**:
+>Reads the msm-id of the enriched object, fetches the measurement status and results, and returns a new ripe-atlas-result object with the probes scheduled and reached, the IP addresses the probes measured, an RTT summary and the raw results as an attachment. Its msm-id is tagged ripe-atlas:status="collected", "partial" or "failed", and the object references the measurement with a derived-from relationship. For DNS measurements the result object also counts the response codes and the Extended DNS Errors (RFC 8914) of the resolvers, and a dns-record object holds every distinct record the probes got. For TLS certificate measurements (RIPE Atlas type sslcert) it counts the certificates the servers presented and the reasons probes got none, and an x509 object describes each distinct certificate, without its chain. The enriched object is left untouched, so every collection adds its own result object. Ping, DNS and TLS certificate measurements are supported for now.
+
+- **config**:
+>{'api_key': 'Required. RIPE Atlas API key, created at atlas.ripe.net under API keys, with the permission to get results from a non-public measurement. Collecting spends no credits.'}
+
+- **data-source**:
+>external
+
+- **input**:
+>A ripe-atlas-measurement object.
+
+- **output**:
+>A ripe-atlas-result object referencing the enriched measurement object, plus a dns-record object for DNS measurements and x509 objects for TLS certificate measurements.
+
+- **references**:
+> - https://atlas.ripe.net/docs/apis/rest-api-manual/measurements/
+> - https://ripe-atlas-sagan.readthedocs.io/
+
+- **requirements**:
+> - A RIPE Atlas API key allowed to read non-public results.
+> - ripe.atlas.sagan, dnspython and cryptography, to parse the results.
+
+-----
+
 #### [Backscatter.io](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/backscatter_io.py)
 
 **Topics** [Network infrastructure](mkdocs/topics.md#network-infrastructure) · **Module** `backscatter_io`
