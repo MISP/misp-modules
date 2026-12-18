@@ -76,7 +76,7 @@ SETTING_DESCRIPTIONS = {
         " private (default: false). A private measurement can be made public later, never the other way round."
     ),
     "query_types": (
-        "Optional. DNS query types to measure, comma-separated, one measurement per type and address family: "
+        "Optional. DNS query types to measure, comma-separated, one measurement per query type: "
         + ", ".join(DNS_QUERY_TYPES)
         + f" (default: {','.join(DEFAULT_DNS_QUERY_TYPES)})."
     ),
