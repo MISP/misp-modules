@@ -36,12 +36,12 @@ moduleinfo = {
         " unlimited. Without a key the API answers whether the address is a privacy relay or a Tor relay, the relay's"
         " provider, the anycast flag, the country, the ASN and the reverse DNS hostname, and the VPN flag only on a"
         " caller's first lookups of a day. A free key keeps the VPN flag. A paid key also answers the hosting, CDN and"
-        " residential, datacenter, mobile and public proxy flags, the VPN and hosting providers, the mobile carrier and"
-        " satellite flags, whether the address runs an SSH, SMTP or web server, an open DNS resolver or BitTorrent, its"
-        " region, city, postal code and coordinates, the organization it is registered to and its abuse contact. An"
-        " answer without the VPN flag is marked partial, so the address never reads as no VPN. The key is sent in the"
-        " Authorization header. Private and reserved addresses are not looked up. Terms: https://vpndetection.io/terms,"
-        " privacy: https://vpndetection.io/privacy."
+        " residential, datacenter, mobile, ISP and public proxy flags, the VPN and hosting providers, the mobile"
+        " carrier and satellite flags, whether the address runs an SSH, SMTP or web server, an open DNS resolver or"
+        " BitTorrent, its region, city, postal code and coordinates, the organization it is registered to and its abuse"
+        " contact. An answer without the VPN flag is marked partial, so the address never reads as no VPN. The key is"
+        " sent in the Authorization header. Private and reserved addresses are not looked up. Terms:"
+        " https://vpndetection.io/terms, privacy: https://vpndetection.io/privacy."
     ),
     "references": ["https://vpndetection.io/api", "https://docs.vpndetection.io"],
     "input": "An IP address attribute (ip-src or ip-dst).",
@@ -61,16 +61,16 @@ USER_AGENT = "misp-modules-vpndetection/1"
 # MISP refuses to create an object without its meta-category and template UUID.
 VPNDETECTION_TEMPLATE = {
     "uuid": "823b8e68-8b81-489e-a7d7-1f008ebf745f",
-    "version": 1,
+    "version": 2,
     "meta-category": "network",
     "description": (
         "IP address intelligence from VPNDetection: VPN, privacy relay, Tor, hosting, CDN and residential,"
-        " datacenter, mobile and public proxy detection, each with the provider where one is known, a confidence"
-        " and the date the address was last seen as such; anycast, mobile carrier, satellite and the services it"
-        " runs; its reverse DNS hostname, the organization it is registered to and its abuse contact."
+        " datacenter, mobile, ISP and public proxy detection, each with the provider where one is known, a"
+        " confidence and the date the address was last seen as such; anycast, mobile carrier, satellite and the"
+        " services it runs; its reverse DNS hostname, the organization it is registered to and its abuse contact."
     ),
 }
-KEYED_DETECTIONS = ("hosting", "cdn", "resproxy", "dcproxy", "mobproxy", "pubproxy")
+KEYED_DETECTIONS = ("hosting", "cdn", "resproxy", "dcproxy", "mobproxy", "ispproxy", "pubproxy")
 DETECTIONS = ("vpn", "relay", "tor") + KEYED_DETECTIONS
 SERVICES = ("anycast", "carrier", "satellite", "ssh", "smtp", "web", "dns_resolver", "bittorrent")
 # Without a paid key these flags are left out or null: that must not read as a clean address.
