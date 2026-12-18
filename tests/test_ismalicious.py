@@ -58,7 +58,7 @@ def test_ismalicious_returns_summary_attribute():
         allow_redirects=False,
     )
     values = [attribute["value"] for attribute in result["results"]["Attribute"]]
-    assert values == ["malicious=True score=91 categories=['c2', 'botnet'] sources=3"]
+    assert values == ["action=n/a risk=critical malicious=True score=91 categories=['c2', 'botnet'] sources=3"]
     assert result["results"]["Attribute"][0]["comment"] == "isMalicious reputation summary"
 
 
@@ -74,7 +74,9 @@ def test_ismalicious_counts_threat_listings_only():
             {"name": "feed-b", "categories": ["botnet", "attack"], "threatClass": "threat"},
         ],
     }
-    assert _summary(payload) == ["malicious=True score=70 categories=['attack', 'botnet'] sources=2"]
+    assert _summary(payload) == [
+        "action=n/a risk=n/a malicious=True score=70 categories=['attack', 'botnet'] sources=2"
+    ]
 
 
 def test_ismalicious_falls_back_to_primary_classification():
@@ -84,7 +86,29 @@ def test_ismalicious_falls_back_to_primary_classification():
         "classification": {"primary": "unknown"},
         "sources": [{"name": "azure-ip-ranges", "category": "infrastructure", "threatClass": "infrastructure"}],
     }
-    assert _summary(payload) == ["malicious=False score=12 categories=unknown sources=0"]
+    assert _summary(payload) == ["action=n/a risk=n/a malicious=False score=12 categories=unknown sources=0"]
+
+
+def test_ismalicious_leads_with_the_recommended_action_for_a_high_risk_ip_without_scanner_flag():
+    # An IP the API scores "high" from its threat listings while no scanner flags it: `malicious` is false and
+    # the API's decision is evidence.recommendedAction.
+    payload = {
+        "malicious": False,
+        "riskScore": {"score": 79, "level": "high"},
+        "sources": [
+            {"name": "feed-a", "category": "malware", "threatClass": "threat"},
+            {"name": "feed-b", "category": "botnet"},
+        ],
+        "evidence": {"verdict": "high", "recommendedAction": "escalate"},
+    }
+    assert _summary(payload) == [
+        "action=escalate risk=high malicious=False score=79 categories=['malware', 'botnet'] sources=2"
+    ]
+
+
+def test_ismalicious_ignores_a_malformed_evidence_block():
+    payload = {"malicious": True, "riskScore": {"score": 91, "level": "critical"}, "evidence": None}
+    assert _summary(payload)[0].startswith("action=n/a risk=critical malicious=True score=91 ")
 
 
 def test_ismalicious_uses_domain_side_of_composite_and_custom_api_url():

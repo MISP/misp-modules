@@ -15,7 +15,7 @@ mispattributes = {
     "analyst_data": False,
 }
 moduleinfo = {
-    "version": "1.1",
+    "version": "1.2",
     "author": "isMalicious",
     "description": "Query isMalicious for IP, domain, hostname, and URL reputation.",
     "module-type": ["expansion", "hover"],
@@ -26,12 +26,14 @@ moduleinfo = {
         " shown under API credentials on the isMalicious account page."
     ],
     "features": (
-        "The module takes an IP, domain, hostname or URL attribute (the domain side of a domain|ip) and queries"
-        " GET /check on the isMalicious API. It returns a text summary with the malicious flag, risk score,"
-        " categories and source count. Only threat listings are counted: listings that describe what an indicator"
-        " is (cloud and CDN ranges, Tor exits, DoH resolvers, ad lists, allowlists) are left out of the categories"
-        " and of the source count. Hover and expansion share the same handler. The queried indicator is sent over"
-        " TLS; nothing else leaves the MISP instance besides the configured API key."
+        "The module takes an IP, domain, hostname or URL attribute (the domain side of a domain|ip) and queries GET"
+        " /check on the isMalicious API. It returns a text summary that starts with the action the API recommends"
+        " (block, escalate, review, monitor or allow) and the risk level, followed by the scanner malicious flag, risk"
+        " score, categories and source count. The malicious flag alone is not the verdict: for an IP it is only set"
+        " when scanners flag it. Only threat listings are counted: listings that describe what an indicator is (cloud"
+        " and CDN ranges, Tor exits, DoH resolvers, ad lists, allowlists) are left out of the categories and of the"
+        " source count. Hover and expansion share the same handler. The queried indicator is sent over TLS; nothing"
+        " else leaves the MISP instance besides the configured API key."
     ),
     "references": ["https://ismalicious.com/integrations/misp", "https://ismalicious.com/api-docs"],
     "input": "An IP address, domain, hostname or URL.",
@@ -59,6 +61,21 @@ def _risk_score(payload):
     if isinstance(raw, (int, float)):
         return int(raw)
     return None
+
+
+def _recommended_action(payload):
+    # The API's decision for the indicator: block, escalate, review, monitor or allow. The `malicious` flag
+    # alone is not the verdict: for an IP it is only set when scanners flag it, so a high-risk IP listed by
+    # many blocklists can carry malicious=false.
+    evidence = payload.get("evidence")
+    action = evidence.get("recommendedAction") if isinstance(evidence, dict) else None
+    return action if isinstance(action, str) and action else None
+
+
+def _risk_level(payload):
+    raw = payload.get("riskScore")
+    level = raw.get("level") if isinstance(raw, dict) else None
+    return level if isinstance(level, str) and level else None
 
 
 def _is_threat_source(source):
@@ -106,7 +123,10 @@ class IsMaliciousParser:
         score = _risk_score(payload)
         categories = _categories(payload)
         source_count = _source_count(payload)
+        action = _recommended_action(payload)
+        level = _risk_level(payload)
         summary = (
+            f"action={action or 'n/a'} risk={level or 'n/a'} "
             f"malicious={malicious} score={score if score is not None else 'n/a'} "
             f"categories={categories} sources={source_count}"
         )
