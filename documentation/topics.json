@@ -601,6 +601,7 @@
   ],
   "Network infrastructure": [
     "expansion/atlas_collect",
+    "expansion/atlas_ping",
     "expansion/backscatter_io",
     "expansion/beaconbeagle",
     "expansion/carbonblack_cloud_device",
