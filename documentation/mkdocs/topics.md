@@ -15,7 +15,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Data conversion and reporting](topics.md#data-conversion-and-reporting) (17)
 * [Detection rules and queries](topics.md#detection-rules-and-queries) (27)
 * [Digital forensics](topics.md#digital-forensics) (18)
-* [DNS and passive DNS](topics.md#dns-and-passive-dns) (35)
+* [DNS and passive DNS](topics.md#dns-and-passive-dns) (36)
 * [Domains and WHOIS](topics.md#domains-and-whois) (24)
 * [Email and phishing](topics.md#email-and-phishing) (22)
 * [Endpoint security](topics.md#endpoint-security) (64)
@@ -27,7 +27,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Indicator sharing](topics.md#indicator-sharing) (23)
 * [Malware and file reputation](topics.md#malware-and-file-reputation) (62)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
-* [Network infrastructure](topics.md#network-infrastructure) (54)
+* [Network infrastructure](topics.md#network-infrastructure) (55)
 * [Network traffic](topics.md#network-traffic) (6)
 * [Routing and ASN](topics.md#routing-and-asn) (11)
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
@@ -333,6 +333,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Reverse DNS](expansion.md#reverse-dns) · Expansion · `reversedns`
 * [ReversingLabs Spectra Analyze](expansion.md#reversinglabs-spectra-analyze) · Expansion · `reversinglabs_spectra_analyze`
 * [RIPE Atlas Collect](expansion.md#ripe-atlas-collect) · Expansion · `atlas_collect`
+* [RIPE Atlas DNS](expansion.md#ripe-atlas-dns) · Expansion · `atlas_dns`
 * [Robtex](expansion.md#robtex) · Expansion · `robtex`
 * [ScanMalware Lookup](expansion.md#scanmalware-lookup) · Expansion · `scanmalware`
 * [SecurityTrails Lookup](expansion.md#securitytrails-lookup) · Expansion · `securitytrails`
@@ -700,6 +701,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Plum Island IP History](expansion.md#plum-island-ip-history) · Expansion · `plum_island`
 * [Plum Island Search](expansion.md#plum-island-search) · Expansion · `plum_island_search`
 * [RIPE Atlas Collect](expansion.md#ripe-atlas-collect) · Expansion · `atlas_collect`
+* [RIPE Atlas DNS](expansion.md#ripe-atlas-dns) · Expansion · `atlas_dns`
 * [RIPE Atlas Ping](expansion.md#ripe-atlas-ping) · Expansion · `atlas_ping`
 * [RIPEstat](expansion.md#ripestat) · Expansion · `ripestat`
 * [Robtex](expansion.md#robtex) · Expansion · `robtex`

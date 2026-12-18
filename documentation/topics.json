@@ -259,6 +259,7 @@
     "expansion/apifreaks",
     "expansion/apivoid",
     "expansion/atlas_collect",
+    "expansion/atlas_dns",
     "expansion/certat_passivedns",
     "expansion/circl_passivedns",
     "expansion/dns",
@@ -601,6 +602,7 @@
   ],
   "Network infrastructure": [
     "expansion/atlas_collect",
+    "expansion/atlas_dns",
     "expansion/atlas_ping",
     "expansion/backscatter_io",
     "expansion/beaconbeagle",

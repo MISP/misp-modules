@@ -340,6 +340,37 @@ Collect the results of a RIPE Atlas measurement described by a ripe-atlas-measur
 
 -----
 
+#### [RIPE Atlas DNS](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/atlas_dns.py)
+
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Network infrastructure](topics.md#network-infrastructure) · **Module** `atlas_dns`
+
+Launch one-off DNS measurements on RIPE Atlas for a name, asked to the resolvers each probe uses, to see what the name resolves to from several places and whether some resolvers block or filter it. Running this module spends credits, and the resolvers of the probes query the name.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/atlas_dns.py)]
+
+- **features**:
+>Creates one measurement per query type (A and AAAA by default, set with query_types) and returns one ripe-atlas-measurement object per measurement, holding its id tagged ripe-atlas:status="launched" and its query type. The probes ask their own resolvers and send EDNS, so that resolvers can report Extended DNS Errors such as Blocked. The results are collected afterwards by the atlas_collect module. For a domain|ip attribute the domain is queried. Measurements are private unless the allow_public setting says otherwise.
+
+- **config**:
+>{'api_key': 'Required. RIPE Atlas API key, created at atlas.ripe.net under API keys. The launchers need the permissions to schedule a new measurement and to get results from a non-public measurement.', 'opsec_ack': 'Required. Launching a measurement sends traffic from RIPE Atlas probes to the target, which can see it, and spends credits. To acknowledge that, set this to exactly: I understand that the target will see traffic from RIPE Atlas probes', 'query_types': 'Optional. DNS query types to measure, comma-separated, one measurement per type and address family: A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT (default: A,AAAA).', 'probes_requested': 'Optional. Number of probes per measurement, a whole number (default: 5).', 'probe_source_type': 'Optional. Where the probes come from: area, country, region, prefix, asn, probes or msm (default: area). Any type other than the default needs probe_source_value.', 'probe_source_value': 'Optional. Value for probe_source_type, such as WW, West, North-Central, South-Central, North-East or South-East for area, a country code such as UY for country, an ASN such as 28000 for asn, or comma-separated probe ids for probes (default: WW, probes from the whole world, when the type is area).', 'max_credits': 'Optional. Most credits one run may spend, as a whole number (default: 200). The module estimates the worst case (cost per result x probes x measurements) and refuses to launch above this limit.', 'allow_public': 'Optional. true to create public measurements, which anyone can see on RIPE Atlas, or false to keep them private (default: false). A private measurement can be made public later, never the other way round.'}
+
+- **data-source**:
+>external
+
+- **input**:
+>A hostname, domain or domain|ip attribute.
+
+- **output**:
+>One ripe-atlas-measurement object per query type, referencing the enriched attribute.
+
+- **references**:
+> - https://atlas.ripe.net/docs/apis/rest-api-manual/measurements/
+> - https://www.rfc-editor.org/rfc/rfc8914
+
+- **requirements**:
+>A RIPE Atlas API key allowed to schedule measurements and read non-public results.
+
+-----
+
 #### [RIPE Atlas Ping](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/atlas_ping.py)
 
 **Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `atlas_ping`
