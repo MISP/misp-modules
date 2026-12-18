@@ -4,6 +4,7 @@ import base64
 import json
 import os
 import random
+import re
 import shutil
 import string
 import subprocess
@@ -58,31 +59,25 @@ def randomFilename(length=10):
     return "".join(random.choices(characters, k=length))
 
 
-def sanitize_ast(doc):
-    """Remove dangerous raw HTML blocks, keep code blocks intact."""
-    meta = doc[0]    # Meta
-    blocks = doc[1]  # list of Block nodes
+def sanitize_ast(node):
+    """Render raw content as literal code anywhere in the Pandoc JSON tree."""
+    if isinstance(node, list):
+        return [sanitize_ast(child) for child in node]
+    if not isinstance(node, dict):
+        return node
 
-    new_blocks = []
-    for block in blocks:
-        if isinstance(block, pandoc.types.RawBlock):
-            args = getattr(block, "_args", [])
-            if len(args) < 2:  # Invalid RawBlock
-                continue
-            fmt, text = args[0], args[1]
+    kind = node.get("t")
+    if kind in ("RawBlock", "RawInline"):
+        _, text = node["c"]
+        # MISP wraps reference values in styled spans and embeds pictures as
+        # data URIs. Keep the values without rendering styles or printing base64.
+        if re.fullmatch(r'<span(?:\s+style="[^"]*")?\s*>|</span>', text.strip()):
+            return {"t": "Str", "c": ""} if kind == "RawInline" else {"t": "Plain", "c": []}
+        if re.fullmatch(r'<img src="data:image/[^"]+"/>', text.strip()):
+            text = "[image]"
+        return {"t": "CodeBlock" if kind == "RawBlock" else "Code", "c": [["", [], []], text]}
 
-            if str(fmt) == "html":
-                # Keep literal in PDF (uncomment)
-                new_blocks.append(
-                    pandoc.types.CodeBlock(["", ["html"], []], text)
-                )
-
-        elif isinstance(block, pandoc.types.CodeBlock):
-            new_blocks.append(block)
-        else:
-            new_blocks.append(block)
-
-    return pandoc.types.Pandoc(meta, new_blocks)
+    return {key: sanitize_ast(value) for key, value in node.items()}
 
 
 def convert(markdown, margin='3'):
@@ -119,7 +114,10 @@ def convert(markdown, margin='3'):
     if not isinstance(elt, pandoc.types.Pandoc):
         raise TypeError(f"{elt!r} is not a Pandoc, Block or Inline instance.")
 
-    doc = sanitize_ast(elt)
+    # Front matter must not configure the HTML template (e.g. CSS or header includes).
+    fields = {"title", "subtitle", "author", "date", "abstract"}
+    meta = {key: value for key, value in elt[0][0].items() if key in fields}
+    doc = pandoc.types.Pandoc(pandoc.types.Meta(meta), elt[1])
 
     # options = [
     #     '--pdf-engine=wkhtmltopdf',
@@ -168,7 +166,7 @@ def convert(markdown, margin='3'):
             json_ = pandoc.write_json_v1(doc)
         else:
             json_ = pandoc.write_json_v2(doc)
-        json_str = json.dumps(json_)
+        json_str = json.dumps(sanitize_ast(json_))
         f.write(json_str.encode("utf-8"))
 
     # Do conversion by manually invoking pandoc
