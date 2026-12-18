@@ -1,3 +1,4 @@
+import base64
 import json
 from unittest.mock import Mock, patch
 
@@ -13,9 +14,12 @@ HIT_PAYLOAD = {
     ],
 }
 
+# The X-API-KEY value shown on the isMalicious account page: Base64 of apiKey:apiSecret.
+API_KEY = base64.b64encode(b"test-key:test-secret").decode("ascii")
+
 EXPECTED_HEADERS = {
     "User-Agent": ismalicious.USER_AGENT,
-    "X-API-KEY": "k",
+    "X-API-KEY": API_KEY,
     "Accept": "application/json",
 }
 
@@ -36,7 +40,7 @@ class MockResponse:
 def _query(value="1.2.3.4", type_="ip-src", config=None):
     attribute = {"type": type_, "value": value, "uuid": "5b582d80-7a7e-4b6a-9f22-77656e72bb3b"}
     if config is None:
-        config = {"api_key": "k"}
+        config = {"api_key": API_KEY}
     return {"module": "ismalicious", "attribute": attribute, "config": config}
 
 
@@ -115,7 +119,7 @@ def test_ismalicious_uses_domain_side_of_composite_and_custom_api_url():
     query = _query(
         value="evil.example|1.2.3.4",
         type_="domain|ip",
-        config={"api_key": "k", "api_url": "https://example.test/"},
+        config={"api_key": API_KEY, "api_url": "https://example.test/"},
     )
     with patch.object(ismalicious.requests, "get", return_value=MockResponse({"malicious": False})) as mocked_get:
         ismalicious.handler(json.dumps(query))
@@ -162,7 +166,7 @@ def test_ismalicious_reports_rejected_key_and_quota():
 
 def test_ismalicious_does_not_follow_redirects():
     with patch.object(ismalicious.requests, "get", return_value=MockResponse(None, 301)):
-        result = ismalicious.handler(json.dumps(_query(config={"api_key": "k", "api_url": "http://example.test"})))
+        result = ismalicious.handler(json.dumps(_query(config={"api_key": API_KEY, "api_url": "http://example.test"})))
     assert "redirect" in result["error"]
 
 
@@ -188,3 +192,57 @@ def test_ismalicious_introspection_and_version():
     assert "api_key" in info["config"]
     assert "expansion" in info["module-type"]
     assert "hover" in info["module-type"]
+
+
+def _sent_credential(config):
+    with patch.object(ismalicious.requests, "get", return_value=MockResponse({"malicious": False})) as mocked_get:
+        result = ismalicious.handler(json.dumps(_query(config=config)))
+    assert "error" not in result
+    return mocked_get.call_args.kwargs["headers"]["X-API-KEY"]
+
+
+def test_ismalicious_sends_the_x_api_key_value_unchanged():
+    assert _sent_credential({"api_key": f"  {API_KEY}  "}) == API_KEY
+    # A filled api_secret does not alter a value that already carries the secret.
+    assert _sent_credential({"api_key": API_KEY, "api_secret": "other"}) == API_KEY
+
+
+def test_ismalicious_builds_the_value_from_the_key_and_its_secret():
+    assert _sent_credential({"api_key": "test-key", "api_secret": " test-secret "}) == API_KEY
+    assert _sent_credential({"api_key": "test-key:test-secret"}) == API_KEY
+
+
+def test_ismalicious_refuses_a_key_without_its_secret_before_any_call():
+    key_alone = base64.b64encode(b"test-key").decode("ascii")
+    for config in (
+        {"api_key": "test-key"},
+        {"api_key": key_alone},
+        {"api_key": "test-key:"},
+        {"api_key": "test-key", "api_secret": "   "},
+    ):
+        with patch.object(ismalicious.requests, "get") as mocked_get:
+            result = ismalicious.handler(json.dumps(_query(config=config)))
+        mocked_get.assert_not_called()
+        assert result == {"error": ismalicious.KEY_WITHOUT_SECRET}
+
+
+def test_ismalicious_refuses_a_pair_in_api_key_with_api_secret():
+    with patch.object(ismalicious.requests, "get") as mocked_get:
+        result = ismalicious.handler(
+            json.dumps(_query(config={"api_key": "test-key:test-secret", "api_secret": "test-secret"}))
+        )
+    mocked_get.assert_not_called()
+    assert "api_key must be the isMalicious API key alone" in result["error"]
+
+
+def test_ismalicious_reports_the_api_explanation_of_a_401():
+    body = {"error": "Unauthorized", "message": "This looks like an API key without its secret."}
+    with patch.object(ismalicious.requests, "get", return_value=MockResponse(body, 401)):
+        result = ismalicious.handler(json.dumps(_query()))
+    assert result == {
+        "error": "isMalicious API rejected the API key (HTTP 401): This looks like an API key without its secret."
+    }
+
+
+def test_ismalicious_declares_the_optional_secret():
+    assert ismalicious.version()["config"] == ["api_key", "api_secret", "api_url"]

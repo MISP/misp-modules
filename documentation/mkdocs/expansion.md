@@ -4538,6 +4538,7 @@ Query isMalicious for IP, domain, hostname, and URL reputation.
 
 - **config**:
 > - api_key
+> - api_secret
 > - api_url
 
 - **input**:
@@ -4551,7 +4552,7 @@ Query isMalicious for IP, domain, hostname, and URL reputation.
 > - https://ismalicious.com/api-docs
 
 - **requirements**:
->An isMalicious API key (free accounts are available): the X-API-KEY value, Base64 of apiKey:apiSecret, shown under API credentials on the isMalicious account page.
+>An isMalicious API key (free accounts are available): the X-API-KEY value, Base64 of apiKey:apiSecret, shown under API credentials on the isMalicious account page. Or the API key alone in api_key, with its secret in api_secret.
 
 -----
 
