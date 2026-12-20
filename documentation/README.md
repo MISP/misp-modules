@@ -4260,34 +4260,35 @@ Retrieve Intezer Analyze file reports or submit an attachment for analysis.
 
 #### [IP2Location.io Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ip2locationio.py)
 
-**Topics** [Geolocation and mapping](mkdocs/topics.md#geolocation-and-mapping) · **Module** `ip2locationio`
+**Topics** [Geolocation and mapping](mkdocs/topics.md#geolocation-and-mapping), [Network infrastructure](mkdocs/topics.md#network-infrastructure), [Routing and ASN](mkdocs/topics.md#routing-and-asn) · **Module** `ip2locationio`
 
 <img src=logos/ip2locationio.png height=60>
 
-An expansion module to query IP2Location.io to gather more information on a given IP address.
+An expansion module to query IP2Location.io to gather geolocation, ASN and proxy information on a given IP address.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ip2locationio.py)]
 
 - **features**:
->The module takes an IP address attribute as input and queries the IP2Location.io API.
->Free plan user will get the basic geolocation information, and different subscription plan will get more information on the IP address.
-> Refer to [pricing page](https://www.ip2location.io/pricing) for more information on data available for each plan.
+>The module takes an IP address attribute as input and queries the [IP2Location.io API](https://www.ip2location.io/ip2location-documentation). The API key is sent in the Authorization header as a Bearer token.
 >
->More information on the responses content is available in the [documentation](https://www.ip2location.io/ip2location-documentation).
+>It returns a geolocation object, an asn object when the API returns an ASN, and an ip2location-io-ip object with the IP address and every field the API returns for the key's plan: country, region, city, coordinates, ZIP code, time zone, ASN and AS name, the is_proxy flag, and on paid plans the ISP, domain, usage type and address type. On the Security plan it also adds the fraud score and the proxy details: proxy type, provider, threat, last seen, and the VPN, Tor, data center, public proxy, web proxy, crawler, residential proxy and other flags. Fields the plan does not return, and fields returned as `-`, are left out.
+>
+>On the Free and Starter plans, is_proxy detects public proxies, web proxies and Tor. VPN and other proxy types need a higher plan. Refer to the [pricing page](https://www.ip2location.io/pricing) for the data available on each plan.
 
 - **config**:
 >key
 
 - **input**:
->IP address attribute.
+>IP address attribute (ip-src or ip-dst).
 
 - **output**:
->Additional information on the IP address, such as geolocation, proxy and so on. Refer to the Response Format section in https://www.ip2location.io/ip2location-documentation to find out the full format of the data returned.
+>A geolocation object, an asn object, and an ip2location-io-ip object with the geolocation, ASN, ISP and proxy information returned by the IP2Location.io API for the key's plan.
 
 - **references**:
->https://www.ip2location.io/ip2location-documentation
+> - https://www.ip2location.io/ip2location-documentation
+> - https://www.ip2location.io/pricing
 
 - **requirements**:
->An IP2Location.io token
+>An IP2Location.io API key
 
 -----
 

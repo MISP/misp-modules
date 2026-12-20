@@ -27,9 +27,9 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Indicator sharing](topics.md#indicator-sharing) (23)
 * [Malware and file reputation](topics.md#malware-and-file-reputation) (62)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
-* [Network infrastructure](topics.md#network-infrastructure) (52)
+* [Network infrastructure](topics.md#network-infrastructure) (53)
 * [Network traffic](topics.md#network-traffic) (6)
-* [Routing and ASN](topics.md#routing-and-asn) (10)
+* [Routing and ASN](topics.md#routing-and-asn) (11)
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
@@ -675,6 +675,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [GreyNoise Lookup](expansion.md#greynoise-lookup) · Expansion · `greynoise`
 * [Hunt.io Enrichment](expansion.md#huntio-enrichment) · Expansion · `hunt_io`
 * [InternetData Lookup](expansion.md#internetdata-lookup) · Expansion · `internetdata`
+* [IP2Location.io Lookup](expansion.md#ip2locationio-lookup) · Expansion · `ip2locationio`
 * [ipapi.is Lookup](expansion.md#ipapiis-lookup) · Expansion · `ipapi_is`
 * [IPASN-History Lookup](expansion.md#ipasn-history-lookup) · Expansion · `ipasn`
 * [IPGeolocation.io Lookup](expansion.md#ipgeolocationio-lookup) · Expansion · `ipgeolocation`
@@ -727,6 +728,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [BGP Ranking](expansion.md#bgp-ranking) · Expansion · `bgpranking`
 * [GeoIP ASN Lookup](expansion.md#geoip-asn-lookup) · Expansion · `geoip_asn`
 * [InternetData Lookup](expansion.md#internetdata-lookup) · Expansion · `internetdata`
+* [IP2Location.io Lookup](expansion.md#ip2locationio-lookup) · Expansion · `ip2locationio`
 * [ipapi.is Lookup](expansion.md#ipapiis-lookup) · Expansion · `ipapi_is`
 * [IPASN-History Lookup](expansion.md#ipasn-history-lookup) · Expansion · `ipasn`
 * [IPGeolocation.io Lookup](expansion.md#ipgeolocationio-lookup) · Expansion · `ipgeolocation`
