@@ -6115,6 +6115,32 @@ Find an observable in a selected n8n Data Table string column using the public R
 
 -----
 
+#### [Nano XNO Wallet](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/nano_wallet.py)
+
+**Topics** [Cryptocurrency and finance](mkdocs/topics.md#cryptocurrency-and-finance) · **Module** `nano_wallet`
+
+Retrieve aggregate Nano address statistics from a public Nano RPC node.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/nano_wallet.py)] · [Guide](expansion/nano_wallet.md)
+
+- **features**:
+>Queries the public Nano.to RPC endpoint with account_info and account_history for a nano_ or legacy xrb_ address. The address checksum is verified locally before any request. No API key is needed. Only submit values you are authorized to share with this provider.
+
+- **input**:
+>A text attribute containing a Nano (XNO) address.
+
+- **output**:
+>Returns a coin-address object with the address, XNO symbol, balance in XNO, block count and activity dates.
+
+- **references**:
+> - https://docs.nano.org/commands/rpc-protocol/
+> - https://nano.org
+
+- **requirements**:
+> - requests
+> - pymisp
+
+-----
+
 #### [NERD IP Reputation](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/nerd.py)
 
 **Topics** [Blocklists and reputation](mkdocs/topics.md#blocklists-and-reputation) · **Module** `nerd`

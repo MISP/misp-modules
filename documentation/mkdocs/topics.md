@@ -217,6 +217,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [FDIC BankFind Institutions](expansion.md#fdic-bankfind-institutions) · Expansion · `fdic_institution`
 * [GoAML Export](export_mod.md#goaml-export) · Export · `goamlexport`
 * [GoAML Import](import_mod.md#goaml-import) · Import · `goamlimport`
+* [Nano XNO Wallet](expansion.md#nano-xno-wallet) · Expansion · `nano_wallet`
 * [RandomcoinDB Lookup](expansion.md#randomcoindb-lookup) · Expansion · `ransomcoindb`
 * [RansomLook Wallet Lookup](expansion.md#ransomlook-wallet-lookup) · Expansion · `ransomlook_wallet`
 * [SoChain](expansion.md#sochain) · Expansion · `sochain`
