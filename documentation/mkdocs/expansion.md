@@ -4652,6 +4652,35 @@ Retrieve IPstack location data for one public IPv4 or IPv6 address.
 
 -----
 
+#### [IPWho.org Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ipwho.py)
+
+**Topics** [Geolocation and mapping](topics.md#geolocation-and-mapping), [Network infrastructure](topics.md#network-infrastructure), [Routing and ASN](topics.md#routing-and-asn) · **Module** `ipwho`
+
+Retrieve IPWho.org location and network data for one public IPv4 or IPv6 address.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ipwho.py)]
+
+- **features**:
+>Sends one public unicast address to the [IPWho.org API](https://www.ipwho.org/docs) and returns location and network data only: country, region, city, postal code and coordinates in a geolocation object, and the AS number, AS name and the ISP or organisation in an asn object. The API key is sent in the `X-API-Key` header, never in the URL. Private, loopback, link-local and multicast addresses are not submitted. An IP location is an estimate, and a field the API has no value for is left out. The ISP or organisation is only returned together with an AS number. The module does not return the API's security fields.
+
+- **config**:
+>{'apikey': 'IPWho.org API key. Required. Get a key at https://www.ipwho.org.'}
+
+- **input**:
+>ip-src, ip-dst
+
+- **output**:
+>A geolocation object with the estimated country, region, city, postal code and coordinate pair, and an asn object with the AS number, AS name and the ISP or organisation.
+
+- **references**:
+>https://www.ipwho.org/docs
+
+- **requirements**:
+> - requests
+> - pymisp
+> - An IPWho.org API key
+
+-----
+
 #### [isMalicious Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ismalicious.py)
 
 **Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation) · **Module** `ismalicious`
