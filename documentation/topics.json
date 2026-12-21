@@ -172,6 +172,7 @@
     "expansion/btc_steroids",
     "expansion/etherscan",
     "expansion/fdic_institution",
+    "expansion/nano_wallet",
     "expansion/ransomcoindb",
     "expansion/ransomlook_wallet",
     "expansion/sochain",
