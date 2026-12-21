@@ -308,6 +308,133 @@ A module to submit samples and URLs to AssemblyLine for advanced analysis, and r
 
 -----
 
+#### [RIPE Atlas Collect](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/atlas_collect.py)
+
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [DNS and passive DNS](topics.md#dns-and-passive-dns), [Network infrastructure](topics.md#network-infrastructure) · **Module** `atlas_collect`
+
+Collect the results of a RIPE Atlas measurement described by a ripe-atlas-measurement object, either launched from MISP by the RIPE Atlas launcher modules or created elsewhere. Collecting only reads from RIPE Atlas and spends no credits.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/atlas_collect.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/atlas_collect.md)
+
+- **features**:
+>Reads the msm-id of the enriched object, fetches the measurement status and results, and returns a new ripe-atlas-result object with the probes scheduled and reached, the IP addresses the probes measured, an RTT summary and the raw results as an attachment. Its msm-id is tagged ripe-atlas:status="collected", "partial" or "failed", and the object references the measurement with a derived-from relationship. For DNS measurements the result object also counts the response codes and the Extended DNS Errors (RFC 8914) of the resolvers, and a dns-record object holds every distinct record the probes got. For TLS certificate measurements (RIPE Atlas type sslcert) it counts the certificates the servers presented and the reasons probes got none, and an x509 object describes each distinct certificate, without its chain. The enriched object is left untouched, so every collection adds its own result object. Ping, DNS and TLS certificate measurements are supported for now.
+
+- **config**:
+>{'api_key': 'Required. RIPE Atlas API key, created at atlas.ripe.net under API keys, with the permission to get results from a non-public measurement. Collecting spends no credits.'}
+
+- **data-source**:
+>external
+
+- **input**:
+>A ripe-atlas-measurement object.
+
+- **output**:
+>A ripe-atlas-result object referencing the enriched measurement object, plus a dns-record object for DNS measurements and x509 objects for TLS certificate measurements.
+
+- **references**:
+> - https://atlas.ripe.net/docs/apis/rest-api-manual/measurements/
+> - https://ripe-atlas-sagan.readthedocs.io/
+
+- **requirements**:
+> - A RIPE Atlas API key allowed to read non-public results.
+> - ripe.atlas.sagan, dnspython and cryptography, to parse the results.
+
+-----
+
+#### [RIPE Atlas DNS](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/atlas_dns.py)
+
+**Topics** [DNS and passive DNS](topics.md#dns-and-passive-dns), [Network infrastructure](topics.md#network-infrastructure) · **Module** `atlas_dns`
+
+Launch one-off DNS measurements on RIPE Atlas for a name, asked to the resolvers each probe uses, to see what the name resolves to from several places and whether some resolvers block or filter it. Running this module spends credits, and the resolvers of the probes query the name.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/atlas_dns.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/atlas_dns.md)
+
+- **features**:
+>Creates one measurement per query type (A and AAAA by default, set with query_types) and returns one ripe-atlas-measurement object per measurement, holding its id tagged ripe-atlas:status="launched" and its query type. The probes ask their own resolvers and send EDNS, so that resolvers can report Extended DNS Errors such as Blocked. The results are collected afterwards by the atlas_collect module. For a domain|ip attribute the domain is queried. Measurements are private unless the allow_public setting says otherwise.
+
+- **config**:
+>{'api_key': 'Required. RIPE Atlas API key, created at atlas.ripe.net under API keys. The launchers need the permissions to schedule a new measurement and to get results from a non-public measurement.', 'opsec_ack': 'Required. Launching a measurement sends traffic from RIPE Atlas probes to the target, which can see it, and spends credits. To acknowledge that, set this to exactly: I understand that the target will see traffic from RIPE Atlas probes', 'query_types': 'Optional. DNS query types to measure, comma-separated, one measurement per query type: A, AAAA, CNAME, MX, NS, PTR, SOA, SRV, TXT (default: A,AAAA).', 'probes_requested': 'Optional. Number of probes per measurement, a whole number (default: 5).', 'probe_source_type': 'Optional. Where the probes come from: area, country, region, prefix, asn, probes or msm (default: area). Any type other than the default needs probe_source_value.', 'probe_source_value': 'Optional. Value for probe_source_type, such as WW, West, North-Central, South-Central, North-East or South-East for area, a country code such as UY for country, an ASN such as 28000 for asn, or comma-separated probe ids for probes (default: WW, probes from the whole world, when the type is area).', 'max_credits': 'Optional. Most credits one run may spend, as a whole number (default: 200). The module estimates the worst case (cost per result x probes x measurements) and refuses to launch above this limit.', 'allow_public': 'Optional. true to create public measurements, which anyone can see on RIPE Atlas, or false to keep them private (default: false). A private measurement can be made public later, never the other way round.'}
+
+- **data-source**:
+>external
+
+- **input**:
+>A hostname, domain or domain|ip attribute.
+
+- **output**:
+>One ripe-atlas-measurement object per query type, referencing the enriched attribute.
+
+- **references**:
+> - https://atlas.ripe.net/docs/apis/rest-api-manual/measurements/
+> - https://www.rfc-editor.org/rfc/rfc8914
+
+- **requirements**:
+>A RIPE Atlas API key allowed to schedule measurements and read non-public results.
+
+-----
+
+#### [RIPE Atlas Ping](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/atlas_ping.py)
+
+**Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `atlas_ping`
+
+Launch a one-off ping measurement on RIPE Atlas towards an IP address or a name, to see how the target answers from several vantage points. Running this module sends real traffic from RIPE Atlas probes to the target and spends credits.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/atlas_ping.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/atlas_ping.md)
+
+- **features**:
+>Creates a one-off ping measurement and returns a ripe-atlas-measurement object holding the measurement id, tagged ripe-atlas:status="launched". The results are collected afterwards by the atlas_collect module, which adds a separate ripe-atlas-result object. A target given as a name is resolved by each probe and measured over both IPv4 and IPv6, which creates two measurements and therefore two objects. For a domain|ip attribute the address is measured; run the module on the domain attribute to measure where the name resolves from each probe. Measurements are private unless the allow_public setting says otherwise.
+
+- **config**:
+>{'api_key': 'Required. RIPE Atlas API key, created at atlas.ripe.net under API keys. The launchers need the permissions to schedule a new measurement and to get results from a non-public measurement.', 'opsec_ack': 'Required. Launching a measurement sends traffic from RIPE Atlas probes to the target, which can see it, and spends credits. To acknowledge that, set this to exactly: I understand that the target will see traffic from RIPE Atlas probes', 'probes_requested': 'Optional. Number of probes per measurement, a whole number (default: 5).', 'probe_source_type': 'Optional. Where the probes come from: area, country, region, prefix, asn, probes or msm (default: area). Any type other than the default needs probe_source_value.', 'probe_source_value': 'Optional. Value for probe_source_type, such as WW, West, North-Central, South-Central, North-East or South-East for area, a country code such as UY for country, an ASN such as 28000 for asn, or comma-separated probe ids for probes (default: WW, probes from the whole world, when the type is area).', 'max_credits': 'Optional. Most credits one run may spend, as a whole number (default: 100). The module estimates the worst case (cost per result x probes x measurements) and refuses to launch above this limit.', 'allow_public': 'Optional. true to create public measurements, which anyone can see on RIPE Atlas, or false to keep them private (default: false). A private measurement can be made public later, never the other way round.'}
+
+- **data-source**:
+>external
+
+- **input**:
+>An IP address, a hostname, a domain, or a domain|ip attribute.
+
+- **output**:
+>One ripe-atlas-measurement object per measurement created, referencing the input attribute.
+
+- **references**:
+> - https://atlas.ripe.net/docs/apis/rest-api-manual/measurements/creating-measurements/
+> - https://atlas.ripe.net/docs/apis/rest-api-manual/credits/
+
+- **requirements**:
+> - A RIPE Atlas API key allowed to schedule measurements and to read non-public results.
+> - RIPE Atlas credits: a one-off ping result costs 6 credits per probe.
+
+-----
+
+#### [RIPE Atlas TLS certificate](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/atlas_tls.py)
+
+**Topics** [Certificates and keys](topics.md#certificates-and-keys), [Network infrastructure](topics.md#network-infrastructure) · **Module** `atlas_tls`
+
+Launch a one-off TLS certificate measurement on RIPE Atlas, to see which TLS certificate a site presents to probes in several places. Running this module sends real traffic from RIPE Atlas probes to the target and spends credits.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/atlas_tls.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/atlas_tls.md)
+
+- **features**:
+>Creates a one-off TLS certificate measurement (RIPE Atlas type sslcert) and returns a ripe-atlas-measurement object holding the measurement id, tagged ripe-atlas:status="launched", with the port and the name sent as SNI. A name is resolved by each probe and measured over both IPv4 and IPv6, which creates two measurements. A domain|ip attribute asks that address for that site, even if the name no longer points there. An IP address alone is asked without SNI and returns the default certificate of the server. The results are collected afterwards by the atlas_collect module, which describes each certificate in an x509 object. The TLS client of the probes supports up to TLS 1.2, so a server that only accepts TLS 1.3 fails the handshake. Measurements are private unless the allow_public setting says otherwise.
+
+- **config**:
+>{'api_key': 'Required. RIPE Atlas API key, created at atlas.ripe.net under API keys. The launchers need the permissions to schedule a new measurement and to get results from a non-public measurement.', 'opsec_ack': 'Required. Launching a measurement sends traffic from RIPE Atlas probes to the target, which can see it, and spends credits. To acknowledge that, set this to exactly: I understand that the target will see traffic from RIPE Atlas probes', 'port': 'Optional. TCP port the probes connect to, from 1 to 65535 (default: 443).', 'probes_requested': 'Optional. Number of probes per measurement, a whole number (default: 5).', 'probe_source_type': 'Optional. Where the probes come from: area, country, region, prefix, asn, probes or msm (default: area). Any type other than the default needs probe_source_value.', 'probe_source_value': 'Optional. Value for probe_source_type, such as WW, West, North-Central, South-Central, North-East or South-East for area, a country code such as UY for country, an ASN such as 28000 for asn, or comma-separated probe ids for probes (default: WW, probes from the whole world, when the type is area).', 'max_credits': 'Optional. Most credits one run may spend, as a whole number (default: 200). The module estimates the worst case (cost per result x probes x measurements) and refuses to launch above this limit.', 'allow_public': 'Optional. true to create public measurements, which anyone can see on RIPE Atlas, or false to keep them private (default: false). A private measurement can be made public later, never the other way round.'}
+
+- **data-source**:
+>external
+
+- **input**:
+>An IP address, a hostname, a domain, or a domain|ip attribute.
+
+- **output**:
+>One ripe-atlas-measurement object per measurement created, referencing the input attribute.
+
+- **references**:
+> - https://atlas.ripe.net/docs/apis/rest-api-manual/measurements/creating-measurements/
+> - https://atlas.ripe.net/docs/apis/rest-api-manual/credits/
+
+- **requirements**:
+> - A RIPE Atlas API key allowed to schedule measurements and to read non-public results.
+> - RIPE Atlas credits: a one-off TLS certificate result costs 20 credits per probe.
+
+-----
+
 #### [Backscatter.io](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/backscatter_io.py)
 
 **Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `backscatter_io`

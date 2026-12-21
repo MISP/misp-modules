@@ -1,0 +1,99 @@
+{
+  "attributes": {
+    "af": {
+      "description": "Address family of the measurement.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 0,
+      "values_list": [
+        "4",
+        "6"
+      ]
+    },
+    "is-public": {
+      "description": "Whether the measurement results are publicly visible on RIPE Atlas.",
+      "disable_correlation": true,
+      "misp-attribute": "boolean",
+      "ui-priority": 0
+    },
+    "launch-time": {
+      "description": "Date and time the measurement was created.",
+      "disable_correlation": true,
+      "misp-attribute": "datetime",
+      "ui-priority": 0
+    },
+    "measurement-type": {
+      "description": "RIPE Atlas measurement type.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1,
+      "values_list": [
+        "ping",
+        "traceroute",
+        "dns",
+        "sslcert"
+      ]
+    },
+    "msm-id": {
+      "description": "RIPE Atlas measurement ID.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1
+    },
+    "port": {
+      "description": "TLS certificate measurements (sslcert) only: TCP port the probes connected to.",
+      "disable_correlation": true,
+      "misp-attribute": "port",
+      "ui-priority": 0
+    },
+    "probes-requested": {
+      "description": "Number of probes requested when the measurement was launched.",
+      "disable_correlation": true,
+      "misp-attribute": "counter",
+      "ui-priority": 0
+    },
+    "query-type": {
+      "description": "DNS measurements only: the query type, such as A, AAAA, MX, NS or TXT.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "sane_default": [
+        "A",
+        "AAAA",
+        "CNAME",
+        "MX",
+        "NS",
+        "PTR",
+        "SOA",
+        "SRV",
+        "TXT"
+      ],
+      "ui-priority": 1
+    },
+    "results-url": {
+      "description": "RIPE Atlas API URL of the measurement results.",
+      "disable_correlation": true,
+      "misp-attribute": "link",
+      "ui-priority": 0
+    },
+    "sni": {
+      "description": "TLS certificate measurements (sslcert) only: name the probes sent as Server Name Indication. Missing when the target was an IP address alone, which gets the default certificate of the server.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "ui-priority": 1
+    },
+    "target": {
+      "description": "Measurement target: IP address or hostname, or the query argument for DNS measurements.",
+      "misp-attribute": "text",
+      "ui-priority": 1
+    }
+  },
+  "description": "A measurement launched on RIPE Atlas (ping, traceroute, dns or sslcert, the TLS certificate type). Holds only what is known at launch time; each collection of its results is a separate ripe-atlas-result object.",
+  "meta-category": "network",
+  "name": "ripe-atlas-measurement",
+  "required": [
+    "msm-id",
+    "measurement-type"
+  ],
+  "uuid": "c86e8dde-012d-4296-8670-09a5b8c0b6bb",
+  "version": 9
+}

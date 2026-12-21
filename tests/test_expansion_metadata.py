@@ -20,6 +20,12 @@ MODULES = sorted(filter(misp_modules.is_valid_module, EXPANSION.iterdir()))
 VULNERABILITY_PARSER = EXPANSION / "_vulnerability_parser" / "vulnerability_parser.py"
 CARBONBLACK = LIB / "carbonblack"
 SHARED_PARSERS = {
+    "atlas_collect": [
+        EXPANSION / "_atlas" / "collector.py",
+        EXPANSION / "_atlas" / "dns_results.py",
+        EXPANSION / "_atlas" / "objects.py",
+        EXPANSION / "_atlas" / "tls_results.py",
+    ],
     "carbonblack_cloud_alert": [CARBONBLACK / "__init__.py", CARBONBLACK / "process.py", CARBONBLACK / "report.py"],
     "carbonblack_cloud_device": [CARBONBLACK / "__init__.py", CARBONBLACK / "device.py"],
     "carbonblack_cloud_observation": [

@@ -972,7 +972,7 @@ description = "Foreign Function Interface for Python calling C code."
 optional = true
 python-versions = ">=3.10"
 groups = ["main"]
-markers = "extra == \"all\" and platform_python_implementation != \"PyPy\""
+markers = "(extra == \"all\" or extra == \"minimal\") and platform_python_implementation != \"PyPy\""
 files = [
     {file = "cffi-2.1.1-cp310-cp310-macosx_10_15_x86_64.whl", hash = "sha256:baed1e86cc735622097354b9d1281406caf42ff42a886d29faa8e8d1630333be"},
     {file = "cffi-2.1.1-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:ca82be1a1d406ecfe1d25dc16cb33488e5a16bf4438c9fb590484ea29d92478b"},
@@ -2041,7 +2041,7 @@ description = "cryptography is a package which provides cryptographic recipes an
 optional = true
 python-versions = "!=3.9.0,!=3.9.1,>=3.9"
 groups = ["main"]
-markers = "extra == \"all\" and (sys_platform == \"linux\" or platform_python_implementation != \"PyPy\" or platform_system != \"Windows\" and platform_system != \"Darwin\")"
+markers = "extra == \"all\" or extra == \"minimal\""
 files = [
     {file = "cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:bd30acaa76c9f3a0037cb2a9250558bf207b98b9fc97dc1322654986f8a789c2"},
     {file = "cryptography-51.0.1-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:51cc4746ce08b4c6eb6d923e2951e020f4caf4f42a9859a9e24a6fa9ca448536"},
@@ -7039,7 +7039,7 @@ description = "C parser in Python"
 optional = true
 python-versions = ">=3.10"
 groups = ["main"]
-markers = "extra == \"all\" and platform_python_implementation != \"PyPy\" and python_version == \"3.10\" and implementation_name != \"PyPy\""
+markers = "(extra == \"all\" or extra == \"minimal\") and platform_python_implementation != \"PyPy\" and python_version == \"3.10\" and implementation_name != \"PyPy\""
 files = [
     {file = "pycparser-3.11-py3-none-any.whl", hash = "sha256:51d5a8ba2be0bbe440b99d2112604c95bbbc3c2748a64260186c541e1729cd80"},
     {file = "pycparser-3.11.tar.gz", hash = "sha256:d875f09c3507d00e1aba0eecc6dcadc1352f30fff09dc6bff2f1c2935e97c2bc"},
@@ -7052,7 +7052,7 @@ description = "C parser in Python"
 optional = true
 python-versions = ">=3.11"
 groups = ["main"]
-markers = "platform_python_implementation != \"PyPy\" and extra == \"all\" and implementation_name != \"PyPy\" and python_version >= \"3.11\""
+markers = "(extra == \"all\" or extra == \"minimal\") and implementation_name != \"PyPy\" and platform_python_implementation != \"PyPy\" and python_version >= \"3.11\""
 files = [
     {file = "pycparser-3.12-py3-none-any.whl", hash = "sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"},
     {file = "pycparser-3.12.tar.gz", hash = "sha256:f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6"},
@@ -7956,7 +7956,7 @@ description = "World timezone definitions, modern and historical"
 optional = true
 python-versions = "*"
 groups = ["main"]
-markers = "extra == \"all\""
+markers = "extra == \"minimal\" or extra == \"all\""
 files = [
     {file = "pytz-2026.6-py2.py3-none-any.whl", hash = "sha256:7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3"},
     {file = "pytz-2026.6.tar.gz", hash = "sha256:3b0fc2727707663d6e517936f444fd8a8b240f1fc32f4bf7ee03274245945284"},
@@ -8297,6 +8297,28 @@ pygments = ">=2.6.0,<3.0.0"
 
 [package.extras]
 jupyter = ["ipywidgets (>=7.5.1,<8.0.0)"]
+
+[[package]]
+name = "ripe-atlas-sagan"
+version = "2.0.1"
+description = "A parser for RIPE Atlas measurement results"
+optional = true
+python-versions = "*"
+groups = ["main"]
+markers = "extra == \"minimal\" or extra == \"all\""
+files = [
+    {file = "ripe_atlas_sagan-2.0.1-py2.py3-none-any.whl", hash = "sha256:ce7caebf2ed21e76b44ea7181e521009d55eddc73d4bb7a0be622920f8fdf663"},
+    {file = "ripe_atlas_sagan-2.0.1.tar.gz", hash = "sha256:df18173f2d3ea6340deb6e09af106ca5347555cc7a6143dd2fe54f2a3fae570a"},
+]
+
+[package.dependencies]
+cryptography = "*"
+python-dateutil = "*"
+pytz = "*"
+
+[package.extras]
+doc = ["sphinx"]
+fast = ["ujson"]
 
 [[package]]
 name = "rpds-py"
@@ -10995,10 +11017,10 @@ files = [
 cffi = ["cffi (>=2.1.0) ; platform_python_implementation != \"PyPy\""]
 
 [extras]
-all = ["anyrun-sdk", "apiosintds", "assemblyline_client", "backscatter", "blockchain", "cccs-yara", "censys", "clamd", "crowdstrike-falconpy", "ddgs", "dnsdb2", "dnspython", "domaintools_api", "geoip2", "greynoise", "jbxapi", "lief", "lxml", "maclookup", "matplotlib", "mattermostdriver", "misp-stix", "mwdblib", "ndjson", "numpy", "opencv-python", "openpyxl", "pandas", "pandas", "pandas_ods_reader", "pandoc", "passivetotal", "pdftotext", "phonenumbers", "plyara", "ptrclassify", "pycountry", "pyeti-python3", "pyeupi", "pygeoip", "pyintel471", "pyipasnhistory", "pymisp", "pymispwarninglists", "pyonyphe", "pypdns", "pypssl", "pysafebrowsing", "pytesseract", "python-docx", "python-pptx", "pyzbar", "requests", "rstapi", "setuptools", "shodan", "sigmatools", "sigmf", "slack-sdk", "socialscan", "sparqlwrapper", "tau-clients", "taxii2-client", "trustar", "urlarchiver", "vt-graph-api", "vt-py", "vulners", "vysion", "wand", "whisper-misp", "xlrd", "yara-python"]
-minimal = ["backscatter", "blockchain", "censys", "clamd", "crowdstrike-falconpy", "ddgs", "dnsdb2", "dnspython", "domaintools_api", "geoip2", "greynoise", "jbxapi", "maclookup", "matplotlib", "mattermostdriver", "ndjson", "passivetotal", "phonenumbers", "ptrclassify", "pycountry", "pyeti-python3", "pyeupi", "pygeoip", "pyintel471", "pyipasnhistory", "pymispwarninglists", "pyonyphe", "pypdns", "pypssl", "pysafebrowsing", "requests", "rstapi", "slack-sdk", "socialscan", "urlarchiver", "vt-graph-api", "vt-py", "vulners", "whisper-misp", "yara-python"]
+all = ["anyrun-sdk", "apiosintds", "assemblyline_client", "backscatter", "blockchain", "cccs-yara", "censys", "clamd", "crowdstrike-falconpy", "ddgs", "dnsdb2", "dnspython", "domaintools_api", "geoip2", "greynoise", "jbxapi", "lief", "lxml", "maclookup", "matplotlib", "mattermostdriver", "misp-stix", "mwdblib", "ndjson", "numpy", "opencv-python", "openpyxl", "pandas", "pandas", "pandas_ods_reader", "pandoc", "passivetotal", "pdftotext", "phonenumbers", "plyara", "ptrclassify", "pycountry", "pyeti-python3", "pyeupi", "pygeoip", "pyintel471", "pyipasnhistory", "pymisp", "pymispwarninglists", "pyonyphe", "pypdns", "pypssl", "pysafebrowsing", "pytesseract", "python-docx", "python-pptx", "pyzbar", "requests", "ripe.atlas.sagan", "rstapi", "setuptools", "shodan", "sigmatools", "sigmf", "slack-sdk", "socialscan", "sparqlwrapper", "tau-clients", "taxii2-client", "trustar", "urlarchiver", "vt-graph-api", "vt-py", "vulners", "vysion", "wand", "whisper-misp", "xlrd", "yara-python"]
+minimal = ["backscatter", "blockchain", "censys", "clamd", "crowdstrike-falconpy", "ddgs", "dnsdb2", "dnspython", "domaintools_api", "geoip2", "greynoise", "jbxapi", "maclookup", "matplotlib", "mattermostdriver", "ndjson", "passivetotal", "phonenumbers", "ptrclassify", "pycountry", "pyeti-python3", "pyeupi", "pygeoip", "pyintel471", "pyipasnhistory", "pymispwarninglists", "pyonyphe", "pypdns", "pypssl", "pysafebrowsing", "requests", "ripe.atlas.sagan", "rstapi", "slack-sdk", "socialscan", "urlarchiver", "vt-graph-api", "vt-py", "vulners", "whisper-misp", "yara-python"]
 
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10,<4.0"
-content-hash = "f87ab1af3a7702fb53b4b20ae798721dcd885508eff48e0a13f8de27997269ed"
+content-hash = "414595d90ad77712c543e3c7ee5b99f8f66e274e15c3dddce6afca31d766adbc"
