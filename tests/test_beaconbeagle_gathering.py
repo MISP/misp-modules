@@ -188,6 +188,32 @@ def test_origin_tags_preserve_converter_tags_and_do_not_modify_shared_conversion
     assert len(generated["Tag"]) == 3
 
 
+@pytest.mark.parametrize("addresses", [[], [ADDRESS]])
+def test_c2_path_key_preserves_source_and_valid_endpoints(tmp_path, c2_record, addresses):
+    key = "linux/beacon_https/reverse_https"
+    del c2_record["Host"]
+    c2_record.update(key=key, IPs=addresses, URLs=[])
+    with patch.object(module, "Client") as factory:
+        client = factory.return_value.__enter__.return_value
+        client.pages.return_value = [{"key": key}]
+        client.get.return_value = c2_record
+        builder = FeedBuilder(tmp_path / "feed")
+        module.gather({"dataset": "c2"}, builder)
+        client.get.assert_called_once_with("c2/linux%2Fbeacon_https%2Freverse_https")
+        builder.archive(tmp_path / "feed.zip")
+    with zipfile.ZipFile(tmp_path / "feed.zip") as archive:
+        (uuid,) = json.loads(archive.read("manifest.json"))
+        event = json.loads(archive.read(uuid + ".json"))["Event"]
+    raw = next(a for a in object_attributes(event, "annotation") if a["type"] == "attachment")
+    assert json.loads(base64.b64decode(raw["data"])) == c2_record
+    assert event["timestamp"] == str(LAST)
+    endpoints = [obj for obj in event["Object"] if obj["name"] == "ip-port"]
+    assert len(endpoints) == 2 * len(addresses)
+    for endpoint in endpoints:
+        hosts = [a["value"] for a in endpoint["Attribute"] if a["type"] in ("domain", "ip-dst")]
+        assert hosts == addresses
+
+
 def test_c2_feed_archive_includes_enriched_asns(tmp_path, c2_record):
     c2_record["ip_enrichment"] = {
         ADDRESS: {"ASN": {"number": 64500, "org": "Example network"}},

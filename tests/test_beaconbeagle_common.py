@@ -197,6 +197,8 @@ def test_configuration_location_accepts_hostnames_and_ip_addresses(config_record
         ([], "c2.example", {"c2.example"}),
         ([ADDRESS, ADDRESS], ADDRESS, {ADDRESS}),
         ([], None, {"c2.example"}),
+        ([ADDRESS], "linux/beacon_https/reverse_https", {ADDRESS}),
+        (["invalid/path", "2001:0db8::1"], "c2.example", {"2001:db8::1", "c2.example"}),
     ],
 )
 def test_c2_endpoint_keeps_hostname_and_resolved_ips(c2_record, addresses, hostname, expected):
