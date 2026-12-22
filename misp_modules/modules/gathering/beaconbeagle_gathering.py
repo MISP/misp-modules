@@ -1,13 +1,13 @@
 """Gather BeaconBeagle records through the background MISP feed contract."""
 
-import datetime as dt
 import json
+from datetime import date, datetime, timedelta, timezone
 
 from misp_modules.lib.beaconbeagle import Client, convert, integer, path_key
 from misp_modules.lib.gathering import get_jobs, origin_tags
 
 moduleinfo = {
-    "version": "1.3",
+    "version": "1.4",
     "author": "MISP Project",
     "name": "BeaconBeagle Gathering",
     "description": "Gather Cobalt Strike configurations, beacon hosts and C2 infrastructure into a MISP feed ZIP.",
@@ -26,6 +26,15 @@ PARAMETERS = {
     "additionalProperties": False,
     "properties": {
         "dataset": {"type": "string", "enum": ["all", "configs", "beacons", "c2"], "default": "all"},
+        "last_days": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": (
+                "Include records last observed in the past N UTC calendar days, including today. "
+                "Zero disables this filter. Use a positive value only without date_from or date_to."
+            ),
+        },
         "date_from": {"type": "string", "format": "date", "description": "Inclusive last-observed UTC date."},
         "date_to": {"type": "string", "format": "date", "description": "Exclusive last-observed UTC date."},
         "page_size": {"type": "integer", "minimum": 1, "maximum": 500, "default": 100},
@@ -39,16 +48,32 @@ PARAMETERS = {
 }
 
 
+def date_range(value):
+    days = value.get("last_days", 0)
+    if type(days) is not int or days < 0:
+        raise ValueError("last_days must be a non-negative integer")
+    if days:
+        if "date_from" in value or "date_to" in value:
+            raise ValueError("last_days cannot be combined with date_from or date_to")
+        today = datetime.now(timezone.utc).date()
+        if days > today.toordinal():
+            raise ValueError("last_days exceeds the supported date range")
+        return today - timedelta(days=days - 1), today + timedelta(days=1)
+
+    start = date.fromisoformat(value["date_from"]) if "date_from" in value else date.min
+    end = date.fromisoformat(value["date_to"]) if "date_to" in value else date.max
+    if start >= end:
+        raise ValueError("date_from must precede date_to")
+    return start, end
+
+
 def parameters(value):
     if not isinstance(value, dict) or set(value) - set(PARAMETERS["properties"]):
         raise ValueError("Unknown gathering parameters")
     dataset = value.get("dataset", "all")
     if dataset not in ("all", "configs", "beacons", "c2"):
         raise ValueError("Invalid dataset")
-    start = dt.date.fromisoformat(value["date_from"]) if "date_from" in value else dt.date.min
-    end = dt.date.fromisoformat(value["date_to"]) if "date_to" in value else dt.date.max
-    if start >= end:
-        raise ValueError("date_from must precede date_to")
+    start, end = date_range(value)
     size = integer(value.get("page_size"), 100, 500)
     limit = value.get("max_events", 0)
     if type(limit) is not int or limit < 0:
@@ -74,7 +99,7 @@ def gather(params, builder, config=None):
                 seen.add((kind, key))
                 data = client.get(kind + "/" + path_key(key))
                 event, observed = convert(kind, key, data, objects_only=True)
-                if not start <= dt.date.fromisoformat(event["date"]) < end:
+                if not start <= date.fromisoformat(event["date"]) < end:
                     continue
                 count += 1
                 if limit and count > limit:

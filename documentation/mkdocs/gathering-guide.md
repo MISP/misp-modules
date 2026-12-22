@@ -200,9 +200,12 @@ keeps the same event revision. MISP skips that revision on repeat import.
 ## BeaconBeagle
 
 The `beaconbeagle_gathering` producer gathers decoded Cobalt Strike configurations, beacon
-hosts and C2 infrastructure from the public BeaconBeagle API. Select `dataset`
-(`all`, `configs`, `beacons` or `c2`), optional last-observation UTC dates,
-`page_size` and an optional `max_events` budget. See the
+hosts and C2 infrastructure from the public BeaconBeagle API. Set
+`{"last_days": 7}` in the gathering parameters to limit the preview and import
+to records last observed today or in the previous six UTC calendar days.
+For a fixed range, use `date_from` and `date_to` instead. You can also select
+`dataset` (`all`, `configs`, `beacons` or `c2`), `page_size` and an optional
+`max_events` budget. See the
 [BeaconBeagle usage guide](https://github.com/MISP/misp-modules/blob/main/documentation/gathering/beaconbeagle.md)
 for requests, conversion details and source limitations.
 

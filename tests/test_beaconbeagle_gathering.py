@@ -2,6 +2,7 @@ import base64
 import copy
 import json
 import zipfile
+from datetime import datetime, timezone
 from unittest.mock import Mock, patch
 from uuid import UUID
 
@@ -17,6 +18,8 @@ from tests.test_beaconbeagle_common import ADDRESS, CONFIG_HASH, LAST, beacon_re
 def test_contract_and_submit():
     assert module.handler(False) is False
     assert module.introspection()["gathering_version"] == 2
+    days = module.introspection()["parameters"]["properties"]["last_days"]
+    assert days["type"] == "integer" and days["minimum"] == days["default"] == 0
     assert module.version()["module-type"] == ["gathering"]
     with patch.object(module, "get_jobs") as jobs:
         jobs.return_value.submit.return_value = {"status": "queued"}
@@ -32,6 +35,13 @@ def test_contract_and_submit():
         {"page_size": 0},
         {"page_size": True},
         {"max_events": -1},
+        {"last_days": -1},
+        {"last_days": True},
+        {"last_days": 1.5},
+        {"last_days": "7"},
+        {"last_days": 10**12},
+        {"last_days": 7, "date_from": "2026-01-01"},
+        {"last_days": 7, "date_to": "2026-01-01"},
         {"date_from": "2026-11-18", "date_to": "2026-11-17"},
     ],
 )
@@ -111,6 +121,43 @@ def test_date_filter_and_budget(tmp_path, config_record):
         client.get.side_effect = [config_record, second]
         with pytest.raises(ValueError, match="max_events exceeded"):
             module.gather({"dataset": "configs", "max_events": 1}, builder)
+
+
+def test_last_days_disabled_preserves_date_filters():
+    assert module.parameters({"last_days": 0}) == module.parameters({})
+    dates = {"date_from": "2026-01-01", "date_to": "2026-01-08"}
+    assert module.parameters(dict(dates, last_days=0)) == module.parameters(dates)
+
+
+@pytest.mark.parametrize("days,expected", [(1, ["2026-01-02"]), (7, ["2025-12-27", "2026-01-02"])])
+def test_last_days_filters_preview_by_latest_observation(
+    tmp_path, config_record, beacon_record, c2_record, days, expected
+):
+    # A config on the first included midnight, a beacon just before it, and a C2 seen today.
+    start = int(datetime(2025, 12, 27, tzinfo=timezone.utc).timestamp())
+    today = int(datetime(2026, 1, 2, tzinfo=timezone.utc).timestamp())
+    config_record["locations"][0].update(Firsttime=start - 3600, lasttime=start)
+    beacon_record.update(Firsttime=start - 3600, lasttime=start - 1)
+    version = beacon_record["ports"]["443"]["x64"]["versions"][0]
+    version.update(Firsttime=start - 3600, lasttime=start - 1)
+    c2_record.update(Firsttime=start - 3600, lasttime=today)
+    future = dict(c2_record, key="future.example", lasttime=today + 86400)
+    with patch.object(module, "datetime", wraps=datetime) as clock, patch.object(module, "Client") as factory:
+        clock.now.return_value = datetime(2026, 1, 2, 15, tzinfo=timezone.utc)
+        client = factory.return_value.__enter__.return_value
+        client.pages.side_effect = [
+            [{"hash": CONFIG_HASH}],
+            [{"ip": ADDRESS}],
+            [{"key": "c2.example"}, {"key": "future.example"}],
+        ]
+        client.get.side_effect = [config_record, beacon_record, c2_record, future]
+        builder = FeedBuilder(tmp_path / "feed")
+        module.gather({"last_days": days, "max_events": len(expected)}, builder)
+        clock.now.assert_called_once_with(timezone.utc)
+    builder.archive(tmp_path / "feed.zip")
+    with zipfile.ZipFile(tmp_path / "feed.zip") as archive:
+        manifest = json.loads(archive.read("manifest.json"))
+        assert sorted(item["date"] for item in manifest.values()) == expected
 
 
 def test_all_datasets_repeat_import(tmp_path, config_record, beacon_record, c2_record):
