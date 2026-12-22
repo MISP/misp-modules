@@ -472,6 +472,7 @@
     "expansion/ipgeolocation",
     "expansion/ipinfo",
     "expansion/ipstack",
+    "expansion/ipwho",
     "expansion/mmdb_lookup",
     "expansion/mylnikov",
     "expansion/wigle",
@@ -626,6 +627,7 @@
     "expansion/ipasn",
     "expansion/ipgeolocation",
     "expansion/ipinfo",
+    "expansion/ipwho",
     "expansion/ivre",
     "expansion/macaddress_io",
     "expansion/macadress_com",
@@ -678,6 +680,7 @@
     "expansion/ipasn",
     "expansion/ipgeolocation",
     "expansion/ipinfo",
+    "expansion/ipwho",
     "expansion/peeringdb",
     "expansion/ripestat",
     "expansion/url_dns"

@@ -22,14 +22,14 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Examples and testing](topics.md#examples-and-testing) (4)
 * [File and media analysis](topics.md#file-and-media-analysis) (27)
 * [Firewalls and access control](topics.md#firewalls-and-access-control) (14)
-* [Geolocation and mapping](topics.md#geolocation-and-mapping) (22)
+* [Geolocation and mapping](topics.md#geolocation-and-mapping) (23)
 * [Identity and OSINT](topics.md#identity-and-osint) (17)
 * [Indicator sharing](topics.md#indicator-sharing) (23)
 * [Malware and file reputation](topics.md#malware-and-file-reputation) (62)
 * [Messaging and notifications](topics.md#messaging-and-notifications) (7)
-* [Network infrastructure](topics.md#network-infrastructure) (57)
+* [Network infrastructure](topics.md#network-infrastructure) (58)
 * [Network traffic](topics.md#network-traffic) (6)
-* [Routing and ASN](topics.md#routing-and-asn) (11)
+* [Routing and ASN](topics.md#routing-and-asn) (12)
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
@@ -534,6 +534,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [IPGeolocation.io Lookup](expansion.md#ipgeolocationio-lookup) · Expansion · `ipgeolocation`
 * [IPInfo.io Lookup](expansion.md#ipinfoio-lookup) · Expansion · `ipinfo`
 * [IPstack Geolocation](expansion.md#ipstack-geolocation) · Expansion · `ipstack`
+* [IPWho.org Lookup](expansion.md#ipwhoorg-lookup) · Expansion · `ipwho`
 * [KML Export](export_mod.md#kml-export) · Export · `kml_export`
 * [KML/KMZ Import](import_mod.md#kmlkmz-import) · Import · `kml_import`
 * [KMZ Export](export_mod.md#kmz-export) · Export · `kmz_export`
@@ -685,6 +686,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [IPASN-History Lookup](expansion.md#ipasn-history-lookup) · Expansion · `ipasn`
 * [IPGeolocation.io Lookup](expansion.md#ipgeolocationio-lookup) · Expansion · `ipgeolocation`
 * [IPInfo.io Lookup](expansion.md#ipinfoio-lookup) · Expansion · `ipinfo`
+* [IPWho.org Lookup](expansion.md#ipwhoorg-lookup) · Expansion · `ipwho`
 * [IVRE](expansion.md#ivre) · Expansion · `ivre`
 * [Macaddress.io Lookup](expansion.md#macaddressio-lookup) · Expansion · `macaddress_io`
 * [macadress.com Lookup](expansion.md#macadresscom-lookup) · Expansion · `macadress_com`
@@ -742,6 +744,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [IPASN-History Lookup](expansion.md#ipasn-history-lookup) · Expansion · `ipasn`
 * [IPGeolocation.io Lookup](expansion.md#ipgeolocationio-lookup) · Expansion · `ipgeolocation`
 * [IPInfo.io Lookup](expansion.md#ipinfoio-lookup) · Expansion · `ipinfo`
+* [IPWho.org Lookup](expansion.md#ipwhoorg-lookup) · Expansion · `ipwho`
 * [PeeringDB Network](expansion.md#peeringdb-network) · Expansion · `peeringdb`
 * [RIPEstat](expansion.md#ripestat) · Expansion · `ripestat`
 * [URL DNS and ASN Expansion](expansion.md#url-dns-and-asn-expansion) · Expansion · `url_dns`
