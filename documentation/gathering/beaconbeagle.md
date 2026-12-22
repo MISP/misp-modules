@@ -5,7 +5,12 @@
 Collect the public [BeaconBeagle API](https://beaconbeagle.com/api/) into a
 standard MISP feed ZIP using gathering contract version 2. No API key is needed.
 
-Submit to `POST /query`:
+For a smaller preview, set `last_days` to `7` in the feed's gathering parameters.
+This includes today and the previous six UTC calendar days. The window moves
+with each run and applies to both the preview and the feed that MISP imports.
+Set `last_days` to `1` for today only.
+
+To request the same seven-day feed through the API, submit this to `POST /query`.
 
 ```json
 {
@@ -13,6 +18,7 @@ Submit to `POST /query`:
   "operation": "prepare",
   "parameters": {
     "dataset": "all",
+    "last_days": 7,
     "page_size": 100,
     "max_events": 0
   },
@@ -36,17 +42,21 @@ synchronisation behavior.
 | Parameter | Default | Meaning |
 | --- | --- | --- |
 | `dataset` | `all` | `configs`, `beacons`, `c2`, or all three |
+| `last_days` | `0` | Number of UTC calendar days including today. Omit or set to zero to disable. |
 | `date_from` | unbounded | Inclusive UTC date of a record's latest observation |
 | `date_to` | unbounded | Exclusive UTC date of a record's latest observation |
 | `page_size` | 100 | Listing request size, 1–500 |
 | `max_events` | 0 | Event budget; 0 is unlimited. Exceeding a positive budget fails the job. |
 
+Use either a positive `last_days` value or fixed dates (`date_from`, `date_to`).
+The module selects complete records by their latest observation and then
+applies `max_events`. Older observations in a matching record remain intact.
+
 Collection follows offset pagination on `/configs/latest`, `/beacons` and `/c2`,
 then fetches each unique record's details. Configuration summaries can repeat
-across architectures or locations; each configuration hash is collected once.
-Dates select complete detail records by their latest observation across locations.
-They do not cut observations out of an event or mean "last modified".
-An unbounded initial run can require thousands of detail requests.
+across architectures or locations. The module fetches each configuration hash
+once to determine its latest observation across locations. Even a small
+preview can require thousands of detail requests.
 
 Each configuration, beacon IP and C2 key has its own stable event identity.
 An `annotation` object holds the source API link and complete canonical JSON
