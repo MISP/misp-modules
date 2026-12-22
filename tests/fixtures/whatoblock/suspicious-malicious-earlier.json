@@ -1,0 +1,36 @@
+{
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "ip": "198.51.100.30",
+  "verdict": "suspicious",
+  "reasons": [
+   "malicious_earlier",
+   "scanning"
+  ],
+  "earlier_reasons": [
+   "c2_download",
+   "malicious_behaviour"
+  ],
+  "valid_until": "2026-12-15T01:00:00Z",
+  "tags": [
+   {
+    "name": "smb_login_attempt",
+    "intent": "malicious",
+    "category": "credential",
+    "events": 6,
+    "last_seen": "2026-12-08T00:00:00Z"
+   },
+   {
+    "name": "remote_service_exec",
+    "intent": "malicious",
+    "category": "exploit",
+    "events": 4,
+    "last_seen": "2026-12-08T00:00:00Z"
+   }
+  ],
+  "evidence_url": "https://whatoblock.com/tcp-udp-scanner/ip?q=198.51.100.30"
+ }
+}

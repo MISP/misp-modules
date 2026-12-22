@@ -1,0 +1,65 @@
+{
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "ip": "203.0.113.50",
+  "verdict": "suspicious",
+  "reasons": [
+   "malicious_earlier",
+   "scanning",
+   "tor_exit"
+  ],
+  "earlier_reasons": [
+   "c2_download",
+   "malicious_behaviour"
+  ],
+  "valid_until": "2026-12-24T04:00:00Z",
+  "tags": [
+   {
+    "name": "command_injection",
+    "intent": "malicious",
+    "category": "exploit",
+    "events": 19,
+    "last_seen": "2026-12-05T00:00:00Z"
+   },
+   {
+    "name": "downloader",
+    "intent": "malicious",
+    "category": "malware",
+    "events": 19,
+    "last_seen": "2026-12-05T00:00:00Z"
+   },
+   {
+    "name": "ua_rotation",
+    "intent": "suspicious",
+    "category": "tool",
+    "events": 16,
+    "last_seen": "2026-11-18T22:00:00Z"
+   },
+   {
+    "name": "webshell_probe",
+    "intent": "malicious",
+    "category": "recon",
+    "events": 3,
+    "last_seen": "2026-11-21T23:00:00Z"
+   },
+   {
+    "name": "exchange_probe",
+    "intent": "suspicious",
+    "category": "recon",
+    "events": 1,
+    "last_seen": "2026-11-25T19:00:00Z"
+   },
+   {
+    "name": "web_login_attempt",
+    "intent": "malicious",
+    "category": "credential",
+    "events": 1,
+    "last_seen": "2026-11-25T19:00:00Z"
+   }
+  ],
+  "evidence_url": "https://whatoblock.com/tcp-udp-scanner/ip?q=203.0.113.50"
+ }
+}

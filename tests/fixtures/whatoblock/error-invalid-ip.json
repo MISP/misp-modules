@@ -1,0 +1,11 @@
+{
+ "status": 400,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "error": "invalid_ip",
+  "code": "invalid_ip",
+  "message": "Send one valid IPv4 or IPv6 address."
+ }
+}

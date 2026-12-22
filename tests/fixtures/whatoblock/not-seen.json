@@ -1,0 +1,15 @@
+{
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "ip": "193.0.14.129",
+  "verdict": "not_seen",
+  "reasons": [],
+  "earlier_reasons": [],
+  "valid_until": null,
+  "tags": [],
+  "evidence_url": "https://whatoblock.com/tcp-udp-scanner/ip?q=193.0.14.129"
+ }
+}

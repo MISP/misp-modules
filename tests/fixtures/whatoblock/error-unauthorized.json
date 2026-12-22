@@ -1,0 +1,12 @@
+{
+ "status": 401,
+ "headers": {
+  "content-type": "application/json",
+  "www-authenticate": "Bearer realm=\"Whatoblock\", Basic realm=\"Whatoblock\""
+ },
+ "body": {
+  "error": "unauthorized",
+  "code": "unauthorized",
+  "message": "Valid authentication is required."
+ }
+}

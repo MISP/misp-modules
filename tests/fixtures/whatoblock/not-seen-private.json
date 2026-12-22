@@ -1,0 +1,17 @@
+{
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "ip": "10.1.2.3",
+  "verdict": "not_seen",
+  "reasons": [
+   "not_globally_routable"
+  ],
+  "earlier_reasons": [],
+  "valid_until": null,
+  "tags": [],
+  "evidence_url": null
+ }
+}
