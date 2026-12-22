@@ -232,8 +232,13 @@ def convert(kind, key, data, *, objects_only=False):
                         current[field] = aggregate(times)
         object_index[result["uuid"]] = result
 
-    def infrastructure(value, port=None, protocol=None, observation=None):
-        attr_type, value = host(value)
+    def infrastructure(value, port=None, protocol=None, observation=None, *, skip_invalid_host=False):
+        try:
+            attr_type, value = host(value)
+        except ValueError:
+            if skip_invalid_host:
+                return
+            raise
         if not objects_only:
             attribute(attr_type, value)
         values = [(attr_type, value)]
@@ -283,10 +288,11 @@ def convert(kind, key, data, *, objects_only=False):
         domains = settings.get("SETTING_DOMAINS", "")
         if not isinstance(domains, str):
             raise ValueError("Invalid BeaconBeagle C2 domains")
-        # Alternating host, URI entries in the Cobalt Strike setting.
+        # Host slots in the alternating host, URI pairs can contain payload paths.
+        # Keep those in the raw configuration without creating network indicators.
         for domain in domains.split(",")[::2]:
             if domain.strip():
-                infrastructure(domain, settings.get("SETTING_PORT"), config.get("protocol"))
+                infrastructure(domain, settings.get("SETTING_PORT"), config.get("protocol"), skip_invalid_host=True)
         user_agent = settings.get("SETTING_USERAGENT")
         if user_agent:
             if not isinstance(user_agent, str):
