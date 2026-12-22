@@ -52,11 +52,13 @@ Use either a positive `last_days` value or fixed dates (`date_from`, `date_to`).
 The module selects complete records by their latest observation and then
 applies `max_events`. Older observations in a matching record remain intact.
 
-Collection follows offset pagination on `/configs/latest`, `/beacons` and `/c2`,
-then fetches each unique record's details. Configuration summaries can repeat
-across architectures or locations. The module fetches each configuration hash
-once to determine its latest observation across locations. Even a small
-preview can require thousands of detail requests.
+With `last_days` enabled, the module checks `lasttime` on each listing from
+`/configs/latest`, `/beacons` and `/c2` before requesting details. It skips
+out-of-window entries but still reads every page because a later entry for
+the same configuration hash can describe a more recent observation.
+If the listing timestamp is missing or unreliable, the module fetches the
+details. It fetches each selected record once and checks the full record's
+latest observation before including it in the feed.
 
 Each configuration, beacon IP and C2 key has its own stable event identity.
 An `annotation` object holds the source API link and complete canonical JSON
