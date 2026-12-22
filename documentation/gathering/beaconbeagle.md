@@ -56,7 +56,10 @@ hostnames, with available ports, protocols and observation times. `url` and
 `asn` objects hold C2 URLs and available ASN context. C2 ASN objects include
 `ip_enrichment[IP].ASN.number`, deduplicating ASNs repeated across addresses or
 top-level metadata.
-Configuration settings retain instruction order. Unknown fields,
+Configuration settings retain instruction order. If a host slot in
+`SETTING_DOMAINS` contains a path or another invalid host, the module keeps it
+in the configuration and source attachment and skips it when building
+`ip-port` objects. Other valid host entries are still processed. Unknown fields,
 watermarks, architecture, current/historical status, country, enrichment and
 embedded configuration references remain in the source attachment.
 Configuration hashes identify decoded configurations and are never emitted as

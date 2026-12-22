@@ -114,6 +114,11 @@ def test_date_filter_and_budget(tmp_path, config_record):
 
 
 def test_all_datasets_repeat_import(tmp_path, config_record, beacon_record, c2_record):
+    settings = config_record["config"]["settings"]
+    settings["SETTING_DOMAINS"] = (
+        "windows/beacon_https/reverse_https,ignored.example,c2.example,/api,2001:0db8::1,/other"
+    )
+
     def gather(directory):
         builder = FeedBuilder(directory / "feed")
         with patch.object(module, "Client") as factory:
@@ -151,7 +156,7 @@ def test_all_datasets_repeat_import(tmp_path, config_record, beacon_record, c2_r
         network = {a["value"] for a in object_attributes(event, "ip-port") if a["type"] in ("ip-dst", "domain")}
         assert ADDRESS in network
         if kind == "configs":
-            assert "c2.example" in network
+            assert network == {ADDRESS, "c2.example", "2001:db8::1"}
             (config,) = [obj for obj in event["Object"] if obj["name"] == "malware-config"]
             assert config["template_version"] == "3"
             assert [a["value"] for a in config["Attribute"] if a["type"] == "user-agent"] == ["Example agent"]

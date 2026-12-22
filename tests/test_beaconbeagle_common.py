@@ -116,6 +116,30 @@ def test_stable_identity_and_content(config_record):
     assert any(item["type"] == "domain" and item["value"] == "c2.example" for item in first["Attribute"])
 
 
+@pytest.mark.parametrize("objects_only", [False, True])
+def test_non_host_setting_preserves_configuration(config_record, objects_only):
+    config_record["config"]["settings"]["SETTING_DOMAINS"] = "windows/beacon_https/reverse_https"
+    event, observed = api.convert("configs", CONFIG_HASH, config_record, objects_only=objects_only)
+    assert observed == LAST
+    (endpoint,) = [obj for obj in event["Object"] if obj["name"] == "ip-port"]
+    assert any(a["value"] == ADDRESS for a in endpoint["Attribute"])
+    assert not any(a["type"] == "domain" for a in event["Attribute"])
+    (config,) = [obj for obj in event["Object"] if obj["name"] == "malware-config"]
+    raw = next(a["value"] for a in config["Attribute"] if a["object_relation"] == "config")
+    assert json.loads(raw) == config_record["config"]
+
+
+def test_configured_hosts_do_not_relax_record_validation(config_record):
+    settings = config_record["config"]["settings"]
+    settings["SETTING_DOMAINS"] = []
+    with pytest.raises(ValueError, match="Invalid BeaconBeagle C2 domains"):
+        api.convert("configs", CONFIG_HASH, config_record, objects_only=True)
+    settings["SETTING_DOMAINS"] = ""
+    config_record["locations"][0]["beacon_ip"] = "invalid/path"
+    with pytest.raises(ValueError, match="Invalid BeaconBeagle hostname"):
+        api.convert("configs", CONFIG_HASH, config_record, objects_only=True)
+
+
 def test_metadata_is_not_a_port(beacon_record):
     event, _ = api.convert("beacons", ADDRESS, beacon_record)
     ports = [a["value"] for obj in event["Object"] for a in obj["Attribute"] if a["object_relation"] == "dst-port"]
