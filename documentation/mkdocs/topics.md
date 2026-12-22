@@ -7,7 +7,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Alerts and incidents](topics.md#alerts-and-incidents) (33)
 * [Audit logs](topics.md#audit-logs) (13)
 * [Automation and workflows](topics.md#automation-and-workflows) (15)
-* [Blocklists and reputation](topics.md#blocklists-and-reputation) (57)
+* [Blocklists and reputation](topics.md#blocklists-and-reputation) (58)
 * [Case management](topics.md#case-management) (14)
 * [Certificates and keys](topics.md#certificates-and-keys) (23)
 * [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) (10)
@@ -33,7 +33,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
-* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (52)
+* [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (53)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
 
@@ -165,6 +165,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [URLhaus Lookup](expansion.md#urlhaus-lookup) · Expansion · `urlhaus`
 * [VirusTotal Public API Lookup](expansion.md#virustotal-public-api-lookup) · Expansion · `virustotal_public`
 * [VirusTotal v3 Lookup](expansion.md#virustotal-v3-lookup) · Expansion · `virustotal`
+* [whatoblock IP Intelligence](expansion.md#whatoblock-ip-intelligence) · Expansion · `whatoblock`
 * [Zscaler ZIA Block List Update](action_mod.md#zscaler-zia-block-list-update) · Action · `zscaler_zia_block`
 
 ## Case management
@@ -860,6 +861,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [VirusTotal Public API Lookup](expansion.md#virustotal-public-api-lookup) · Expansion · `virustotal_public`
 * [VirusTotal v3 Lookup](expansion.md#virustotal-v3-lookup) · Expansion · `virustotal`
 * [Vysion Enrich](expansion.md#vysion-enrich) · Expansion · `vysion`
+* [whatoblock IP Intelligence](expansion.md#whatoblock-ip-intelligence) · Expansion · `whatoblock`
 * [Whisper](expansion.md#whisper) · Expansion · `whisper`
 * [Yeti Lookup](expansion.md#yeti-lookup) · Expansion · `yeti`
 

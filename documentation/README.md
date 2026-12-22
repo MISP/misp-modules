@@ -11073,6 +11073,39 @@ Extract analytics, advertising, affiliate and publisher identifiers from HTML, s
 
 -----
 
+#### [whatoblock IP Intelligence](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/whatoblock.py)
+
+**Topics** [Blocklists and reputation](mkdocs/topics.md#blocklists-and-reputation), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `whatoblock`
+
+<img src=logos/whatoblock.png height=60>
+
+Tag IP addresses with the verdict and reasons of the whatoblock IP Intelligence API.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/whatoblock.py)] · [Guide](expansion/whatoblock.md)
+
+- **features**:
+>Looks up the address of an ip-src, ip-dst, ip-src|port or ip-dst|port attribute and tags it with one whatoblock:verdict tag (malicious, suspicious, known_service or not_seen) and whatoblock:reason tags. With taxonomy_tags set to true it also adds ioc:artifact-state="malicious", false-positive:risk="high" and RSIT and Tor tags for what the address did. Enriching again removes the tags the new answer no longer gives (MISP 2.5.53 or later, with the tagger permission). A text attribute holds the verdict and the reasons, with valid_until in its comment, and a link attribute points to the evidence. to_ids is never changed: MISP ignores it in enrichment results. A failed lookup returns an error and leaves the attribute as it was. Enable the whatoblock taxonomy so that users with only the tagger permission can use its tags.
+
+- **config**:
+>{'api_key': {'description': 'Your whatoblock API key, from your profile on whatoblock.com. Required.', 'redacted': True}, 'taxonomy_tags': 'true or false (default: false). When true, the module also adds ioc, rsit, tor and false-positive tags. Enriching again then removes the 9 tags of those taxonomies that the module sets when the new answer does not give them, also when an analyst added them.'}
+
+- **data-source**:
+>external
+
+- **input**:
+>An ip-src, ip-dst, ip-src|port or ip-dst|port attribute.
+
+- **output**:
+>Tags on the enriched attribute, a text attribute with the verdict and reasons, a link to the evidence.
+
+- **references**:
+>https://whatoblock.com/documentation/ip-lookup-api
+
+- **requirements**:
+> - requests
+> - A whatoblock API key
+
+-----
+
 #### [Whisper](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/whisper.py)
 
 **Topics** [Network infrastructure](mkdocs/topics.md#network-infrastructure), [Threat intelligence lookups](mkdocs/topics.md#threat-intelligence-lookups) · **Module** `whisper`

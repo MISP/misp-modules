@@ -1,0 +1,19 @@
+{
+ "status": 200,
+ "headers": {
+  "content-type": "application/json"
+ },
+ "body": {
+  "ip": "2001:db8:4287::1",
+  "verdict": "suspicious",
+  "reasons": [
+   "malicious_earlier"
+  ],
+  "earlier_reasons": [
+   "ddos_l7"
+  ],
+  "valid_until": "2026-12-08T00:00:00Z",
+  "tags": [],
+  "evidence_url": null
+ }
+}

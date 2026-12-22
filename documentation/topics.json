@@ -122,6 +122,7 @@
     "expansion/urlhaus",
     "expansion/virustotal",
     "expansion/virustotal_public",
+    "expansion/whatoblock",
     "export_mod/squid_export",
     "gathering/sinkdb"
   ],
@@ -791,6 +792,7 @@
     "expansion/virustotal",
     "expansion/virustotal_public",
     "expansion/vysion",
+    "expansion/whatoblock",
     "expansion/whisper",
     "expansion/xforceexchange",
     "expansion/yeti"
