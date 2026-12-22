@@ -11,7 +11,7 @@ from pymisp import MISPObject
 
 from misp_modules.lib.gathering import canonical_json, stable_uuid
 
-SOURCE = "https://offensive.agency/"
+SOURCE = "https://www.offensive.agency/"
 OBSERVATION_NAME = "offensive-agency-observation"
 OBSERVATION_TEMPLATE = json.loads(
     resources.files("misp_modules")

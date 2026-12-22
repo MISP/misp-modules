@@ -35,8 +35,8 @@ Gather Offensive Agency exposure statistics, inventory matches or the full histo
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/gathering/offensive_agency.py)]
 
 - **references**:
-> - https://offensive.agency/
-> - https://offensive.agency/about
+> - https://www.offensive.agency/
+> - https://www.offensive.agency/about
 
 - **requirements**:
 > - requests

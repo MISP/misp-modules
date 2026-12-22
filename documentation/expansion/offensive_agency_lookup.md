@@ -28,4 +28,4 @@ have IDS export disabled, and shared CDN addresses have correlation disabled.
 
 For the complete host export, use the gathering module's `all_hosts` parameter.
 [Gathering guide](../mkdocs/gathering-guide.md#offensive-agency) ·
-[Provider methodology and exports](https://offensive.agency/about)
+[Provider methodology and exports](https://www.offensive.agency/about)
