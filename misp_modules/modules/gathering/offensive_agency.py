@@ -1,6 +1,7 @@
-"""Gather Offensive Agency statistics or observations from its host export or an asset inventory."""
+"""Gather Offensive Agency daily statistics and active IPs, inventory matches or historical observations."""
 
 import base64
+import datetime as dt
 import json
 from importlib import resources
 
@@ -12,18 +13,29 @@ from misp_modules.lib.offensive_agency import SOURCE, add, day, fetch, host_ip, 
 
 MODULE = "offensive_agency"
 SOURCE_NAMESPACE = stable_uuid(NAMESPACE, "offensive.agency")
+IP_FEED = "v1/feeds/misp.json"
+
+
+def object_template(name):
+    return json.loads(
+        resources.files("misp_modules")
+        .joinpath("data", "offensive-agency", name, "definition.json")
+        .read_text(encoding="utf-8")
+    )
+
+
 STATISTICS_NAME = "offensive-agency-statistics"
-STATISTICS_TEMPLATE = json.loads(
-    resources.files("misp_modules")
-    .joinpath("data", "offensive-agency", STATISTICS_NAME, "definition.json")
-    .read_text(encoding="utf-8")
-)
+STATISTICS_TEMPLATE = object_template(STATISTICS_NAME)
+DAILY_IPS_NAME = "offensive-agency-daily-ips"
+DAILY_IPS_TEMPLATE = object_template(DAILY_IPS_NAME)
 moduleinfo = {
     "name": "Offensive Agency",
-    "version": "1.2",
+    "version": "1.3",
     "author": "MISP Project",
     "module-type": ["gathering"],
-    "description": "Gather Offensive Agency exposure statistics, inventory matches or the full historical host export.",
+    "description": (
+        "Gather daily Offensive Agency statistics and active IPs, inventory matches or the historical host export."
+    ),
     "requirements": ["requests", "PyMISP"],
     "references": [SOURCE, SOURCE + "about"],
 }
@@ -37,8 +49,8 @@ PARAMETERS = {
             "items": {"type": "string"},
             "default": [],
             "description": (
-                "IP addresses in your inventory to look up with Offensive Agency. Empty collects statistics unless"
-                " all_hosts is enabled."
+                "IP addresses in your inventory to look up with Offensive Agency. Empty collects statistics and"
+                " active IPs unless all_hosts is enabled."
             ),
         },
         "all_hosts": {
@@ -126,6 +138,57 @@ def statistics(record):
     return event, int(observed.timestamp())
 
 
+def observation_times(attr):
+    seen = {}
+    for field in ("first_seen", "last_seen"):
+        if field not in attr:
+            continue
+        value = attr[field]
+        if not isinstance(value, str):
+            raise ValueError("Invalid Offensive Agency observation time")
+        observed = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if observed.tzinfo is None:
+            raise ValueError("Missing timezone in Offensive Agency observation time")
+        seen[field] = observed.astimezone(dt.timezone.utc)
+    if len(seen) == 2 and seen["first_seen"] > seen["last_seen"]:
+        raise ValueError("Invalid Offensive Agency observation dates")
+    return seen
+
+
+def daily_ips(event, feed, check_cancel):
+    source = feed.get("Event")
+    if not isinstance(source, dict) or not isinstance(source.get("Attribute"), list):
+        raise ValueError("Invalid Offensive Agency MISP feed")
+    if source.get("date") != event["date"]:
+        raise ValueError("Offensive Agency MISP feed and statistics have different report dates")
+
+    addresses = {}
+    for attr in source["Attribute"]:
+        check_cancel()
+        if not isinstance(attr, dict) or not isinstance(attr.get("type"), str):
+            raise ValueError("Invalid Offensive Agency MISP attribute")
+        if attr["type"] != "ip-dst":
+            continue
+        ip = host_ip(attr.get("value"))
+        seen = observation_times(attr)
+        if ip in addresses and addresses[ip] != seen:
+            raise ValueError("Conflicting Offensive Agency IP observations")
+        addresses[ip] = seen
+
+    obj = MISPObject(DAILY_IPS_NAME, strict=True, misp_objects_template_custom=DAILY_IPS_TEMPLATE)
+    obj.uuid = stable_uuid(event["uuid"], "daily-ips")
+    obj.comment = (
+        "offensive.agency, data by ONYPHE. Activity in the last seven days does not establish malicious intent."
+    )
+    add(obj, "report-date", day(event["date"]).isoformat())
+    add(obj, "source-url", SOURCE + "api/" + IP_FEED)
+    add(obj, "ip-count", len(addresses))
+    for ip, seen in sorted(addresses.items()):
+        check_cancel()
+        add(obj, "ip", ip, key=ip, **seen)
+    return json.loads(obj.to_json(strict=True))
+
+
 def host_observation(ip, record, kind="asset"):
     last = day(record["last_seen"])
     event = event_for(kind, ip, f"Offensive Agency observation for {ip}", last)
@@ -147,7 +210,10 @@ def gather(params, builder, config=None):
                 builder.add(*host_observation(host_ip(row["ip"]), row, kind="host-export"))
             return
         if not ips:
-            builder.add(*statistics(fetch(session, "stats.json", builder.check_cancel)))
+            event, timestamp = statistics(fetch(session, "stats.json", builder.check_cancel))
+            feed = fetch(session, IP_FEED, builder.check_cancel)
+            event["Object"].append(daily_ips(event, feed, builder.check_cancel))
+            builder.add(event, timestamp)
             return
         for ip in ips:
             record = fetch(session, "host/" + ip, builder.check_cancel, allow_missing=True)

@@ -15037,7 +15037,7 @@ Gather Cobalt Strike configurations, beacon hosts and C2 infrastructure into a M
 
 **Topics** [Network infrastructure](mkdocs/topics.md#network-infrastructure) · **Module** `offensive_agency`
 
-Gather Offensive Agency exposure statistics, inventory matches or the full historical host export.
+Gather daily Offensive Agency statistics and active IPs, inventory matches or the historical host export.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/gathering/offensive_agency.py)]
 
 - **references**:

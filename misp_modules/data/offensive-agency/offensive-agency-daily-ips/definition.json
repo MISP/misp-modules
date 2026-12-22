@@ -1,0 +1,43 @@
+{
+  "attributes": {
+    "ip": {
+      "description": "An active IPv4 or IPv6 address from the provider's MISP feed. An observation does not establish malicious intent.",
+      "disable_correlation": false,
+      "misp-attribute": "ip-dst",
+      "multiple": true,
+      "to_ids": false,
+      "ui-priority": 10
+    },
+    "ip-count": {
+      "description": "Distinct addresses in this snapshot, excluding shared CDN fronts.",
+      "disable_correlation": true,
+      "misp-attribute": "counter",
+      "to_ids": false,
+      "ui-priority": 8
+    },
+    "report-date": {
+      "description": "UTC reference day of the published MISP feed.",
+      "disable_correlation": true,
+      "misp-attribute": "datetime",
+      "to_ids": false,
+      "ui-priority": 9
+    },
+    "source-url": {
+      "description": "Offensive Agency MISP feed used to build the snapshot.",
+      "disable_correlation": true,
+      "misp-attribute": "link",
+      "to_ids": false,
+      "ui-priority": 7
+    }
+  },
+  "description": "Daily snapshot of active addresses reported by offensive.agency, data by ONYPHE.",
+  "meta-category": "network",
+  "name": "offensive-agency-daily-ips",
+  "required": [
+    "report-date",
+    "ip-count",
+    "source-url"
+  ],
+  "uuid": "6f86c3bf-9eb7-4756-a21d-c3aaeb820a4f",
+  "version": 1
+}
