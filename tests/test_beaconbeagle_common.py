@@ -222,6 +222,45 @@ def test_c2_endpoint_keeps_hostname_and_resolved_ips(c2_record, addresses, hostn
         assert all(a["first_seen"] == api.timestamp(FIRST).isoformat() for a in obj["Attribute"])
 
 
+@pytest.mark.parametrize("objects_only", [False, True])
+@pytest.mark.parametrize(
+    "invalid",
+    [
+        None,
+        "",
+        "/relative",
+        "ftp://c2.example",
+        "https:///path",
+        "http://[bad",
+        "http://bad host",
+        "https://-bad.example/",
+        "https://c2.example:0",
+        "https://c2.example:invalid",
+        "https://c2.example:99999",
+    ],
+)
+def test_invalid_c2_url_stays_in_source_only(c2_record, invalid, objects_only):
+    c2_record["URLs"] = [invalid]
+    event, observed = api.convert("c2", c2_record["key"], c2_record, objects_only=objects_only)
+    assert observed == LAST
+    assert not any(obj["name"] == "url" for obj in event["Object"])
+    assert not any(a["type"] == "url" for a in event["Attribute"])
+    assert any(obj["name"] == "ip-port" for obj in event["Object"])
+    attributes = (
+        event["Attribute"]
+        if not objects_only
+        else next(obj["Attribute"] for obj in event["Object"] if obj["name"] == "annotation")
+    )
+    raw = next(a for a in attributes if a["type"] == "attachment")
+    assert json.loads(base64.b64decode(raw["data"])) == c2_record
+
+
+def test_c2_urls_must_be_a_collection(c2_record):
+    c2_record["URLs"] = "https://c2.example"
+    with pytest.raises(ValueError, match="Invalid BeaconBeagle C2 collection"):
+        api.convert("c2", c2_record["key"], c2_record, objects_only=True)
+
+
 def test_c2_asns_include_per_ip_enrichment_and_deduplicate(c2_record):
     c2_record["asn"] = "64500"
     c2_record["ip_enrichment"] = {
