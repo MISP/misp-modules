@@ -209,11 +209,26 @@ for requests, conversion details and source limitations.
 ## Offensive Agency
 
 `offensive_agency` collects the tracker's public ONYPHE-based observations.
-With empty parameters it creates one event for the published report date.
-An `offensive-agency-statistics` object contains the report date, headline
-counters, source link and aggregate JSON attachment with the per-agent breakdowns
-and time series. The reporting date supplies the event timestamp at midnight UTC.
-Corrections to the same report keep its UUID.
+With empty parameters it creates one event for the published report date,
+with two objects.
+
+- `offensive-agency-statistics` contains the report date, headline counters,
+  source link and aggregate JSON attachment with breakdowns and time series.
+- `offensive-agency-daily-ips` contains one `ip-dst` attribute per distinct
+  IPv4 or IPv6 address in the [provider's MISP feed](https://www.offensive.agency/api/v1/feeds/misp.json).
+  It preserves first and last observation times when supplied, enables
+  correlation and disables IDS export. The feed covers the last seven days
+  and excludes shared CDN fronts, so its `ip-count` can differ from the
+  statistics object's `active-ips` count. An IP match alone does not establish
+  malicious activity.
+
+The two responses must have the same report date. If they differ during a
+provider update, the job fails without publishing a partial event. Retry after
+the provider finishes updating. The report date supplies the event timestamp
+at midnight UTC. Repeated collections keep the same event, object and IP
+attribute UUIDs for that date. Each new date gets distinct UUIDs, including
+for addresses seen on previous days. If MISP already imported a statistics-only
+event for today, the IP object will appear on the next new report date.
 
 ```json
 {"module":"offensive_agency","operation":"prepare","parameters":{}}
