@@ -3,11 +3,11 @@
 import json
 from datetime import date, datetime, timedelta, timezone
 
-from misp_modules.lib.beaconbeagle import Client, convert, integer, path_key
+from misp_modules.lib.beaconbeagle import Client, convert, integer, path_key, timestamp
 from misp_modules.lib.gathering import get_jobs, origin_tags
 
 moduleinfo = {
-    "version": "1.4",
+    "version": "1.5",
     "author": "MISP Project",
     "name": "BeaconBeagle Gathering",
     "description": "Gather Cobalt Strike configurations, beacon hosts and C2 infrastructure into a MISP feed ZIP.",
@@ -81,6 +81,17 @@ def parameters(value):
     return dataset, start, end, size, limit
 
 
+def outside_window(summary, start, end):
+    """Skip a detail request only when the listing has a usable last observation."""
+    try:
+        last = timestamp(summary.get("lasttime"))
+        if "Firsttime" in summary and timestamp(summary["Firsttime"]) > last:
+            return False
+    except (ValueError, OverflowError, OSError):
+        return False
+    return not start <= last.date() < end
+
+
 def gather(params, builder, config=None):
     dataset, start, end, size, limit = parameters(params)
     count, seen = 0, set()
@@ -95,6 +106,9 @@ def gather(params, builder, config=None):
                 if not isinstance(key, str) or not key:
                     raise ValueError("BeaconBeagle listing record has no identity")
                 if (kind, key) in seen:
+                    continue
+                # Another location for the same config hash may be newer, even on a later page.
+                if params.get("last_days") and outside_window(summary, start, end):
                     continue
                 seen.add((kind, key))
                 data = client.get(kind + "/" + path_key(key))

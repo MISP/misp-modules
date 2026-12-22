@@ -3,7 +3,7 @@ import copy
 import json
 import zipfile
 from datetime import datetime, timezone
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 from uuid import UUID
 
 import pytest
@@ -146,18 +146,65 @@ def test_last_days_filters_preview_by_latest_observation(
         clock.now.return_value = datetime(2026, 1, 2, 15, tzinfo=timezone.utc)
         client = factory.return_value.__enter__.return_value
         client.pages.side_effect = [
-            [{"hash": CONFIG_HASH}],
-            [{"ip": ADDRESS}],
-            [{"key": "c2.example"}, {"key": "future.example"}],
+            [
+                {"hash": CONFIG_HASH, "lasttime": start - 1},
+                {"hash": CONFIG_HASH, "lasttime": start},
+                {"hash": CONFIG_HASH, "lasttime": start},
+            ],
+            [{"ip": ADDRESS, "lasttime": start - 0.5}],
+            [{"key": "future.example", "lasttime": today + 86400}, {"key": "c2.example", "lasttime": today}],
         ]
-        client.get.side_effect = [config_record, beacon_record, c2_record, future]
+        client.get.side_effect = {
+            "configs/" + CONFIG_HASH: config_record,
+            "beacons/" + ADDRESS: beacon_record,
+            "c2/c2.example": c2_record,
+            "c2/future.example": future,
+        }.__getitem__
         builder = FeedBuilder(tmp_path / "feed")
         module.gather({"last_days": days, "max_events": len(expected)}, builder)
         clock.now.assert_called_once_with(timezone.utc)
+        expected_requests = [call("configs/" + CONFIG_HASH)] if days == 7 else []
+        assert client.get.call_args_list == [*expected_requests, call("c2/c2.example")]
     builder.archive(tmp_path / "feed.zip")
     with zipfile.ZipFile(tmp_path / "feed.zip") as archive:
         manifest = json.loads(archive.read("manifest.json"))
         assert sorted(item["date"] for item in manifest.values()) == expected
+
+
+@pytest.mark.parametrize(
+    "summary",
+    [
+        {},
+        {"lasttime": None},
+        {"lasttime": "unknown"},
+        {"lasttime": False},
+        {"lasttime": 10**30},
+        {"Firsttime": LAST, "lasttime": LAST - 86400},
+    ],
+)
+def test_last_days_checks_details_when_listing_time_is_unreliable(c2_record, summary):
+    with patch.object(module, "datetime", wraps=datetime) as clock, patch.object(module, "Client") as factory:
+        clock.now.return_value = datetime.fromtimestamp(LAST, timezone.utc)
+        client = factory.return_value.__enter__.return_value
+        client.pages.return_value = [dict(summary, key="c2.example")]
+        client.get.return_value = c2_record
+        builder = Mock()
+        module.gather({"dataset": "c2", "last_days": 1}, builder)
+        client.get.assert_called_once_with("c2/c2.example")
+        builder.add.assert_called_once()
+
+
+@pytest.mark.parametrize("days", [0, 1])
+def test_last_days_rechecks_detail_date_and_allows_unfiltered_runs(c2_record, days):
+    with patch.object(module, "datetime", wraps=datetime) as clock, patch.object(module, "Client") as factory:
+        clock.now.return_value = datetime.fromtimestamp(LAST + 86400, timezone.utc)
+        client = factory.return_value.__enter__.return_value
+        client.pages.return_value = [{"key": "c2.example", "lasttime": LAST + 86400 if days else LAST}]
+        client.get.return_value = c2_record
+        builder = Mock()
+        module.gather({"dataset": "c2", "last_days": days}, builder)
+        client.get.assert_called_once_with("c2/c2.example")
+        assert builder.add.call_count == (0 if days else 1)
 
 
 def test_all_datasets_repeat_import(tmp_path, config_record, beacon_record, c2_record):
