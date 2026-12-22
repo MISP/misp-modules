@@ -309,12 +309,15 @@ def convert(kind, key, data, *, objects_only=False):
                 for version in entry.get("versions", []):
                     infrastructure(key, port, version.get("protocol"), version)
     else:
+        # C2 host fields and fallback keys can contain the same paths as SETTING_DOMAINS.
         addresses = sorted(set(data.get("IPs", []) + [data.get("Host") or key]))
         for address in addresses:
-            infrastructure(address, observation=data)
+            infrastructure(address, observation=data, skip_invalid_host=True)
         for endpoint in data.get("Endpoints", {}).values():
             for address in addresses:
-                infrastructure(address, endpoint.get("port"), endpoint.get("protocol"), endpoint)
+                infrastructure(
+                    address, endpoint.get("port"), endpoint.get("protocol"), endpoint, skip_invalid_host=True
+                )
         for url in data.get("URLs", []):
             if not isinstance(url, str) or urlsplit(url).scheme not in ("http", "https") or not urlsplit(url).hostname:
                 raise ValueError("Invalid BeaconBeagle C2 URL")

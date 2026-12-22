@@ -59,9 +59,13 @@ top-level metadata.
 Configuration settings retain instruction order. If a host slot in
 `SETTING_DOMAINS` contains a path or another invalid host, the module keeps it
 in the configuration and source attachment and skips it when building
-`ip-port` objects. Other valid host entries are still processed. Unknown fields,
-watermarks, architecture, current/historical status, country, enrichment and
-embedded configuration references remain in the source attachment.
+`ip-port` objects. The same rule applies to C2 addresses from `Host`, the
+fallback record key and `IPs`. The event retains the full source attachment
+even when none of these values is a valid host. Valid addresses still produce
+objects with their available endpoint details.
+
+Unknown fields, watermarks, architecture, current/historical status, country,
+enrichment and embedded configuration references remain in the source attachment.
 Configuration hashes identify decoded configurations and are never emitted as
 malware sample SHA-256 attributes. Observed endpoints use available first/last
 seen times; configured C2 names have no invented observation time.
