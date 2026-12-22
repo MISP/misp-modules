@@ -120,6 +120,20 @@ def host(value):
         return "domain", value
 
 
+def valid_c2_url(value):
+    if not isinstance(value, str) or re.search(r"[\s\x00-\x1f\x7f]", value):
+        return False
+    try:
+        parsed = urlsplit(value)
+        if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.port == 0:
+            return False
+        host(parsed.hostname)
+    except ValueError:
+        # urlsplit rejects malformed brackets and .port rejects invalid port numbers.
+        return False
+    return True
+
+
 def timestamp(value):
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
         raise ValueError("Invalid BeaconBeagle observation timestamp")
@@ -319,8 +333,8 @@ def convert(kind, key, data, *, objects_only=False):
                     address, endpoint.get("port"), endpoint.get("protocol"), endpoint, skip_invalid_host=True
                 )
         for url in data.get("URLs", []):
-            if not isinstance(url, str) or urlsplit(url).scheme not in ("http", "https") or not urlsplit(url).hostname:
-                raise ValueError("Invalid BeaconBeagle C2 URL")
+            if not valid_c2_url(url):
+                continue
             if objects_only:
                 obj("url", url, [("url", url)])
             else:

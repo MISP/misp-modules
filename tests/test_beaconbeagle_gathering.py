@@ -114,6 +114,8 @@ def test_date_filter_and_budget(tmp_path, config_record):
 
 
 def test_all_datasets_repeat_import(tmp_path, config_record, beacon_record, c2_record):
+    valid_urls = ["http://[2001:db8::1]:8080/path", "https://c2.example/api"]
+    c2_record["URLs"] = ["/relative", *valid_urls, None, "https://[broken"]
     settings = config_record["config"]["settings"]
     settings["SETTING_DOMAINS"] = (
         "windows/beacon_https/reverse_https,ignored.example,c2.example,/api,2001:0db8::1,/other"
@@ -162,7 +164,7 @@ def test_all_datasets_repeat_import(tmp_path, config_record, beacon_record, c2_r
             assert [a["value"] for a in config["Attribute"] if a["type"] == "user-agent"] == ["Example agent"]
         if kind == "c2":
             assert "c2.example" in network
-            assert [a["value"] for a in object_attributes(event, "url") if a["type"] == "url"] == c2_record["URLs"]
+            assert sorted(a["value"] for a in object_attributes(event, "url") if a["type"] == "url") == valid_urls
 
 
 def test_invalid_endpoint_port_preserves_host_in_an_object(config_record):

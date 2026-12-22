@@ -64,6 +64,11 @@ fallback record key and `IPs`. The event retains the full source attachment
 even when none of these values is a valid host. Valid addresses still produce
 objects with their available endpoint details.
 
+The module checks each entry in the C2 `URLs` list independently. It creates
+`url` objects for HTTP and HTTPS URLs with valid hosts and ports. Malformed
+entries and other schemes remain in the source attachment, even if the list
+contains no usable URLs.
+
 Unknown fields, watermarks, architecture, current/historical status, country,
 enrichment and embedded configuration references remain in the source attachment.
 Configuration hashes identify decoded configurations and are never emitted as
