@@ -109,7 +109,7 @@ def collect(root, params, state):
 
 def test_daily_statistics_repeat_and_correction(api, tmp_path):
     replies, calls = api
-    url = module.SOURCE + "api/stats.json"
+    url = "https://www.offensive.agency/api/stats.json"
     replies[url] = 200, STATS
     state = tmp_path / "state"
     first = collect(tmp_path / "first", {}, state)

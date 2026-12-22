@@ -254,7 +254,7 @@ disabled. For cloud IPs, compare the observation dates with your log dates.
 All attributes have IDS export disabled. The module requires no API key and
 makes requests only to the provider. Analysts can also enrich a single IP
 attribute with [Offensive Agency Lookup](https://github.com/MISP/misp-modules/blob/main/documentation/expansion/offensive_agency_lookup.md).
-[Source methodology and exports](https://offensive.agency/about)
+[Source methodology and exports](https://www.offensive.agency/about)
 
 ## SinkDB
 

@@ -6481,8 +6481,8 @@ Look up an IP address in Offensive Agency's ONYPHE observations.
 >A dated observation, related domain-ip and ip-port objects, and the original host JSON.
 
 - **references**:
-> - https://offensive.agency/
-> - https://offensive.agency/about
+> - https://www.offensive.agency/
+> - https://www.offensive.agency/about
 
 - **requirements**:
 > - requests
