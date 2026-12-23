@@ -38,7 +38,7 @@ mispattributes = {
     "analyst_data": False,
 }
 moduleinfo = {
-    "version": "1.2",
+    "version": "1.2.1",
     "author": "whatoblock",
     "description": "Tag IP addresses with the verdict and reasons of the whatoblock IP Intelligence API.",
     "module-type": ["expansion"],
@@ -199,7 +199,8 @@ def lookup(ip, api_key, budget):
             continue
         try:
             body = json.loads(content)
-        except ValueError:
+        except (ValueError, RecursionError):
+            # RecursionError: JSON nested too deep to read.
             if status == 200:
                 raise NotChecked(MALFORMED_ERROR) from None
             body = None

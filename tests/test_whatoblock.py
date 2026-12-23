@@ -95,7 +95,7 @@ def test_request_sends_the_key_in_a_header():
     assert url == "https://api.whatoblock.com/v1/ip/192.0.2.10"
     assert KEY not in url
     assert kwargs["headers"]["X-API-Key"] == KEY
-    assert kwargs["headers"]["User-Agent"] == "whatoblock-misp/1.2"
+    assert kwargs["headers"]["User-Agent"] == "whatoblock-misp/" + whatoblock.moduleinfo["version"]
     assert kwargs["headers"]["Idempotency-Key"]
     assert kwargs["allow_redirects"] is False
     assert kwargs["stream"] is True
@@ -197,8 +197,8 @@ def test_ipv6_without_evidence_url():
 @pytest.mark.parametrize(
     "fixture,value,reason",
     [
-        ("known-service-allowlisted.json", "1.1.1.1", "allowlisted"),
-        ("known-service-web-crawler.json", "66.249.72.33", "web_crawler"),
+        ("known-service-allowlisted.json", "192.0.2.53", "allowlisted"),
+        ("known-service-web-crawler.json", "198.51.100.66", "web_crawler"),
     ],
 )
 def test_known_service_suppresses(fixture, value, reason):
@@ -227,7 +227,7 @@ def test_not_globally_routable(taxonomy_tags):
 
 @pytest.mark.parametrize("taxonomy_tags", [None, "true"])
 def test_not_seen_keeps_only_its_verdict_tag(taxonomy_tags):
-    result, _, _ = run("not-seen.json", value="193.0.14.129", taxonomy_tags=taxonomy_tags)
+    result, _, _ = run("not-seen.json", value="203.0.113.129", taxonomy_tags=taxonomy_tags)
     assert len(result["results"]) == 1
     row = address_row(result)
     assert row["tags"] == ['whatoblock:verdict="not_seen"']
@@ -298,7 +298,7 @@ def test_rate_limited_twice_is_an_error():
 
 
 def test_unavailable_is_retried_when_the_wait_fits_the_timeout():
-    result, get, sleep = run("error-unavailable.json", "not-seen.json", value="193.0.14.129")
+    result, get, sleep = run("error-unavailable.json", "not-seen.json", value="203.0.113.129")
     assert get.call_count == 2
     sleep.assert_called_once_with(5)
     assert "results" in result
@@ -381,7 +381,7 @@ def test_server_error_without_json_is_unavailable(status):
         patch.object(whatoblock.requests, "get", side_effect=[failed, recorded("not-seen.json")]) as get,
         patch.object(whatoblock.time, "sleep") as sleep,
     ):
-        result = whatoblock.handler(query(value="193.0.14.129"))
+        result = whatoblock.handler(query(value="203.0.113.129"))
     assert get.call_count == 2
     sleep.assert_called_once_with(1)
     assert "results" in result
@@ -406,6 +406,27 @@ def test_answer_without_verdict_is_an_error(content):
 def test_answer_that_is_not_json_is_malformed(content):
     with patch.object(whatoblock.requests, "get", return_value=make_response(200, content)):
         assert whatoblock.handler(query()) == {"error": "whatoblock API sent a malformed answer"}
+
+
+NESTED_JSON = b"[" * 100000 + b"]" * 100000
+
+
+def test_answer_nested_too_deep_is_malformed():
+    with patch.object(whatoblock.requests, "get", return_value=make_response(200, NESTED_JSON)):
+        assert whatoblock.handler(query()) == {"error": "whatoblock API sent a malformed answer"}
+
+
+@pytest.mark.parametrize("status", [429, 503])
+def test_refusal_nested_too_deep_is_an_error(status):
+    refused = make_response(status, NESTED_JSON, {"Retry-After": "120"})
+    with (
+        patch.object(whatoblock.requests, "get", return_value=refused) as get,
+        patch.object(whatoblock.time, "sleep"),
+    ):
+        result = whatoblock.handler(query())
+    get.assert_called_once()
+    expected = "rate_limited" if status == 429 else "unavailable"
+    assert result == {"error": f"whatoblock API {status} {expected}"}
 
 
 @pytest.mark.parametrize("valid_until", ["2026-12-15T01:00:00Z", "2026-12-22T12:00:00Z", "soon", "2027-01-05T02:00:00"])
@@ -489,7 +510,7 @@ def test_text_attribute_holds_no_valid_until():
     assert first_text["values"] == second_text["values"]
     assert "2027" not in first_text["values"][0]
     assert second_text["comment"] == "whatoblock IP Intelligence, valid until 2027-02-01T00:00:00Z"
-    [known] = rows_of(run("known-service-allowlisted.json", value="1.1.1.1")[0], "text")
+    [known] = rows_of(run("known-service-allowlisted.json", value="192.0.2.53")[0], "text")
     assert known["comment"] == "whatoblock IP Intelligence"
 
 
@@ -524,7 +545,7 @@ def test_answer_just_under_the_cap_is_read():
     padded = body[:-1] + b"," + b'"padding": "' + b"x" * (whatoblock.MAX_RESPONSE_BYTES - len(body) - 16) + b'"}'
     assert len(padded) <= whatoblock.MAX_RESPONSE_BYTES
     with patch.object(whatoblock.requests, "get", return_value=make_response(200, padded)):
-        result = whatoblock.handler(query(value="193.0.14.129"))
+        result = whatoblock.handler(query(value="203.0.113.129"))
     assert address_row(result)["tags"] == ['whatoblock:verdict="not_seen"']
 
 
@@ -565,8 +586,8 @@ def test_slow_body_stops_at_the_deadline():
 @pytest.mark.parametrize(
     "request_body,message",
     [
-        ({"ip-src": "1.2.3.4", "config": {}}, "The whatoblock API key is missing"),
-        ({"ip-src": "1.2.3.4", "config": {"api_key": "  "}}, "The whatoblock API key is missing"),
+        ({"ip-src": "203.0.113.4", "config": {}}, "The whatoblock API key is missing"),
+        ({"ip-src": "203.0.113.4", "config": {"api_key": "  "}}, "The whatoblock API key is missing"),
         ({"domain": "example.com", "config": {"api_key": KEY}}, "Send an ip-src"),
         ({"ip-src": "1.2.3.999", "config": {"api_key": KEY}}, "Not an IP address: 1.2.3.999"),
         ({"ip-dst": "fe80::1%eth0", "config": {"api_key": KEY}}, "Not an IP address"),
@@ -589,7 +610,7 @@ def test_refused_key_is_not_sent_again(fixture, hold):
     # Repeated refused keys can block the client address; an Enrich event job asks once per attribute.
     first, get, _ = run(fixture, fixture)
     with patch.object(whatoblock.requests, "get", side_effect=[recorded("not-seen.json")]) as again:
-        second = whatoblock.handler(query(value="193.0.14.129"))
+        second = whatoblock.handler(query(value="203.0.113.129"))
     if not hold:
         assert get.call_count == 2 and again.call_count == 1 and "results" in second
         return
@@ -600,12 +621,12 @@ def test_refused_key_is_not_sent_again(fixture, hold):
     assert until - time.monotonic() == pytest.approx(hold, abs=2)
     # Another key is sent at once, and the hold ends.
     with patch.object(whatoblock.requests, "get", return_value=recorded("not-seen.json")) as other:
-        request = json.loads(query(value="193.0.14.129"))
+        request = json.loads(query(value="203.0.113.129"))
         request["config"]["api_key"] = "test-key-1111"
         assert "results" in whatoblock.handler(json.dumps(request))
     other.assert_called_once()
     for digest in whatoblock.held_keys:
         whatoblock.held_keys[digest] = (time.monotonic() - 1, "")
     with patch.object(whatoblock.requests, "get", return_value=recorded("not-seen.json")) as later:
-        assert "results" in whatoblock.handler(query(value="193.0.14.129"))
+        assert "results" in whatoblock.handler(query(value="203.0.113.129"))
     later.assert_called_once()
