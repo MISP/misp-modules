@@ -412,8 +412,27 @@ NESTED_JSON = b"[" * 100000 + b"]" * 100000
 
 
 def test_answer_nested_too_deep_is_malformed():
-    with patch.object(whatoblock.requests, "get", return_value=make_response(200, NESTED_JSON)):
+    real_loads = json.loads
+
+    def loads(text, *args, **kwargs):
+        if isinstance(text, bytes):
+            raise RecursionError
+        return real_loads(text, *args, **kwargs)
+
+    with (
+        patch.object(whatoblock.requests, "get", return_value=make_response(200, b"[[]]")),
+        patch.object(whatoblock.json, "loads", side_effect=loads),
+    ):
         assert whatoblock.handler(query()) == {"error": "whatoblock API sent a malformed answer"}
+
+
+def test_deeply_nested_answer_is_an_error():
+    # Python 3.14 and later read this depth, older versions stop with RecursionError.
+    with patch.object(whatoblock.requests, "get", return_value=make_response(200, NESTED_JSON)):
+        assert whatoblock.handler(query()) in (
+            {"error": "whatoblock API sent a malformed answer"},
+            {"error": "whatoblock API sent an answer without a verdict"},
+        )
 
 
 @pytest.mark.parametrize("status", [429, 503])
