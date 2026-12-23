@@ -9,7 +9,7 @@ from misp_modules.modules.expansion import vpndetection
 
 # A VPN server on a hosting network, looked up with a key.
 VPN = json.loads(
-    r"""{"ip":"45.83.91.1","is_bogon":false,"is_vpn":true,"is_hosting":true,"is_relay":false,"is_tor":false,"is_cdn":false,"is_resproxy":false,"is_dcproxy":false,"is_mobproxy":false,"is_pubproxy":false,"is_anycast":false,"is_carrier":false,"is_satellite":false,"is_ssh":false,"is_smtp":false,"is_web":false,"is_dns_resolver":false,"is_bittorrent":false,"vpn":{"provider":"nordvpn","provider_name":"NordVPN","last_seen":"2026-11-19","confidence":"low"},"hosting":{"provider":"m247","provider_name":"M247","confidence":"high","last_seen":"2026-11-18"},"relay":{},"tor":{},"cdn":{},"resproxy":{},"dcproxy":{},"mobproxy":{},"pubproxy":{},"carrier":{},"satellite":{},"ssh":{},"smtp":{},"web":[],"dns_resolver":{},"bittorrent":{},"location":{"continent":"EU","continent_name":"Europe","country":"SE","country_name":"Sweden","timezone":"Europe/Stockholm","currency_code":"SEK","currency_name":"Krona","currency_symbol":"SEK","flag_emoji":"🇸🇪","flag_unicode":"U+1F1F8 U+1F1EA","region":"Stockholm","region_code":"SE-AB","city":"Stockholm","postal_code":"164 74","latitude":59.32938,"longitude":18.06871,"accuracy_radius":10,"geoname_id":"2673730","dma_code":"","last_changed":"2026-10-01"},"asn":{"asn":9009,"name":"M247 Europe SRL","domain":"m247global.com","type":"hosting","prefix":"45.83.91.0/24","country":"RO","rpki_status":"not_found"},"company":{"name":"M247 Europe SRL","domain":"m247global.com","type":"hosting","country":"KH"},"hostname":"vlan3000.as06.stk1.se.m247.ro","abuse":{"email":"abuse@m247.ro","name":"GLOBALAXS NOC","phone":"","address":"1 Ball Green, Cobra Court, M32 0QT, Manchester - United Kingdom","country":"SE","network":"45.83.91.0-45.83.91.255","validated":false,"unvalidated_since":""},"cap_reached":false}"""  # noqa: E501
+    r"""{"ip":"45.83.91.1","is_bogon":false,"is_vpn":true,"is_hosting":true,"is_relay":false,"is_tor":false,"is_cdn":false,"is_resproxy":false,"is_dcproxy":false,"is_mobproxy":false,"is_ispproxy":false,"is_pubproxy":false,"is_anycast":false,"is_carrier":false,"is_satellite":false,"is_ssh":false,"is_smtp":false,"is_web":false,"is_dns_resolver":false,"is_bittorrent":false,"vpn":{"provider":"nordvpn","provider_name":"NordVPN","last_seen":"2026-11-19","confidence":"low"},"hosting":{"provider":"m247","provider_name":"M247","confidence":"high","last_seen":"2026-11-18"},"relay":{},"tor":{},"cdn":{},"resproxy":{},"dcproxy":{},"mobproxy":{},"ispproxy":{},"pubproxy":{},"carrier":{},"satellite":{},"ssh":{},"smtp":{},"web":[],"dns_resolver":{},"bittorrent":{},"location":{"continent":"EU","continent_name":"Europe","country":"SE","country_name":"Sweden","timezone":"Europe/Stockholm","currency_code":"SEK","currency_name":"Krona","currency_symbol":"SEK","flag_emoji":"🇸🇪","flag_unicode":"U+1F1F8 U+1F1EA","region":"Stockholm","region_code":"SE-AB","city":"Stockholm","postal_code":"164 74","latitude":59.32938,"longitude":18.06871,"accuracy_radius":10,"geoname_id":"2673730","dma_code":"","last_changed":"2026-10-01"},"asn":{"asn":9009,"name":"M247 Europe SRL","domain":"m247global.com","type":"hosting","prefix":"45.83.91.0/24","country":"RO","rpki_status":"not_found"},"company":{"name":"M247 Europe SRL","domain":"m247global.com","type":"hosting","country":"KH"},"hostname":"vlan3000.as06.stk1.se.m247.ro","abuse":{"email":"abuse@m247.ro","name":"GLOBALAXS NOC","phone":"","address":"1 Ball Green, Cobra Court, M32 0QT, Manchester - United Kingdom","country":"SE","network":"45.83.91.0-45.83.91.255","validated":false,"unvalidated_since":""},"cap_reached":false}"""  # noqa: E501
 )
 # A Tor exit looked up without a key: the hosting, CDN and proxy flags are left out.
 TOR_KEYLESS = json.loads(
@@ -21,7 +21,7 @@ CLEAN_KEYLESS = json.loads(
 )
 # A satellite customer address, looked up with a key.
 SATELLITE = json.loads(
-    r"""{"ip":"98.97.16.1","is_bogon":false,"is_vpn":false,"is_hosting":false,"is_relay":false,"is_tor":false,"is_cdn":false,"is_resproxy":false,"is_dcproxy":false,"is_mobproxy":false,"is_pubproxy":false,"is_anycast":false,"is_carrier":false,"is_satellite":true,"is_ssh":false,"is_smtp":false,"is_web":false,"is_dns_resolver":false,"is_bittorrent":false,"vpn":{},"hosting":{},"relay":{},"tor":{},"cdn":{},"resproxy":{},"dcproxy":{},"mobproxy":{},"pubproxy":{},"carrier":{},"satellite":{"provider":"starlink","provider_name":"Starlink","orbit":"leo","segment":"mixed","country":"US","asn":14593,"confidence":"high"},"ssh":{},"smtp":{},"web":[],"dns_resolver":{},"bittorrent":{},"location":{"continent":"NA","continent_name":"North America","country":"US","country_name":"United States","timezone":"America/New_York","currency_code":"USD","currency_name":"Dollar","currency_symbol":"$","flag_emoji":"🇺🇸","flag_unicode":"U+1F1FA U+1F1F8","region":"Virginia","region_code":"US-VA","city":"Ashburn","postal_code":"20147","latitude":39.04372,"longitude":-77.48749,"accuracy_radius":500,"geoname_id":"4744870","dma_code":"511","last_changed":"2026-10-01"},"asn":{"asn":14593,"name":"Space Exploration Technologies Corporation","domain":"spacex.com","type":"isp","prefix":"98.97.16.0/23","country":"US","rpki_status":"valid"},"company":{"name":"SpaceX Services, Inc.","domain":"spacex.com","type":"isp","country":"US"},"hostname":"customer.ashnvax2.isp.starlink.com","abuse":{"email":"starlink-abuse@spacex.com","name":"Starlink Abuse","phone":"+1-310-363-6000","address":"1 Rocket Rd, Hawthorne, CA, 90250","country":"US","network":"98.97.16.0-98.97.16.255","validated":false,"unvalidated_since":"2025-03-08"},"cap_reached":false}"""  # noqa: E501
+    r"""{"ip":"98.97.16.1","is_bogon":false,"is_vpn":false,"is_hosting":false,"is_relay":false,"is_tor":false,"is_cdn":false,"is_resproxy":false,"is_dcproxy":false,"is_mobproxy":false,"is_ispproxy":false,"is_pubproxy":false,"is_anycast":false,"is_carrier":false,"is_satellite":true,"is_ssh":false,"is_smtp":false,"is_web":false,"is_dns_resolver":false,"is_bittorrent":false,"vpn":{},"hosting":{},"relay":{},"tor":{},"cdn":{},"resproxy":{},"dcproxy":{},"mobproxy":{},"ispproxy":{},"pubproxy":{},"carrier":{},"satellite":{"provider":"starlink","provider_name":"Starlink","orbit":"leo","segment":"mixed","country":"US","asn":14593,"confidence":"high"},"ssh":{},"smtp":{},"web":[],"dns_resolver":{},"bittorrent":{},"location":{"continent":"NA","continent_name":"North America","country":"US","country_name":"United States","timezone":"America/New_York","currency_code":"USD","currency_name":"Dollar","currency_symbol":"$","flag_emoji":"🇺🇸","flag_unicode":"U+1F1FA U+1F1F8","region":"Virginia","region_code":"US-VA","city":"Ashburn","postal_code":"20147","latitude":39.04372,"longitude":-77.48749,"accuracy_radius":500,"geoname_id":"4744870","dma_code":"511","last_changed":"2026-10-01"},"asn":{"asn":14593,"name":"Space Exploration Technologies Corporation","domain":"spacex.com","type":"isp","prefix":"98.97.16.0/23","country":"US","rpki_status":"valid"},"company":{"name":"SpaceX Services, Inc.","domain":"spacex.com","type":"isp","country":"US"},"hostname":"customer.ashnvax2.isp.starlink.com","abuse":{"email":"starlink-abuse@spacex.com","name":"Starlink Abuse","phone":"+1-310-363-6000","address":"1 Rocket Rd, Hawthorne, CA, 90250","country":"US","network":"98.97.16.0-98.97.16.255","validated":false,"unvalidated_since":"2025-03-08"},"cap_reached":false}"""  # noqa: E501
 )
 UUID = "5b582d80-7a7e-4b6a-9f22-77656e72bb3b"
 
@@ -135,6 +135,37 @@ def test_carrier():
     assert attributes["is-carrier"] == ["1"]
     assert attributes["carrier-name"] == ["T-Mobile"]
     assert "is-satellite" not in attributes
+
+
+def test_isp_proxy():
+    isp_proxy = {
+        **SATELLITE,
+        "is_satellite": False,
+        "is_ispproxy": True,
+        "ispproxy": {
+            "provider": "acme",
+            "provider_name": "Acme Proxies",
+            "confidence": "high",
+            "last_seen": "2026-12-17",
+        },
+    }
+    result, _ = _run(MockResponse(isp_proxy), value="98.97.16.1")
+
+    intelligence = _objects(result)["vpndetection-ip"]
+    attributes = _attributes(intelligence)
+    assert attributes["is-ispproxy"] == ["1"]
+    assert attributes["ispproxy-provider"] == ["Acme Proxies"]
+    assert attributes["ispproxy-confidence"] == ["high"]
+    assert attributes["ispproxy-last-seen"] == ["2026-12-17T00:00:00"]
+    assert "is-dcproxy" not in attributes
+    assert not intelligence.get("comment")
+
+
+def test_missing_isp_proxy_flag_is_partial():
+    older = {key: value for key, value in SATELLITE.items() if key not in ("is_ispproxy", "ispproxy")}
+    result, _ = _run(MockResponse(older), value="98.97.16.1")
+
+    assert _objects(result)["vpndetection-ip"]["comment"] == vpndetection.PARTIAL_COMMENT
 
 
 def test_services():
