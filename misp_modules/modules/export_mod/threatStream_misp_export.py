@@ -9,6 +9,8 @@ import io
 import json
 import logging
 
+from misp_modules.lib.event_attributes import event_attributes
+
 misperrors = {"error": "Error"}
 
 moduleinfo = {
@@ -67,7 +69,7 @@ def handler(q=False):
 
     # start parsing MISP data
     for event in request["data"]:
-        for attribute in event["Attribute"]:
+        for attribute in event_attributes(event):
             if attribute["type"] in mispattributes["input"]:
                 logging.debug(
                     "Adding %s to structured CSV export of ThreatStream Export",

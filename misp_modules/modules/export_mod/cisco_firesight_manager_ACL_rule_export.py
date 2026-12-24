@@ -14,6 +14,8 @@ import json
 import shlex
 from urllib.parse import quote
 
+from misp_modules.lib.event_attributes import event_attributes
+
 misperrors = {"error": "Error"}
 
 moduleinfo = {
@@ -93,11 +95,10 @@ def handler(q=False):
     # populate the ACL rule with attributes
     for ev in data:
 
-        event = ev["Attribute"]
         event_id = ev["Event"]["id"]
         event_info = ev["Event"]["info"]
 
-        for index, attr in enumerate(event):
+        for attr in event_attributes(ev):
             if attr["to_ids"] is True:
                 if attr["type"] in fsmapping:
                     if attr["type"] == "ip-dst":

@@ -7,6 +7,8 @@ Config['Period'] : allows to define period over witch to look for IOC from now (
 import base64
 import json
 
+from misp_modules.lib.event_attributes import event_attributes
+
 misperrors = {"error": "Error"}
 
 types_to_use = ["sha1", "sha256", "md5", "domain"]
@@ -107,7 +109,7 @@ def handler(q=False):
     output = ""
 
     for event in request["data"]:
-        for attribute in event["Attribute"]:
+        for attribute in event_attributes(event):
             if attribute["type"] in types_to_use:
                 output = output + handlers[attribute["type"]](attribute["value"], config["Period"]) + "\n"
     r = {"response": [], "data": str(base64.b64encode(bytes(output, "utf-8")), "utf-8")}
