@@ -87,9 +87,10 @@ TIMEOUT_ERROR = "whatoblock API did not answer in time"
 MALFORMED_ERROR = "whatoblock API sent a malformed answer"
 MAX_RETRY_AFTER = 60
 # After these answers the key is not sent again for a while (seconds): repeated refused keys can block the client
-# address for a while, and the Enrich event job asks once per attribute. quota_exhausted is held until
-# its reset, at most 15 minutes, so a raised allowance is picked up soon.
-HOLD_SECONDS = {"unauthorized": 300, "quota_exhausted": 900}
+# address for a while, and the Enrich event job asks once per attribute. quota_exhausted, and rate_limited with a
+# longer Retry-After than MAX_RETRY_AFTER (the hourly limit), are held for that long, at most 15 minutes, so a raised
+# limit is picked up soon.
+HOLD_SECONDS = {"unauthorized": 300, "quota_exhausted": 900, "rate_limited": 900}
 # sha256 of a key -> (time.monotonic() until which no request is sent, the error the API gave)
 held_keys = {}
 RETRY_CODES = ("rate_limited", "unavailable")
@@ -221,7 +222,7 @@ def lookup(ip, api_key, budget):
         error += f": {message}" if message else ""
         if status == 401:
             held_keys[digest] = (time.monotonic() + HOLD_SECONDS["unauthorized"], error)
-        elif status == 429 and code == "quota_exhausted":
+        elif status == 429 and (code == "quota_exhausted" or (code == "rate_limited" and wait > MAX_RETRY_AFTER)):
             held_keys[digest] = (time.monotonic() + min(max(wait, 1), HOLD_SECONDS[code]), error)
         raise NotChecked(error)
 

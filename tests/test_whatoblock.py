@@ -467,6 +467,20 @@ def test_key_with_impossible_characters_makes_no_request(key):
     assert result == {"error": "The whatoblock API key holds characters no key has. Copy it again from your profile."}
 
 
+@pytest.mark.parametrize("wait,hold", [("120", 120), ("3540", 900)])
+def test_hourly_limit_holds_the_key(wait, hold):
+    # A long Retry-After on rate_limited: the other attributes of an Enrich event job would be refused as well.
+    body = json.dumps({"code": "rate_limited", "message": "Too many requests."}).encode()
+    with patch.object(whatoblock.requests, "get", return_value=make_response(429, body, {"Retry-After": wait})) as get:
+        first = whatoblock.handler(query())
+        second = whatoblock.handler(query(value="203.0.113.129"))
+    get.assert_called_once()
+    assert first == {"error": "whatoblock API 429 rate_limited: Too many requests."}
+    assert second == {"error": first["error"] + " (answer to an earlier lookup with this key, no request sent)"}
+    [(until, _)] = whatoblock.held_keys.values()
+    assert until - time.monotonic() == pytest.approx(hold, abs=2)
+
+
 def test_401_without_json_holds_the_key():
     # A proxy on the way may answer 401 without the API's JSON body: the key is held all the same.
     with patch.object(whatoblock.requests, "get", return_value=make_response(401, b"<html>401</html>")) as get:
