@@ -33,15 +33,18 @@ moduleinfo = {
         " API](https://vpndetection.io/api). It returns a geolocation object, an asn object, and a vpndetection-ip"
         " object with the detection flags that are set, each with its provider where one is known, its confidence and"
         " the date the address was last seen as such.\n\nThe `api_key` is optional: the module works without one."
-        " Without a key the API answers whether the address is a privacy relay or a Tor relay, the relay's"
-        " provider, the anycast flag, the country, the ASN and the reverse DNS hostname, and the VPN flag only on a"
-        " caller's first lookups of a day. A free key keeps the VPN flag. A paid key also answers the hosting, CDN and"
+        " Without a key the API answers whether the address is a privacy relay or a Tor relay, the relay's provider,"
+        " the anycast flag, the country, the ASN and the reverse DNS hostname, and the VPN flag only on a caller's"
+        " first lookups of a day. A free key keeps the VPN flag. A paid key also answers the hosting, CDN and"
         " residential, datacenter, mobile, ISP and public proxy flags, the VPN and hosting providers, the mobile"
         " carrier and satellite flags, whether the address runs an SSH, SMTP or web server, an open DNS resolver or"
         " BitTorrent, its region, city, postal code and coordinates, the organization it is registered to and its abuse"
-        " contact. An answer without the VPN flag is marked partial, so the address never reads as no VPN. The key is"
-        " sent in the Authorization header. Private and reserved addresses are not looked up. Terms:"
-        " https://vpndetection.io/terms, privacy: https://vpndetection.io/privacy."
+        " contact. An answer that lacks a flag is marked partial and names what was not checked, so the address never"
+        " reads as clean. Only the address itself is marked for detection (IDS), never its network, hostname or"
+        " contacts. The key is sent in the Authorization header. Private and reserved addresses are not looked up."
+        " Terms: https://vpndetection.io/terms?utm_source=github&utm_medium=referral&utm_campaign=integration-misp,"
+        " privacy:"
+        " https://vpndetection.io/privacy?utm_source=github&utm_medium=referral&utm_campaign=integration-misp."
     ),
     "references": ["https://vpndetection.io/api", "https://docs.vpndetection.io"],
     "input": "An IP address attribute (ip-src or ip-dst).",
@@ -70,22 +73,31 @@ VPNDETECTION_TEMPLATE = {
         " services it runs; its reverse DNS hostname, the organization it is registered to and its abuse contact."
     ),
 }
-KEYED_DETECTIONS = ("hosting", "cdn", "resproxy", "dcproxy", "mobproxy", "ispproxy", "pubproxy")
-DETECTIONS = ("vpn", "relay", "tor") + KEYED_DETECTIONS
+DETECTIONS = ("vpn", "relay", "tor", "hosting", "cdn", "resproxy", "dcproxy", "mobproxy", "ispproxy", "pubproxy")
 SERVICES = ("anycast", "carrier", "satellite", "ssh", "smtp", "web", "dns_resolver", "bittorrent")
-# Without a paid key these flags are left out or null: that must not read as a clean address.
-KEYED_FLAGS = KEYED_DETECTIONS + SERVICES
-PARTIAL_COMMENT = (
-    "Partial VPNDetection answer (no paid API key): the hosting, CDN, proxy and service flags, the city, the"
-    " organization and the abuse contact are not included"
-)
-# Without a key the API answers the VPN flag only on a caller's first lookups of a day, then leaves it out: an
-# address it leaves out may still be a VPN.
-NO_VPN_FLAG_COMMENT = (
-    "Partial VPNDetection answer: the VPN flag is not included, so the address may still be a VPN. Without an API"
-    " key it is answered only on a caller's first lookups of a day; a free key keeps it. The hosting, CDN, proxy"
-    " and service flags, the city, the organization and the abuse contact need a paid key."
-)
+# A flag the key does not answer is left out or null: that must not read as a clean address, so the object's comment
+# names each one.
+FLAG_NAMES = {
+    "vpn": "VPN",
+    "relay": "privacy relay",
+    "tor": "Tor",
+    "hosting": "hosting",
+    "cdn": "CDN",
+    "resproxy": "residential proxy",
+    "dcproxy": "datacenter proxy",
+    "mobproxy": "mobile proxy",
+    "ispproxy": "ISP proxy",
+    "pubproxy": "public proxy",
+    "anycast": "anycast",
+    "carrier": "mobile carrier",
+    "satellite": "satellite",
+    "ssh": "SSH",
+    "smtp": "SMTP",
+    "web": "web server",
+    "dns_resolver": "open DNS resolver",
+    "bittorrent": "BitTorrent",
+}
+PARTIAL_COMMENT = "Partial VPNDetection answer, which says nothing about these: {}"
 
 
 class VPNDetectionError(Exception):
@@ -158,6 +170,11 @@ def _details(data):
     return details
 
 
+def _unchecked(data):
+    """What the answer says nothing about, by name."""
+    return [FLAG_NAMES[flag] for flag in DETECTIONS + SERVICES if data.get(f"is_{flag}") is None]
+
+
 def build_results(attribute, ip, data):
     misp_event = MISPEvent()
     input_attribute = MISPAttribute()
@@ -188,28 +205,27 @@ def build_results(attribute, ip, data):
         asn.add_attribute("asn", f"AS{number}")
         for key, relation in (("name", "organization"), ("prefix", "subnet-announced"), ("country", "country")):
             if (value := _text(network.get(key))) is not None:
-                asn.add_attribute(relation, value)
+                # MISP marks a network for detection unless told otherwise, and a host's whole network is not the threat.
+                asn.add_attribute(relation, value, to_ids=False)
         asn.add_reference(input_attribute.uuid, "includes")
         misp_event.add_object(asn)
 
     details = _details(data)
-    vpn_unchecked = data.get("is_vpn") is None
-    if details or vpn_unchecked:
+    unchecked = _unchecked(data)
+    if details or unchecked:
         intelligence = MISPObject("vpndetection-ip")
         if getattr(intelligence, "template_uuid", None) is None:
             intelligence.template_uuid = VPNDETECTION_TEMPLATE["uuid"]
             intelligence.template_version = VPNDETECTION_TEMPLATE["version"]
             intelligence.description = VPNDETECTION_TEMPLATE["description"]
             setattr(intelligence, "meta-category", VPNDETECTION_TEMPLATE["meta-category"])
-        if vpn_unchecked:
-            intelligence.comment = NO_VPN_FLAG_COMMENT
-        elif any(data.get(f"is_{flag}") is None for flag in KEYED_FLAGS):
-            intelligence.comment = PARTIAL_COMMENT
+        if unchecked:
+            intelligence.comment = PARTIAL_COMMENT.format(", ".join(unchecked))
         intelligence.add_attribute("ip", str(ip), type="ip-src")
         # Hostnames, organizations, contacts, flags and providers are shared by many unrelated addresses: only the
-        # IP correlates.
+        # IP correlates, and only it is marked for detection.
         for relation, value, attribute_type in details:
-            intelligence.add_attribute(relation, value, type=attribute_type, disable_correlation=True)
+            intelligence.add_attribute(relation, value, type=attribute_type, disable_correlation=True, to_ids=False)
         intelligence.add_reference(input_attribute.uuid, "describes")
         misp_event.add_object(intelligence)
 

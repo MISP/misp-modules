@@ -65,6 +65,10 @@ def _references(misp_object):
     return [(r["referenced_uuid"], r["relationship_type"]) for r in misp_object["ObjectReference"]]
 
 
+def _partial(names):
+    return vpndetection.PARTIAL_COMMENT.format(names)
+
+
 def test_vpn_with_key():
     result, get = _run(MockResponse(VPN))
 
@@ -165,7 +169,39 @@ def test_missing_isp_proxy_flag_is_partial():
     older = {key: value for key, value in SATELLITE.items() if key not in ("is_ispproxy", "ispproxy")}
     result, _ = _run(MockResponse(older), value="98.97.16.1")
 
-    assert _objects(result)["vpndetection-ip"]["comment"] == vpndetection.PARTIAL_COMMENT
+    assert _objects(result)["vpndetection-ip"]["comment"] == _partial("ISP proxy")
+
+
+def test_first_paid_plan_names_only_what_it_leaves_out():
+    # The first paid plan answers hosting and CDN, and leaves out the proxy, carrier, satellite and service flags.
+    left_out = ("resproxy", "dcproxy", "mobproxy", "ispproxy", "pubproxy", "carrier", "satellite")
+    left_out += ("ssh", "smtp", "web", "dns_resolver", "bittorrent")
+    starter = {k: v for k, v in VPN.items() if k.removeprefix("is_") not in left_out}
+    comment = _partial(
+        "residential proxy, datacenter proxy, mobile proxy, ISP proxy, public proxy, mobile carrier, satellite, SSH,"
+        " SMTP, web server, open DNS resolver, BitTorrent"
+    )
+    result, _ = _run(MockResponse(starter))
+    assert _objects(result)["vpndetection-ip"]["comment"] == comment
+
+    # With no flag set and nothing else to say, the object still tells the analyst what went unchecked.
+    bare = {k: v for k, v in starter.items() if k not in ("hostname", "company", "abuse")}
+    result, _ = _run(MockResponse({**bare, "is_vpn": False, "is_hosting": False}))
+    intelligence = _objects(result)["vpndetection-ip"]
+    assert _attributes(intelligence) == {"ip": ["45.83.91.1"]}
+    assert intelligence["comment"] == comment
+
+
+def test_only_the_address_is_marked_for_detection():
+    result, _ = _run(MockResponse(VPN))
+
+    marked = [
+        (name, attribute["object_relation"])
+        for name, misp_object in _objects(result).items()
+        for attribute in misp_object["Attribute"]
+        if attribute["to_ids"]
+    ]
+    assert marked == [("vpndetection-ip", "ip")]
 
 
 def test_services():
@@ -189,7 +225,7 @@ def test_tor_without_key():
         "tor-last-seen": ["2026-11-17T00:00:00"],
     }
     # The flags a keyless answer leaves out must not read as "no".
-    assert intelligence["comment"] == vpndetection.PARTIAL_COMMENT
+    assert intelligence["comment"].startswith(_partial("hosting, CDN, residential proxy, "))
 
 
 def test_blank_key_is_keyless():
@@ -202,8 +238,9 @@ def test_no_flag_set():
     result, _ = _run(MockResponse(CLEAN_KEYLESS), value="8.8.8.8", config={})
 
     objects = _objects(result)
-    assert set(objects) == {"geolocation", "asn"}
     assert _attributes(objects["asn"])["asn"] == ["AS15169"]
+    assert _attributes(objects["vpndetection-ip"]) == {"ip": ["8.8.8.8"]}
+    assert objects["vpndetection-ip"]["comment"].startswith(_partial("hosting, CDN, "))
 
 
 def test_missing_vpn_flag_is_partial():
@@ -212,7 +249,7 @@ def test_missing_vpn_flag_is_partial():
     result, _ = _run(MockResponse(basics), value="185.220.101.1", config={})
 
     intelligence = _objects(result)["vpndetection-ip"]
-    assert intelligence["comment"] == vpndetection.NO_VPN_FLAG_COMMENT
+    assert intelligence["comment"].startswith(_partial("VPN, hosting, CDN, "))
     assert "is-vpn" not in _attributes(intelligence)
     assert _attributes(intelligence)["is-tor"] == ["1"]
 
@@ -222,7 +259,7 @@ def test_missing_vpn_flag_with_no_flag_set_is_partial():
     result, _ = _run(MockResponse(basics), value="8.8.8.8", config={})
 
     intelligence = _objects(result)["vpndetection-ip"]
-    assert intelligence["comment"] == vpndetection.NO_VPN_FLAG_COMMENT
+    assert intelligence["comment"].startswith(_partial("VPN, hosting, CDN, "))
     assert _attributes(intelligence) == {"ip": ["8.8.8.8"]}
 
 
