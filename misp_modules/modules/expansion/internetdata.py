@@ -39,9 +39,11 @@ moduleinfo = {
         " For an AS it returns an asn object with its name and country.\n\nThe `api_key` is optional. Without one"
         " the API answers the country, the network, the hostname, and the Tor, privacy relay and anycast flags."
         " With a key on a paid plan it also answers the organization,"
-        " the abuse contact, the VPN, hosting, CDN and residential, datacenter, mobile and public proxy flags with"
-        " their providers, the mobile carrier, satellite, SSH, SMTP, web, DNS resolver and BitTorrent flags, and"
-        " the city, region and coordinates. The key is sent in the Authorization header."
+        " the abuse contact, the VPN, hosting, CDN and residential, datacenter, mobile, ISP and public proxy flags"
+        " with their providers, the mobile carrier, satellite, SSH, SMTP, web, DNS resolver and BitTorrent flags, and"
+        " the city, region and coordinates. Which of them it answers depends on the plan: where the answer leaves a"
+        " flag out, the object's comment names it as not checked. Only the address itself is marked for detection"
+        " (IDS), never its network, hostname or contacts. The key is sent in the Authorization header."
         " Private and reserved addresses are not looked up. Terms: https://internetdata.io/terms, privacy:"
         " https://internetdata.io/privacy."
     ),
@@ -62,25 +64,40 @@ USER_AGENT = "misp-modules-internetdata/1"
 # MISP refuses to create an object without its meta-category and template UUID.
 INTERNETDATA_TEMPLATE = {
     "uuid": "c73f5bf4-2c49-44c2-a38c-301718fff3db",
-    "version": 1,
+    "version": 2,
     "meta-category": "network",
     "description": (
         "IP address intelligence from InternetData: VPN, privacy relay, Tor, hosting, CDN and residential, "
-        "datacenter, mobile and public proxy detection, each with the provider where one is known, a "
+        "datacenter, mobile, ISP and public proxy detection, each with the provider where one is known, a "
         "confidence and the date the address was last seen as such; anycast, mobile carrier, satellite and "
         "the services it runs; its reverse DNS hostname, the organization it is registered to and its abuse "
         "contact."
     ),
 }
-# Without a key, or with a key on the free plan, these flags are left out, with the service flags, the organization
-# and the abuse contact: that must not read as a clean address.
-KEYED_FLAGS = ("vpn", "hosting", "cdn", "resproxy", "dcproxy", "mobproxy", "pubproxy")
-PARTIAL_COMMENT = (
-    "Partial InternetData answer (no API key, or a key on the free plan): the VPN, hosting, CDN, proxy, mobile"
-    " carrier, satellite and service flags, the organization and the abuse contact are not included"
-)
-DETECTIONS = ("tor", "relay") + KEYED_FLAGS
+DETECTIONS = ("tor", "relay", "vpn", "hosting", "cdn", "resproxy", "dcproxy", "mobproxy", "ispproxy", "pubproxy")
 SERVICES = ("anycast", "carrier", "satellite", "ssh", "smtp", "web", "dns_resolver", "bittorrent")
+# What an answer leaves out was not checked, which must not read as a clean address: the object's comment names it.
+FLAG_NAMES = {
+    "tor": "Tor",
+    "relay": "privacy relay",
+    "vpn": "VPN",
+    "hosting": "hosting",
+    "cdn": "CDN",
+    "resproxy": "residential proxy",
+    "dcproxy": "datacenter proxy",
+    "mobproxy": "mobile proxy",
+    "ispproxy": "ISP proxy",
+    "pubproxy": "public proxy",
+    "anycast": "anycast",
+    "carrier": "mobile carrier",
+    "satellite": "satellite",
+    "ssh": "SSH",
+    "smtp": "SMTP",
+    "web": "web server",
+    "dns_resolver": "open DNS resolver",
+    "bittorrent": "BitTorrent",
+}
+PARTIAL_COMMENT = "Partial InternetData answer, with these not checked: {}"
 AS_NUMBER = re.compile(r"^(?:AS)?\s*(\d{1,10})$", re.IGNORECASE)
 
 
@@ -154,6 +171,11 @@ def _details(data):
     return details
 
 
+def _unchecked(data):
+    """The flags the answer leaves out, by name."""
+    return [FLAG_NAMES[flag] for flag in DETECTIONS + SERVICES if data.get(f"is_{flag}") is None]
+
+
 def _event(attribute):
     misp_event = MISPEvent()
     input_attribute = MISPAttribute()
@@ -194,25 +216,26 @@ def build_ip_results(attribute, ip, data):
         asn.add_attribute("asn", f"AS{number}")
         for key, relation in (("name", "organization"), ("prefix", "subnet-announced"), ("country", "country")):
             if (value := _text(network.get(key))) is not None:
-                asn.add_attribute(relation, value)
+                # MISP marks a network for detection by default, and the network an address is in is no threat by itself.
+                asn.add_attribute(relation, value, to_ids=False)
         asn.add_reference(input_attribute.uuid, "includes")
         misp_event.add_object(asn)
 
-    details = _details(data)
-    if details:
+    details, unchecked = _details(data), _unchecked(data)
+    if details or unchecked:
         intelligence = MISPObject("internetdata-ip")
         if getattr(intelligence, "template_uuid", None) is None:
             intelligence.template_uuid = INTERNETDATA_TEMPLATE["uuid"]
             intelligence.template_version = INTERNETDATA_TEMPLATE["version"]
             intelligence.description = INTERNETDATA_TEMPLATE["description"]
             setattr(intelligence, "meta-category", INTERNETDATA_TEMPLATE["meta-category"])
-        if any(data.get(f"is_{flag}") is None for flag in KEYED_FLAGS):
-            intelligence.comment = PARTIAL_COMMENT
+        if unchecked:
+            intelligence.comment = PARTIAL_COMMENT.format(", ".join(unchecked))
         intelligence.add_attribute("ip", str(ip), type="ip-src")
         # Hostnames, organizations, contacts, flags and providers are shared by many unrelated addresses: only the
-        # IP correlates.
+        # IP correlates, and only it is marked for detection.
         for relation, value, attribute_type in details:
-            intelligence.add_attribute(relation, value, type=attribute_type, disable_correlation=True)
+            intelligence.add_attribute(relation, value, type=attribute_type, disable_correlation=True, to_ids=False)
         intelligence.add_reference(input_attribute.uuid, "describes")
         misp_event.add_object(intelligence)
 
