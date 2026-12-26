@@ -9,7 +9,7 @@ from misp_modules.modules.expansion import internetdata
 
 # A VPN server on a hosting network, looked up with a key.
 VPN = json.loads(
-    r"""{"ip":"146.70.116.130","is_bogon":false,"is_vpn":true,"is_tor":false,"is_relay":false,"is_resproxy":false,"is_dcproxy":false,"is_mobproxy":false,"is_pubproxy":false,"is_hosting":true,"is_cdn":false,"is_anycast":false,"is_carrier":false,"is_satellite":false,"is_ssh":false,"is_smtp":false,"is_web":false,"is_dns_resolver":false,"is_bittorrent":false,"location":{"continent":"EU","continent_name":"Europe","country":"AT","country_name":"Austria","timezone":"Europe/Vienna","currency_code":"EUR","currency_name":"Euro","region":"Vienna","region_code":"AT-9","city":"Vienna","postal_code":"1230","latitude":48.20849,"longitude":16.37208,"accuracy_radius":10,"geoname_id":"2761369","dma_code":"","last_changed":"2026-10-06"},"vpn":{"provider":"mullvad","provider_name":"Mullvad","confidence":"high","last_seen":"2026-11-18"},"tor":{},"relay":{},"resproxy":{},"dcproxy":{},"mobproxy":{},"pubproxy":{},"hosting":{"provider":"m247","provider_name":"M247","confidence":"high","last_seen":"2026-11-18"},"cdn":{},"carrier":{},"satellite":{},"ssh":{},"smtp":{},"web":[],"dns_resolver":{},"bittorrent":{},"asn":{"asn":9009,"name":"M247 Europe SRL","domain":"m247global.com","type":"hosting","prefix":"146.70.116.0/24","country":"RO","rpki_status":"not_found"},"company":{"name":"M247 LTD Vienna Infrastructure","domain":"m247.ro","type":"hosting","country":"AT"},"hostname":"","abuse":{"email":"abuse@m247.ro","name":"M247 Europe","phone":"","address":"Sos. Fabrica de Glucoza, Nr 11B, etaj 1, Sector 2, Bucuresti Romania","country":"AT","network":"146.70.116.0-146.70.116.255","validated":false,"unvalidated_since":""},"trial_expired":false}"""  # noqa: E501
+    r"""{"ip":"146.70.116.130","is_bogon":false,"is_vpn":true,"is_tor":false,"is_relay":false,"is_resproxy":false,"is_dcproxy":false,"is_mobproxy":false,"is_ispproxy":false,"is_pubproxy":false,"is_hosting":true,"is_cdn":false,"is_anycast":false,"is_carrier":false,"is_satellite":false,"is_ssh":false,"is_smtp":false,"is_web":false,"is_dns_resolver":false,"is_bittorrent":false,"location":{"continent":"EU","continent_name":"Europe","country":"AT","country_name":"Austria","timezone":"Europe/Vienna","currency_code":"EUR","currency_name":"Euro","region":"Vienna","region_code":"AT-9","city":"Vienna","postal_code":"1230","latitude":48.20849,"longitude":16.37208,"accuracy_radius":10,"geoname_id":"2761369","dma_code":"","last_changed":"2026-10-06"},"vpn":{"provider":"mullvad","provider_name":"Mullvad","confidence":"high","last_seen":"2026-11-18"},"tor":{},"relay":{},"resproxy":{},"dcproxy":{},"mobproxy":{},"ispproxy":{},"pubproxy":{},"hosting":{"provider":"m247","provider_name":"M247","confidence":"high","last_seen":"2026-11-18"},"cdn":{},"carrier":{},"satellite":{},"ssh":{},"smtp":{},"web":[],"dns_resolver":{},"bittorrent":{},"asn":{"asn":9009,"name":"M247 Europe SRL","domain":"m247global.com","type":"hosting","prefix":"146.70.116.0/24","country":"RO","rpki_status":"not_found"},"company":{"name":"M247 LTD Vienna Infrastructure","domain":"m247.ro","type":"hosting","country":"AT"},"hostname":"","abuse":{"email":"abuse@m247.ro","name":"M247 Europe","phone":"","address":"Sos. Fabrica de Glucoza, Nr 11B, etaj 1, Sector 2, Bucuresti Romania","country":"AT","network":"146.70.116.0-146.70.116.255","validated":false,"unvalidated_since":""},"trial_expired":false}"""  # noqa: E501
 )
 # A Tor exit looked up without a key: the VPN, hosting, CDN and proxy flags are left out.
 TOR_KEYLESS = json.loads(
@@ -17,10 +17,15 @@ TOR_KEYLESS = json.loads(
 )
 # A satellite customer address, looked up with a key.
 SATELLITE = json.loads(
-    r"""{"ip":"98.97.16.1","is_bogon":false,"is_vpn":false,"is_tor":false,"is_relay":false,"is_resproxy":false,"is_dcproxy":false,"is_mobproxy":false,"is_pubproxy":false,"is_hosting":false,"is_cdn":false,"is_anycast":false,"is_carrier":false,"is_satellite":true,"is_ssh":false,"is_smtp":false,"is_web":false,"is_dns_resolver":false,"is_bittorrent":false,"location":{"continent":"NA","continent_name":"North America","country":"US","country_name":"United States","timezone":"America/New_York","currency_code":"USD","currency_name":"Dollar","region":"Virginia","region_code":"US-VA","city":"Ashburn","postal_code":"20147","latitude":39.04372,"longitude":-77.48749,"accuracy_radius":500,"geoname_id":"4744870","dma_code":"511","last_changed":"2026-10-01"},"vpn":{},"tor":{},"relay":{},"resproxy":{},"dcproxy":{},"mobproxy":{},"pubproxy":{},"hosting":{},"cdn":{},"carrier":{},"satellite":{"provider":"starlink","provider_name":"Starlink","orbit":"leo","segment":"mixed","country":"US","asn":14593,"confidence":"high"},"ssh":{},"smtp":{},"web":[],"dns_resolver":{},"bittorrent":{},"asn":{"asn":14593,"name":"Space Exploration Technologies Corporation","domain":"spacex.com","type":"isp","prefix":"98.97.16.0/23","country":"US","rpki_status":"valid"},"company":{"name":"SpaceX Services, Inc.","domain":"spacex.com","type":"isp","country":"US"},"hostname":"customer.ashnvax2.isp.starlink.com","abuse":{"email":"starlink-abuse@spacex.com","name":"Starlink Abuse","phone":"+1-310-363-6000","address":"1 Rocket Rd, Hawthorne, CA, 90250","country":"US","network":"98.97.16.0-98.97.16.255","validated":false,"unvalidated_since":"2025-03-08"},"trial_expired":false}"""  # noqa: E501
+    r"""{"ip":"98.97.16.1","is_bogon":false,"is_vpn":false,"is_tor":false,"is_relay":false,"is_resproxy":false,"is_dcproxy":false,"is_mobproxy":false,"is_ispproxy":false,"is_pubproxy":false,"is_hosting":false,"is_cdn":false,"is_anycast":false,"is_carrier":false,"is_satellite":true,"is_ssh":false,"is_smtp":false,"is_web":false,"is_dns_resolver":false,"is_bittorrent":false,"location":{"continent":"NA","continent_name":"North America","country":"US","country_name":"United States","timezone":"America/New_York","currency_code":"USD","currency_name":"Dollar","region":"Virginia","region_code":"US-VA","city":"Ashburn","postal_code":"20147","latitude":39.04372,"longitude":-77.48749,"accuracy_radius":500,"geoname_id":"4744870","dma_code":"511","last_changed":"2026-10-01"},"vpn":{},"tor":{},"relay":{},"resproxy":{},"dcproxy":{},"mobproxy":{},"ispproxy":{},"pubproxy":{},"hosting":{},"cdn":{},"carrier":{},"satellite":{"provider":"starlink","provider_name":"Starlink","orbit":"leo","segment":"mixed","country":"US","asn":14593,"confidence":"high"},"ssh":{},"smtp":{},"web":[],"dns_resolver":{},"bittorrent":{},"asn":{"asn":14593,"name":"Space Exploration Technologies Corporation","domain":"spacex.com","type":"isp","prefix":"98.97.16.0/23","country":"US","rpki_status":"valid"},"company":{"name":"SpaceX Services, Inc.","domain":"spacex.com","type":"isp","country":"US"},"hostname":"customer.ashnvax2.isp.starlink.com","abuse":{"email":"starlink-abuse@spacex.com","name":"Starlink Abuse","phone":"+1-310-363-6000","address":"1 Rocket Rd, Hawthorne, CA, 90250","country":"US","network":"98.97.16.0-98.97.16.255","validated":false,"unvalidated_since":"2025-03-08"},"trial_expired":false}"""  # noqa: E501
 )
 AS = json.loads(
     r"""{"asn":13335,"name":"Cloudflare, Inc.","country":"US","registry":"arin","allocated":"2010-07-14","domain":"cloudflare.com"}"""
+)
+# What an answer without a key, or with one on the free plan, says nothing about.
+KEYLESS_LEAVES_OUT = (
+    "VPN, hosting, CDN, residential proxy, datacenter proxy, mobile proxy, ISP proxy, public proxy, mobile carrier,"
+    " satellite, SSH, SMTP, web server, open DNS resolver, BitTorrent"
 )
 UUID = "5b582d80-7a7e-4b6a-9f22-77656e72bb3b"
 
@@ -58,6 +63,10 @@ def _attributes(misp_object):
     for attribute in misp_object["Attribute"]:
         attributes.setdefault(attribute["object_relation"], []).append(attribute["value"])
     return attributes
+
+
+def _partial(names):
+    return internetdata.PARTIAL_COMMENT.format(names)
 
 
 def _references(misp_object):
@@ -130,7 +139,7 @@ def test_tor_without_key():
         "tor-last-seen": ["2026-11-29T00:00:00"],
     }
     # The flags a keyless answer leaves out must not read as "no".
-    assert intelligence["comment"] == internetdata.PARTIAL_COMMENT
+    assert intelligence["comment"] == _partial(KEYLESS_LEAVES_OUT)
 
 
 def test_satellite():
@@ -162,17 +171,68 @@ def test_nothing_known_but_the_location_and_network():
     bare = {key: value for key, value in TOR_KEYLESS.items() if key != "hostname"}
     result, _ = _run(MockResponse({**bare, "is_tor": False}), value="185.220.101.1", config={})
 
+    # With no flag set, the object still says what was not checked.
+    intelligence = _objects(result)["internetdata-ip"]
+    assert _attributes(intelligence) == {"ip": ["185.220.101.1"]}
+    assert intelligence["comment"] == _partial(KEYLESS_LEAVES_OUT)
+
+
+def test_nothing_set_in_a_full_answer():
+    bare = {**VPN, "is_vpn": False, "is_hosting": False, "company": {}, "abuse": {}}
+    result, _ = _run(MockResponse(bare))
+
     assert set(_objects(result)) == {"geolocation", "asn"}
+
+
+def test_isp_proxy():
+    detail = {"provider": "oxylabs", "provider_name": "Oxylabs", "confidence": "high", "last_seen": "2026-12-24"}
+    result, _ = _run(MockResponse({**SATELLITE, "is_ispproxy": True, "ispproxy": detail}), value="98.97.16.1")
+
+    intelligence = _objects(result)["internetdata-ip"]
+    attributes = _attributes(intelligence)
+    assert attributes["is-ispproxy"] == ["1"]
+    assert attributes["ispproxy-provider"] == ["Oxylabs"]
+    assert attributes["ispproxy-confidence"] == ["high"]
+    assert attributes["ispproxy-last-seen"] == ["2026-12-24T00:00:00"]
+    assert not intelligence.get("comment")
 
 
 def test_free_plan_answer_is_partial():
     # A key on the free plan gets the basics a keyless answer has, with cap_reached false.
-    held = {**VPN, "cap_reached": False, **{f"is_{flag}": None for flag in internetdata.KEYED_FLAGS}}
-    result, _ = _run(MockResponse(held))
+    basics = {key: value for key, value in TOR_KEYLESS.items() if key != "is_tor"}
+    result, _ = _run(MockResponse({**basics, "is_tor": True, "cap_reached": False}), value="185.220.101.1")
 
+    assert _objects(result)["internetdata-ip"]["comment"] == _partial(KEYLESS_LEAVES_OUT)
+
+
+def test_first_paid_plan_names_only_what_it_leaves_out():
+    # The first paid plan answers the VPN, hosting and CDN flags, and none of these.
+    left_out = ("resproxy", "dcproxy", "mobproxy", "ispproxy", "pubproxy", "carrier", "satellite")
+    left_out += ("ssh", "smtp", "web", "dns_resolver", "bittorrent", "company", "abuse")
+    starter = {key: value for key, value in VPN.items() if key.removeprefix("is_") not in left_out}
+    comment = _partial(KEYLESS_LEAVES_OUT.removeprefix("VPN, hosting, CDN, "))
+    result, _ = _run(MockResponse(starter))
     intelligence = _objects(result)["internetdata-ip"]
-    assert intelligence["comment"] == internetdata.PARTIAL_COMMENT
-    assert "is-vpn" not in _attributes(intelligence)
+    assert _attributes(intelligence)["is-vpn"] == ["1"]
+    assert intelligence["comment"] == comment
+
+    result, _ = _run(MockResponse({**starter, "is_vpn": False, "is_hosting": False}))
+    intelligence = _objects(result)["internetdata-ip"]
+    assert _attributes(intelligence) == {"ip": ["146.70.116.130"]}
+    assert intelligence["comment"] == comment
+
+
+def test_only_the_address_is_marked_for_detection():
+    marked = []
+    for answer, value, kind in (
+        (VPN, "146.70.116.130", "ip-src"),
+        (SATELLITE, "98.97.16.1", "ip-dst"),
+        (AS, "13335", "AS"),
+    ):
+        result, _ = _run(MockResponse(answer), value=value, type_=kind)
+        for name, misp_object in _objects(result).items():
+            marked += [(name, a["object_relation"], a["value"]) for a in misp_object["Attribute"] if a["to_ids"]]
+    assert marked == [("internetdata-ip", "ip", "146.70.116.130"), ("internetdata-ip", "ip", "98.97.16.1")]
 
 
 def test_ipv6():
