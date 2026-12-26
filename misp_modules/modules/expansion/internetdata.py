@@ -44,8 +44,10 @@ moduleinfo = {
         " the city, region and coordinates. Which of them it answers depends on the plan: where the answer leaves a"
         " flag out, the object's comment names it as not checked. Only the address itself is marked for detection"
         " (IDS), never its network, hostname or contacts. The key is sent in the Authorization header."
-        " Private and reserved addresses are not looked up. Terms: https://internetdata.io/terms, privacy:"
-        " https://internetdata.io/privacy."
+        " Private and reserved addresses are not looked up."
+        " Terms: https://internetdata.io/terms?utm_source=github&utm_medium=referral&utm_campaign=integration-misp,"
+        " privacy:"
+        " https://internetdata.io/privacy?utm_source=github&utm_medium=referral&utm_campaign=integration-misp."
     ),
     "references": ["https://internetdata.io/api", "https://docs.internetdata.io"],
     "input": "An IP address attribute (ip-src or ip-dst), or an AS attribute.",
