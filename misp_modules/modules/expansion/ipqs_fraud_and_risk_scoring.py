@@ -112,6 +112,10 @@ USERNAME_ENRICH = "username"
 PASSWORD_ENRICH = "password"
 
 
+class IPQSError(Exception):
+    """A failed lookup, with a message for the analyst."""
+
+
 class RequestHandler:
     """A class for handling any outbound requests from this module."""
 
@@ -133,15 +137,13 @@ class RequestHandler:
                                         params=params).json()
             if str(response["success"]) != "True":
                 msg = response["message"]
-                logger.error("Error: %s", {msg})
-                misperrors["error"] = msg
-                raise
-            else:
-                return response
+                logger.error("Error: %s", msg)
+                raise IPQSError(msg)
+            return response
         except (ConnectTimeout, ProxyError, InvalidURL) as error:
             msg = "Error connecting with the IPQualityScore."
             logger.error("%s Error: %s", msg, error)
-            misperrors["error"] = msg
+            raise IPQSError(msg) from error
 
     def ipqs_lookup(self, reputation_type: str, ioc: str) -> requests.Response:
         """Do a lookup call."""
@@ -931,6 +933,14 @@ def handler(q=False):
     """The function which accepts a JSON document to expand the\
           values and return a dictionary of the expanded
     values."""
+    try:
+        return enrich(q)
+    except IPQSError as error:
+        return {"error": str(error)}
+
+
+def enrich(q):
+    """Look the attribute up and build the MISP object."""
     if q is False:
         return False
     request = json.loads(q)
