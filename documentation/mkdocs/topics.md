@@ -26,7 +26,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Identity and OSINT](topics.md#identity-and-osint) (17)
 * [Indicator sharing](topics.md#indicator-sharing) (23)
 * [Malware and file reputation](topics.md#malware-and-file-reputation) (62)
-* [Messaging and notifications](topics.md#messaging-and-notifications) (7)
+* [Messaging and notifications](topics.md#messaging-and-notifications) (8)
 * [Network infrastructure](topics.md#network-infrastructure) (58)
 * [Network traffic](topics.md#network-traffic) (6)
 * [Routing and ASN](topics.md#routing-and-asn) (12)
@@ -657,6 +657,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 
 ## Messaging and notifications
 
+* [ArabyBot WhatsApp Notification](action_mod.md#arabybot-whatsapp-notification) · Action · `arabybot`
 * [IRC](action_mod.md#irc) · Action · `irc`
 * [Matrix](action_mod.md#matrix) · Action · `matrix`
 * [Mattermost](action_mod.md#mattermost) · Action · `mattermost`

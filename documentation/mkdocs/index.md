@@ -494,6 +494,7 @@ For more information: [Extending MISP with Python modules](https://www.misp-proj
 ### Action Modules
 
 * [AbuseIPDB IP Report](action_mod.md#abuseipdb-ip-report) · [Blocklists and reputation](topics.md#blocklists-and-reputation), [Indicator sharing](topics.md#indicator-sharing) — Submit one public IP abuse report with selected categories.
+* [ArabyBot WhatsApp Notification](action_mod.md#arabybot-whatsapp-notification) · [Messaging and notifications](topics.md#messaging-and-notifications) — Send an event notification to WhatsApp numbers through ArabyBot and the WhatsApp Business API.
 * [AWS Lambda Reporting Job](action_mod.md#aws-lambda-reporting-job) · [Automation and workflows](topics.md#automation-and-workflows) — Queue a preconfigured AWS Lambda event reporting function.
 * [Binalyze AIR Endpoint Response](action_mod.md#binalyze-air-endpoint-response) · [Endpoint security](topics.md#endpoint-security) — Request containment or approved event-log collection for a single Binalyze AIR asset.
 * [Cisco Secure Endpoint Response](action_mod.md#cisco-secure-endpoint-response) · [Endpoint security](topics.md#endpoint-security) — Manage connector isolation, configured group assignment and simple custom detections.

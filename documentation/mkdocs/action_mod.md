@@ -28,6 +28,35 @@ Submit one public IP abuse report with selected categories.
 
 -----
 
+#### [ArabyBot WhatsApp Notification](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/arabybot.py)
+
+**Topics** [Messaging and notifications](topics.md#messaging-and-notifications) · **Module** `arabybot`
+
+Send an event notification to WhatsApp numbers through ArabyBot and the WhatsApp Business API.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/arabybot.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/action_mod/arabybot.md)
+
+- **features**:
+>Set ARABYBOT_SEND_KEY on the module server. The action renders an optional Jinja2 message from selected event metadata and sends it once to each number, as an ordinary text or inside an approved WhatsApp template. WhatsApp delivers an ordinary text only within 24 hours of the recipient's last message to the sending number; a template can be sent at any time.
+
+- **config**:
+>{'params': {'recipients': {'type': 'string', 'description': 'Comma-separated WhatsApp numbers with country code, e.g. +33123456789'}, 'message_template': {'type': 'large_string', 'description': 'Plain-text Jinja2 message using the event info, UUID, date and ID', 'value': 'MISP event: {{ Event.info }}\nEvent UUID: {{ Event.uuid }}', 'jinja_supported': True}, 'whatsapp_template': {'type': 'string', 'description': 'Name of an approved WhatsApp template with one body variable, which receives the message. Leave empty to send an ordinary text'}, 'whatsapp_template_language': {'type': 'string', 'description': 'Language code of the WhatsApp template', 'value': 'en'}, 'sender_number': {'type': 'string', 'description': 'Number to send from, when the ArabyBot account has more than one'}}, 'blocking': False, 'support_filters': False, 'expect_misp_core_format': True}
+
+- **input**:
+>One MISP event in workflow data.
+
+- **output**:
+>Boolean success when the API accepted the message for every number.
+
+- **references**:
+> - https://arabybot.com
+> - https://arabybot.com/guides/api-send-whatsapp-template?lang=en
+
+- **requirements**:
+> - requests
+> - An ArabyBot account with a connected WhatsApp number, and its send key
+
+-----
+
 #### [AWS Lambda Reporting Job](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/action_mod/aws_lambda_report.py)
 
 **Topics** [Automation and workflows](topics.md#automation-and-workflows) · **Module** `aws_lambda_report`
