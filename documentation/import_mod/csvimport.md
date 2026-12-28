@@ -67,6 +67,10 @@ For a file that begins with `ip-dst,comment`, the request can omit both optional
 string settings and use `"config": {"has_header": true}`. Without a header row,
 provide a nonempty `config.header` mapping. Lines beginning with `#` are ignored.
 
+Rows may be shorter than the header, and cells may be blank. An attribute with no
+value, or with no type, is skipped, and the rest of the file is still imported.
+For object attributes, a blank type is taken from the object template when possible.
+
 The uploaded contents must decode as UTF-8; a UTF-8 BOM and line-wrapped base64
 are accepted. Missing data, invalid base64/UTF-8, invalid options and inputs with
 no data rows return module errors with guidance.

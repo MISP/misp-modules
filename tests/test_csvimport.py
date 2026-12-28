@@ -5,6 +5,7 @@ import json
 from unittest.mock import patch
 
 import pytest
+from pymisp import NewAttributeError
 from tornado.testing import AsyncHTTPTestCase
 from tornado.web import Application
 
@@ -236,6 +237,126 @@ def test_standard_misp_csv_still_imports_attributes_and_objects(with_context):
     obj = result["results"]["Object"][0]
     assert obj["name"] == "domain-ip"
     assert obj["Attribute"][0]["value"] == "192.0.2.1"
+
+
+@pytest.mark.parametrize(
+    "header, row, good_row, expected",
+    [
+        ("ip-src,domain", "5.6.7.8", "1.2.3.4,a.example", ["5.6.7.8", "1.2.3.4", "a.example"]),
+        ("ip-src,domain", "5.6.7.8,", "1.2.3.4,a.example", ["5.6.7.8", "1.2.3.4", "a.example"]),
+        ("ip-src,domain", ",b.example", "1.2.3.4,a.example", ["b.example", "1.2.3.4", "a.example"]),
+        ("ip-src,domain,comment", "5.6.7.8", "1.2.3.4,a.example,x", ["5.6.7.8", "1.2.3.4", "a.example"]),
+        ("ip-src,domain,comment", ",,only a comment", "1.2.3.4,a.example,x", ["1.2.3.4", "a.example"]),
+        ("type,value", "ip-src", "ip-src,1.2.3.4", ["1.2.3.4"]),
+        ("type,value", "ip-src,", "ip-src,1.2.3.4", ["1.2.3.4"]),
+        ("type,value", ",5.6.7.8", "ip-src,1.2.3.4", ["1.2.3.4"]),
+        ("type,value,comment", ",,only a comment", "ip-src,1.2.3.4,x", ["1.2.3.4"]),
+    ],
+)
+@pytest.mark.parametrize("delimiter", [",", ";", "||"])
+def test_short_rows_and_blank_cells_do_not_stop_the_import(header, row, good_row, expected, delimiter):
+    data = f"{row}\n{good_row}\n".replace(",", delimiter)
+    assert [a["value"] for a in _attributes(_import(data, header, delimiter))] == expected
+
+
+def test_short_row_keeps_its_other_fields():
+    result = _import("5.6.7.8,seen in phishing\n1.2.3.4,x,a.example\n", "ip-src,comment,domain")
+    assert [(a["type"], a["value"], a["comment"]) for a in _attributes(result)] == [
+        ("ip-src", "5.6.7.8", "seen in phishing"),
+        ("ip-src", "1.2.3.4", "x"),
+        ("domain", "a.example", "x"),
+    ]
+
+
+# The standard header is parsed by different code when it is read from the file.
+@pytest.mark.parametrize("header_in_file", [False, True])
+@pytest.mark.parametrize(
+    "row, expected",
+    [
+        (",1,Network activity,ip-dst,5.6.7.8", ["5.6.7.8", "1.2.3.4"]),
+        (",1,,ip-dst,5.6.7.8", ["5.6.7.8", "1.2.3.4"]),
+        (",1,Network activity,ip-dst,5.6.7.8,,,,ip", ["5.6.7.8", "1.2.3.4"]),
+        (",1,Network activity,ip-dst,,,,,,,,,", ["1.2.3.4"]),
+        (",1,Network activity,,5.6.7.8,,,,,,,,", ["1.2.3.4"]),
+        (",1,Network activity,ip-dst,,,,,ip,,33de2bc3-f7a9-4577-b9dd-651ed135581b,domain-ip,", ["1.2.3.4"]),
+    ],
+)
+def test_standard_header_with_short_rows_and_blank_cells(row, expected, header_in_file):
+    header = ",".join(csvimport.misp_standard_csv_header)
+    data = f"{row}\n,1,Network activity,ip-dst,1.2.3.4,x,1,1677158400,,,,,\n"
+    if header_in_file:
+        result = csvimport.dict_handler(request(f"{header}\n{data}", {"has_header": True}))
+    else:
+        result = _import(data, header)
+    assert [a["value"] for a in _attributes(result)] == expected
+    assert all(a["uuid"] for a in _attributes(result))
+    assert "Object" not in result["results"]
+
+
+@pytest.mark.parametrize("header_in_file", [False, True])
+def test_standard_header_keeps_object_uuid_when_the_row_is_short(header_in_file):
+    header = ",".join(csvimport.misp_standard_csv_header)
+    object_uuid = "33de2bc3-f7a9-4577-b9dd-651ed135581b"
+    row = f",1,Network activity,ip-dst,1.2.3.4,,,,ip,,{object_uuid},domain-ip\n"
+    if header_in_file:
+        result = csvimport.dict_handler(request(f"{header}\n{row}", {"has_header": True}))
+    else:
+        result = _import(row, header)
+    (misp_object,) = result["results"]["Object"]
+    assert (misp_object["name"], misp_object["uuid"]) == ("domain-ip", object_uuid)
+    assert [(a["object_relation"], a["value"]) for a in misp_object["Attribute"]] == [("ip", "1.2.3.4")]
+
+
+OBJECT_HEADER = "type,value,object_id,object_name,object_relation"
+
+
+def _objects(result):
+    return [
+        (obj["name"], [(a["type"], a["value"]) for a in obj["Attribute"]])
+        for obj in result["results"].get("Object", [])
+    ]
+
+
+@pytest.mark.parametrize(
+    "row, expected",
+    [
+        ("domain,,1,domain-ip,domain", [("ip-dst", "1.2.3.4")]),
+        # PyMISP finds the type in the object template
+        (",a.example,1,domain-ip,domain", [("domain", "a.example"), ("ip-dst", "1.2.3.4")]),
+        (",a.example,1,domain-ip,not-in-template", [("ip-dst", "1.2.3.4")]),
+    ],
+)
+def test_blank_cell_in_object_row_keeps_the_rest_of_the_object(row, expected):
+    result = _import(f"{row}\nip-dst,1.2.3.4,1,domain-ip,ip\n", OBJECT_HEADER)
+    assert _objects(result) == [("domain-ip", expected)]
+
+
+@pytest.mark.parametrize("row", ["domain,,2,domain-ip,domain", ",a.example,2,domain-ip,not-in-template"])
+def test_object_without_usable_attribute_is_not_created(row):
+    result = _import(f"{row}\nip-dst,1.2.3.4,1,domain-ip,ip\n", OBJECT_HEADER)
+    assert _objects(result) == [("domain-ip", [("ip-dst", "1.2.3.4")])]
+
+
+@pytest.mark.parametrize("row", ["ip-dst,5.6.7.8", "ip-dst,5.6.7.8,2,domain-ip", "ip-dst,5.6.7.8,2,domain-ip,"])
+def test_row_without_object_relation_becomes_a_standalone_attribute(row):
+    result = _import(f"{row}\nip-dst,1.2.3.4,1,domain-ip,ip\n", OBJECT_HEADER)
+    assert [a["value"] for a in _attributes(result)] == ["5.6.7.8"]
+    assert _objects(result) == [("domain-ip", [("ip-dst", "1.2.3.4")])]
+
+
+@pytest.mark.parametrize("header", ["type", "value", "value,comment"])
+def test_header_without_type_and_value_columns_returns_an_error(header):
+    assert "type/value" in _import("1.2.3.4\n", header)["error"]
+
+
+@pytest.mark.parametrize("header, row", [("ip-src", "not-an-ip"), ("type,value", "ip-src,not-an-ip")])
+def test_invalid_value_is_still_passed_through(header, row):
+    assert [a["value"] for a in _attributes(_import(f"{row}\n", header))] == ["not-an-ip"]
+
+
+def test_unknown_type_is_still_rejected():
+    with pytest.raises(NewAttributeError):
+        _import("not-a-type,1.2.3.4\n", "type,value")
 
 
 class TestCSVImportHTTP(AsyncHTTPTestCase):
