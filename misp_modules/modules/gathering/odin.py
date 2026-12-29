@@ -51,7 +51,8 @@ moduleinfo = {
         " https://github.com/MISP/misp-modules/blob/main/documentation/gathering/odin.md."
     ),
     "references": [
-        SOURCE,
+        SOURCE + "marketing/threat_intel?utm_source=misp&utm_medium=module&utm_campaign=threatfeed",
+        SOURCE + "contact?intent=intel-access&utm_source=misp&utm_medium=module&utm_campaign=threatfeed",
         "https://0din.ai/docs/threat-feed/api",
         "https://0din.ai/api-docs/v1/public.yaml",
     ],
