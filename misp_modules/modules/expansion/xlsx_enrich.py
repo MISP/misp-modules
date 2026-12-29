@@ -51,8 +51,8 @@ def handler(q=False):
     xls_file = io.BytesIO(xlsx_array)
     pandas.set_option("display.max_colwidth", None)
     try:
-        xls = pandas.read_excel(xls_file)
-        xls_content = xls.to_string(max_rows=None)
+        sheets = pandas.read_excel(xls_file, sheet_name=None)
+        xls_content = "\n".join(sheet.to_string(max_rows=None) for sheet in sheets.values() if len(sheet.columns))
         print(xls_content)
         return {
             "results": [
