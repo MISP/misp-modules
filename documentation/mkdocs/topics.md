@@ -32,10 +32,10 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Routing and ASN](topics.md#routing-and-asn) (12)
 * [Sandbox analysis](topics.md#sandbox-analysis) (28)
 * [Takedowns](topics.md#takedowns) (3)
-* [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (19)
+* [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (20)
 * [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (53)
 * [URLs and web archives](topics.md#urls-and-web-archives) (26)
-* [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (21)
+* [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (22)
 
 ## Alerts and incidents
 

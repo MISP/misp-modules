@@ -135,7 +135,7 @@ published. Pagination is bounded to 1000 pages, and `max_events` fails the job
 instead of silently truncating the feed.
 
 0DIN documents 25 requests per minute. The producer waits 2.4 seconds between
-pages, honors `Retry-After` on HTTP 429 and retries transient 5xx and request
+pages, honors `Retry-After` on HTTP 429 and retries transient 406/5xx and request
 errors with capped exponential backoff (2, 4 and 8 seconds), up to 4 attempts.
 A `Retry-After` longer than 60 seconds fails the job so the worker does not
 hammer a rate-limited service or sleep through a long penalty. HTTP 401, 403

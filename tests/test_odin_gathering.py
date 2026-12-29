@@ -564,6 +564,12 @@ def test_429_retry_after_and_backoff_limits(api):
 
     api["sleep"].reset_mock()
     api["calls"].clear()
+    api["replies"] = [(406, b"", {}), page_response([sample_record()], headers={})]
+    odin.gather({"format": "json"}, Mock())
+    api["sleep"].assert_called_once_with(odin.BACKOFF_BASE)
+
+    api["sleep"].reset_mock()
+    api["calls"].clear()
     api["replies"] = [(503, b"", {})] * 4
     with pytest.raises(ValueError, match="HTTP 503"):
         odin.gather({"format": "json"}, Mock())
