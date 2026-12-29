@@ -789,6 +789,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 
 ## Threat actors and campaigns
 
+* [0DIN](gathering.md#0din) · Gathering · `odin`
 * [BeaconBeagle Gathering](gathering.md#beaconbeagle-gathering) · Gathering · `beaconbeagle_gathering`
 * [BeaconBeagle Lookup](expansion.md#beaconbeagle-lookup) · Expansion · `beaconbeagle`
 * [CrowdStrike Falcon Actors](expansion.md#crowdstrike-falcon-actors) · Expansion · `crowdstrike_actor`
@@ -896,6 +897,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 
 ## Vulnerabilities and advisories
 
+* [0DIN](gathering.md#0din) · Gathering · `odin`
 * [BreachSpider Lookup](expansion.md#breachspider-lookup) · Expansion · `breachspider`
 * [Cisco PSIRT](expansion.md#cisco-psirt) · Expansion · `cisco_psirt`
 * [CPE Lookup](expansion.md#cpe-lookup) · Expansion · `cpe`

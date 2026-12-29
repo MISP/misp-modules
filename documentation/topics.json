@@ -740,6 +740,7 @@
     "expansion/trellix_insights_campaign",
     "expansion/vysion",
     "gathering/beaconbeagle_gathering",
+    "gathering/odin",
     "gathering/withaname"
   ],
   "Threat intelligence lookups": [
@@ -846,6 +847,7 @@
     "expansion/vulndb",
     "expansion/vulnerability_lookup",
     "expansion/vulners",
+    "gathering/odin",
     "import_mod/darkmoon_import"
   ]
 }

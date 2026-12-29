@@ -1,0 +1,131 @@
+{
+  "attributes": {
+    "detection-signature": {
+      "description": "A versioned 0DIN detection signature reported for the disclosure.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "multiple": true,
+      "to_ids": false,
+      "ui-priority": 8
+    },
+    "detail": {
+      "description": "The technical detail reported by 0DIN.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "to_ids": false,
+      "ui-priority": 6
+    },
+    "disclosed-at": {
+      "description": "When the disclosure moved to the disclosed state, in UTC.",
+      "disable_correlation": true,
+      "misp-attribute": "datetime",
+      "to_ids": false,
+      "ui-priority": 8
+    },
+    "metadata": {
+      "description": "A synthesized 0DIN report status entry as type: result.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "multiple": true,
+      "to_ids": false,
+      "ui-priority": 7
+    },
+    "model": {
+      "description": "An affected model and vendor reported by 0DIN.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "multiple": true,
+      "to_ids": false,
+      "ui-priority": 9
+    },
+    "published-at": {
+      "description": "When the disclosure was made public, in UTC, when reported by 0DIN.",
+      "disable_correlation": true,
+      "misp-attribute": "datetime",
+      "to_ids": false,
+      "ui-priority": 8
+    },
+    "reference": {
+      "description": "An external reference URL reported by 0DIN.",
+      "disable_correlation": true,
+      "misp-attribute": "link",
+      "multiple": true,
+      "to_ids": false,
+      "ui-priority": 7
+    },
+    "report-uuid": {
+      "description": "The 0DIN report or vulnerability UUID.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "to_ids": false,
+      "ui-priority": 10
+    },
+    "security-boundary": {
+      "description": "The 0DIN security boundary reported for the disclosure.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "to_ids": false,
+      "ui-priority": 9
+    },
+    "severity": {
+      "description": "The severity reported by 0DIN.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "to_ids": false,
+      "ui-priority": 10
+    },
+    "source": {
+      "description": "Whether 0DIN reported the disclosure internally or externally.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "to_ids": false,
+      "ui-priority": 6
+    },
+    "source-url": {
+      "description": "The 0DIN page for the disclosure.",
+      "disable_correlation": true,
+      "misp-attribute": "link",
+      "to_ids": false,
+      "ui-priority": 9
+    },
+    "summary": {
+      "description": "The short summary reported by 0DIN.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "to_ids": false,
+      "ui-priority": 8
+    },
+    "taxonomy": {
+      "description": "A 0DIN jailbreak taxonomy category:strategy:technique triplet.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "multiple": true,
+      "to_ids": false,
+      "ui-priority": 8
+    },
+    "title": {
+      "description": "The title of the 0DIN disclosure or threat-feed report.",
+      "disable_correlation": true,
+      "misp-attribute": "text",
+      "to_ids": false,
+      "ui-priority": 10
+    },
+    "updated-at": {
+      "description": "When 0DIN last updated the report, in UTC.",
+      "disable_correlation": true,
+      "misp-attribute": "datetime",
+      "to_ids": false,
+      "ui-priority": 8
+    }
+  },
+  "description": "A 0DIN GenAI vulnerability disclosure or licensed threat-feed report with its source context.",
+  "meta-category": "vulnerability",
+  "name": "odin-report",
+  "required": [
+    "report-uuid",
+    "title",
+    "source-url"
+  ],
+  "uuid": "cfe173a0-a088-4fe5-8f58-a36dd1102ed4",
+  "version": 1
+}
