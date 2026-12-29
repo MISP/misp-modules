@@ -21,7 +21,7 @@ feed in MISP.
 
 The public disclosures feed works without an API key. The licensed Threat
 Feed, including sample exploit prompts, requires a 0DIN Threat Feed key:
-[Get your own 0DIN Threat Feed key](https://0din.ai/contact?intent=intel-access&utm_source=misp&utm_medium=module&utm_campaign=threatfeed).
+[Get your own 0DIN Threat Feed key](https://0din.ai/contact?intent=intel-access&utm_source=misp&utm_medium=module&utm_campaign=threatfeed&utm_content=odin_guide_cta).
 
 ## Public disclosures
 
@@ -157,5 +157,5 @@ Requests use the following sources:
 
 - [0DIN public API definition](https://0din.ai/api-docs/v1/public.yaml)
 - [0DIN Threat Feed API documentation](https://0din.ai/docs/threat-feed/api)
-- [0DIN Threat Feed](https://0din.ai/marketing/threat_intel?utm_source=misp&utm_medium=module&utm_campaign=threatfeed)
-- [Get your own 0DIN Threat Feed key](https://0din.ai/contact?intent=intel-access&utm_source=misp&utm_medium=module&utm_campaign=threatfeed)
+- [0DIN Threat Feed](https://0din.ai/marketing/threat_intel?utm_source=misp&utm_medium=module&utm_campaign=threatfeed&utm_content=odin_guide_references)
+- [Get your own 0DIN Threat Feed key](https://0din.ai/contact?intent=intel-access&utm_source=misp&utm_medium=module&utm_campaign=threatfeed&utm_content=odin_guide_references_cta)

@@ -310,7 +310,7 @@ previously imported objects that are absent from a later export.
 The `odin` producer gathers public 0DIN GenAI vulnerability disclosures (STIX
 2.1 by default, or JSON with `format=json`) without an API key. A key for the
 licensed Threat Feed is available through
-[Get your own 0DIN Threat Feed key](https://0din.ai/contact?intent=intel-access&utm_source=misp&utm_medium=module&utm_campaign=threatfeed).
+[Get your own 0DIN Threat Feed key](https://0din.ai/contact?intent=intel-access&utm_source=misp&utm_medium=module&utm_campaign=threatfeed&utm_content=gathering_guide_cta).
 Configure the 0DIN Threat Feed API key in server-local module configuration and
 set `feed=threatfeed` to collect licensed Threat Feed JSON reports; the key is sent
 only in the `Authorization` header and is not stored in job status or the feed

@@ -15109,8 +15109,8 @@ Gather public 0DIN GenAI vulnerability disclosures or licensed 0DIN Threat Feed 
 >Paginated collection with stable report identities, complete source JSON, detection signatures and source context. Public disclosures need no key; threatfeed requires the API key. See https://github.com/MISP/misp-modules/blob/main/documentation/gathering/odin.md.
 
 - **references**:
-> - https://0din.ai/marketing/threat_intel?utm_source=misp&utm_medium=module&utm_campaign=threatfeed
-> - https://0din.ai/contact?intent=intel-access&utm_source=misp&utm_medium=module&utm_campaign=threatfeed
+> - https://0din.ai/marketing/threat_intel?utm_source=misp&utm_medium=module&utm_campaign=threatfeed&utm_content=module_info_references
+> - https://0din.ai/contact?intent=intel-access&utm_source=misp&utm_medium=module&utm_campaign=threatfeed&utm_content=module_info_references_cta
 > - https://0din.ai/docs/threat-feed/api
 > - https://0din.ai/api-docs/v1/public.yaml
 
