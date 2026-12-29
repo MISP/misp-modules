@@ -16,7 +16,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Detection rules and queries](topics.md#detection-rules-and-queries) (27)
 * [Digital forensics](topics.md#digital-forensics) (18)
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (36)
-* [Domains and WHOIS](topics.md#domains-and-whois) (24)
+* [Domains and WHOIS](topics.md#domains-and-whois) (25)
 * [Email and phishing](topics.md#email-and-phishing) (22)
 * [Endpoint security](topics.md#endpoint-security) (64)
 * [Examples and testing](topics.md#examples-and-testing) (4)
@@ -349,6 +349,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 
 * [APIFreaks Lookup](expansion.md#apifreaks-lookup) · Expansion · `apifreaks`
 * [APIVoid](expansion.md#apivoid) · Expansion · `apivoid`
+* [BulkSearch WHOIS Lookup](expansion.md#bulksearch-whois-lookup) · Expansion · `bulksearch`
 * [Cisco Umbrella Destination Enforcement](action_mod.md#cisco-umbrella-destination-enforcement) · Action · `cisco_umbrella_enforcement`
 * [Cisco Umbrella Investigate](expansion.md#cisco-umbrella-investigate) · Expansion · `cisco_umbrella`
 * [DBL Spamhaus Lookup](expansion.md#dbl-spamhaus-lookup) · Expansion · `dbl_spamhaus`
