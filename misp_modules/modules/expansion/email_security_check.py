@@ -1,3 +1,4 @@
+import copy
 import json
 
 try:
@@ -59,7 +60,7 @@ DKIM_SELECTORS = [
 ]
 
 
-def _query_txt(domain):
+def _query_txt(domain, resolver):
     try:
         answers = resolver.resolve(domain, "TXT")
         return [str(rdata).strip('"') for rdata in answers]
@@ -67,16 +68,16 @@ def _query_txt(domain):
         return []
 
 
-def _check_spf(domain):
-    records = _query_txt(domain)
+def _check_spf(domain, resolver):
+    records = _query_txt(domain, resolver)
     spf = [r for r in records if r.startswith("v=spf1")]
     if spf:
         return {"status": "FOUND", "record": spf[0]}
     return {"status": "MISSING", "record": None}
 
 
-def _check_dmarc(domain):
-    records = _query_txt(f"_dmarc.{domain}")
+def _check_dmarc(domain, resolver):
+    records = _query_txt(f"_dmarc.{domain}", resolver)
     dmarc = [r for r in records if r.startswith("v=DMARC1")]
     if dmarc:
         policy = "none"
@@ -88,18 +89,18 @@ def _check_dmarc(domain):
     return {"status": "MISSING", "record": None, "policy": None}
 
 
-def _check_dkim(domain):
+def _check_dkim(domain, resolver):
     found = []
     for selector in DKIM_SELECTORS:
-        records = _query_txt(f"{selector}._domainkey.{domain}")
+        records = _query_txt(f"{selector}._domainkey.{domain}", resolver)
         dkim = [r for r in records if "DKIM1" in r or "k=" in r or "p=" in r]
         if dkim:
             found.append({"selector": selector, "record": dkim[0]})
     return found
 
 
-def _check_mta_sts(domain):
-    records = _query_txt(f"_mta-sts.{domain}")
+def _check_mta_sts(domain, resolver):
+    records = _query_txt(f"_mta-sts.{domain}", resolver)
     sts = [r for r in records if r.startswith("v=STSv1")]
     if sts:
         return {"status": "FOUND", "record": sts[0]}
@@ -121,13 +122,16 @@ def handler(q=False):
 
     domain = attribute["value"]
 
+    dns_resolver = resolver
     if request.get("config", {}).get("custom_resolver"):
-        resolver.nameservers = [request["config"]["custom_resolver"]]
+        # The resolver of the module is shared by all requests.
+        dns_resolver = copy.copy(resolver)
+        dns_resolver.nameservers = [request["config"]["custom_resolver"]]
 
-    spf = _check_spf(domain)
-    dmarc = _check_dmarc(domain)
-    dkim = _check_dkim(domain)
-    mta_sts = _check_mta_sts(domain)
+    spf = _check_spf(domain, dns_resolver)
+    dmarc = _check_dmarc(domain, dns_resolver)
+    dkim = _check_dkim(domain, dns_resolver)
+    mta_sts = _check_mta_sts(domain, dns_resolver)
 
     event = MISPEvent()
     initial_attribute = MISPAttribute()
