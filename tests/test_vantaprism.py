@@ -78,6 +78,23 @@ def test_domain_returns_only_typed_aggregate_fields():
     assert "excluded-" not in json.dumps(result)
 
 
+@pytest.mark.parametrize(
+    ("employee", "user", "expected"),
+    [
+        ("2026-03-01", "2026-03-05", "2026-03-05T00:00:00+00:00"),
+        ("2026-03-09", "2026-03-05", "2026-03-09T00:00:00+00:00"),
+        (None, "2026-03-05", "2026-03-05T00:00:00+00:00"),
+        (None, None, None),
+    ],
+)
+def test_last_seen_is_the_most_recent_compromise_date(employee, user, expected):
+    data = _data(last_employee_compromised=employee, last_user_compromised=user)
+    result, _ = _run(_query(), _response(data))
+    (obj,) = result["results"]["Object"]
+    assert obj.get("last_seen") == expected
+    assert "first_seen" not in obj
+
+
 def test_hostname_is_described_by_its_registrable_domain():
     result, get = _run(_query("vpn.example.com", kind="hostname"), _response(_data()))
     assert get.call_args.kwargs["params"] == {"value": "vpn.example.com"}

@@ -127,6 +127,10 @@ def _exposure_object(domain, source_uuid, data):
     obj.add_attribute("reference", value=REFERENCE, to_ids=False)
     for relation, value in statistics.items():
         obj.add_attribute(relation, value=value, to_ids=False)
+    # The API gives the latest compromise dates but not the first one, so first_seen stays unset.
+    dates = [value for value in statistics.values() if isinstance(value, datetime)]
+    if dates:
+        obj.last_seen = max(dates)
     obj.add_reference(source_uuid, "describes")
     return obj
 
