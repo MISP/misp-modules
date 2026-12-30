@@ -62,7 +62,7 @@ DKIM_SELECTORS = [
 def _query_txt(domain):
     try:
         answers = resolver.resolve(domain, "TXT")
-        return [str(rdata).strip('"') for rdata in answers]
+        return [b"".join(rdata.strings).decode("utf-8", errors="replace") for rdata in answers]
     except Exception:
         return []
 
