@@ -11,7 +11,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Case management](topics.md#case-management) (14)
 * [Certificates and keys](topics.md#certificates-and-keys) (23)
 * [Cryptocurrency and finance](topics.md#cryptocurrency-and-finance) (10)
-* [Data breaches and exposure](topics.md#data-breaches-and-exposure) (7)
+* [Data breaches and exposure](topics.md#data-breaches-and-exposure) (8)
 * [Data conversion and reporting](topics.md#data-conversion-and-reporting) (17)
 * [Detection rules and queries](topics.md#detection-rules-and-queries) (27)
 * [Digital forensics](topics.md#digital-forensics) (18)
@@ -232,6 +232,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Have I Been Pwned Lookup](expansion.md#have-i-been-pwned-lookup) · Expansion · `hibp`
 * [Hudson Rock Cavalier Domain Overview](expansion.md#hudson-rock-cavalier-domain-overview) · Expansion · `hudson_rock_cavalier`
 * [RansomLook Lookup](expansion.md#ransomlook-lookup) · Expansion · `ransomlook`
+* [VantaPrism Domain Infostealer Exposure](expansion.md#vantaprism-domain-infostealer-exposure) · Expansion · `vantaprism`
 * [Vysion Enrich](expansion.md#vysion-enrich) · Expansion · `vysion`
 * [XposedOrNot Lookup](expansion.md#xposedornot-lookup) · Expansion · `xposedornot`
 
