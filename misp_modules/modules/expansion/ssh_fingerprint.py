@@ -43,9 +43,7 @@ def _grab_ssh_banner(ip, port=22, timeout=5):
         "error": None,
     }
     try:
-        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        sock.settimeout(timeout)
-        sock.connect((ip, port))
+        sock = socket.create_connection((ip, port), timeout=timeout)
 
         banner = sock.recv(256).decode("utf-8", errors="replace").strip()
         result["banner"] = banner
