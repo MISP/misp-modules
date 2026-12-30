@@ -127,6 +127,12 @@ def test_expansion_output_metadata(path):
             assert not missing, f"{path.stem} must declare {sorted(missing)} in {key} (from {source.name})"
 
 
+@pytest.mark.parametrize("name", ["email_security_check", "ssh_fingerprint", "tls_certificate_check"])
+def test_version_exposes_module_settings(name):
+    module = pytest.importorskip(f"{expansion.__name__}.{name}", exc_type=ImportError)
+    assert module.version().get("config") == module.moduleconfig
+
+
 @pytest.fixture(scope="module")
 def topic_catalog():
     return json.loads((Path(__file__).resolve().parents[1] / "documentation/topics.json").read_text())

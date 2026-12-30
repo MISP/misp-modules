@@ -2797,6 +2797,9 @@ Check email security posture (SPF, DKIM, DMARC, MTA-STS) for a domain.
 - **features**:
 >The module takes a domain or hostname attribute as input and queries DNS for email security records: SPF (TXT), DMARC (_dmarc), DKIM (common selectors), and MTA-STS (_mta-sts). Returns structured MISP attributes with a domain-ip object linking the findings to the queried domain.
 
+- **config**:
+>custom_resolver
+
 - **input**:
 >A domain or hostname attribute.
 
@@ -9204,6 +9207,10 @@ Grab SSH server fingerprint from an IP and return as passive-ssh MISP object.
 - **features**:
 >The module takes an IP address attribute as input, connects to port 22, performs the SSH protocol version exchange and key exchange init to extract the server host key algorithms and SSH banner. Returns a structured passive-ssh MISP object. Useful for detecting MitM attacks or verifying server identity.
 
+- **config**:
+> - port
+> - timeout
+
 - **input**:
 >An IP address attribute (ip-src or ip-dst).
 
@@ -9753,6 +9760,10 @@ Extract TLS certificate details from a domain and return as x509 MISP object.
 
 - **features**:
 >The module takes a domain or hostname attribute as input, connects to port 443, performs a TLS handshake and extracts certificate details. Returns a structured x509 MISP object with subject, issuer, validity, SANs, serial number, and protocol version. No external API required.
+
+- **config**:
+> - port
+> - timeout
 
 - **input**:
 >A domain or hostname attribute.
