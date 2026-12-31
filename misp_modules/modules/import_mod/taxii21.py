@@ -84,6 +84,11 @@ userConfig = {
         "type": "String",
         "message": "Password for TAXII server authentication, if necessary",
     },
+    "verify_ssl": {
+        "type": "Boolean",
+        "message": "Verify SSL certificate (default true)",
+        "checked": "True",
+    },
 }
 
 # Paging will be handled transparently by this module, so user-defined
@@ -93,7 +98,7 @@ userConfig = {
 # This module will not process more than this number of STIX objects in total
 # from a TAXII server in one module invocation (across all pages), to limit
 # resource consumption.
-moduleconfig = ["stix_object_limit"]
+moduleconfig = ["stix_object_limit", "verify_ssl"]
 
 
 # In case there is neither an admin nor user setting given.
@@ -122,7 +127,9 @@ Config = collections.namedtuple(
         "stix_object_limit",
         "username",
         "password",
+        "verify_ssl",
     ],
+    defaults=(True,),
 )
 
 
@@ -169,6 +176,24 @@ def _normalize_multi_values(value):
     return value
 
 
+def _parse_verify_ssl(value):
+    if value is None:
+        return True
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, int):
+        if value in (0, 1):
+            return bool(value)
+        raise ConfigError("Invalid verify_ssl setting: must be a boolean.")
+    if isinstance(value, str):
+        normalized = value.strip().lower()
+        if normalized in ("", "true", "1"):
+            return True
+        if normalized in ("false", "0"):
+            return False
+    raise ConfigError("Invalid verify_ssl setting: must be a boolean.")
+
+
 def _get_config(config):
     """
     Combine user, admin, and default config settings to produce a config
@@ -194,6 +219,7 @@ def _get_config(config):
     password = config.get("password")
     admin_stix_object_limit = config.get("stix_object_limit")
     user_stix_object_limit = config.get("STIX object limit")
+    verify_ssl = _parse_verify_ssl(config.get("verify_ssl"))
 
     if admin_stix_object_limit:
         admin_stix_object_limit = int(admin_stix_object_limit)
@@ -247,6 +273,7 @@ def _get_config(config):
         stix_object_limit,
         username,
         password,
+        verify_ssl,
     )
 
     return config_obj
@@ -261,7 +288,12 @@ def _query_taxii(config):
     :return: A dict containing a misp-modules response
     """
 
-    collection = taxii2client.Collection(config.url, user=config.username, password=config.password)
+    collection = taxii2client.Collection(
+        config.url,
+        user=config.username,
+        password=config.password,
+        verify=config.verify_ssl,
+    )
 
     # No point in asking for more than our overall limit.
     page_size = min(_PAGE_SIZE, config.stix_object_limit)
