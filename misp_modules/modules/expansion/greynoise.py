@@ -128,11 +128,11 @@ class GreyNoiseParser:
                 misperrors["error"] = f"An error occurred while querying GreyNoise: {response.get('error')}"
                 return misperrors
 
-            if response.get("business_services_intelligenice", {}).get("trust_level"):
-                if response.get("business_services_intelligenice", {}).get("trust_level") == "1":
-                    response["business_services_intelligenice"]["trust_level"] = "1 - Reasonably Ignore"
-                if response.get("business_services_intelligenice", {}).get("trust_level") == "2":
-                    response["business_services_intelligenice"]["trust_level"] = "2 - Commonly Seen"
+            if response.get("business_service_intelligence", {}).get("trust_level"):
+                if response.get("business_service_intelligence", {}).get("trust_level") == "1":
+                    response["business_service_intelligence"]["trust_level"] = "1 - Reasonably Ignore"
+                if response.get("business_service_intelligence", {}).get("trust_level") == "2":
+                    response["business_service_intelligence"]["trust_level"] = "2 - Commonly Seen"
 
             response["internet_scanner_intelligence"]["link"] = "https://viz.greynoise.io/ip/" + self.attribute.value
             response["internet_scanner_intelligence"]["noise"] = response["internet_scanner_intelligence"]["found"]
@@ -219,11 +219,11 @@ class GreyNoiseParser:
                 misperrors["error"] = f"An error occurred while querying GreyNoise: {response.get('error')}"
                 return misperrors
 
-            if response.get("business_services_intelligenice", {}).get("trust_level"):
-                if response.get("business_services_intelligenice", {}).get("trust_level") == "1":
-                    response["business_services_intelligenice"]["trust_level"] = "1 - Reasonably Ignore"
-                if response.get("business_services_intelligenice", {}).get("trust_level") == "2":
-                    response["business_services_intelligenice"]["trust_level"] = "2 - Commonly Seen"
+            if response.get("business_service_intelligence", {}).get("trust_level"):
+                if response.get("business_service_intelligence", {}).get("trust_level") == "1":
+                    response["business_service_intelligence"]["trust_level"] = "1 - Reasonably Ignore"
+                if response.get("business_service_intelligence", {}).get("trust_level") == "2":
+                    response["business_service_intelligence"]["trust_level"] = "2 - Commonly Seen"
 
             response["internet_scanner_intelligence"]["link"] = "https://viz.greynoise.io/ip/" + self.attribute.value
             response["internet_scanner_intelligence"]["noise"] = response["internet_scanner_intelligence"]["found"]
