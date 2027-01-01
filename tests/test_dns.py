@@ -1,6 +1,8 @@
 import json
 from unittest.mock import call, patch
 
+import pytest
+
 from misp_modules.modules.expansion import dns as dns_module
 from misp_modules.modules.expansion import reversedns
 
@@ -81,6 +83,21 @@ def test_dns_composite_queries_the_domain():
     result, mock_resolver = _run(dns_module, attribute, {"A": ["149.13.33.14"]})
     assert mock_resolver.return_value.resolve.call_args.args[0] == "circl.lu"
     assert ("queried-domain", "circl.lu") in _values(_object(result, "dns-record"))
+
+
+@pytest.mark.parametrize(
+    "config, expected",
+    [
+        ({}, "8.8.8.8"),
+        ({"nameserver": None}, "8.8.8.8"),
+        ({"nameserver": ""}, "8.8.8.8"),
+        ({"nameserver": "192.0.2.53"}, "192.0.2.53"),
+    ],
+)
+def test_dns_nameserver(config, expected):
+    attribute = {"type": "domain", "value": "circl.lu", "uuid": UUID}
+    _, mock_resolver = _run(dns_module, attribute, {"A": ["149.13.33.14"]}, config=config)
+    assert mock_resolver.return_value.nameservers == [expected]
 
 
 def test_dns_nxdomain_returns_error():
