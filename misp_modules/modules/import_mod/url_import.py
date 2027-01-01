@@ -75,15 +75,12 @@ def getUploadedData(request):
 
 
 def getPassedConfig(request):
-    try:
-        for k, v in userConfig.items():
-            if v["type"] == "Boolean":
-                request["config"][k] = bool(request["config"][k])
-    except KeyError:
-        request["config"] = {
-            "include_scheme": False,
-        }
-    return request["config"]
+    config = request.get("config") or {}
+    for k, v in userConfig.items():
+        if v["type"] == "Boolean":
+            # MISP sends an unchecked option as the string "0"
+            config[k] = str(config.get(k)).lower() in ("1", "true")
+    return config
 
 
 def introspection():
