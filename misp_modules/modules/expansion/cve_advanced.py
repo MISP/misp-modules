@@ -188,16 +188,17 @@ def handler(q=False):
     if attribute.get("type") != "vulnerability":
         misperrors["error"] = "Vulnerability id missing."
         return misperrors
-    api_url = check_url(request["config"]["custom_API"]) if request.get("config", {}).get("custom_API") else cveapi_url
+    config = request.get("config") or {}
+    api_url = check_url(config["custom_API"]) if config.get("custom_API") else cveapi_url
     r = requests.get(f"{api_url}cve/{attribute['value']}")
     if r.status_code == 200:
         vulnerability = r.json()
         if not vulnerability:
             misperrors["error"] = "Non existing CVE"
-            return misperrors["error"]
+            return misperrors
     else:
         misperrors["error"] = "API not accessible"
-        return misperrors["error"]
+        return misperrors
     parser = VulnerabilityParser(attribute, api_url)
     parser.parse_vulnerability_information(vulnerability)
     return parser.get_result()
