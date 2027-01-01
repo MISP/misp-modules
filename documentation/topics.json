@@ -596,6 +596,7 @@
     "import_mod/vmray_summary_json_import"
   ],
   "Messaging and notifications": [
+    "action_mod/arabybot",
     "action_mod/irc",
     "action_mod/matrix",
     "action_mod/mattermost",
