@@ -3,7 +3,7 @@ import binascii
 import csv
 import io
 
-from pymisp import MISPEvent, MISPObject
+from pymisp import MISPEvent, MISPObject, NewAttributeError
 
 moduleinfo = {
     "version": "0.3",
@@ -182,21 +182,18 @@ class CsvParser:
             for line in self.data:
                 attribute = self.__score_mapping[score](line, attribute_indexes)
                 object_id = line[object_id_index]
-                if object_id:
-                    if object_id not in objects:
-                        misp_object = MISPObject(line[name_index])
-                        if id_name == "object_uuid":
-                            misp_object.uuid = object_id
-                        objects[object_id] = misp_object
-                    objects[object_id].add_attribute(**attribute)
+                if object_id and "object_relation" in attribute:
+                    self.__add_object_attribute(objects, object_id, line[name_index], attribute)
                 else:
-                    self.misp_event.add_attribute(**attribute)
-            for misp_object in objects.values():
+                    self.__add_event_attribute(attribute)
+            for object_id, misp_object in objects.items():
+                if id_name == "object_uuid":
+                    misp_object.uuid = object_id
                 self.misp_event.add_object(**misp_object)
         else:
             for line in self.data:
                 attribute = self.__score_mapping[score](line, attribute_indexes)
-                self.misp_event.add_attribute(**attribute)
+                self.__add_event_attribute(attribute)
 
     ################################################################################
     #               Parsing csv data containing fields that are not                #
@@ -208,17 +205,18 @@ class CsvParser:
         score = self.__get_score()
         if attribute_indexes:
             for line in self.data:
-                try:
-                    base_attribute = self.__score_mapping[score](line, attribute_indexes)
-                except IndexError:
-                    continue
+                base_attribute = self.__score_mapping[score](line, attribute_indexes)
                 for index in types_indexes:
+                    if not line[index]:
+                        continue
                     attribute = {"type": self.header[index], "value": line[index]}
                     attribute.update(base_attribute)
                     self.misp_event.add_attribute(**attribute)
         else:
             for line in self.data:
                 for index in types_indexes:
+                    if not line[index]:
+                        continue
                     self.misp_event.add_attribute(**{"type": self.header[index], "value": line[index]})
 
     ################################################################################
@@ -250,16 +248,16 @@ class CsvParser:
                     attribute_fields,
                     (a_uuid, category, _type, value, comment, ids, timestamp),
                 )
+                if v.strip('"')
             }
-            attribute["to_ids"] = True if attribute["to_ids"] == "1" else False
+            attribute["to_ids"] = attribute.get("to_ids") == "1"
             if tag:
                 attribute["Tag"] = [{"name": t.strip()} for t in tag.split(",")]
-            if relation:
-                if o_uuid not in objects:
-                    objects[o_uuid] = MISPObject(name)
-                objects[o_uuid].add_attribute(relation, **attribute)
+            if relation and (o_uuid or name):
+                attribute["object_relation"] = relation
+                self.__add_object_attribute(objects, o_uuid, name, attribute)
             else:
-                self.misp_event.add_attribute(**attribute)
+                self.__add_event_attribute(attribute)
         for uuid, misp_object in objects.items():
             misp_object.uuid = uuid
             self.misp_event.add_object(**misp_object)
@@ -267,6 +265,24 @@ class CsvParser:
     ################################################################################
     #                              Utility functions                               #
     ################################################################################
+
+    def __add_event_attribute(self, attribute):
+        if "type" in attribute and "value" in attribute:
+            self.misp_event.add_attribute(**attribute)
+
+    @staticmethod
+    def __add_object_attribute(objects, object_id, name, attribute):
+        if "value" not in attribute:
+            return
+        misp_object = objects[object_id] if object_id in objects else MISPObject(name)
+        try:
+            misp_object.add_attribute(**attribute)
+        except NewAttributeError:
+            # Without a type, PyMISP uses the one from the object template, and raises if there is none
+            if "type" in attribute:
+                raise
+            return
+        objects[object_id] = misp_object
 
     def __create_attribute_check_category(self, line, indexes):
         attribute = self.__create_standard_attribute(line, indexes)
@@ -447,7 +463,8 @@ def dict_handler(request: dict):
             }
     from_misp = all(h in misp_extended_csv_header or h in ("", " ", "_", "object_id") for h in header)
     if from_misp:
-        if not __any_mandatory_misp_field(header):
+        # The type can only be left out for objects, when their template provides it
+        if "value" not in header or not ("type" in header or "object_name" in header):
             return {
                 "error": "Please make sure the data you try to import can be identified with a type/value combinaison."
             }
@@ -462,6 +479,8 @@ def dict_handler(request: dict):
                     )
                 )
             }
+    # Spreadsheets often leave out trailing empty cells
+    data = [line + ("",) * (len(header) - len(line)) for line in data]
     csv_parser = CsvParser(
         header,
         has_header,
