@@ -1,3 +1,4 @@
+import ipaddress
 import json
 
 import dns.resolver
@@ -100,8 +101,6 @@ rbls = (
 _NOT_LISTED = (
     dns.resolver.NXDOMAIN,
     dns.resolver.NoAnswer,
-    dns.resolver.NoNameservers,
-    dns.exception.Timeout,
 )
 
 
@@ -130,7 +129,10 @@ def handler(q=False):
     if attribute["type"] not in mispattributes["input"]:
         misperrors["error"] = "Unsupported attributes type"
         return misperrors
-    ip = attribute["value"]
+    try:
+        ip = ipaddress.ip_address(attribute["value"])
+    except ValueError:
+        return {"error": f"{attribute['value']} is not a valid IP address."}
 
     resolver = dns.resolver.Resolver()
     try:
@@ -142,7 +144,8 @@ def handler(q=False):
 
     infos = {}
     failures = []
-    ipRev = ".".join(ip.split(".")[::-1])
+    # Reversed octets for IPv4, reversed nibbles for IPv6 (RFC 5782)
+    ipRev = ip.reverse_pointer.rsplit(".", 2)[0]
     for rbl in rbls:
         query = "{}.{}".format(ipRev, rbl)
         try:
