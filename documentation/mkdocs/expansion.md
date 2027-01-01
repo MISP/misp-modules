@@ -4805,12 +4805,15 @@ Query Joe Sandbox API with a submission url to get the json report and extract i
 >Even if the introspection will allow all kinds of links to call this module, obviously only the ones presenting a sample or url submission in the Joe Sandbox API will return results.
 >
 >To make it work you will need to fill the 'apikey' configuration with your Joe Sandbox API key and provide a valid link as input.
+>
+>Set 'malicious_only' to 'true' to leave out the domains, IP addresses, URLs and dropped files that Joe Sandbox does not mark as malicious, as well as the network connections that involve none of the remaining IP addresses. The analysed sample or URL, the processes and their file and registry activities are always returned.
 
 - **config**:
 > - apiurl
 > - apikey
 > - import_executable
 > - import_mitre_attack
+> - malicious_only
 
 - **input**:
 >Link of a Joe Sandbox sample or url submission.

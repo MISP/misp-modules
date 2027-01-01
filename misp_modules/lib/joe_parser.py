@@ -36,6 +36,7 @@ class JoeParser:
 
         self.import_executable = config["import_executable"]
         self.create_mitre_attack = config["mitre_attack"]
+        self.malicious_only = config.get("malicious_only", False)
 
     def parse_data(self, data):
         self.data = data
@@ -55,6 +56,16 @@ class JoeParser:
 
         if self.create_mitre_attack:
             self.parse_mitre_attack()
+
+    def is_wanted(self, entry):
+        return not self.malicious_only or entry.get("@malicious") == "true"
+
+    def get_wanted_ips(self):
+        entries = []
+        for info, field in (("domaininfo", "domain"), ("ipinfo", "ip")):
+            if self.data[info]:
+                entries.extend(self.data[info][field])
+        return {entry["@ip"] for entry in entries if self.is_wanted(entry)}
 
     def build_references(self):
         for misp_object in self.misp_event.objects:
@@ -80,6 +91,8 @@ class JoeParser:
         droppedinfo = self.data["droppedinfo"]
         if droppedinfo:
             for droppedfile in droppedinfo["hash"]:
+                if not self.is_wanted(droppedfile):
+                    continue
                 file_object = MISPObject("file")
                 for key, mapping in dropped_file_mapping.items():
                     if droppedfile.get(key) is not None:
@@ -136,6 +149,10 @@ class JoeParser:
                         "%b %d, %Y %H:%M:%S.%f",
                     )
                     connections[tuple(packet.get(field) for field in network_behavior_fields)][protocol].add(timestamp)
+        if self.malicious_only:
+            # Packets carry no verdict, the one given for the IP addresses is used instead.
+            wanted_ips = self.get_wanted_ips()
+            connections = {key: data for key, data in connections.items() if not wanted_ips.isdisjoint(key[:2])}
         for connection, data in connections.items():
             attributes = self.prefetch_attributes_data(connection)
             if len(data.keys()) == len(set(protocols[protocol] for protocol in data.keys())):
@@ -515,6 +532,8 @@ class JoeParser:
         domaininfo = self.data["domaininfo"]
         if domaininfo:
             for domain in domaininfo["domain"]:
+                if not self.is_wanted(domain):
+                    continue
                 if domain["@ip"] != "unknown":
                     domain_object = MISPObject("domain-ip")
                     for key, mapping in domain_object_mapping.items():
@@ -534,6 +553,8 @@ class JoeParser:
         ipinfo = self.data["ipinfo"]
         if ipinfo:
             for ip in ipinfo["ip"]:
+                if not self.is_wanted(ip):
+                    continue
                 attribute = MISPAttribute()
                 attribute.from_dict(**{"type": "ip-dst", "value": ip["@ip"], "to_ids": False})
                 self.misp_event.add_attribute(**attribute)
@@ -542,6 +563,8 @@ class JoeParser:
         urlinfo = self.data["urlinfo"]
         if urlinfo:
             for url in urlinfo["url"]:
+                if not self.is_wanted(url):
+                    continue
                 target_id = int(url["@targetid"])
                 current_path = url["@currentpath"]
                 attribute = MISPAttribute()
