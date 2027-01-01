@@ -1,7 +1,9 @@
 import json
 from unittest.mock import patch
 
+import dns.exception
 import dns.resolver
+import pytest
 from dns.name import LabelTooLong
 
 from misp_modules.modules.expansion import btc_scam_check, dbl_spamhaus, rbl
@@ -72,6 +74,40 @@ def test_rbl_resolver_failure_is_not_reported_as_a_clean_negative():
     error = _rbl_run(attribute, resolve)["error"]
     assert error.startswith("Not able to query the RBLs")
     assert "No data found" not in error
+
+
+@pytest.mark.parametrize("failure", [dns.resolver.NoNameservers, dns.exception.Timeout])
+def test_rbl_unreachable_resolver_is_not_reported_as_a_clean_negative(failure):
+    def resolve(name, rdtype):
+        raise failure
+
+    attribute = {"type": "ip-src", "value": "8.8.8.8", "uuid": UUID}
+    assert _rbl_run(attribute, resolve)["error"].startswith("Not able to query the RBLs")
+
+
+def test_rbl_one_dead_zone_does_not_hide_a_clean_negative():
+    def resolve(name, rdtype):
+        raise dns.exception.Timeout if name.endswith("zen.spamhaus.org") else dns.resolver.NXDOMAIN
+
+    attribute = {"type": "ip-src", "value": "8.8.8.8", "uuid": UUID}
+    assert _rbl_run(attribute, resolve)["error"] == "No data found by querying known RBLs"
+
+
+def test_rbl_ipv6_address_is_queried_by_nibble():
+    nibbles = "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2"
+
+    def resolve(name, rdtype):
+        if name == f"{nibbles}.zen.spamhaus.org":
+            return ['"listed"']
+        raise dns.resolver.NXDOMAIN
+
+    attribute = {"type": "ip-src", "value": "2001:db8::1", "uuid": UUID}
+    assert len(_objects(_rbl_run(attribute, resolve))) == 1
+
+
+def test_rbl_invalid_address_returns_error():
+    attribute = {"type": "ip-src", "value": "192.0.2.0/24", "uuid": UUID}
+    assert "not a valid IP address" in _rbl_run(attribute, AssertionError)["error"]
 
 
 # ------------------------------------------------------------- dbl_spamhaus
