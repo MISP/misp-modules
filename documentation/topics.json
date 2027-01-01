@@ -300,6 +300,7 @@
     "action_mod/watcher_domain",
     "expansion/apifreaks",
     "expansion/apivoid",
+    "expansion/bulksearch",
     "expansion/cisco_umbrella",
     "expansion/dbl_spamhaus",
     "expansion/dnsdumpster",

@@ -908,6 +908,38 @@ An expansion hover module to get a blockchain balance from a BTC address in MISP
 
 -----
 
+#### [BulkSearch WHOIS Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bulksearch.py)
+
+**Topics** [Domains and WHOIS](topics.md#domains-and-whois) · **Module** `bulksearch`
+
+An expansion module for the BulkSearch API (https://bulksearch.domains). It returns the WHOIS or RDAP registration of a domain.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/bulksearch.py)]
+
+- **features**:
+>The module takes a domain or a hostname and queries the /v1/domain endpoint of the BulkSearch API. A hostname is looked up as its registrable domain.
+>
+>The response is mapped to a whois object (registrar, creation, update and expiry dates, nameservers and the registrant contact where the registry publishes it). The text attribute of the object has the state of the domain, its registry status codes and when the registry was last asked.
+>
+>The answers come from a database. When it holds no recent registry answer for the domain, a lookup is queued and the module says so: query again after a few minutes.
+
+- **config**:
+>apikey
+
+- **input**:
+>A domain or a hostname.
+
+- **output**:
+>A whois object describing the registration of the domain.
+
+- **references**:
+> - https://bulksearch.domains/docs
+> - https://api.bulksearch.domains/openapi.json
+
+- **requirements**:
+>A BulkSearch API key (free at https://bulksearch.domains/account with 1,000 lookups a month).
+
+-----
+
 #### [CAPE Sandbox Enrichment](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/cape_sandbox.py)
 
 **Topics** [Malware and file reputation](topics.md#malware-and-file-reputation), [Sandbox analysis](topics.md#sandbox-analysis) · **Module** `cape_sandbox`
