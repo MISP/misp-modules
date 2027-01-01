@@ -1,7 +1,9 @@
 import json
 from unittest.mock import patch
 
+import dns.exception
 import dns.resolver
+import pytest
 from dns.name import LabelTooLong
 
 from misp_modules.modules.expansion import btc_scam_check, dbl_spamhaus, rbl
@@ -158,6 +160,23 @@ def test_btc_scam_check_invalid_address_returns_error():
 
     attribute = {"type": "btc", "value": "x" * 100, "uuid": UUID}
     assert "probably not a valid BTC address" in _btc_run(attribute, resolve)["error"]
+
+
+def test_btc_scam_check_name_without_txt_record_is_not_listed():
+    def resolve(*args):
+        raise dns.resolver.NoAnswer
+
+    attribute = {"type": "btc", "value": "1ES14c7qLb5CYhLMUekctxLgc1FV2Ti9DA", "uuid": UUID}
+    assert "is not known as a scam address" in _btc_run(attribute, resolve)["error"]
+
+
+@pytest.mark.parametrize("failure", [dns.resolver.NoNameservers, dns.exception.Timeout])
+def test_btc_scam_check_resolver_failure_returns_error(failure):
+    def resolve(*args):
+        raise failure
+
+    attribute = {"type": "btc", "value": "1ES14c7qLb5CYhLMUekctxLgc1FV2Ti9DA", "uuid": UUID}
+    assert _btc_run(attribute, resolve)["error"].startswith("Not able to query bl.btcblack.it")
 
 
 def test_all_three_are_misp_standard():

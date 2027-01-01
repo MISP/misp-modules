@@ -1,7 +1,8 @@
 import json
 
+from dns.exception import DNSException
 from dns.name import LabelTooLong
-from dns.resolver import NXDOMAIN, Resolver
+from dns.resolver import NXDOMAIN, NoAnswer, Resolver
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
 from . import check_input_attribute, standard_error_message
@@ -57,11 +58,14 @@ def handler(q=False):
     query = f"{btc}.{url}"
     try:
         listing = " - ".join([str(r) for r in resolver.resolve(query, "TXT")])[1:-1]
-    except NXDOMAIN:
+    except (NXDOMAIN, NoAnswer):
         # A clean negative: the list says nothing about this address.
         return {"error": f"{btc} is not known as a scam address."}
     except LabelTooLong:
         return {"error": f"{btc} is probably not a valid BTC address."}
+    except DNSException as e:
+        # The resolver failed, which says nothing about the address.
+        return {"error": f"Not able to query {url}: {e}"}
 
     misp_event = MISPEvent()
     input_attribute = MISPAttribute()
