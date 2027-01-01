@@ -183,7 +183,7 @@ class GreyNoiseParser:
                             "destination_countries",
                             "destination_country_codes",
                         ]:
-                            response["internet_scanner_intelligence"][feature] = ", ".join(
+                            response["internet_scanner_intelligence"]["metadata"][feature] = ", ".join(
                                 response.get("internet_scanner_intelligence", {}).get("metadata", {}).get(feature)
                             )
                         attribute = {
