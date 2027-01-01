@@ -61,6 +61,7 @@ tags from the `misp-gathering` taxonomy:
 | BeaconBeagle (all datasets) | `misp-gathering:module="beaconbeagle_gathering"` | `misp-gathering:source="beaconbeagle.com"` |
 | Offensive Agency | `misp-gathering:module="offensive_agency"` | `misp-gathering:source="offensive.agency"` |
 | SinkDB | `misp-gathering:module="sinkdb"` | `misp-gathering:source="sinkdb.abuse.ch"` |
+| 0DIN | `misp-gathering:module="odin"` | `misp-gathering:source="0din.ai"` |
 
 `module` identifies the collector by its `/modules` identifier; `source`
 identifies the upstream provider by its canonical domain. Add values to the
@@ -303,6 +304,31 @@ durable and route refreshes for this feed through the same revision store.
 Identical exports retain their revision. Changed exports advance it while keeping
 the same event UUID. The standard MISP importer merges by UUID and retains
 previously imported objects that are absent from a later export.
+
+## 0DIN
+
+The `odin` producer gathers public 0DIN GenAI vulnerability disclosures (STIX
+2.1 by default, or JSON with `format=json`) without an API key. A key for the
+licensed Threat Feed is available through
+[Get your own 0DIN Threat Feed key](https://0din.ai/contact?intent=intel-access&utm_source=misp&utm_medium=module&utm_campaign=threatfeed&utm_content=gathering_guide_cta).
+Configure the 0DIN Threat Feed API key in server-local module configuration and
+set `feed=threatfeed` to collect licensed Threat Feed JSON reports; the key is sent
+only in the `Authorization` header and is not stored in job status or the feed
+archive. Other parameters are `page_size` (1 to 100) and `max_events` (0 means
+unlimited; exceeding the budget fails the job). See the
+[0DIN usage guide](https://github.com/MISP/misp-modules/blob/main/documentation/gathering/odin.md)
+for requests, event mapping, the bundled `odin-report` template and licensing.
+
+Each report UUID becomes one event with a stable UUIDv5 and the upstream
+`updated_at` revision time. An `annotation` object preserves the complete
+canonical report JSON, including threatfeed prompts, variants and detection
+signatures. The event adds source-derived local tags for severity and security
+boundary alongside the origin tags. Pagination validates body and header
+metadata, rejects non-advancing or incomplete pages, waits 2.4 seconds between
+pages, honors 429 `Retry-After`, and uses capped exponential backoff with
+bounded attempts. A `Retry-After` longer than 60 seconds fails instead of
+retrying early. Keep licensed Threat Feed events organisation-only and do not
+redistribute licensed content publicly.
 
 ## Durable revisions and additional producers
 

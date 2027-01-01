@@ -537,6 +537,7 @@ For more information: [Extending MISP with Python modules](https://www.misp-proj
 ### Gathering Modules
 
 * [BeaconBeagle Gathering](gathering.md#beaconbeagle-gathering) · [Network infrastructure](topics.md#network-infrastructure), [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Gather Cobalt Strike configurations, beacon hosts and C2 infrastructure into a MISP feed ZIP.
+* [0DIN](gathering.md#0din) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) — Gather public 0DIN GenAI vulnerability disclosures or licensed 0DIN Threat Feed reports into a MISP feed.
 * [Offensive Agency](gathering.md#offensive-agency) · [Network infrastructure](topics.md#network-infrastructure) — Gather Offensive Agency exposure statistics, inventory matches or the full historical host export.
 * [SinkDB](gathering.md#sinkdb) · [Blocklists and reputation](topics.md#blocklists-and-reputation), [Network infrastructure](topics.md#network-infrastructure) — Gather the complete abuse.ch SinkDB sinkhole export into one fixed MISP event.
 * [WithAName](gathering.md#withaname) · [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) — Gather witha.name DDoSia configurations as a deterministic MISP feed.

@@ -27,6 +27,33 @@ Gather Cobalt Strike configurations, beacon hosts and C2 infrastructure into a M
 
 -----
 
+#### [0DIN](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/gathering/odin.py)
+
+**Topics** [Threat actors and campaigns](topics.md#threat-actors-and-campaigns), [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) · **Module** `odin`
+
+Gather public 0DIN GenAI vulnerability disclosures or licensed 0DIN Threat Feed reports into a MISP feed.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/gathering/odin.py)] · [Guide](https://github.com/MISP/misp-modules/blob/main/documentation/gathering/odin.md)
+
+- **config**:
+>{'api_key': {'description': '0DIN Threat Feed API key; required only for feed=threatfeed', 'redacted': True}}
+
+- **features**:
+>Paginated collection with stable report identities, complete source JSON, detection signatures and source context. Public disclosures need no key; threatfeed requires the API key. See https://github.com/MISP/misp-modules/blob/main/documentation/gathering/odin.md.
+
+- **references**:
+> - https://0din.ai/marketing/threat_intel?utm_source=misp&utm_medium=module&utm_campaign=threatfeed&utm_content=module_info_references
+> - https://0din.ai/contact?intent=intel-access&utm_source=misp&utm_medium=module&utm_campaign=threatfeed&utm_content=module_info_references_cta
+> - https://0din.ai/docs/threat-feed/api
+> - https://0din.ai/api-docs/v1/public.yaml
+
+- **requirements**:
+> - urllib3
+> - certifi
+> - PyMISP
+> - 0DIN Threat Feed API key for feed=threatfeed
+
+-----
+
 #### [Offensive Agency](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/gathering/offensive_agency.py)
 
 **Topics** [Network infrastructure](topics.md#network-infrastructure) · **Module** `offensive_agency`
