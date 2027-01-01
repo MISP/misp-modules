@@ -120,7 +120,8 @@ def handler(q=False):
     else:
         misperrors["error"] = "md5 or sha1 or sha256 is missing."
         return misperrors
-    api_url = check_url(request["config"]["custom_API"]) if request["config"].get("custom_API") else hashlookup_url
+    config = request.get("config") or {}
+    api_url = check_url(config["custom_API"]) if config.get("custom_API") else hashlookup_url
     r = requests.get("{}/lookup/{}/{}".format(api_url, attribute.get("type"), attribute["value"]))
     if r.status_code == 200:
         hashlookupresult = r.json()
