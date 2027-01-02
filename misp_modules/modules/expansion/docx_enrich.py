@@ -33,6 +33,30 @@ moduleinfo = {
 moduleconfig = []
 
 
+def table_text(tables):
+    for table in tables:
+        for row in table.rows:
+            for cell in row.cells:
+                yield from (para.text for para in cell.paragraphs)
+                yield from table_text(cell.tables)
+
+
+def header_footer_text(doc):
+    for section in doc.sections:
+        for part in (
+            section.header,
+            section.first_page_header,
+            section.even_page_header,
+            section.footer,
+            section.first_page_footer,
+            section.even_page_footer,
+        ):
+            # A linked part has no content of its own, it repeats the one of the previous section
+            if not part.is_linked_to_previous:
+                yield from (para.text for para in part.paragraphs)
+                yield from table_text(part.tables)
+
+
 def handler(q=False):
     if q is False:
         return False
@@ -54,13 +78,10 @@ def handler(q=False):
         for para in doc.paragraphs:
             print(para.text)
             doc_content = doc_content + "\n" + para.text
-        tables = doc.tables
-        for table in tables:
-            for row in table.rows:
-                for cell in row.cells:
-                    for para in cell.paragraphs:
-                        print(para.text)
-                        doc_content = doc_content + "\n" + para.text
+        for text in table_text(doc.tables):
+            doc_content = doc_content + "\n" + text
+        for text in header_footer_text(doc):
+            doc_content = doc_content + "\n" + text
         print(doc_content)
         return {
             "results": [
