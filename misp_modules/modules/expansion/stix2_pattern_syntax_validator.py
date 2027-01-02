@@ -39,13 +39,7 @@ def handler(q=False):
     if not request.get("stix2-pattern"):
         misperrors["error"] = "STIX2 pattern missing"
         return misperrors
-    pattern = request.get("stix2-pattern")
-    syntax_errors = []
-    for p in pattern[1:-1].split(" AND "):
-        syntax_validator = run_validator("[{}]".format(p))
-        if syntax_validator:
-            for error in syntax_validator:
-                syntax_errors.append(error)
+    syntax_errors = run_validator(request["stix2-pattern"])
     if syntax_errors:
         s = "s" if len(syntax_errors) > 1 else ""
         s_errors = ""
