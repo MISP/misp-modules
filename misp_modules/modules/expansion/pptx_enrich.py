@@ -33,6 +33,17 @@ moduleinfo = {
 moduleconfig = []
 
 
+def _shape_texts(shapes):
+    for shape in shapes:
+        if hasattr(shape, "shapes"):
+            yield from _shape_texts(shape.shapes)
+        elif shape.has_table:
+            for cell in shape.table.iter_cells():
+                yield cell.text
+        elif hasattr(shape, "text"):
+            yield shape.text
+
+
 def handler(q=False):
     if q is False:
         return False
@@ -52,10 +63,9 @@ def handler(q=False):
     try:
         ppt = Presentation(ppt_file)
         for slide in ppt.slides:
-            for shape in slide.shapes:
-                if hasattr(shape, "text"):
-                    print(shape.text)
-                    ppt_content = ppt_content + "\n" + shape.text
+            for text in _shape_texts(slide.shapes):
+                print(text)
+                ppt_content = ppt_content + "\n" + text
         return {
             "results": [
                 {
