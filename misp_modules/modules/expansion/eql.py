@@ -47,6 +47,11 @@ mispattributes = {
 }
 
 
+def _escape(value):
+    """Escape a value for a double-quoted EQL string literal."""
+    return value.replace("\\", "\\\\").replace('"', '\\"')
+
+
 def handler(q=False):
     """
     Convert a MISP query into a CSV file matching the ThreatConnect Structured Import file format.
@@ -69,7 +74,7 @@ def handler(q=False):
     if attrType:
         eqlType = fieldmap[attrType]
         event_type = event_types[eqlType]
-        fullEql = '{} where {} == "{}"'.format(event_type, eqlType, request[attrType])
+        fullEql = '{} where {} == "{}"'.format(event_type, eqlType, _escape(request[attrType]))
     else:
         misperrors["error"] = "Unsupported attributes type"
         return misperrors
