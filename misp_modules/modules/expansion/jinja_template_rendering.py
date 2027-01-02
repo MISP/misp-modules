@@ -43,14 +43,19 @@ def handler(q=False):
         data = request["text"]
     else:
         return False
-    data = json.loads(data)
+    try:
+        data = json.loads(data)
+    except ValueError:
+        data = None
+    if not isinstance(data, dict):
+        return {"error": "The input must be a JSON object with the keys 'template' and 'data'."}
     template = data.get("template", default_template)
     templateData = data.get("data", {})
     try:
         rendered = renderTemplate(templateData, template)
     except Exception as e:
         logging.warning("Template render failed: %s", type(e).__name__)
-        rendered = ""
+        return {"error": f"Template rendering failed: {e}"}
 
     r = {"results": [{"types": mispattributes["output"], "values": [rendered]}]}
     return r
