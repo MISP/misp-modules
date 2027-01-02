@@ -62,8 +62,8 @@ def handler(q=False):
     request = json.loads(q)
     domain = request["domain"] if "domain" in request else request["hostname"]
 
-    # Get the extension
-    ext = domain.split(".")[-1]
+    # Get the extension: domain names are case insensitive and may end with the root dot
+    ext = domain.rstrip(".").split(".")[-1].lower()
 
     # Check if it's a common, non country one
     val = common_tlds[ext] if ext in common_tlds.keys() else parse_country_code(ext)
