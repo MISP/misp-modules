@@ -38,3 +38,13 @@ def test_values_are_escaped():
 
 def test_no_supported_attribute():
     assert _export([{"type": "md5", "value": "d41d8cd98f00b204e9800998ecf8427e"}]) == ""
+
+
+def test_same_address_as_source_and_destination_keeps_both_conditions():
+    output = _export([{"type": "ip-src", "value": "192.0.2.1"}, {"type": "ip-dst", "value": "192.0.2.1"}])
+    assert output == 'network where\n\tsource_address == "192.0.2.1" or\n\tdestination_address == "192.0.2.1"\n'
+
+
+def test_repeated_attribute_is_exported_once():
+    output = _export([{"type": "ip-dst", "value": "192.0.2.1"}, {"type": "ip-dst", "value": "192.0.2.1"}])
+    assert output == 'network where\n\tdestination_address == "192.0.2.1"\n'

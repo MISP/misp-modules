@@ -73,10 +73,11 @@ def handler(q=False):
                 event_type = event_types[fieldmap[attribute["type"]]]
                 if event_type not in queryDict.keys():
                     queryDict[event_type] = {}
-                queryDict[event_type][attribute["value"]] = fieldmap[attribute["type"]]
+                # The same address can be both a source and a destination.
+                queryDict[event_type][(fieldmap[attribute["type"]], attribute["value"])] = True
     queries = []
     for query, values in queryDict.items():
-        conditions = ['\t{} == "{}"'.format(field, _escape(value)) for value, field in values.items()]
+        conditions = ['\t{} == "{}"'.format(field, _escape(value)) for field, value in values]
         queries.append("{} where\n{}\n".format(query, " or\n".join(conditions)))
     response.write("\n".join(queries))
 
