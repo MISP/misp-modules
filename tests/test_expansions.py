@@ -248,9 +248,14 @@ class TestExpansions(unittest.TestCase):
             self.assertEqual(self.get_values(response), "Luxembourg")
         except Exception:
             results = (
-                "http://www.geognos.com/api/en/countries/info/all.json not reachable",
+                {"error": "http://www.geognos.com/api/en/countries/info/all.json not reachable"},
                 "Unknown",
-                "Not able to get the countrycode references from http://www.geognos.com/api/en/countries/info/all.json",
+                {
+                    "error": (
+                        "Not able to get the countrycode references from"
+                        " http://www.geognos.com/api/en/countries/info/all.json"
+                    )
+                },
             )
             self.assertIn(self.get_values(response), results)
 

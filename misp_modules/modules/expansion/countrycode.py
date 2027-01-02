@@ -42,14 +42,20 @@ common_tlds = {
 }
 
 
+class LookupFailed(Exception):
+    pass
+
+
 def parse_country_code(extension):
     # Retrieve a json full of country info
     try:
         codes = requests.get("http://www.geognos.com/api/en/countries/info/all.json").json()
     except Exception:
-        return "http://www.geognos.com/api/en/countries/info/all.json not reachable"
+        raise LookupFailed("http://www.geognos.com/api/en/countries/info/all.json not reachable")
     if not codes.get("StatusMsg") or not codes["StatusMsg"] == "OK":
-        return "Not able to get the countrycode references from http://www.geognos.com/api/en/countries/info/all.json"
+        raise LookupFailed(
+            "Not able to get the countrycode references from http://www.geognos.com/api/en/countries/info/all.json"
+        )
     for country in codes["Results"].values():
         if country["CountryCodes"]["tld"] == extension:
             return country["Name"]
@@ -66,7 +72,10 @@ def handler(q=False):
     ext = domain.split(".")[-1]
 
     # Check if it's a common, non country one
-    val = common_tlds[ext] if ext in common_tlds.keys() else parse_country_code(ext)
+    try:
+        val = common_tlds[ext] if ext in common_tlds.keys() else parse_country_code(ext)
+    except LookupFailed as e:
+        return {"error": str(e)}
     r = {"results": [{"types": ["text"], "values": [val]}]}
     return r
 
