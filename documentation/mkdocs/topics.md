@@ -16,7 +16,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Detection rules and queries](topics.md#detection-rules-and-queries) (27)
 * [Digital forensics](topics.md#digital-forensics) (18)
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (36)
-* [Domains and WHOIS](topics.md#domains-and-whois) (25)
+* [Domains and WHOIS](topics.md#domains-and-whois) (26)
 * [Email and phishing](topics.md#email-and-phishing) (22)
 * [Endpoint security](topics.md#endpoint-security) (64)
 * [Examples and testing](topics.md#examples-and-testing) (4)
@@ -364,6 +364,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [DomainTools Reverse Lookups](expansion.md#domaintools-reverse-lookups) · Expansion · `domaintools_reverse`
 * [DomainTools Reverse WHOIS Report](expansion.md#domaintools-reverse-whois-report) · Expansion · `domaintools_reverse_whois_report`
 * [Host.io](expansion.md#hostio) · Expansion · `hostio`
+* [NRD Lookup Table](expansion.md#nrd-lookup-table) · Expansion · `nrd_lookup_table`
 * [OTI Labs Domain Intelligence](expansion.md#oti-labs-domain-intelligence) · Expansion · `otilabs`
 * [PassiveTotal Lookup](expansion.md#passivetotal-lookup) · Expansion · `passivetotal`
 * [RDAP Lookup](expansion.md#rdap-lookup) · Expansion · `rdap`

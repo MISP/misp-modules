@@ -314,6 +314,7 @@
     "expansion/domaintools_reverse",
     "expansion/domaintools_reverse_whois_report",
     "expansion/hostio",
+    "expansion/nrd_lookup_table",
     "expansion/otilabs",
     "expansion/passivetotal",
     "expansion/rdap",

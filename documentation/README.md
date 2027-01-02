@@ -6459,6 +6459,36 @@ Enrich public IP addresses with NeutrinoAPI blocklist categories, detection flag
 
 -----
 
+#### [NRD Lookup Table](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/nrd_lookup_table.py)
+
+**Topics** [Domains and WHOIS](mkdocs/topics.md#domains-and-whois) · **Module** `nrd_lookup_table`
+
+<img src=logos/domainkits.png height=60>
+
+Check whether a domain was registered in the last 7, 30 or 60 days, without sending it anywhere.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/nrd_lookup_table.py)]
+
+- **features**:
+>The module takes a domain, hostname, URL (by its host) or domain|ip attribute, reduces it to the registered domain and looks it up in the NRD Lookup Table, a file with the newly registered domains of about 1,400 TLDs.
+>
+>The file is downloaded from domainkits.com on the first lookup, kept in memory (about 20 MB for the default window, 40 MB for 60 days) and checked for a new version every 6 hours. If a download fails, the copy in memory stays in use. The lookup itself is local: the queried domain never leaves the MISP instance. No account or API key is needed.
+>
+>The table stores fingerprints, not names. In our test none of 954,155 established domains was reported as new, but a name that is not registered at all can be. Newly registered does not mean malicious.
+
+- **config**:
+>{'days': 'How far back a registration counts as new, in days: 7, 30 or 60 (default: 30).'}
+
+- **input**:
+>A domain, hostname, URL or domain|ip attribute.
+
+- **output**:
+>A text saying whether the registered domain is newly registered.
+
+- **references**:
+>https://domainkits.com/download/nrd-lookup-table
+
+-----
+
 #### [OCR Enrich](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/ocr_enrich.py)
 
 **Topics** [File and media analysis](mkdocs/topics.md#file-and-media-analysis) · **Module** `ocr_enrich`
