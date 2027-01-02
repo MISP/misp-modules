@@ -17,7 +17,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Digital forensics](topics.md#digital-forensics) (18)
 * [DNS and passive DNS](topics.md#dns-and-passive-dns) (36)
 * [Domains and WHOIS](topics.md#domains-and-whois) (25)
-* [Email and phishing](topics.md#email-and-phishing) (22)
+* [Email and phishing](topics.md#email-and-phishing) (23)
 * [Endpoint security](topics.md#endpoint-security) (64)
 * [Examples and testing](topics.md#examples-and-testing) (4)
 * [File and media analysis](topics.md#file-and-media-analysis) (27)
@@ -34,7 +34,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Takedowns](topics.md#takedowns) (3)
 * [Threat actors and campaigns](topics.md#threat-actors-and-campaigns) (20)
 * [Threat intelligence lookups](topics.md#threat-intelligence-lookups) (53)
-* [URLs and web archives](topics.md#urls-and-web-archives) (26)
+* [URLs and web archives](topics.md#urls-and-web-archives) (27)
 * [Vulnerabilities and advisories](topics.md#vulnerabilities-and-advisories) (22)
 
 ## Alerts and incidents
@@ -380,6 +380,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 * [Bitdefender GravityZone Similar Emails](expansion.md#bitdefender-gravityzone-similar-emails) · Expansion · `bitdefender_similar_emails`
 * [DMARC Import](import_mod.md#dmarc-import) · Import · `dmarc_import`
 * [DNSTwist Domain Enrichment](expansion.md#dnstwist-domain-enrichment) · Expansion · `dnstwist`
+* [Dralvia URL Analysis](expansion.md#dralvia-url-analysis) · Expansion · `dralvia`
 * [Email Authentication](expansion.md#email-authentication) · Expansion · `email_authentication`
 * [Email Import](import_mod.md#email-import) · Import · `email_import`
 * [Email Security Check](expansion.md#email-security-check) · Expansion · `email_security_check`
@@ -869,6 +870,7 @@ For the same topics in the API, read `mispattributes.topics` from `GET /modules`
 
 ## URLs and web archives
 
+* [Dralvia URL Analysis](expansion.md#dralvia-url-analysis) · Expansion · `dralvia`
 * [EUPI Lookup](expansion.md#eupi-lookup) · Expansion · `eupi`
 * [Google Safe Browsing Lookup](expansion.md#google-safe-browsing-lookup) · Expansion · `google_safe_browsing`
 * [HTML to Markdown](expansion.md#html-to-markdown) · Expansion · `html_to_markdown`

@@ -2672,6 +2672,41 @@ Retrieve the DomainTools report for an explicitly selected WHOIS registrant term
 
 -----
 
+#### [Dralvia URL Analysis](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dralvia.py)
+
+**Topics** [Email and phishing](topics.md#email-and-phishing), [URLs and web archives](topics.md#urls-and-web-archives) · **Module** `dralvia`
+
+Have Dralvia visit a URL, domain or hostname and return where it leads, with the phishing verdict and its reasons as an analyst note.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dralvia.py)]
+
+- **features**:
+>The complete value of the attribute, including the path and query of a URL, is sent to Dralvia over HTTPS. Nothing else from the event is sent. Dralvia may open the address, which the site can notice, so do not query addresses that must stay confidential. The request carries the fixed label `misp-url-expansion`, which shows in the scan history of the workspace the key belongs to.
+>
+>The assessed address comes back as a url object, and a final address on another URL as a second url object linked with `redirects-to`. The verdict (Safe, Caution or Avoid), the reasons and the limits of the scan are in an analyst note on the first object, limited to your own organisation. A one-line summary is also in the text attribute of that object. When Dralvia reaches no verdict, the note says so and gives the reason; it is never shown as a low score.
+>
+>No returned attribute is flagged for detection. A request normally uses one of the monthly scans of the workspace. The module never repeats a request on its own.
+
+- **config**:
+>{'api_key': 'Dralvia workspace API key with the scan permission. Required. Create it at https://app.dralvia.tech under API keys.'}
+
+- **data-source**:
+>external
+
+- **input**:
+>A URL, domain or hostname attribute.
+
+- **output**:
+>One or two url objects and an analyst note.
+
+- **references**:
+> - https://dralvia.tech
+> - https://dralvia.tech/docs/api/web2-scanner
+
+- **requirements**:
+>A Dralvia API key with the `scan` permission
+
+-----
+
 #### [DShield SANS ISC](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/dshield.py)
 
 **Topics** [Blocklists and reputation](topics.md#blocklists-and-reputation), [Network infrastructure](topics.md#network-infrastructure) · **Module** `dshield`

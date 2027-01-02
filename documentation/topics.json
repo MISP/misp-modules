@@ -328,6 +328,7 @@
     "expansion/bitdefender_exchange_quarantine",
     "expansion/bitdefender_similar_emails",
     "expansion/dnstwist",
+    "expansion/dralvia",
     "expansion/email_authentication",
     "expansion/email_security_check",
     "expansion/eupi",
@@ -801,6 +802,7 @@
   ],
   "URLs and web archives": [
     "action_mod/netcraft_takedown",
+    "expansion/dralvia",
     "expansion/eupi",
     "expansion/extract_url_components",
     "expansion/google_safe_browsing",
