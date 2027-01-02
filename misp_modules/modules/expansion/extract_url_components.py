@@ -1,3 +1,4 @@
+import ipaddress
 import json
 
 from pymisp import MISPEvent, MISPObject
@@ -30,6 +31,14 @@ moduleinfo = {
 moduleconfig = []
 
 
+def is_ip_address(host):
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    return True
+
+
 def createObjectFromURL(url):
     f = Faup()
     f.decode(url)
@@ -47,7 +56,10 @@ def createObjectFromURL(url):
         obj.add_attribute("query_string", type="text", value=parsed["query_string"])
     if parsed["port"] is not None:
         obj.add_attribute("port", type="port", value=parsed["port"])
-    obj.add_attribute("host", type="hostname", value=parsed["host"])
+    if is_ip_address(parsed["host"]):
+        obj.add_attribute("ip", type="ip-dst", value=parsed["host"])
+    else:
+        obj.add_attribute("host", type="hostname", value=parsed["host"])
     if parsed["fragment"] is not None:
         obj.add_attribute("fragment", type="text", value=parsed["fragment"])
     obj.add_attribute("domain_without_tld", type="text", value=parsed["domain_without_tld"])
