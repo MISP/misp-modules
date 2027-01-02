@@ -105,13 +105,15 @@ def handler(q=False):
         return False
     r = {"results": []}
     request = json.loads(q)
-    config = request.get("config", {"Period": ""})
+    period = (request.get("config") or {}).get("Period")
+    if not period:
+        return {"error": "The Period setting is missing: set it to the time span to search, such as 7d."}
     output = ""
 
     for event in request["data"]:
         for attribute in event_attributes(event):
             if attribute["type"] in types_to_use:
-                output = output + handlers[attribute["type"]](attribute["value"], config["Period"]) + "\n"
+                output = output + handlers[attribute["type"]](attribute["value"], period) + "\n"
     r = {"response": [], "data": str(base64.b64encode(bytes(output, "utf-8")), "utf-8")}
     return r
 
