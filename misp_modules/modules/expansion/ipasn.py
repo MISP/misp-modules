@@ -69,7 +69,7 @@ def handler(q=False):
 
     toquery = request["attribute"]["value"]
 
-    ipasn_url = request["config"].get("custom_api") or "https://ipasnhistory.circl.lu/"
+    ipasn_url = (request.get("config") or {}).get("custom_api") or "https://ipasnhistory.circl.lu/"
 
     ipasn = IPASNHistory(root_url=ipasn_url)
     values = ipasn.query(toquery)

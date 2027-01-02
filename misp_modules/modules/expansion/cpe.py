@@ -107,7 +107,7 @@ def handler(q=False):
     attribute = request["attribute"]
     if attribute.get("type") != "cpe":
         return {"error": "Wrong input attribute type."}
-    config = request["config"]
+    config = request.get("config") or {}
     url = check_url(config["custom_API_URL"]) if config.get("custom_API_URL") else cveapi_url
     limit = int(config["limit"]) if config.get("limit") else DEFAULT_LIMIT
     params = {
