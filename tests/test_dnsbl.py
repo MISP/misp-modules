@@ -196,6 +196,23 @@ def test_btc_scam_check_invalid_address_returns_error():
     assert "probably not a valid BTC address" in _btc_run(attribute, resolve)["error"]
 
 
+def test_btc_scam_check_name_without_txt_record_is_not_listed():
+    def resolve(*args):
+        raise dns.resolver.NoAnswer
+
+    attribute = {"type": "btc", "value": "1ES14c7qLb5CYhLMUekctxLgc1FV2Ti9DA", "uuid": UUID}
+    assert "is not known as a scam address" in _btc_run(attribute, resolve)["error"]
+
+
+@pytest.mark.parametrize("failure", [dns.resolver.NoNameservers, dns.exception.Timeout])
+def test_btc_scam_check_resolver_failure_returns_error(failure):
+    def resolve(*args):
+        raise failure
+
+    attribute = {"type": "btc", "value": "1ES14c7qLb5CYhLMUekctxLgc1FV2Ti9DA", "uuid": UUID}
+    assert _btc_run(attribute, resolve)["error"].startswith("Not able to query bl.btcblack.it")
+
+
 def test_all_three_are_misp_standard():
     for module in (rbl, dbl_spamhaus, btc_scam_check):
         assert module.introspection() == module.mispattributes
