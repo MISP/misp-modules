@@ -50,11 +50,12 @@ def handler(q=False):
         misperrors["error"] = "Unsupported attributes type"
         return misperrors
 
-    if not request.get("config") and not (request["config"].get("apikey") and request["config"].get("url")):
+    config = request.get("config") or {}
+    if not config.get("apikey") or not config.get("url"):
         misperrors["error"] = "EUPI authentication is missing"
         return misperrors
 
-    pyeupi = PyEUPI(request["config"]["apikey"], request["config"]["url"])
+    pyeupi = PyEUPI(config["apikey"], config["url"])
 
     if "event_id" in request:
         return handle_expansion(pyeupi, toquery)
