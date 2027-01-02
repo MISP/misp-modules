@@ -10529,6 +10529,39 @@ Validin internet dataset expansion. Returns dns-records, web crawls, registratio
 
 -----
 
+#### [VantaPrism Domain Infostealer Exposure](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/vantaprism.py)
+
+**Topics** [Data breaches and exposure](mkdocs/topics.md#data-breaches-and-exposure) · **Module** `vantaprism`
+
+<img src=logos/vantaprism.png height=60>
+
+Retrieve infostealer exposure counts and dates for a domain from the free VantaPrism API.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/vantaprism.py)] · [Guide](expansion/vantaprism.md)
+
+- **features**:
+>Looks up one domain with the free VantaPrism API, without an account. Returns the number of infected computers with employee and end-user logins for the domain, and the latest infection date of each group, in a domain-infostealer-exposure object.
+
+- **config**:
+>{'api_key': 'Optional VantaPrism API key. It raises the rate limit; lookups work without one.'}
+
+- **data-source**:
+>external
+
+- **input**:
+>A domain or hostname attribute. A hostname is looked up as its registrable domain.
+
+- **output**:
+>A template-backed domain-infostealer-exposure object linked to the source attribute.
+
+- **references**:
+> - https://vantaprism.io
+> - https://docs.vantaprism.io/free-osint-api/overview
+
+- **requirements**:
+>requests
+
+-----
+
 #### [VARIoT db Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/variotdbs.py)
 
 **Topics** [Vulnerabilities and advisories](mkdocs/topics.md#vulnerabilities-and-advisories) · **Module** `variotdbs`
