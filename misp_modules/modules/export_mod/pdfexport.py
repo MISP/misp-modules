@@ -89,6 +89,10 @@ def handler(q=False):
     if "data" not in request:
         return False
 
+    # A PDF describes a single event
+    if len(request["data"]) != 1:
+        return {"error": f"The PDF export needs exactly one event, but got {len(request['data'])}."}
+
     config = {}
 
     # Construct config object for reportlab_generator
@@ -96,15 +100,12 @@ def handler(q=False):
         if (request.get("config")) and (request["config"].get(config_item) is not None):
             config[config_item] = request["config"].get(config_item)
 
-    for evt in request["data"]:
-        misp_event = MISPEvent()
-        misp_event.load(evt)
+    misp_event = MISPEvent()
+    misp_event.load(request["data"][0])
 
-        pdf = reportlab_generator.get_base64_from_value(
-            reportlab_generator.convert_event_in_pdf_buffer(misp_event, config)
-        )
+    pdf = reportlab_generator.get_base64_from_value(reportlab_generator.convert_event_in_pdf_buffer(misp_event, config))
 
-        return {"response": [], "data": str(pdf, "utf-8")}
+    return {"response": [], "data": str(pdf, "utf-8")}
 
 
 def introspection():
